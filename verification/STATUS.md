@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-29 20:06 UTC at commit `ead8da6457ad`.
+Checked 2026-11-29 20:27 UTC at commit `2703912befd4`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 383 of 383
+- Theorems verified with standard axioms only: 389 of 389
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -274,6 +274,12 @@ Checked 2026-11-29 20:06 UTC at commit `ead8da6457ad`.
 | BLTAudit/RelativeOptimality.lean | `BLT.tendsto_loglog_div_log` | verified (standard axioms only) |
 | BLTAudit/RelativeOptimality.lean | `BLT.tendsto_div_log_of_bounds` | verified (standard axioms only) |
 | BLTAudit/RelativeOptimality.lean | `BLT.relative_optimality` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.abs_inv_sq_sub_inv_sq_le` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.norm_mem_Icc_of_cell` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.inv_sq_cell` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.integrableOn_inv_sq_cell` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_cell` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_cell_of_subset` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.scaledEnergy_nonneg` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.bddBelow_scaledEnergy` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.aMin_nonneg` | verified (standard axioms only) |

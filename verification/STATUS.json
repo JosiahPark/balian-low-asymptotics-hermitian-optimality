@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-29 20:06 UTC",
-  "commit": "ead8da6457ad2ff08b6857060b97507b4d498b2f",
+  "checked_at": "2026-11-29 20:27 UTC",
+  "commit": "2703912befd4b325873d4f47c48bdb986e2d5a9e",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 383,
-  "verified": 383,
+  "theorems": 389,
+  "verified": 389,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -2644,6 +2644,66 @@
     {
       "file": "BLTAudit/RelativeOptimality.lean",
       "theorem": "BLT.relative_optimality",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.abs_inv_sq_sub_inv_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.norm_mem_Icc_of_cell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.inv_sq_cell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.integrableOn_inv_sq_cell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.setIntegral_inv_sq_cell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.setIntegral_inv_sq_cell_of_subset",
       "axioms": [
         "propext",
         "Classical.choice",
