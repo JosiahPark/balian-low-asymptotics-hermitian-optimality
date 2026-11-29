@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-26 05:11 UTC",
-  "commit": "fac60abd9d9594000acce4cb834251d3eda9736b",
+  "checked_at": "2026-11-29 20:01 UTC",
+  "commit": "aab1c2813753478b7bc4292226e5b983336322dd",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 371,
-  "verified": 371,
+  "theorems": 383,
+  "verified": 383,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -444,6 +444,126 @@
     {
       "file": "BLTAudit/DefectCount.lean",
       "theorem": "BLT.four_mul_card_large_edges_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.sum_range_sub_succ_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.sum_range_succ_sub_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.stokes_rect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.stokes_rect_edges",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.gaugeQ_succ_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.gauge_boundary_rect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.plaquette_gauge_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.sum_plaquette_gauge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.stokes_rect_gauge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.stokes_rect_gauge_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.stokes_rect_zak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DiscreteStokes.lean",
+      "theorem": "BLT.stokes_rect_zak_eq_zero_of_small",
       "axioms": [
         "propext",
         "Classical.choice",

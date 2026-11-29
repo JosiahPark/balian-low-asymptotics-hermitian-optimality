@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-26 05:11 UTC at commit `fac60abd9d95`.
+Checked 2026-11-29 20:01 UTC at commit `aab1c2813753`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 371 of 371
+- Theorems verified with standard axioms only: 383 of 383
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -54,6 +54,18 @@ Checked 2026-11-26 05:11 UTC at commit `fac60abd9d95`.
 | BLTAudit/DefectCount.lean | `BLT.four_mul_le_pi_sq_mul_log_cube` | verified (standard axioms only) |
 | BLTAudit/DefectCount.lean | `BLT.defect_count` | verified (standard axioms only) |
 | BLTAudit/DefectCount.lean | `BLT.four_mul_card_large_edges_le` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.sum_range_sub_succ_shift` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.sum_range_succ_sub_shift` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_edges` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.gaugeQ_succ_sub` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.gauge_boundary_rect` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.plaquette_gauge_sum` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.sum_plaquette_gauge` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_gauge` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_gauge_eq_zero` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_zak` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_zak_eq_zero_of_small` | verified (standard axioms only) |
 | BLTAudit/EdgeAngleComparison.lean | `BLT.cos_le_quartic` | verified (standard axioms only) |
 | BLTAudit/EdgeAngleComparison.lean | `BLT.sq_sub_quartic_le_four_sin_half_sq` | verified (standard axioms only) |
 | BLTAudit/EdgeAngleComparison.lean | `BLT.edge_angle_sq_le` | verified (standard axioms only) |
