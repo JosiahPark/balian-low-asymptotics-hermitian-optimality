@@ -24,15 +24,23 @@ Not in the roadmap item:
 
 * `setIntegral_inv_sq_cell_of_subset`: the same bound without the hypothesis `volume Q < ⊤`,
   which follows from `Q ⊆ closedBall z h`.
+* `gridSquare z h`: the closed square of side `h` centred at `z` (real and imaginary parts within
+  `h / 2` of those of `z`; `mem_gridSquare`). The item states as a remark that it lies in
+  `closedBall z h` and has measure `h²`; here these are `gridSquare_subset_closedBall`,
+  `measurableSet_gridSquare` and `volume_gridSquare` (for `0 ≤ h`, from Mathlib's
+  `Complex.volume_preserving_equiv_real_prod` and `Real.volume_Icc`).
+* `setIntegral_inv_sq_gridSquare`: for `0 < h` and `4h ≤ ‖z‖`,
+  `|∫ w in gridSquare z h, (‖w‖²)⁻¹ − h² / ‖z‖²| ≤ 4h³ / ‖z‖³`: the displayed inequality of the
+  paper for one grid square, with `z₀ = 0` and `C = 4`.
 
 `volume` is the Lebesgue measure of `ℂ` (Mathlib's `MeasureSpace ℂ`).
 
-What this file does NOT prove: that a grid square of side `h` centred at `z` lies in
-`closedBall z h` and has measure `h²` (the item states this as a remark; no square is defined
-here); the shell count that makes the sum of the errors `O(1)`; the strips at the two circles;
-the value `2π log (R / 4h)` of the integral over the annulus; (U10) itself; (U7)–(U9). It proves
-nothing toward [HL], and neither [HU], Proposition 3.1 (U4), Theorem 4.1 nor Theorem 1.1: F4 and
-H3 keep [HU] as a named hypothesis.
+What this file does NOT prove: anything about the family of grid squares (that the squares of
+distinct grid points overlap only in null sets, or how many lie in a shell); the shell count that
+makes the sum of the errors `O(1)`; the strips at the two circles; the value `2π log (R / 4h)` of
+the integral over the annulus; (U10) itself; (U7)–(U9). It proves nothing toward [HL], and
+neither [HU], Proposition 3.1 (U4), Theorem 4.1 nor Theorem 1.1: F4 and H3 keep [HU] as a named
+hypothesis.
 -/
 
 noncomputable section
@@ -154,6 +162,81 @@ theorem setIntegral_inv_sq_cell_of_subset {z : ℂ} {h : ℝ} (hh : 0 < h) (hz :
       4 * h / ‖z‖ ^ 3 * (volume Q).toReal := by
   have hfin : volume Q < ⊤ := lt_of_le_of_lt (measure_mono hQ) measure_closedBall_lt_top
   exact setIntegral_inv_sq_cell hh hz hQm hQ hfin
+
+/-- The closed square of side `h` centred at `z`: the complex numbers whose real and imaginary
+parts are within `h / 2` of those of `z`. Not in the roadmap item. -/
+def gridSquare (z : ℂ) (h : ℝ) : Set ℂ :=
+  Complex.measurableEquivRealProd ⁻¹'
+    (Set.Icc (z.re - h / 2) (z.re + h / 2) ×ˢ Set.Icc (z.im - h / 2) (z.im + h / 2))
+
+/-- Membership in the grid square. -/
+theorem mem_gridSquare {z w : ℂ} {h : ℝ} :
+    w ∈ gridSquare z h ↔ |w.re - z.re| ≤ h / 2 ∧ |w.im - z.im| ≤ h / 2 := by
+  have key : w ∈ gridSquare z h ↔
+      (z.re - h / 2 ≤ w.re ∧ w.re ≤ z.re + h / 2) ∧
+        (z.im - h / 2 ≤ w.im ∧ w.im ≤ z.im + h / 2) := by
+    first
+      | exact Iff.rfl
+      | simp only [gridSquare, Set.mem_preimage, Complex.measurableEquivRealProd_apply,
+          Set.mem_prod, Set.mem_Icc]
+      | simp [gridSquare]
+  rw [key, abs_le, abs_le]
+  constructor
+  · rintro ⟨⟨h1, h2⟩, h3, h4⟩
+    exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
+  · rintro ⟨⟨h1, h2⟩, h3, h4⟩
+    exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
+
+/-- The grid square is measurable. -/
+theorem measurableSet_gridSquare (z : ℂ) (h : ℝ) : MeasurableSet (gridSquare z h) := by
+  unfold gridSquare
+  first
+    | exact Complex.measurableEquivRealProd.measurable (measurableSet_Icc.prod measurableSet_Icc)
+    | exact measurableSet_preimage Complex.measurableEquivRealProd.measurable
+        (measurableSet_Icc.prod measurableSet_Icc)
+
+/-- The square of side `h` centred at `z` lies in the closed ball of radius `h` about `z`. -/
+theorem gridSquare_subset_closedBall (z : ℂ) (h : ℝ) :
+    gridSquare z h ⊆ Metric.closedBall z h := by
+  intro w hw
+  obtain ⟨h1, h2⟩ := mem_gridSquare.mp hw
+  have h3 : ‖w - z‖ ≤ |(w - z).re| + |(w - z).im| := Complex.norm_le_abs_re_add_abs_im (w - z)
+  rw [Complex.sub_re, Complex.sub_im] at h3
+  rw [mem_closedBall_iff_norm]
+  linarith
+
+/-- The square of side `h ≥ 0` has measure `h²`. -/
+theorem volume_gridSquare (z : ℂ) {h : ℝ} (hh : 0 ≤ h) :
+    volume (gridSquare z h) = ENNReal.ofReal (h ^ 2) := by
+  have hx : z.re + h / 2 - (z.re - h / 2) = h := by ring
+  have hy : z.im + h / 2 - (z.im - h / 2) = h := by ring
+  have hpre : volume (gridSquare z h) =
+      (volume : Measure (ℝ × ℝ))
+        (Set.Icc (z.re - h / 2) (z.re + h / 2) ×ˢ Set.Icc (z.im - h / 2) (z.im + h / 2)) :=
+    Complex.volume_preserving_equiv_real_prod.measure_preimage
+      (measurableSet_Icc.prod measurableSet_Icc).nullMeasurableSet
+  have hprod : (volume : Measure (ℝ × ℝ))
+        (Set.Icc (z.re - h / 2) (z.re + h / 2) ×ˢ Set.Icc (z.im - h / 2) (z.im + h / 2)) =
+      volume (Set.Icc (z.re - h / 2) (z.re + h / 2)) *
+        volume (Set.Icc (z.im - h / 2) (z.im + h / 2)) := by
+    first
+      | exact Measure.prod_prod _ _
+      | rw [Measure.volume_eq_prod, Measure.prod_prod]
+  rw [hpre, hprod, Real.volume_Icc, Real.volume_Icc, hx, hy, ← ENNReal.ofReal_mul hh, ← sq]
+
+/-- **The cell step for a grid square.** For `0 < h` and `4h ≤ ‖z‖`, the square `Q` of side `h`
+centred at `z` satisfies `|∫ w in Q, (‖w‖²)⁻¹ − h² / ‖z‖²| ≤ 4h³ / ‖z‖³`: the displayed
+inequality before (U10), with `z₀ = 0` and `C = 4`. Not in the roadmap item. -/
+theorem setIntegral_inv_sq_gridSquare {z : ℂ} {h : ℝ} (hh : 0 < h) (hz : 4 * h ≤ ‖z‖) :
+    |(∫ w in gridSquare z h, (‖w‖ ^ 2)⁻¹) - h ^ 2 / ‖z‖ ^ 2| ≤ 4 * h ^ 3 / ‖z‖ ^ 3 := by
+  have h1 := setIntegral_inv_sq_cell_of_subset hh hz (measurableSet_gridSquare z h)
+    (gridSquare_subset_closedBall z h)
+  have hvol : (volume (gridSquare z h)).toReal = h ^ 2 := by
+    rw [volume_gridSquare z hh.le, ENNReal.toReal_ofReal (sq_nonneg h)]
+  have e1 : h ^ 2 * (‖z‖ ^ 2)⁻¹ = h ^ 2 / ‖z‖ ^ 2 := (div_eq_mul_inv _ _).symm
+  have e2 : 4 * h / ‖z‖ ^ 3 * h ^ 2 = 4 * h ^ 3 / ‖z‖ ^ 3 := by ring
+  rw [hvol, e1, e2] at h1
+  exact h1
 
 end BLT
 
