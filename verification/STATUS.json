@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-29 21:31 UTC",
-  "commit": "a1a1fab64b037f22bd13d99ba8bc7528c53fcc3a",
+  "checked_at": "2026-11-29 22:35 UTC",
+  "commit": "fa1a4534256da9f3c725532f6d13d83f9541c4bb",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 423,
-  "verified": 423,
+  "theorems": 432,
+  "verified": 432,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3284,6 +3284,96 @@
     {
       "file": "BLTAudit/UnitaryDFT.lean",
       "theorem": "BLT.parseval_dftU",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexGridSum.lean",
+      "theorem": "BLT.card_Icc_ceil_floor_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexGridSum.lean",
+      "theorem": "BLT.card_le_of_int_box",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexGridSum.lean",
+      "theorem": "BLT.abs_val_sub_le_of_gridPt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexGridSum.lean",
+      "theorem": "BLT.card_gridPt_closedBall_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexGridSum.lean",
+      "theorem": "BLT.card_gridPt_core_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexGridSum.lean",
+      "theorem": "BLT.card_gridPt_shell_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexGridSum.lean",
+      "theorem": "BLT.sum_gridPt_shell_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexGridSum.lean",
+      "theorem": "BLT.sum_gridPt_shell_inv_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexGridSum.lean",
+      "theorem": "BLT.sum_gridPt_shell_cell_error_le",
       "axioms": [
         "propext",
         "Classical.choice",

@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-29 21:31 UTC at commit `a1a1fab64b03`.
+Checked 2026-11-29 22:35 UTC at commit `fa1a4534256d`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 423 of 423
+- Theorems verified with standard axioms only: 432 of 432
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -338,6 +338,15 @@ Checked 2026-11-29 21:31 UTC at commit `a1a1fab64b03`.
 | BLTAudit/UnitaryDFT.lean | `BLT.sum_conj_stdAddChar_mul` | verified (standard axioms only) |
 | BLTAudit/UnitaryDFT.lean | `BLT.ip_dftU` | verified (standard axioms only) |
 | BLTAudit/UnitaryDFT.lean | `BLT.parseval_dftU` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_Icc_ceil_floor_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_le_of_int_box` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.abs_val_sub_le_of_gridPt` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_gridPt_closedBall_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_gridPt_core_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_gridPt_shell_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_inv_sq_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_cell_error_le` | verified (standard axioms only) |
 | BLTAudit/ZakConformal.lean | `BLT.im_I_pos` | verified (standard axioms only) |
 | BLTAudit/ZakConformal.lean | `BLT.exp_mul_gaussZak` | verified (standard axioms only) |
 | BLTAudit/ZakConformal.lean | `BLT.exp_mul_gaussZak_holomorphic` | verified (standard axioms only) |
