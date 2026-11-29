@@ -109,11 +109,7 @@ function `w ↦ (‖w‖²)⁻¹` is integrable: it is measurable and bounded by
 theorem integrableOn_inv_sq_cell {z : ℂ} {h : ℝ} (hh : 0 < h) (hz : 4 * h ≤ ‖z‖) {Q : Set ℂ}
     (hQm : MeasurableSet Q) (hQ : Q ⊆ Metric.closedBall z h) (hQfin : volume Q < ⊤) :
     IntegrableOn (fun w : ℂ => (‖w‖ ^ 2)⁻¹) Q volume := by
-  have hmeas : Measurable fun w : ℂ => (‖w‖ ^ 2)⁻¹ := by
-    first
-      | exact (measurable_norm.pow_const 2).inv
-      | fun_prop
-      | measurability
+  have hmeas : Measurable fun w : ℂ => (‖w‖ ^ 2)⁻¹ := (measurable_norm.pow_const 2).inv
   have hc0 : 0 ≤ (‖z‖ ^ 2)⁻¹ := inv_nonneg.mpr (sq_nonneg _)
   have hbound : ∀ w ∈ Q, ‖(‖w‖ ^ 2)⁻¹‖ ≤ 4 * h / ‖z‖ ^ 3 + (‖z‖ ^ 2)⁻¹ := by
     intro w hw
@@ -174,12 +170,7 @@ theorem mem_gridSquare {z w : ℂ} {h : ℝ} :
     w ∈ gridSquare z h ↔ |w.re - z.re| ≤ h / 2 ∧ |w.im - z.im| ≤ h / 2 := by
   have key : w ∈ gridSquare z h ↔
       (z.re - h / 2 ≤ w.re ∧ w.re ≤ z.re + h / 2) ∧
-        (z.im - h / 2 ≤ w.im ∧ w.im ≤ z.im + h / 2) := by
-    first
-      | exact Iff.rfl
-      | simp only [gridSquare, Set.mem_preimage, Complex.measurableEquivRealProd_apply,
-          Set.mem_prod, Set.mem_Icc]
-      | simp [gridSquare]
+        (z.im - h / 2 ≤ w.im ∧ w.im ≤ z.im + h / 2) := Iff.rfl
   rw [key, abs_le, abs_le]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3, h4⟩
@@ -190,10 +181,7 @@ theorem mem_gridSquare {z w : ℂ} {h : ℝ} :
 /-- The grid square is measurable. -/
 theorem measurableSet_gridSquare (z : ℂ) (h : ℝ) : MeasurableSet (gridSquare z h) := by
   unfold gridSquare
-  first
-    | exact Complex.measurableEquivRealProd.measurable (measurableSet_Icc.prod measurableSet_Icc)
-    | exact measurableSet_preimage Complex.measurableEquivRealProd.measurable
-        (measurableSet_Icc.prod measurableSet_Icc)
+  exact Complex.measurableEquivRealProd.measurable (measurableSet_Icc.prod measurableSet_Icc)
 
 /-- The square of side `h` centred at `z` lies in the closed ball of radius `h` about `z`. -/
 theorem gridSquare_subset_closedBall (z : ℂ) (h : ℝ) :
@@ -218,10 +206,7 @@ theorem volume_gridSquare (z : ℂ) {h : ℝ} (hh : 0 ≤ h) :
   have hprod : (volume : Measure (ℝ × ℝ))
         (Set.Icc (z.re - h / 2) (z.re + h / 2) ×ˢ Set.Icc (z.im - h / 2) (z.im + h / 2)) =
       volume (Set.Icc (z.re - h / 2) (z.re + h / 2)) *
-        volume (Set.Icc (z.im - h / 2) (z.im + h / 2)) := by
-    first
-      | exact Measure.prod_prod _ _
-      | rw [Measure.volume_eq_prod, Measure.prod_prod]
+        volume (Set.Icc (z.im - h / 2) (z.im + h / 2)) := Measure.prod_prod _ _
   rw [hpre, hprod, Real.volume_Icc, Real.volume_Icc, hx, hy, ← ENNReal.ofReal_mul hh, ← sq]
 
 /-- **The cell step for a grid square.** For `0 < h` and `4h ≤ ‖z‖`, the square `Q` of side `h`
