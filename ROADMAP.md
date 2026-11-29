@@ -497,11 +497,36 @@ After H11–H14: `main_odd_reduced` derives Theorem 1.1 along odd `d` for `f_d` 
   its conjugate) by a numerical check first and record it in the docstring.
   File `BLTAudit/GaussPhaseNearZero.lean`.
   - Done 2026-11-29 21:25 UTC at ceadfe2: `gaussPhase_near_zero`, `gaussPhase_near_zero_neg_I`, `gaussKappa_eq_neg_I`, `ph_thetaI_near_zero`, `thetaI_taylor_near_zero`, `norm_ph_sub_ph_linear_le`, `norm_sub_le_of_hasDerivAt`, `norm_gaussKappa`, `ph_gaussZak`, `ph_ofReal_of_pos`, `ph_ofReal_of_neg`, `ph_neg_I`, `ph_zakA0`, `zakA0_im`, `zakA0_eq_ofReal`, `differentiable_thetaI`, `thetaI_eq_sub_mul_dslope`, `dslope_thetaI_zakZeroPt`, `differentiableAt_dslope_thetaI` (verified 423/423). Proved as stated, with `V` itself (not its conjugate) and `0 ≤ K`. The constant is the definition `gaussKappa = ph (θ'(z₀))`, and `gaussKappa_eq_neg_I` proves `κ = −i` exactly (`zakA0` is real and negative, C5); `gaussPhase_near_zero_neg_I` is the same bound with `−i` in place of `κ`. Numerical check before the proof: `θ'(z₀) ≈ −6.24799 i`, and the maximum of `‖ph F − (−i) ph (z − z₀)‖ / r` on circles `‖z − z₀‖ = r` is `3.151, 3.144, 3.142, 3.1416` at `r = 0.2, 0.1, 0.05, 0.01` (limit `π`), against `2/r` with the conjugate. In the paper's variable `s + i t = i · ((y − x i) − z₀)` this is `e^{iα} = a/|a| = −1` in (U6), and the theorem is the bound `|R_*(z)| ≤ C r` of (U6). The Taylor bound `‖θ z − (z − z₀) θ'(z₀)‖ ≤ M ‖z − z₀‖²` comes from Mathlib's `Complex.differentiableOn_dslope` (removable singularity) for the entire `θ`, not from a derivative of `θ'`; `thetaI_ge_linear_near_zero` of H6 was not needed. `ρ` and `K` are not explicit; the gradient bound `|∇R_*| ≤ C` of (U6), the grid and the edge sums are not stated, so nothing here proves (3.3), [HV] or [HV₂].
-- [ ] H16. The lattice sum of the model vortex, the main term of (3.3): `vortex_grid_sum`: for odd `d`,
+- [-] H16. The lattice sum of the model vortex, the main term of (3.3): `vortex_grid_sum`: for odd `d`,
   the Zak energy of the pure model phase `V` sampled on the odd grid around `z₀` (with the gauge of
   `zakExt`) restricted to the annulus `4h ≤ |z − z₀| ≤ R` equals `2π log (R/(4h)) + O(1)`; first state
   and prove only the cell step `inv_sq_cell` of G4 and the shell count `#{grid points with
-  ρ ≤ |z − z₀| < 2ρ} ≤ C (ρ/h)²`. File `BLTAudit/VortexGridSum.lean`.
+  ρ ≤ |z − z₀| < 2ρ} ≤ C (ρ/h)²`. File `BLTAudit/VortexGridSum.lean`. (split into H16a, H16b, H16c, H16d)
+  - Split 2026-11-29: the first step that the item names (the shell count, and the cell step of G4 summed over one shell) is H16a and is proved. What is left is recorded as H16b (the sum over the dyadic shells), H16c (the annulus integral) and H16d (the strips, (U8), (U9) and the statement `vortex_grid_sum`). `vortex_grid_sum` is not stated or proved anywhere yet.
+- [x] H16a. The shell count (§3.2, after (U7)): with `h = 1/d`, `gridPt q r = (−q)/d − (r/d) i` (the point
+  `z = y − x i` of `gaussPhase d q r`) and `z₀ = zakZeroPt`: `card_gridPt_shell_le`: for `h ≤ ρ`, a finset
+  of grid indices with `‖gridPt − z₀‖ ≤ 2ρ` has at most `25 (ρ/h)²` elements; hence
+  `sum_gridPt_shell_inv_sq_le` (`∑ h² / ‖gridPt − z₀‖² ≤ 25` over a shell `ρ ≤ ‖gridPt − z₀‖ ≤ 2ρ`) and
+  `sum_gridPt_shell_cell_error_le` (for `4h ≤ ρ`, the cell errors of G4 over such a shell sum to at most
+  `100 h / ρ`, the paper's `C 2^{-k}`). File `BLTAudit/VortexGridSum.lean`.
+  - Done 2026-11-29 22:38 UTC at fa1a453: `card_gridPt_shell_le`, `card_gridPt_closedBall_le`, `card_gridPt_core_le`, `sum_gridPt_shell_le`, `sum_gridPt_shell_inv_sq_le`, `sum_gridPt_shell_cell_error_le`, `card_le_of_int_box`, `card_Icc_ceil_floor_le`, `abs_val_sub_le_of_gridPt` (verified 432/432). Proved as stated, with `C = 25` and for every `d ≥ 1` (oddness of `d` is not used). The shell is closed, `ρ ≤ ‖gridPt − z₀‖ ≤ 2ρ`, and the count uses only the outer bound. `gridPt` is a definition of this file; `‖gridPt q r − z₀‖` is the paper's `r_{m,n}` at `m = r`, `n = −q` (`norm_sub_zakZeroPt_sq` of H6). The count goes through integer boxes: at most `2L + 1` integers lie in `[x − L, x + L]` (`card_Icc_ceil_floor_le`, from Mathlib's `Int.card_Icc_of_le`), so at most `(2 R d + 1)²` grid points lie within `R` of `z₀` (`card_gridPt_closedBall_le`). Extra: `card_gridPt_core_le` (at most `81` grid points within `4h` of `z₀`, the paper's "only `O(1)` sites with `r < 4h`") and `sum_gridPt_shell_le` (`∑ f ≤ 25 (ρ d)² M` when `f ≤ M` on the shell, the form in which (U7) and (U8) use the count). The cell step is `setIntegral_inv_sq_gridSquare` of G4 for the square of side `h` centred at `gridPt − z₀`. Nothing is summed over the shells, so no bound here is uniform in `d` yet, and (U7)–(U10) and (3.3) are not proved.
+- [ ] H16b. The sum over the dyadic shells (§3.2, "by the same shells"): with `h = 1/d` and
+  `r p = ‖gridPt p.1 p.2 − zakZeroPt‖`, for `K : ℕ` and a finset `S` of grid indices with `4 * h ≤ r p` and
+  `r p < 2 ^ K * (4 * h)` on `S`: `sum_gridPt_annulus_cell_error_le` (the cell errors of G4 over `S` sum
+  to at most `50`: induction on `K`, splitting off with `Finset.filter` the shell
+  `2 ^ K * (4 * h) ≤ r p < 2 ^ (K + 1) * (4 * h)`, on which `sum_gridPt_shell_cell_error_le` of H16a with
+  `ρ = 2 ^ K * (4 * h)` gives `100 / (ρ d) = 25 / 2 ^ K`; and `∑ k < K, 25 / 2 ^ k ≤ 50`) and
+  `sum_gridPt_annulus_inv_sq_le` (`∑ p ∈ S, h ^ 2 / r p ^ 2 ≤ 25 * K`, from `sum_gridPt_shell_inv_sq_le`),
+  the count `∑ h² / r² ≤ C log d` that H17 uses. File `BLTAudit/VortexDyadicSum.lean`.
+- [ ] H16c. The annulus integral of (U10): `integral_inv_sq_annulus`: for `0 < r₁ ≤ r₂`,
+  `∫ w in {w : ℂ | r₁ ≤ ‖w‖ ∧ ‖w‖ < r₂}, (‖w‖ ^ 2)⁻¹ = 2 * π * Real.log (r₂ / r₁)` (polar coordinates:
+  Mathlib's `Complex.polarCoord` and `Complex.integral_comp_polarCoord_symm`, then
+  `∫ ρ in r₁..r₂, ρ⁻¹ = Real.log (r₂ / r₁)` as in E2). File `BLTAudit/AnnulusIntegral.lean`.
+- [ ] H16d. What is left of H16: the squares of distinct grid points overlap only in null sets, and
+  their union over `4h ≤ r < R` differs from the annulus only in strips of width `O(h)` at the two
+  circles, which gives (U10) from H16b and H16c; (U8) and (U9) for the model phase `V`; then
+  `vortex_grid_sum`. Too large for one file: split it when it is reached.
+  File `BLTAudit/VortexLatticeSum.lean`.
 - [ ] H17. [HW] from [HA], [HZ] and a pointwise phase bound with the `1/r` profile: state
   [HWpt] `‖ph (zak g_d q r) − u₀ U q r‖ ≤ K h² / dist(grid point, z₀)` and prove
   `phase_l2_of_pointwise : [HWpt] → [HW]` from the dyadic count `∑_{grid} h²/dist² ≤ C log d` (the same
