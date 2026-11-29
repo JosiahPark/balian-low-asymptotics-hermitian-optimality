@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-29 20:51 UTC",
-  "commit": "a35a187004dc225587a8f0a54af7c9c04167224d",
+  "checked_at": "2026-11-29 21:25 UTC",
+  "commit": "ceadfe2403e0276c475241da1cabcc773f960d90",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 404,
-  "verified": 404,
+  "theorems": 423,
+  "verified": 423,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -1524,6 +1524,196 @@
     {
       "file": "BLTAudit/GaussLinearNearZero.lean",
       "theorem": "BLT.norm_sub_zakZeroPt_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.norm_sub_le_of_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.differentiable_thetaI",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.thetaI_eq_sub_mul_dslope",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.dslope_thetaI_zakZeroPt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.differentiableAt_dslope_thetaI",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.thetaI_taylor_near_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.norm_ph_sub_ph_linear_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.ph_ofReal_of_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.ph_gaussZak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.norm_gaussKappa",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.ph_thetaI_near_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.gaussPhase_near_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.zakA0_im",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.zakA0_eq_ofReal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.ph_ofReal_of_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.ph_neg_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.ph_zakA0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.gaussKappa_eq_neg_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseNearZero.lean",
+      "theorem": "BLT.gaussPhase_near_zero_neg_I",
       "axioms": [
         "propext",
         "Classical.choice",

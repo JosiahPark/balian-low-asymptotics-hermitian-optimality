@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-29 20:51 UTC at commit `a35a187004dc`.
+Checked 2026-11-29 21:25 UTC at commit `ceadfe2403e0`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 404 of 404
+- Theorems verified with standard axioms only: 423 of 423
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -162,6 +162,25 @@ Checked 2026-11-29 20:51 UTC at commit `a35a187004dc`.
 | BLTAudit/GaussLinearNearZero.lean | `BLT.gauss_ge_of_abs_le` | verified (standard axioms only) |
 | BLTAudit/GaussLinearNearZero.lean | `BLT.gaussZak_ge_linear_near_zero` | verified (standard axioms only) |
 | BLTAudit/GaussLinearNearZero.lean | `BLT.norm_sub_zakZeroPt_sq` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_sub_le_of_hasDerivAt` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.differentiable_thetaI` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.thetaI_eq_sub_mul_dslope` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.dslope_thetaI_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.differentiableAt_dslope_thetaI` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.thetaI_taylor_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_ph_sub_ph_linear_le` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_ofReal_of_pos` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_gaussZak` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_gaussKappa` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_thetaI_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussPhase_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.zakA0_im` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.zakA0_eq_ofReal` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_ofReal_of_neg` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_neg_I` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_zakA0` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussKappa_eq_neg_I` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussPhase_near_zero_neg_I` | verified (standard axioms only) |
 | BLTAudit/GaussVortexZak.lean | `BLT.scaledEnergy_zakInv` | verified (standard axioms only) |
 | BLTAudit/GaussVortexZak.lean | `BLT.gaussCand_scaledEnergy_eq` | verified (standard axioms only) |
 | BLTAudit/GaussVortexZak.lean | `BLT.vortex_iff_zakEnergy` | verified (standard axioms only) |
