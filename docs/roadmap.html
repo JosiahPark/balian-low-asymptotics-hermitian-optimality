@@ -132,27 +132,39 @@ const REPO = "JosiahPark/balian-low-asymptotics-hermitian-optimality";
 // A result is "proved" when every item in `need` is ticked, "from named hypotheses" when its `cond` item is ticked,
 // "in progress" when some item that feeds it is ticked, and "open" otherwise.
 const CFG = {
-  bandRef: {A: "§1–§2", B: "§4.1", C: "§3.1 · A.3", D: "§1 · A.1", E: "§4.2–4.3", F: "§5"},
+  bandRef: {A: "§1–§2", B: "§4.1", C: "§3.1 · A.3", D: "§1 · A.1", E: "§4.2–4.3", F: "§5", G: "§3.2–3.3 · §4.1–4.3", H: "§3 · §5"},
   short: {A1: "unitary DFT", A2: "T, M, F relations", A3: "finite Zak transform", A4: "|Zf| = 1/d ⇒ ONB", A5: "ONB ⇒ |Zf| = 1/d", A6: "G_N standard form", A7: "Zak energy identity",
     B1: "edge energy (L1)", B2: "plaquette (L3)", B3: "total charge 1 (L4)", B4: "good plaquettes (L5)",
     C1: "theta representation", C2: "gluing (U1)", C3: "Zak zero", C4: "conformal at zero", C5: "A₀ ≠ 0",
     D1: "H₀ eigenfunctions", D2: "Perron step", D3: "positivity on cycle", D4: "simple ground state",
     E1: "circle energy", E2: "annulus log (L13)", E3: "bilinear interp.", E4: "ball merging", E5: "(L17)–(L19) arithmetic",
-    F1: "statement layer", F2: "ratio → 1", F3: "limit constant 2π", F4: "main, conditional"},
+    F1: "statement layer", F2: "ratio → 1", F3: "limit constant 2π", F4: "main, conditional",
+    G1: "edge angles (L10)", G2: "defect count (L5)", G3: "Stokes on rectangle", G4: "cell step (U10)", G5: "transfer (U14)",
+    H1: "inverse Zak", H2: "the windows f_d", H3: "odd-d ledger", H4: "[HL] in Zak form", H5: "[HV] via phase array",
+    H6: "|F| ≥ c|z−z₀| local", H7: "|F| ≥ c|z−z₀| global", H8: "[HZ] via theta", H9: "grid lower bound", H10: "[HN] from [HA]",
+    H11: "phase perturbation", H12: "constant phase", H13: "energy comparison", H14: "[HE] from [HW]",
+    H15: "phase near zero (U6)", H16: "vortex lattice sum", H17: "[HW] from pointwise"},
   deps: {A4: ["A3"], A5: ["A3", "A4"], A6: ["A1", "A2"], A7: ["A1", "A2", "A3"],
     B3: ["B2"], B4: ["B1", "B2"], C2: ["C1"], C4: ["C1", "C3"], C5: ["C3"],
-    D4: ["A6", "D2", "D3"], E2: ["E1"], F4: ["F1", "F2", "F3"]},
+    D4: ["A6", "D2", "D3"], E2: ["E1"], F4: ["F1", "F2", "F3"],
+    G1: ["B4"], G2: ["B4"], G3: ["B3", "B4"],
+    H1: ["A3", "A5", "F1"], H2: ["D4", "H1"], H3: ["F4", "H2"], H4: ["A7", "H1", "H3"], H5: ["H2", "H4"],
+    H6: ["C3", "C5"], H7: ["C2", "H2", "H6"], H8: ["H2", "H6"], H9: ["H7"], H10: ["H3", "H9"], H11: ["H1"],
+    H12: ["B1", "H4"], H13: ["B1", "H4"], H14: ["H5", "H10", "H11", "H12", "H13"], H15: ["H6", "H11"],
+    H16: ["G4", "H4"], H17: ["H14", "H16"]},
+  // Files of an item, where its roadmap text also names another item's file or a file that was never written.
+  files: {G5: ["BLTAudit/TransferEstimate.lean"], H12: ["BLTAudit/ZakEnergyCompare.lean"], H13: ["BLTAudit/ZakEnergyCompare.lean"]},
   decision: [],
   results: [
-    {id: "T11", name: "Theorem 1.1", sub: "a_d ~ 2π log d; f_d relatively optimal", main: true, items: ["F4", "F2", "F1"]},
-    {id: "LIM", name: "Limit constant", sub: "lim a_d / log d = 2π", items: ["F3"]},
-    {id: "T41", name: "Theorem 4.1", sub: "[HL] lower bound (L19), any phase array", items: ["B3", "B4", "E2", "E3", "E4", "E5"]},
-    {id: "P31", name: "Proposition 3.1", sub: "[HU] trial energy (U4), transfer (U14)", items: ["C2", "C4", "C5"]},
-    {id: "ZAK", name: "§2 Zak formulation", sub: "|Z f| = 1/d and the energy identity", items: ["A4", "A5", "A7"], need: ["A4", "A5", "A7"]},
-    {id: "L4", name: "(L1)–(L5)", sub: "edge angles; total integer charge one", items: ["B1", "B2", "B3", "B4"], need: ["B1", "B2", "B3", "B4"]},
-    {id: "A10", name: "(U1), (A10)", sub: "Gaussian Zak gluing, zero, conformality", items: ["C2", "C3", "C4", "C5"], need: ["C2", "C3", "C4", "C5"]},
+    {id: "T11", name: "Theorem 1.1", sub: "a_d ~ 2π log d; f_d relatively optimal", main: true, items: ["F4", "F2", "F1", "H2", "H3", "H14"]},
+    {id: "LIM", name: "Limit constant", sub: "lim a_d / log d = 2π", items: ["F3", "H3"]},
+    {id: "T41", name: "Theorem 4.1", sub: "[HL] lower bound (L19), any phase array", items: ["B3", "B4", "E2", "E3", "E4", "E5", "G1", "G2", "G3", "H4"]},
+    {id: "P31", name: "Proposition 3.1", sub: "[HU] trial energy (U4), transfer (U14)", items: ["C2", "C4", "C5", "G4", "G5", "H5", "H6", "H7", "H9", "H11", "H12", "H13", "H14", "H15", "H16", "H17"]},
+    {id: "ZAK", name: "§2 Zak formulation", sub: "|Z f| = 1/d and the energy identity", items: ["A4", "A5", "A7", "H1"], need: ["A4", "A5", "A7"]},
+    {id: "L4", name: "(L1)–(L5)", sub: "edge angles; total integer charge one", items: ["B1", "B2", "B3", "B4", "G2"], need: ["B1", "B2", "B3", "B4"]},
+    {id: "A10", name: "(U1), (A10)", sub: "Gaussian Zak gluing, zero, conformality", items: ["C2", "C3", "C4", "C5", "H8"], need: ["C2", "C3", "C4", "C5"]},
     {id: "GS", name: "§1 ground vector", sub: "simple, strictly positive ground state", items: ["A6", "D4"], need: ["A6", "D4"]},
-    {id: "OSC", name: "(A4)–(A9)", sub: "oscillator approximation of g₀", items: ["D1"]}
+    {id: "OSC", name: "(A4)–(A9)", sub: "oscillator approximation of g₀", items: ["D1", "H10"]}
   ]
 };
 const STATUS_TEXT = {done: "done", written: "written", open: "open", skipped: "skipped", decision: "decision"};
@@ -214,6 +226,7 @@ function model(s) {
     it.status = it.mark === "x" ? "done" : it.mark === "-" ? "skipped" : CFG.decision.includes(it.id) ? "decision" : written ? "written" : "open";
     const code = [...(it.text + " " + it.notes.join(" ")).matchAll(/`([^`]+)`/g)].map(m => m[1]);
     it.files = [...new Set(code.filter(c => /^BLTAudit\/[\w\/]+\.lean$/.test(c)))];
+    if (CFG.files[it.id]) it.files = CFG.files[it.id];
     it.names = [...new Set(code.filter(c => /^[\w.']+$/.test(c) && !/\.lean$/.test(c)))];
     if (it.status === "open" && (s.results || []).some(r => it.files.includes(r[0]))) it.status = "written";
     it.short = CFG.short[it.id] || it.names.find(n => n.length > 5 || /[_.]/.test(n)) || trunc(it.text.replace(/`/g, "").replace(/\s*\(.*$/, ""), 22);
@@ -368,15 +381,15 @@ function thmList(it) {
 function selectResult(id, scroll) {
   sel = id; hot(id);
   const r = M.results.find(x => x.id === id);
-  const extra = {T11: "2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C, and A_d(f_d)/a_d → 1 along odd d. Lean can only reach this from the two named hypotheses [HU] and [HL] (item F4); neither is proved here.",
-    LIM: "The optimal discrete limit constant. Item F3 derives it from the two-sided bound of Theorem 1.1, taken as a hypothesis.",
-    T41: "Hypothesis [HL]. The degree lemma on the twisted torus (L12) and the ball growth (L14)–(L16) are not attempted; section E checks one-variable and model versions of the steps, and E5 the final arithmetic.",
-    P31: "Hypothesis [HU]. The vortex Riemann sum (U4) and the transfer to the finite-Hermite phase (U12)–(U14) are not attempted; section C checks the Gaussian Zak facts they start from.",
-    ZAK: "Exact finite statements: the critical orthonormality criterion and A_d(ζ) = d² E(f) with both seams. A numerical check of the energy identity for d ≤ 7 passed on 2026-11-19.",
-    L4: "Exact finite statements. The twisted gluing forces the plaquette integers to sum to one, whatever the phases.",
-    A10: "The zero at (1/2, 1/2), ∂_y = i ∂_x there, and A₀ ≠ 0. That it is the only zero in the unit square (Jacobi triple product) is not attempted.",
+  const extra = {T11: "2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C, and A_d(f_d)/a_d → 1 along odd d. Lean can only reach this from named hypotheses, and none of them is proved here: item F4 uses [HU] and [HL]; along odd d and for the actual candidate f_d, section H reduces them to [HZ], [HA], [HV₂], [HW] and [HLζ] (main_odd_reduced, item H14).",
+    LIM: "The optimal discrete limit constant. Item F3 derives it from the two-sided bound of Theorem 1.1, taken as a hypothesis; item H3 derives it along odd d from [HZ], [HV] and [HL] (milestone_odd).",
+    T41: "Hypothesis [HL]. The degree lemma on the twisted torus (L12) and the ball growth (L14)–(L16) are not attempted. Section E checks one-variable and model versions of the steps, and E5 the final arithmetic; G1–G3 add the edge-angle comparison (L10), the defect count of (L5) and (L14), and discrete Stokes on a rectangle; H4 reduces [HL] to [HLζ], Theorem 4.1 as §4 states it for twisted arrays.",
+    P31: "Hypothesis [HU]. The vortex Riemann sum (U4) and the bound (U13) on W − U are not proved. Compiled so far: the Gaussian Zak facts of section C; the cell step of (U10) and the abstract transfer estimate (U14) (G4, G5); for odd d, [HV] as a bound on an explicit phase array (H5), |F| ≥ c|z − z₀| near the zero and, under [HZ], on the square and the grid (H6, H7, H9), the phase and energy comparisons behind (U12)–(U14) (H11–H14), and the phase near the zero (U6) (H15). Open: the lattice sum (H16) and [HW] from a pointwise bound (H17).",
+    ZAK: "Exact finite statements: the critical orthonormality criterion and A_d(ζ) = d² E(f) with both seams. A numerical check of the energy identity for d ≤ 7 passed on 2026-11-19. H1 adds the inverse Zak transform: every unit-modulus array is d · Z f for an admissible f.",
+    L4: "Exact finite statements. The twisted gluing forces the plaquette integers to sum to one, whatever the phases. G2 adds the count of large edges in (L5) under an energy bound.",
+    A10: "The zero at (1/2, 1/2), ∂_y = i ∂_x there, and A₀ ≠ 0. That it is the only zero in the unit square (Jacobi triple product) is not attempted; H8 isolates it as the hypothesis [HZ], a statement about Mathlib's jacobiTheta₂.",
     GS: "G_N in standard coordinates, and a simple strictly positive ground vector by the Perron–Frobenius argument.",
-    OSC: "Spectral convergence (A4), the fourth-order approximate ground vector (A5)–(A7) and the uniform Zak approximation (A9) are not attempted; D1 checks the continuum eigenfunctions only."}[id];
+    OSC: "Spectral convergence (A4), the fourth-order approximate ground vector (A5)–(A7) and the uniform Zak approximation (A9) are not attempted; D1 checks the continuum eigenfunctions only. H10 takes (A9) as the named hypothesis [HA] and derives from it, with [HZ], that Z g_d has no zero for large odd d."}[id];
   side.innerHTML = `<h2>${esc(r.name)}</h2><div class="area">${esc(r.sub)}</div><div>${pill(r.status)}</div>
     ${extra ? `<p style="margin-top:10px">${esc(extra)}</p>` : ""}
     <h3>Roadmap items</h3><div class="refs">${r.items.map(refBtn).join("") || "<span class='hint'>none yet</span>"}</div>`;
