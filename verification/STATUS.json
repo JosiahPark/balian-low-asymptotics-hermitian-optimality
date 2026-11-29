@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-29 20:37 UTC",
-  "commit": "78cd07b5de5654115371cc7ca613d735feacb473",
+  "checked_at": "2026-11-29 20:46 UTC",
+  "commit": "da02184c8c7d62e2185070fcb21caeec7168dd9f",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 394,
-  "verified": 394,
+  "theorems": 404,
+  "verified": 404,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -2934,6 +2934,106 @@
     {
       "file": "BLTAudit/TotalCharge.lean",
       "theorem": "BLT.total_charge_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.abs_sq_sub_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.mul_add_mul_le_sqrt_mul_sqrt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.abs_norm_add_sq_sub_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.transferEnergy_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.map_add_sub_add",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.norm_map_sub_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.transferEnergy_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.abs_transferEnergy_add_sub_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.transfer_estimate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/TransferEstimate.lean",
+      "theorem": "BLT.transferEnergy_add_le",
       "axioms": [
         "propext",
         "Classical.choice",

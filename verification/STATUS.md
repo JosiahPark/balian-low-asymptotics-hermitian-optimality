@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-29 20:37 UTC at commit `78cd07b5de56`.
+Checked 2026-11-29 20:46 UTC at commit `da02184c8c7d`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 394 of 394
+- Theorems verified with standard axioms only: 404 of 404
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -303,6 +303,16 @@ Checked 2026-11-29 20:37 UTC at commit `78cd07b5de56`.
 | BLTAudit/TotalCharge.lean | `BLT.sum_sum_range_const_add_mul` | verified (standard axioms only) |
 | BLTAudit/TotalCharge.lean | `BLT.sum_plaquette_int_eq_one` | verified (standard axioms only) |
 | BLTAudit/TotalCharge.lean | `BLT.total_charge_one` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.abs_sq_sub_sq_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.mul_add_mul_le_sqrt_mul_sqrt` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.abs_norm_add_sq_sub_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.transferEnergy_nonneg` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.map_add_sub_add` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.norm_map_sub_sq_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.transferEnergy_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.abs_transferEnergy_add_sub_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.transfer_estimate` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.transferEnergy_add_le` | verified (standard axioms only) |
 | BLTAudit/UnitaryDFT.lean | `BLT.sum_stdAddChar_mul` | verified (standard axioms only) |
 | BLTAudit/UnitaryDFT.lean | `BLT.conj_stdAddChar` | verified (standard axioms only) |
 | BLTAudit/UnitaryDFT.lean | `BLT.dft_norm_sq` | verified (standard axioms only) |
