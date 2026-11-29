@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-29 22:41 UTC",
-  "commit": "434e76373fadd646771badfa25cc51af7214ac67",
+  "checked_at": "2026-11-29 23:23 UTC",
+  "commit": "29b3ff3399f106df93373fd312710f23b4d33870",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 432,
-  "verified": 432,
+  "theorems": 440,
+  "verified": 440,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3284,6 +3284,86 @@
     {
       "file": "BLTAudit/UnitaryDFT.lean",
       "theorem": "BLT.parseval_dftU",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexDyadicSum.lean",
+      "theorem": "BLT.sum_le_sum_range_of_dyadic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexDyadicSum.lean",
+      "theorem": "BLT.one_le_two_pow_real",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexDyadicSum.lean",
+      "theorem": "BLT.le_two_pow_mul_self",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexDyadicSum.lean",
+      "theorem": "BLT.sum_range_div_two_pow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexDyadicSum.lean",
+      "theorem": "BLT.sum_range_div_two_pow_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexDyadicSum.lean",
+      "theorem": "BLT.shell_cell_const_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexDyadicSum.lean",
+      "theorem": "BLT.sum_gridPt_annulus_cell_error_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexDyadicSum.lean",
+      "theorem": "BLT.sum_gridPt_annulus_inv_sq_le",
       "axioms": [
         "propext",
         "Classical.choice",

@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-29 22:41 UTC at commit `434e76373fad`.
+Checked 2026-11-29 23:23 UTC at commit `29b3ff3399f1`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 432 of 432
+- Theorems verified with standard axioms only: 440 of 440
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -338,6 +338,14 @@ Checked 2026-11-29 22:41 UTC at commit `434e76373fad`.
 | BLTAudit/UnitaryDFT.lean | `BLT.sum_conj_stdAddChar_mul` | verified (standard axioms only) |
 | BLTAudit/UnitaryDFT.lean | `BLT.ip_dftU` | verified (standard axioms only) |
 | BLTAudit/UnitaryDFT.lean | `BLT.parseval_dftU` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_le_sum_range_of_dyadic` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.one_le_two_pow_real` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.le_two_pow_mul_self` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_range_div_two_pow` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_range_div_two_pow_le` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.shell_cell_const_eq` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_gridPt_annulus_cell_error_le` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_gridPt_annulus_inv_sq_le` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.card_Icc_ceil_floor_le` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.card_le_of_int_box` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.abs_val_sub_le_of_gridPt` | verified (standard axioms only) |
