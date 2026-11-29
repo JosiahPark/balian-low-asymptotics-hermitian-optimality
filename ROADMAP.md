@@ -528,10 +528,11 @@ After H11–H14: `main_odd_reduced` derives Theorem 1.1 along odd `d` for `f_d` 
   circles, which gives (U10) from H16b and H16c; (U8) and (U9) for the model phase `V`; then
   `vortex_grid_sum`. Too large for one file: split it when it is reached.
   File `BLTAudit/VortexLatticeSum.lean`.
-- [ ] H17. [HW] from [HA], [HZ] and a pointwise phase bound with the `1/r` profile: state
+- [x] H17. [HW] from [HA], [HZ] and a pointwise phase bound with the `1/r` profile: state
   [HWpt] `‖ph (zak g_d q r) − u₀ U q r‖ ≤ K h² / dist(grid point, z₀)` and prove
   `phase_l2_of_pointwise : [HWpt] → [HW]` from the dyadic count `∑_{grid} h²/dist² ≤ C log d` (the same
   shell count as H16). File `BLTAudit/PhaseL2FromPointwise.lean`.
+  - Done 2026-11-29 23:54 UTC at 8c34e0d: `phase_l2_of_pointwise`, `transferHyp_of_pointwise`, `sum_gridPt_inv_sq_le_log`, `sum_gridPt_inv_sq_le`, `natLog_mul_log_two_le`, `inv_sq_gridPt_le_four`, `one_div_two_mul_le_norm_gridPt`, `norm_gridPt_sub_lt_one` (verified 448/448). Proved as stated, with the constant `698 K²` in [HW]. [HWpt] is the definition `PointwisePhaseHyp K` of this file, used only as a hypothesis: for large odd `d` a unimodular `u₀` with `‖ph (zak g_d q r) − u₀ · gaussPhase d q r‖ ≤ K h² / ‖gridPt q r − z₀‖` (`gridPt` and `z₀ = zakZeroPt` of H16a). The dyadic count is `∑_{q,r} h² / ‖gridPt q r − z₀‖² ≤ 324 + 25 log₂ d ≤ 698 log d` for odd `d ≥ 2`: at most 81 sites lie within `4h` (`card_gridPt_core_le` of H16a), each term is at most `4` because `‖gridPt − z₀‖ ≥ 1/(2d)` on the odd grid (H9), and the rest lies in `log₂ d` dyadic shells (`sum_gridPt_annulus_inv_sq_le` of H16b), since every grid point is within `1` of `z₀`. Neither [HA] nor [HZ] is used, although the item names them. `transferHyp_of_pointwise` is extra: [HV₂] and [HWpt] give `TransferHyp C₁ (698 K²)`, the input of `main_odd_reduced` (H14), so along odd `d` Theorem 1.1 for `f_d` follows from [HZ], [HA], [HV₂], [HWpt] and [HLζ]; none of these is proved, and [HWpt] (the pointwise transfer (U12)) is new. Written in an interactive session, not by the hourly task.
 
 ## Not attempted here
 
