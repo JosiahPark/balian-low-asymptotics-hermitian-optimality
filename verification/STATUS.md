@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-29 23:29 UTC at commit `cca8120eb9d2`.
+Checked 2026-11-29 23:54 UTC at commit `8c34e0dfd880`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 440 of 440
+- Theorems verified with standard axioms only: 448 of 448
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -266,6 +266,14 @@ Checked 2026-11-29 23:29 UTC at commit `cca8120eb9d2`.
 | BLTAudit/PerronStep.lean | `BLT.quadFormRe_norm_le` | verified (standard axioms only) |
 | BLTAudit/PerronStep.lean | `BLT.energy_le_of_norm` | verified (standard axioms only) |
 | BLTAudit/PerronStep.lean | `BLT.energy_norm_le` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.norm_gridPt_sub_lt_one` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.one_div_two_mul_le_norm_gridPt` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.inv_sq_gridPt_le_four` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.sum_gridPt_inv_sq_le` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.natLog_mul_log_two_le` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.sum_gridPt_inv_sq_le_log` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.phase_l2_of_pointwise` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.transferHyp_of_pointwise` | verified (standard axioms only) |
 | BLTAudit/PhasePerturbation.lean | `BLT.ph_zero` | verified (standard axioms only) |
 | BLTAudit/PhasePerturbation.lean | `BLT.norm_ph_le_one` | verified (standard axioms only) |
 | BLTAudit/PhasePerturbation.lean | `BLT.ph_mul` | verified (standard axioms only) |

@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-29 23:29 UTC",
-  "commit": "cca8120eb9d226bf41768c1d552264ef6ad9bd66",
+  "checked_at": "2026-11-29 23:54 UTC",
+  "commit": "8c34e0dfd88049288a7e4c7aab39e559c9a86fb7",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 440,
-  "verified": 440,
+  "theorems": 448,
+  "verified": 448,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -2564,6 +2564,86 @@
     {
       "file": "BLTAudit/PerronStep.lean",
       "theorem": "BLT.energy_norm_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PhaseL2FromPointwise.lean",
+      "theorem": "BLT.norm_gridPt_sub_lt_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PhaseL2FromPointwise.lean",
+      "theorem": "BLT.one_div_two_mul_le_norm_gridPt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PhaseL2FromPointwise.lean",
+      "theorem": "BLT.inv_sq_gridPt_le_four",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PhaseL2FromPointwise.lean",
+      "theorem": "BLT.sum_gridPt_inv_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PhaseL2FromPointwise.lean",
+      "theorem": "BLT.natLog_mul_log_two_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PhaseL2FromPointwise.lean",
+      "theorem": "BLT.sum_gridPt_inv_sq_le_log",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PhaseL2FromPointwise.lean",
+      "theorem": "BLT.phase_l2_of_pointwise",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PhaseL2FromPointwise.lean",
+      "theorem": "BLT.transferHyp_of_pointwise",
       "axioms": [
         "propext",
         "Classical.choice",
