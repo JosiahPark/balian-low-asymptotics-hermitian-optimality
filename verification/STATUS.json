@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-29 20:27 UTC",
-  "commit": "2703912befd4b325873d4f47c48bdb986e2d5a9e",
+  "checked_at": "2026-11-29 20:37 UTC",
+  "commit": "78cd07b5de5654115371cc7ca613d735feacb473",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 389,
-  "verified": 389,
+  "theorems": 394,
+  "verified": 394,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -2704,6 +2704,56 @@
     {
       "file": "BLTAudit/SingularCell.lean",
       "theorem": "BLT.setIntegral_inv_sq_cell_of_subset",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.mem_gridSquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.measurableSet_gridSquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.gridSquare_subset_closedBall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.volume_gridSquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularCell.lean",
+      "theorem": "BLT.setIntegral_inv_sq_gridSquare",
       "axioms": [
         "propext",
         "Classical.choice",

@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-29 20:27 UTC at commit `2703912befd4`.
+Checked 2026-11-29 20:37 UTC at commit `78cd07b5de56`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 389 of 389
+- Theorems verified with standard axioms only: 394 of 394
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -280,6 +280,11 @@ Checked 2026-11-29 20:27 UTC at commit `2703912befd4`.
 | BLTAudit/SingularCell.lean | `BLT.integrableOn_inv_sq_cell` | verified (standard axioms only) |
 | BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_cell` | verified (standard axioms only) |
 | BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_cell_of_subset` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.mem_gridSquare` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.measurableSet_gridSquare` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.gridSquare_subset_closedBall` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.volume_gridSquare` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_gridSquare` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.scaledEnergy_nonneg` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.bddBelow_scaledEnergy` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.aMin_nonneg` | verified (standard axioms only) |
