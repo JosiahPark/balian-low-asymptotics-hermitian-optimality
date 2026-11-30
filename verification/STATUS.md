@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-30 02:22 UTC at commit `4b4263ead0e0`.
+Checked 2026-11-30 04:29 UTC at commit `73c9ad025bb0`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 453 of 453
+- Theorems verified with standard axioms only: 466 of 466
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -206,6 +206,19 @@ Checked 2026-11-30 02:22 UTC at commit `4b4263ead0e0`.
 | BLTAudit/GoodPlaquette.lean | `BLT.card_largeEdgesQ_mul_le` | verified (standard axioms only) |
 | BLTAudit/GoodPlaquette.lean | `BLT.card_large_edges_mul_le_zakEnergy` | verified (standard axioms only) |
 | BLTAudit/GoodPlaquette.lean | `BLT.card_large_edges_le_div` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.mem_reImBox` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox_re_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox_im_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_gridSquare_inter_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.one_le_abs_natCast_sub` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.setIntegral_biUnion_of_null_inter` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.gridPt_re` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.gridPt_im` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.gridPt_sep` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_gridCell_inter_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.setIntegral_biUnion_gridSquare` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.setIntegral_biUnion_gridSquare_inv_sq` | verified (standard axioms only) |
 | BLTAudit/GroundEigen.lean | `BLT.quadR_lower` | verified (standard axioms only) |
 | BLTAudit/GroundEigen.lean | `BLT.eq_zero_of_forall_quad_nonneg` | verified (standard axioms only) |
 | BLTAudit/GroundEigen.lean | `BLT.cross_eq` | verified (standard axioms only) |
