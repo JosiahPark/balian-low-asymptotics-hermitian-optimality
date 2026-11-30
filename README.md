@@ -5,8 +5,12 @@ This repository holds the note
 (J. Park, 25 September 2026) and a Lean 4 + Mathlib (v4.35.0) project, `BLTAudit`, that checks the parts of
 it that can be checked today.
 
-[Live roadmap page](https://josiahpark.github.io/balian-low-asymptotics-hermitian-optimality/docs/roadmap.html):
-[the interactive map of the work list, with the state of each item and of CI.]
+[![Roadmap: the status of every work item, and which results of the note are proved in Lean](docs/roadmap.svg)](ROADMAP.md)
+
+**[Interactive map](https://josiahpark.github.io/balian-low-asymptotics-hermitian-optimality/docs/roadmap.html)**:
+the same roadmap, where selecting an item shows its full statement, its Lean file, its verified theorems
+and what it needs, with the state of CI. The picture is redrawn by the hourly task whenever the roadmap
+changes; click it for the statements of the items ([`ROADMAP.md`](ROADMAP.md)).
 
 The note's Theorem 1.1: for the critical orthonormal Gabor problem on `ℂ^{d²}`, the minimal rescaled
 difference energy satisfies `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C`. So the optimal discrete
@@ -30,6 +34,7 @@ limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains
 topology (B), the Zak transform of the Gaussian (C), the finite oscillator (D), tools for the vortex
 lower bound (E), and the assembly of Theorem 1.1 from named hypotheses (F).
 
+[`docs/roadmap.svg`](docs/roadmap.svg), shown above, is the static picture of the roadmap.
 [`docs/roadmap.html`](docs/roadmap.html) draws it as an interactive map, in the style of the
 [steklov-lean](https://github.com/JosiahPark/steklov-lean) dependency map: sections as bands, one box per
 item, the paper's results as a spine on the right. Select a box for its statement, file, verified theorems,
@@ -40,7 +45,8 @@ browser, the page also reads `ROADMAP.md` and the status live from `main`.
 
 An hourly scheduled task takes the first unticked roadmap item, writes one Lean file for it, and commits.
 GitHub Actions builds the project, audits the axioms, and updates the status and the roadmap page. The
-task ticks the item only after that build passes; if it fails, it fixes the file or withdraws it.
+task ticks the item only after that build passes; if it fails, it fixes the file or withdraws it. After a
+tick it brings the map entries (`docs/roadmap_config.json`) and the picture up to date.
 
 ## Layout
 
@@ -51,7 +57,10 @@ task ticks the item only after that build passes; if it fails, it fixes the file
 - `axiom_audit.py`: after `lake build`, runs `#print axioms` on every theorem and fails on `sorry`,
   non-standard axioms, escape hatches, or a proof that is just one of its own hypotheses. It writes
   `verification/STATUS.md` and `verification/STATUS.json`.
-- `tools/build_roadmap.py`: refreshes the snapshot inside `docs/roadmap.html`.
+- `docs/roadmap_config.json`: what the map shows beyond `ROADMAP.md` (short labels, dependencies, the
+  paper results and their notes). `tools/build_roadmap.py` writes it and the snapshot into
+  `docs/roadmap.html` and draws `docs/roadmap.svg`; `tools/artifact_page.py` writes a static copy of the
+  page (the snapshot only, no live data).
 - `.github/workflows/lean.yml`: builds, audits, then commits status and roadmap page when they change.
 
 The setup follows [steklov-lean](https://github.com/JosiahPark/steklov-lean) (CI, axiom audit, status
