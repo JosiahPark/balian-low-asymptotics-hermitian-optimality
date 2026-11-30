@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-30 11:49 UTC at commit `96a05b92532e`.
+Checked 2026-11-30 13:24 UTC at commit `8f749281aaee`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 490 of 490
+- Theorems verified with standard axioms only: 497 of 497
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -405,6 +405,13 @@ Checked 2026-11-30 11:49 UTC at commit `96a05b92532e`.
 | BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_le` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_inv_sq_le` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_cell_error_le` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.shell_radius_mul_eq` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.shell_cube_const_eq` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.shell_inv_const_eq` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.sum_range_quarter_div_two_pow_le` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.sum_range_mul_two_pow` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.sum_gridPt_annulus_cube_le` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.sum_gridPt_inv_le` | verified (standard axioms only) |
 | BLTAudit/ZakConformal.lean | `BLT.im_I_pos` | verified (standard axioms only) |
 | BLTAudit/ZakConformal.lean | `BLT.exp_mul_gaussZak` | verified (standard axioms only) |
 | BLTAudit/ZakConformal.lean | `BLT.exp_mul_gaussZak_holomorphic` | verified (standard axioms only) |

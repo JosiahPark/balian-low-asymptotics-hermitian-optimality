@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-30 11:49 UTC",
-  "commit": "96a05b92532ebe811612206759b549c5d47f8f78",
+  "checked_at": "2026-11-30 13:24 UTC",
+  "commit": "8f749281aaee591760df9e632231e42b93710978",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 490,
-  "verified": 490,
+  "theorems": 497,
+  "verified": 497,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3954,6 +3954,76 @@
     {
       "file": "BLTAudit/VortexGridSum.lean",
       "theorem": "BLT.sum_gridPt_shell_cell_error_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexShellSums.lean",
+      "theorem": "BLT.shell_radius_mul_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexShellSums.lean",
+      "theorem": "BLT.shell_cube_const_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexShellSums.lean",
+      "theorem": "BLT.shell_inv_const_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexShellSums.lean",
+      "theorem": "BLT.sum_range_quarter_div_two_pow_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexShellSums.lean",
+      "theorem": "BLT.sum_range_mul_two_pow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexShellSums.lean",
+      "theorem": "BLT.sum_gridPt_annulus_cube_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/VortexShellSums.lean",
+      "theorem": "BLT.sum_gridPt_inv_le",
       "axioms": [
         "propext",
         "Classical.choice",
