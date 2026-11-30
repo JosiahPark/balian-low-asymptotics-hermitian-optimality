@@ -524,10 +524,86 @@ After H11–H14: `main_odd_reduced` derives Theorem 1.1 along odd `d` for `f_d` 
   Mathlib's `Complex.polarCoord` and `Complex.integral_comp_polarCoord_symm`, then
   `∫ ρ in r₁..r₂, ρ⁻¹ = Real.log (r₂ / r₁)` as in E2). File `BLTAudit/AnnulusIntegral.lean`.
   - Done 2026-11-30 01:19 UTC at 5c56b32: `integral_inv_sq_annulus`, `polar_annulus_integrand`, `annulusBox_subset_target`, `measurableSet_annulus`, `integrableOn_inv_sq_annulus` (verified 453/453). Proved as stated, for `0 < r₁ ≤ r₂` (for `r₁ = r₂` both sides are `0`), with the zero `z₀` of (U10) moved to `0` as in G4. The proof applies Mathlib's `Complex.integral_comp_polarCoord_symm` to the indicator of the annulus (`polar_annulus_integrand`: on the target `(0, ∞) × (−π, π)` of `polarCoord`, `ρ` times that indicator at `ρ e^{iθ}` is the indicator of the box `[r₁, r₂) × (−π, π)` applied to `ρ⁻¹`), then `MeasureTheory.setIntegral_prod_mul` on the box and Mathlib's `integral_inv_of_pos`; nothing of E2 is used, and the file imports only the shared definitions. Extra: `integrableOn_inv_sq_annulus` (for `0 < r₁` and any `r₂`, `w ↦ (‖w‖²)⁻¹` is integrable on the annulus). Not proved here: any comparison of the lattice sum with this integral (the null overlaps of the grid squares, the strips at the two circles), which is H16d; so (U10), (3.3), [HV] and [HV₂] are still not proved.
-- [ ] H16d. What is left of H16: the squares of distinct grid points overlap only in null sets, and
+- [-] H16d. What is left of H16: the squares of distinct grid points overlap only in null sets, and
   their union over `4h ≤ r < R` differs from the annulus only in strips of width `O(h)` at the two
   circles, which gives (U10) from H16b and H16c; (U8) and (U9) for the model phase `V`; then
   `vortex_grid_sum`. Too large for one file: split it when it is reached.
+  File `BLTAudit/VortexLatticeSum.lean`. (split into H16da, H16db, H16dc, H16dd, H16de, H16df, H16dg)
+  - Split 2026-11-30 by the hourly task, as the item itself asks. H16da and H16db compare the union of the grid squares with the annulus (null overlaps; the strips), H16dc is (U10), H16dd is (U8) and (U9) at one site, H16de has the two shell sums that H16b does not give, H16df is the unmagnetized model sum, and H16dg is `vortex_grid_sum` with the magnetic factor and the gauge of `zakExt`. Notation of all seven: `h = 1/d`, `ρ p = ‖gridPt p.1 p.2 − zakZeroPt‖` and `Q p = gridSquare (gridPt p.1 p.2 − zakZeroPt) (1/d)` for a grid index `p : ZMod d × ZMod d` (`gridPt` of H16a, `gridSquare` of G4); no statement needs `d` odd. Numerical check of the statements before the split, with these exact definitions, at `d = 25, 37, 45, 101, 301, 1001` and those of `R = 6/d, 9/d, 0.1, 0.25` with `6/d ≤ R ≤ 1/4`: `∑ h²/ρ² − 2π log (R d / 4)` lies in `[−0.19, −0.10]` (H16dc); the model edge sum minus `2π log (R d / 4)` lies in `[−0.17, −0.06]` (H16df) and, with the magnetic factor, in `[−0.13, 0.75]` (H16dg); `∑ h³/ρ³ ≤ 1.52` and `∑ h²/ρ ≤ 3.50` (H16de); on random samples the two quotients of H16dd are at most `0.87` (bound `4`) and `1.71` (bound `8`). The split itself proves nothing; `vortex_grid_sum` is still not stated or proved anywhere.
+- [ ] H16da. Null overlaps of the grid squares (§3.2, before (U10)): `setIntegral_biUnion_gridSquare`:
+  for a finset `S` of grid indices and `f : ℂ → ℝ` integrable on `Q p` for every `p ∈ S`,
+  `∫ w in ⋃ p ∈ S, Q p, f w = ∑ p ∈ S, ∫ w in Q p, f w`. Steps: `volume_gridSquare_inter_eq_zero`: for
+  `0 < h` and `z z' : ℂ` with `h ≤ |z.re − z'.re| ∨ h ≤ |z.im − z'.im|`,
+  `volume (gridSquare z h ∩ gridSquare z' h) = 0` (the intersection lies in one line `w.re = c` or
+  `w.im = c`, the preimage under `Complex.measurableEquivRealProd` of `{c} ×ˢ univ` or `univ ×ˢ {c}`,
+  a null set by `Measure.prod_prod` and `Real.volume_singleton`); `gridPt_sep`: for `p ≠ p'`, the real
+  parts or the imaginary parts of `gridPt p.1 p.2` and `gridPt p'.1 p'.2` differ by at least `1/d`
+  (they are `(−q).val / d` and `−r.val / d`, and distinct naturals differ by at least `1`);
+  `setIntegral_biUnion_of_null_inter`: the same additivity for any finite family of measurable sets
+  with pairwise null intersections (induction on the finset with Mathlib's
+  `MeasureTheory.integral_union_ae`). File `BLTAudit/GridSquareUnion.lean`.
+- [ ] H16db. The strips at the two circles (§3.2, before (U10)): `annulus_subset_biUnion_gridSquare`
+  and `biUnion_gridSquare_subset_annulus`: with `annulusSites d R` the finset of the grid indices `p`
+  with `4/d ≤ ρ p ∧ ρ p < R` (a definition of this file, with `mem_annulusSites`):
+  `{w | 5/d ≤ ‖w‖ ∧ ‖w‖ < R − 1/d} ⊆ ⋃ p ∈ annulusSites d R, Q p` for `3 ≤ d` and `R ≤ 1/4`, and
+  `⋃ p ∈ annulusSites d R, Q p ⊆ {w | 3/d ≤ ‖w‖ ∧ ‖w‖ < R + 1/d}`. The second is
+  `gridSquare_subset_closedBall` of G4 and the triangle inequality. The first also needs
+  `exists_gridSquare_mem`: for `3 ≤ d` and `‖w‖ ≤ 1/4` there is `p` with `w ∈ Q p` (take
+  `(−p.1).val = ⌊(w.re + 1/2) d + 1/2⌋₊` and `p.2.val = ⌊(1/2 − w.im) d + 1/2⌋₊`, both `< d`; the centre
+  of `Q p` is `((−p.1).val / d − 1/2) + (1/2 − p.2.val / d) i`). File `BLTAudit/GridSquareCover.lean`.
+- [ ] H16dc. The singular Riemann sum (U10): `sum_annulusSites_inv_sq`: for `6/d ≤ R` and `R ≤ 1/4`,
+  `|∑ p ∈ annulusSites d R, h ^ 2 / ρ p ^ 2 − 2π log (R d / 4)| ≤ 50 + 2π log 2` (`R d / 4 = R/(4h)`).
+  Proof: the cell errors `|∫ w in Q p, (‖w‖²)⁻¹ − h² / ρ p ²|` sum to at most `50`
+  (`sum_gridPt_annulus_cell_error_le` of H16b with `K = d`, since `ρ p < 1 ≤ 2 ^ d * (4/d)`); the sum
+  of the integrals is the integral over the union (H16da); by H16db and Mathlib's
+  `MeasureTheory.setIntegral_mono_set` that integral lies between the integrals over
+  `5/d ≤ ‖w‖ < R − 1/d` and over `3/d ≤ ‖w‖ < R + 1/d`, which are `2π log ((R − h)/(5h))` and
+  `2π log ((R + h)/(3h))` (`integral_inv_sq_annulus`, `integrableOn_inv_sq_annulus` of H16c); both are
+  within `2π log 2` of `2π log (R/(4h))`, because `4 (R + h) ≤ 6 R` and `5 R ≤ 8 (R − h)`.
+  File `BLTAudit/SingularRiemannSum.lean`.
+- [ ] H16dd. (U8) and (U9) for the model phase at one site: `vortex_edge_pair`: for `0 < h` and
+  `z : ℂ` with `4 * h ≤ ‖z‖`,
+  `|‖ph (z − h) − ph z‖ ^ 2 + ‖ph (z − h * I) − ph z‖ ^ 2 − h ^ 2 / ‖z‖ ^ 2| ≤ 8 * h ^ 3 / ‖z‖ ^ 3`
+  (`z` stands for `gridPt − z₀`, and `z − h`, `z − h i` are its two forward neighbours, H16df). From
+  `sq_norm_ph_one_add_sub_one`: for `‖w‖ ≤ 1/4`, `|‖ph (1 + w) − 1‖ ^ 2 − w.im ^ 2| ≤ 4 * ‖w‖ ^ 3` (with
+  `n = ‖1 + w‖`, `a = w.re`, `b = w.im`: `‖ph (1 + w) − 1‖² = 2 − 2 (1 + a)/n = 2 b² / (n (n + 1 + a))`,
+  `n (n + 1 + a) ≥ 9/8` and `|2 − n (n + 1 + a)| ≤ (9/2) ‖w‖`), applied to `w = −h/z` and to `i w` with
+  `ph_mul` of H11: this is (U8) for the two edges, `h |∂_j V|` being `|Im (η/z)|` for the edge `η`.
+  Then `(Im w)² + (Im (i w))² = ‖w‖² = h² / ‖z‖²`, which is (U9). File `BLTAudit/VortexEdgeTaylor.lean`.
+- [ ] H16de. The two shell sums that H16b does not give: `sum_gridPt_annulus_cube_le`: for `K` and
+  `S` as in H16b (`4/d ≤ ρ p ∧ ρ p < 2 ^ K * (4/d)` on `S`), `∑ p ∈ S, h ^ 3 / ρ p ^ 3 ≤ 25 / 2` (one
+  shell of radius `σ = 2 ^ k * (4/d)` gives `25 (σ d)² h³ / σ³ = (25/4) / 2 ^ k` by `sum_gridPt_shell_le`
+  of H16a; then `sum_le_sum_range_of_dyadic` and `sum_range_div_two_pow_le` of H16b): the sum of (U8).
+  And `sum_gridPt_inv_le`: for a finset `S` of grid indices with `4/d ≤ ρ p` on `S`,
+  `∑ p ∈ S, h ^ 2 / ρ p ≤ 100` (one shell gives `25 (σ d)² h² / σ = 100 * 2 ^ k / d`; take
+  `K = Nat.log 2 d`, so that `2 ^ K ≤ d < 2 ^ (K + 1)`, hence `ρ p < 1 < 2 ^ K * (4/d)` by
+  `norm_gridPt_sub_lt_one` of H17 and `∑ k < K, 100 * 2 ^ k / d ≤ 100`): the paper's "`C ρ_k`, and
+  `∑ ρ_k = O(R)`" after (U7), needed for the magnetic factor in H16dg.
+  File `BLTAudit/VortexShellSums.lean`.
+- [ ] H16df. The unmagnetized model sum (§3.2, "the unmagnetized V-edge energy"): `vortex_model_sum`:
+  with `vortexPhase d q r = ph (gridPt q r − zakZeroPt)` (the model phase `V` of (U6) on the grid, a
+  definition of this file), for `6/d ≤ R` and `R ≤ 1/4`, the sum over `p ∈ annulusSites d R` of
+  `‖vortexPhase d p.1 (p.2 + 1) − vortexPhase d p.1 p.2‖ ^ 2 + ‖vortexPhase d (p.1 + 1) p.2 − vortexPhase d p.1 p.2‖ ^ 2`
+  differs from `2π log (R d / 4)` by at most `150 + 2π log 2`. Steps: `gridPt_add_one_fst`
+  (`gridPt (q + 1) r = gridPt q r − 1/d` for `q ≠ 0`), `gridPt_add_one_snd`
+  (`gridPt q (r + 1) = gridPt q r − (1/d) i` for `r.val + 1 < d`), `annulus_site_interior` (for `5 ≤ d`
+  and `‖gridPt q r − zakZeroPt‖ ≤ 1/4`: `q ≠ 0`, `q.val + 1 < d` and `r.val + 1 < d`, from
+  `abs_val_sub_le_of_gridPt` of H16a); then H16dd at every site, `sum_gridPt_annulus_cube_le` of H16de
+  with `K = d` (the errors total at most `8 * 25/2 = 100`) and H16dc.
+  File `BLTAudit/VortexModelSum.lean`.
+- [ ] H16dg. `vortex_grid_sum`, the statement of H16: for `6/d ≤ R` and `R ≤ 1/4`, the terms of
+  `zakEnergy d (zakExt d (vortexPhase d))` at the sites of the annulus, that is the sum over
+  `p ∈ annulusSites d R` of `‖ζ (a, b + 1) − ζ (a, b)‖ ^ 2 + ‖mag d b * ζ (a + 1, b) − ζ (a, b)‖ ^ 2` with
+  `ζ = zakExt d (vortexPhase d)`, `a = (p.1.val : ℤ)`, `b = (p.2.val : ℤ)`, differ from
+  `2π log (R d / 4)` by at most `150 + 2π log 2 + 800 π + 4 π²`. Steps: `zakExt_vortexPhase_site`
+  (`zakExt_of_lt` of H4 at `(a, b)`, `(a, b + 1)` and `(a + 1, b)`: no seam is met, by
+  `annulus_site_interior` of H16df); `norm_mag_sub_one_le` (`‖mag d b − 1‖ ≤ 2π/d` for `0 ≤ b < d`);
+  `abs_sq_norm_mul_sub_le` (`|‖m * x − y‖² − ‖x − y‖²| ≤ ‖m − 1‖ * (2 * ‖x − y‖ + ‖m − 1‖)` for `‖x‖ ≤ 1`);
+  `‖ph (z − h) − ph z‖ ≤ 2h / ‖z‖` (`norm_ph_sub_ph_le` of H11). So the magnetic factor changes one site
+  by at most `8π h² / ρ p + 4π² h²`; `sum_gridPt_inv_le` of H16de, the count of at most `d²` sites and
+  H16df finish. The annulus is `4h ≤ ρ p < R` as in the paper, not `≤ R`. This is (U8)–(U10) for the
+  model phase with the magnetic part of (U7); the comparison of the Gaussian phase with `V` in (U7),
+  the core sites and the sites outside the disk are not part of H16.
   File `BLTAudit/VortexLatticeSum.lean`.
 - [x] H17. [HW] from [HA], [HZ] and a pointwise phase bound with the `1/r` profile: state
   [HWpt] `‖ph (zak g_d q r) − u₀ U q r‖ ≤ K h² / dist(grid point, z₀)` and prove
