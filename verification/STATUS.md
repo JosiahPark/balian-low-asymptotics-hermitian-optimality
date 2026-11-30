@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-30 13:30 UTC at commit `aa7d42d34a5b`.
+Checked 2026-11-30 15:48 UTC at commit `0e247dbe09d0`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 497 of 497
+- Theorems verified with standard axioms only: 505 of 505
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -405,6 +405,14 @@ Checked 2026-11-30 13:30 UTC at commit `aa7d42d34a5b`.
 | BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_le` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_inv_sq_le` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_cell_error_le` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.abs_sum_sub_le_of_sites` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.val_add_val_neg` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.val_neg_add_one` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.gridPt_add_one_fst` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.gridPt_add_one_snd` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.annulus_site_interior` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.vortex_site_error` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.vortex_model_sum` | verified (standard axioms only) |
 | BLTAudit/VortexShellSums.lean | `BLT.shell_radius_mul_eq` | verified (standard axioms only) |
 | BLTAudit/VortexShellSums.lean | `BLT.shell_cube_const_eq` | verified (standard axioms only) |
 | BLTAudit/VortexShellSums.lean | `BLT.shell_inv_const_eq` | verified (standard axioms only) |
