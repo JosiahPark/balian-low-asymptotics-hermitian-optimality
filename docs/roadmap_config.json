@@ -9,7 +9,8 @@
   "E": "§4.2–4.3",
   "F": "§5",
   "G": "§3.2–3.3 · §4.1–4.3",
-  "H": "§3 · §5"
+  "H": "§3 · §5",
+  "I": "§3.2 · §4.2–4.3"
  },
  "short": {
   "A1": "unitary DFT",
@@ -73,7 +74,12 @@
   "H16dd": "(U8), (U9) at a site",
   "H16de": "two shell sums",
   "H16df": "unmagnetized sum",
-  "H16dg": "vortex_grid_sum"
+  "H16dg": "vortex_grid_sum",
+  "I1": "core sites",
+  "I2": "Lipschitz phase factor",
+  "I3": "Gaussian annulus sum",
+  "I4": "outer sites, no seams",
+  "I5": "(L7), (L11), (L15)"
  },
  "deps": {
   "A4": ["A3"],
@@ -118,7 +124,11 @@
   "H16dd": ["H11"],
   "H16de": ["H16a", "H16b", "H17"],
   "H16df": ["H16a", "H16dc", "H16dd", "H16de"],
-  "H16dg": ["H4", "H11", "H16de", "H16df"]
+  "H16dg": ["H4", "H11", "H16de", "H16df"],
+  "I1": ["B1", "H16a"],
+  "I2": ["H11", "H15", "H16df"],
+  "I3": ["I2", "H16de", "H16dg"],
+  "I4": ["H2", "H7", "H11", "H15", "H16dg"]
  },
  "files": {
   "G5": ["BLTAudit/TransferEstimate.lean"],
@@ -146,14 +156,14 @@
    "id": "T41",
    "name": "Theorem 4.1",
    "sub": "[HL] lower bound (L19), any phase array",
-   "items": ["B3", "B4", "E2", "E3", "E4", "E5", "G1", "G2", "G3", "H4"],
+   "items": ["B3", "B4", "E2", "E3", "E4", "E5", "G1", "G2", "G3", "H4", "I5"],
    "note": "Hypothesis [HL]. The degree lemma on the twisted torus (L12) and the ball growth (L14)–(L16) are not attempted. Section E checks one-variable and model versions of the steps, and E5 the final arithmetic; G1–G3 add the edge-angle comparison (L10), the defect count of (L5) and (L14), and discrete Stokes on a rectangle; H4 reduces [HL] to [HLζ], Theorem 4.1 as §4 states it for twisted arrays."
   },
   {
    "id": "P31",
    "name": "Proposition 3.1",
    "sub": "[HU] trial energy (U4), transfer (U14)",
-   "items": ["C2", "C4", "C5", "G4", "G5", "H5", "H6", "H7", "H9", "H11", "H12", "H13", "H14", "H15", "H16", "H16a", "H16b", "H16c", "H16d", "H16da", "H16db", "H16dc", "H16dd", "H16de", "H16df", "H16dg", "H17"],
+   "items": ["C2", "C4", "C5", "G4", "G5", "H5", "H6", "H7", "H9", "H11", "H12", "H13", "H14", "H15", "H16", "H16a", "H16b", "H16c", "H16d", "H16da", "H16db", "H16dc", "H16dd", "H16de", "H16df", "H16dg", "H17", "I1", "I2", "I3", "I4"],
    "note": "Hypothesis [HU]. The vortex Riemann sum (U4) and the bound (U13) on W − U are not proved. Compiled so far: the Gaussian Zak facts of section C; the cell step of (U10) and the abstract transfer estimate (U14) (G4, G5); for odd d, [HV] as a bound on an explicit phase array (H5), |F| ≥ c|z − z₀| near the zero and, under [HZ], on the square and the grid (H6, H7, H9), the phase and energy comparisons behind (U12)–(U14) (H11–H14), the phase near the zero (U6) (H15), and the shell count of the lattice sum with its sums over the dyadic shells (H16a, H16b), the annulus integral of (U10) (H16c), the null overlaps of the grid squares and their cover of the annulus up to strips at the two circles (H16da, H16db), the singular Riemann sum (U10) with an explicit constant (H16dc), (U8) and (U9) for the model phase at one site (H16dd), the sums of h³/r³ and h²/r over the dyadic shells (H16de), the unmagnetized model sum over the annulus with an explicit constant (H16df), the same lattice sum with the magnetic factor and the gauge of the extension, vortex_grid_sum, the statement of H16 (H16dg), and [HW] from a pointwise phase bound [HWpt] with the 1/r profile (H17). Open: the comparison of the Gaussian phase with the model phase in (U7), the core sites and the sites outside the disk, and [HWpt] itself."
   },
   {
