@@ -18,7 +18,8 @@ Outputs:
   replaced. Opened in a browser, the page reads ROADMAP.md and the status live from main; the snapshot
   is what it shows when that is not possible (a local file, no network).
 * docs/roadmap.svg: the same map as a static picture, for the README files. It needs no script, no web
-  font and no GitHub Pages.
+  font and no GitHub Pages. Under GitHub Actions it is written only if ROADMAP_PICTURE=1, because the
+  workflow does not commit it (see `main`); the formalize task redraws and uploads it.
 * docs/.roadmap_key: a hash of the content without the build time and commit, so CI commits the page
   and the picture only when their content changes.
 
@@ -320,7 +321,10 @@ def main():
     PAGE.write_text("\n".join(lines))
 
     bands, items, res = model(roadmap, results, cfg)
-    PICTURE.write_text(render_svg(bands, items, res, cfg, st))
+    # The workflow commits the page but not the picture, and an uncommitted change to a tracked file stops
+    # its `git pull --rebase`. So under GitHub Actions the picture is left alone unless ROADMAP_PICTURE=1.
+    if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("ROADMAP_PICTURE") == "1":
+        PICTURE.write_text(render_svg(bands, items, res, cfg, st))
     (ROOT / "docs" / ".roadmap_key").write_text(key + "\n")
     done = sum(1 for it in items if it["status"] == "done")
     total = sum(1 for it in items if it["status"] != "skipped")
