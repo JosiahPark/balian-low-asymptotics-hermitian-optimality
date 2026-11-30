@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-29 23:59 UTC",
-  "commit": "023a0e10f19df9a579faaecb8370b82ad4ffc9fd",
+  "checked_at": "2026-11-30 01:19 UTC",
+  "commit": "5c56b3204c311e9573d9ebcf157690c7db74c6cc",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 448,
-  "verified": 448,
+  "theorems": 453,
+  "verified": 453,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -44,6 +44,56 @@
     {
       "file": "BLTAudit/AnnulusEnergy.lean",
       "theorem": "BLT.annulus_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/AnnulusIntegral.lean",
+      "theorem": "BLT.measurableSet_annulus",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/AnnulusIntegral.lean",
+      "theorem": "BLT.annulusBox_subset_target",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/AnnulusIntegral.lean",
+      "theorem": "BLT.polar_annulus_integrand",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/AnnulusIntegral.lean",
+      "theorem": "BLT.integral_inv_sq_annulus",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/AnnulusIntegral.lean",
+      "theorem": "BLT.integrableOn_inv_sq_annulus",
       "axioms": [
         "propext",
         "Classical.choice",

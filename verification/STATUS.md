@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-29 23:59 UTC at commit `023a0e10f19d`.
+Checked 2026-11-30 01:19 UTC at commit `5c56b3204c31`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 448 of 448
+- Theorems verified with standard axioms only: 453 of 453
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -14,6 +14,11 @@ Checked 2026-11-29 23:59 UTC at commit `023a0e10f19d`.
 | BLTAudit/AnnulusEnergy.lean | `BLT.integral_const_mul_inv` | verified (standard axioms only) |
 | BLTAudit/AnnulusEnergy.lean | `BLT.annulus_log_lower` | verified (standard axioms only) |
 | BLTAudit/AnnulusEnergy.lean | `BLT.annulus_energy` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.measurableSet_annulus` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.annulusBox_subset_target` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.polar_annulus_integrand` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.integral_inv_sq_annulus` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.integrableOn_inv_sq_annulus` | verified (standard axioms only) |
 | BLTAudit/BallMerge.lean | `BLT.norm_mergeCenter_sub_left` | verified (standard axioms only) |
 | BLTAudit/BallMerge.lean | `BLT.norm_mergeCenter_sub_right` | verified (standard axioms only) |
 | BLTAudit/BallMerge.lean | `BLT.norm_sub_le_of_left` | verified (standard axioms only) |
