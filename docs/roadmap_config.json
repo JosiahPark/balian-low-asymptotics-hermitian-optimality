@@ -66,7 +66,14 @@
   "H16a": "shell count",
   "H16b": "dyadic shell sums",
   "H16c": "annulus integral",
-  "H16d": "rest of lattice sum"
+  "H16d": "rest of lattice sum",
+  "H16da": "null overlaps",
+  "H16db": "strips at the circles",
+  "H16dc": "Riemann sum (U10)",
+  "H16dd": "(U8), (U9) at a site",
+  "H16de": "two shell sums",
+  "H16df": "unmagnetized sum",
+  "H16dg": "vortex_grid_sum"
  },
  "deps": {
   "A4": ["A3"],
@@ -104,7 +111,14 @@
   "H16a": ["G4", "H9"],
   "H16b": ["H16a"],
   "H16c": [],
-  "H16d": ["H4", "H16b", "H16c"]
+  "H16d": ["H4", "H16b", "H16c"],
+  "H16da": ["G4", "H16a"],
+  "H16db": ["G4", "H16a", "H16da"],
+  "H16dc": ["H16b", "H16c", "H16da", "H16db"],
+  "H16dd": ["H11"],
+  "H16de": ["H16a", "H16b", "H17"],
+  "H16df": ["H16a", "H16dc", "H16dd", "H16de"],
+  "H16dg": ["H4", "H11", "H16de", "H16df"]
  },
  "files": {
   "G5": ["BLTAudit/TransferEstimate.lean"],
@@ -139,8 +153,8 @@
    "id": "P31",
    "name": "Proposition 3.1",
    "sub": "[HU] trial energy (U4), transfer (U14)",
-   "items": ["C2", "C4", "C5", "G4", "G5", "H5", "H6", "H7", "H9", "H11", "H12", "H13", "H14", "H15", "H16", "H16a", "H16b", "H16c", "H16d", "H17"],
-   "note": "Hypothesis [HU]. The vortex Riemann sum (U4) and the bound (U13) on W − U are not proved. Compiled so far: the Gaussian Zak facts of section C; the cell step of (U10) and the abstract transfer estimate (U14) (G4, G5); for odd d, [HV] as a bound on an explicit phase array (H5), |F| ≥ c|z − z₀| near the zero and, under [HZ], on the square and the grid (H6, H7, H9), the phase and energy comparisons behind (U12)–(U14) (H11–H14), the phase near the zero (U6) (H15), and the shell count of the lattice sum with its sums over the dyadic shells (H16a, H16b), the annulus integral of (U10) (H16c), and [HW] from a pointwise phase bound [HWpt] with the 1/r profile (H17). Open: the rest of the lattice sum (H16d), and [HWpt] itself."
+   "items": ["C2", "C4", "C5", "G4", "G5", "H5", "H6", "H7", "H9", "H11", "H12", "H13", "H14", "H15", "H16", "H16a", "H16b", "H16c", "H16d", "H16da", "H16db", "H16dc", "H16dd", "H16de", "H16df", "H16dg", "H17"],
+   "note": "Hypothesis [HU]. The vortex Riemann sum (U4) and the bound (U13) on W − U are not proved. Compiled so far: the Gaussian Zak facts of section C; the cell step of (U10) and the abstract transfer estimate (U14) (G4, G5); for odd d, [HV] as a bound on an explicit phase array (H5), |F| ≥ c|z − z₀| near the zero and, under [HZ], on the square and the grid (H6, H7, H9), the phase and energy comparisons behind (U12)–(U14) (H11–H14), the phase near the zero (U6) (H15), and the shell count of the lattice sum with its sums over the dyadic shells (H16a, H16b), the annulus integral of (U10) (H16c), the null overlaps of the grid squares and their cover of the annulus up to strips at the two circles (H16da, H16db), and [HW] from a pointwise phase bound [HWpt] with the 1/r profile (H17). Open: the rest of the lattice sum (H16dc–H16dg), and [HWpt] itself."
   },
   {
    "id": "ZAK",
