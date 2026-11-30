@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-30 23:45 UTC at commit `28d6e0206064`.
+Checked 2026-11-30 23:57 UTC at commit `b7a8d0b4b693`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 513 of 513
+- Theorems verified with standard axioms only: 518 of 518
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -380,6 +380,11 @@ Checked 2026-11-30 23:45 UTC at commit `28d6e0206064`.
 | BLTAudit/UnitaryDFT.lean | `BLT.sum_conj_stdAddChar_mul` | verified (standard axioms only) |
 | BLTAudit/UnitaryDFT.lean | `BLT.ip_dftU` | verified (standard axioms only) |
 | BLTAudit/UnitaryDFT.lean | `BLT.parseval_dftU` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.sq_norm_sub_le_four` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.site_terms_le_eight` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.mem_coreSites` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.sum_site_terms_le_of_core` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.core_sites_sum_le` | verified (standard axioms only) |
 | BLTAudit/VortexDyadicSum.lean | `BLT.sum_le_sum_range_of_dyadic` | verified (standard axioms only) |
 | BLTAudit/VortexDyadicSum.lean | `BLT.one_le_two_pow_real` | verified (standard axioms only) |
 | BLTAudit/VortexDyadicSum.lean | `BLT.le_two_pow_mul_self` | verified (standard axioms only) |
