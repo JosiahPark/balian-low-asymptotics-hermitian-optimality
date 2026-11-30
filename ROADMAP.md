@@ -630,10 +630,11 @@ edge terms of `zakEnergy d ζ` at `p`" are
 `‖ζ (a, b + 1) − ζ (a, b)‖ ^ 2 + ‖mag d b * ζ (a + 1, b) − ζ (a, b)‖ ^ 2` with `a = (p.1.val : ℤ)` and
 `b = (p.2.val : ℤ)`. None of these items proves [HV₂], [HU] or [HL].
 
-- [ ] I1. The core sites (§3.2, "only O(1) sites with r < 4h"): `core_sites_sum_le`: for any
+- [x] I1. The core sites (§3.2, "only O(1) sites with r < 4h"): `core_sites_sum_le`: for any
   `ζ : ℤ × ℤ → ℂ` with `‖ζ p‖ = 1` for all `p`, the two edge terms of `zakEnergy d ζ`, summed over the
   sites with `ρ p ≤ 4/d`, total at most `648` (at most `81` sites by `card_gridPt_core_le` of H16a, and
   each term is at most `4`, using `norm_mag` of B1). File `BLTAudit/VortexCoreSites.lean`.
+  - Done 2026-11-30 23:57 UTC at b7a8d0b: `core_sites_sum_le`, `sum_site_terms_le_of_core`, `mem_coreSites`, `site_terms_le_eight`, `sq_norm_sub_le_four` (verified 518/518). Proved as stated, for every `d ≥ 1` (oddness of `d` is not used) and every `ζ` with `‖ζ p‖ = 1` (no gluing is used). `coreSites d`, a definition of this file, is the finset of the sites with `ρ p ≤ 4/d` (closed, so it contains the paper's sites `ρ < 4h`, and with `annulusSites d R` of H16db it covers every site with `ρ < R`); `sum_site_terms_le_of_core` is the bound over any finite set of such sites. Each of the two terms is at most `4` (`sq_norm_sub_le_four`, with `norm_mag` of B1 for the magnetic factor), and `card_gridPt_core_le` of H16a gives at most `81` sites. Not proved here: the sites with `ρ ≥ 4h` for the Gaussian phase (I3, I4) and the seam edges; so (U4), (3.3), [HV₂] and [HU] are still not proved.
 - [ ] I2. The Gaussian phase is the model phase times a Lipschitz unimodular factor ((U5)–(U6) with the
   gradient bound): with `D = dslope thetaI zakZeroPt` (entire, `D z₀ = θ′(z₀) ≠ 0`),
   `gaussPhase_eq_vortexPhase_mul`: `gaussPhase d q r = vortexPhase d q r * ph (D (gridPt q r))` for all
