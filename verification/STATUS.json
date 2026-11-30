@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-30 06:03 UTC",
-  "commit": "b460758f07fb9ec81d33e988dcb825d491d78b8f",
+  "checked_at": "2026-11-30 06:32 UTC",
+  "commit": "1883fa4903db8c05d3158f1c787ba569a153d57c",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 475,
-  "verified": 475,
+  "theorems": 482,
+  "verified": 482,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3294,6 +3294,76 @@
     {
       "file": "BLTAudit/SingularCell.lean",
       "theorem": "BLT.setIntegral_inv_sq_gridSquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularRiemannSum.lean",
+      "theorem": "BLT.natCast_le_two_pow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularRiemannSum.lean",
+      "theorem": "BLT.setIntegral_inv_sq_mono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularRiemannSum.lean",
+      "theorem": "BLT.abs_sum_sub_le_of_cells",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularRiemannSum.lean",
+      "theorem": "BLT.annulusSites_dyadic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularRiemannSum.lean",
+      "theorem": "BLT.annulus_log_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularRiemannSum.lean",
+      "theorem": "BLT.sum_setIntegral_annulusSites_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SingularRiemannSum.lean",
+      "theorem": "BLT.sum_annulusSites_inv_sq",
       "axioms": [
         "propext",
         "Classical.choice",

@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-30 06:03 UTC at commit `b460758f07fb`.
+Checked 2026-11-30 06:32 UTC at commit `1883fa4903db`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 475 of 475
+- Theorems verified with standard axioms only: 482 of 482
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -339,6 +339,13 @@ Checked 2026-11-30 06:03 UTC at commit `b460758f07fb`.
 | BLTAudit/SingularCell.lean | `BLT.gridSquare_subset_closedBall` | verified (standard axioms only) |
 | BLTAudit/SingularCell.lean | `BLT.volume_gridSquare` | verified (standard axioms only) |
 | BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_gridSquare` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.natCast_le_two_pow` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.setIntegral_inv_sq_mono` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.abs_sum_sub_le_of_cells` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.annulusSites_dyadic` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.annulus_log_bounds` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.sum_setIntegral_annulusSites_bounds` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.sum_annulusSites_inv_sq` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.scaledEnergy_nonneg` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.bddBelow_scaledEnergy` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.aMin_nonneg` | verified (standard axioms only) |
