@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-30 06:44 UTC at commit `0378fad6a238`.
+Checked 2026-11-30 11:31 UTC at commit `425f0dac8130`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 482 of 482
+- Theorems verified with standard axioms only: 490 of 490
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -388,6 +388,14 @@ Checked 2026-11-30 06:44 UTC at commit `0378fad6a238`.
 | BLTAudit/VortexDyadicSum.lean | `BLT.shell_cell_const_eq` | verified (standard axioms only) |
 | BLTAudit/VortexDyadicSum.lean | `BLT.sum_gridPt_annulus_cell_error_le` | verified (standard axioms only) |
 | BLTAudit/VortexDyadicSum.lean | `BLT.sum_gridPt_annulus_inv_sq_le` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.ph_mul_norm` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.norm_ph_sub_one_mul` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.sq_norm_sub_ofReal_norm` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.norm_ph_mul_one_add_sub` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.abs_sub_le_of_mul_eq` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.abs_sub_sq_le_of_ph` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.sq_norm_ph_one_add_sub_one` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.vortex_edge_pair` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.card_Icc_ceil_floor_le` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.card_le_of_int_box` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.abs_val_sub_le_of_gridPt` | verified (standard axioms only) |
