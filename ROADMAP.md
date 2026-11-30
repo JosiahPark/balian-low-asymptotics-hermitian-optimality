@@ -619,6 +619,57 @@ After H11–H14: `main_odd_reduced` derives Theorem 1.1 along odd `d` for `f_d` 
   shell count as H16). File `BLTAudit/PhaseL2FromPointwise.lean`.
   - Done 2026-11-29 23:54 UTC at 8c34e0d: `phase_l2_of_pointwise`, `transferHyp_of_pointwise`, `sum_gridPt_inv_sq_le_log`, `sum_gridPt_inv_sq_le`, `natLog_mul_log_two_le`, `inv_sq_gridPt_le_four`, `one_div_two_mul_le_norm_gridPt`, `norm_gridPt_sub_lt_one` (verified 448/448). Proved as stated, with the constant `698 K²` in [HW]. [HWpt] is the definition `PointwisePhaseHyp K` of this file, used only as a hypothesis: for large odd `d` a unimodular `u₀` with `‖ph (zak g_d q r) − u₀ · gaussPhase d q r‖ ≤ K h² / ‖gridPt q r − z₀‖` (`gridPt` and `z₀ = zakZeroPt` of H16a). The dyadic count is `∑_{q,r} h² / ‖gridPt q r − z₀‖² ≤ 324 + 25 log₂ d ≤ 698 log d` for odd `d ≥ 2`: at most 81 sites lie within `4h` (`card_gridPt_core_le` of H16a), each term is at most `4` because `‖gridPt − z₀‖ ≥ 1/(2d)` on the odd grid (H9), and the rest lies in `log₂ d` dyadic shells (`sum_gridPt_annulus_inv_sq_le` of H16b), since every grid point is within `1` of `z₀`. Neither [HA] nor [HZ] is used, although the item names them. `transferHyp_of_pointwise` is extra: [HV₂] and [HWpt] give `TransferHyp C₁ (698 K²)`, the input of `main_odd_reduced` (H14), so along odd `d` Theorem 1.1 for `f_d` follows from [HZ], [HA], [HV₂], [HWpt] and [HLζ]; none of these is proved, and [HWpt] (the pointwise transfer (U12)) is new. Written in an interactive session, not by the hourly task.
 
+## I. Toward [HV₂] and [HL]: the Gaussian phase array, and bookkeeping of §4.2–§4.3
+
+Added 2026-11-30 by the hourly task (no unticked item was left). [HV₂] is the two-sided (3.3) for
+`zakEnergy d (zakExt d (gaussPhase d))`; H16 proved its main term for the model phase `V`. I1–I4 take
+the Gaussian phase `U = gaussPhase d` through the regions of the proof of (U4): the core `ρ ≤ 4h`, the
+annulus `4h ≤ ρ < R`, and the sites with `ρ ≥ R` away from the seams. I5 adds three arithmetic steps of
+§4.2–§4.3. Notation as in H16d: `h = 1/d`, `z₀ = zakZeroPt`, `ρ p = ‖gridPt p.1 p.2 − z₀‖`, and "the two
+edge terms of `zakEnergy d ζ` at `p`" are
+`‖ζ (a, b + 1) − ζ (a, b)‖ ^ 2 + ‖mag d b * ζ (a + 1, b) − ζ (a, b)‖ ^ 2` with `a = (p.1.val : ℤ)` and
+`b = (p.2.val : ℤ)`. None of these items proves [HV₂], [HU] or [HL].
+
+- [ ] I1. The core sites (§3.2, "only O(1) sites with r < 4h"): `core_sites_sum_le`: for any
+  `ζ : ℤ × ℤ → ℂ` with `‖ζ p‖ = 1` for all `p`, the two edge terms of `zakEnergy d ζ`, summed over the
+  sites with `ρ p ≤ 4/d`, total at most `648` (at most `81` sites by `card_gridPt_core_le` of H16a, and
+  each term is at most `4`, using `norm_mag` of B1). File `BLTAudit/VortexCoreSites.lean`.
+- [ ] I2. The Gaussian phase is the model phase times a Lipschitz unimodular factor ((U5)–(U6) with the
+  gradient bound): with `D = dslope thetaI zakZeroPt` (entire, `D z₀ = θ′(z₀) ≠ 0`),
+  `gaussPhase_eq_vortexPhase_mul`: `gaussPhase d q r = vortexPhase d q r * ph (D (gridPt q r))` for all
+  `q r` (`ph_gaussZak` and `thetaI_eq_sub_mul_dslope` of H15, `ph_mul` of H11, `vortexPhase` of H16df);
+  and `ph_dslope_lipschitz`: there are `ρ₀ > 0` and `L ≥ 0` with `‖ph (D z) − ph (D w)‖ ≤ L ‖z − w‖`
+  whenever `‖z − z₀‖ < ρ₀` and `‖w − z₀‖ < ρ₀` (Mathlib's `ContDiffAt.exists_lipschitzOnWith` for `D`,
+  which is `ContDiff` as a holomorphic function; `‖D‖ ≥ ‖θ′(z₀)‖ / 2` near `z₀`; `norm_ph_sub_ph_le` of
+  H11). File `BLTAudit/GaussPhaseFactor.lean`.
+- [ ] I3. The annulus for the Gaussian phase ((U7)–(U10) for `U`): `gauss_annulus_sum`: there are
+  `R₀ > 0` and `C` such that for every `d` and `6/d ≤ R ≤ R₀`, the two edge terms of
+  `zakEnergy d (zakExt d (gaussPhase d))` summed over `annulusSites d R` differ from `2π log (R d / 4)`
+  by at most `C`. Steps: `R₀ = min (1/4) (ρ₀ / 2)` with `ρ₀` and `L` of I2, so that a site and its two
+  forward neighbours lie within `ρ₀` of `z₀`; `zakExt_site` of H16dg on both arrays; an edge of `U`
+  differs in length from the same edge of `V` by at most `L h` (`‖m a β′ − b β‖` and `‖m a − b‖` differ
+  by at most `‖β′ − β‖` when `‖β′‖ = 1` and `‖b‖ ≤ 1`), so a site changes by at most
+  `8 L h² / ρ + 4π L h² + 2 L² h²`; then `sum_gridPt_inv_le` of H16de, `card_annulusSites_le` and
+  `vortex_grid_sum` of H16dg, with `C = 150 + 2π log 2 + 800π + 4π² + 800 L + 4π L + 2 L²`.
+  File `BLTAudit/GaussAnnulusSum.lean`.
+- [ ] I4. The sites outside the disk, away from the seams (§3.2, "on basepoints outside B_R(z₀)"),
+  under [HZ]: `gauss_outer_sum_le`: assuming `GaussZeroUnique` (H2), for every `0 < R` there is `C` such
+  that for every `d`, the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed over the sites
+  with `R ≤ ρ p`, `p.1 ≠ 0` and `p.2.val + 1 < d` total at most `C`. Steps: `ph (gaussZak x y) = ph (θ z)`
+  (`ph_gaussZak` of H15); `‖θ z‖ ≥ c ρ / 2^{1/4}` at the sites (`gaussZak_ge_linear` of H7 and
+  `gauss x ≤ 2^{1/4}`); a bound `M` for `‖θ′‖` on the closed ball of radius `2` around `z₀`
+  (compactness), so each edge of `U` is at most `2^{5/4} M h / (c R)` (`norm_ph_sub_ph_le` of H11 and
+  the mean value inequality); the magnetic factor adds at most `2π h` (`norm_mag_sub_one_le` of H16dg);
+  at most `d²` sites. The seam edges (`p.1 = 0` or `p.2.val + 1 = d`, where the gluing (U1) and the twist
+  of `zakExt` enter) are not part of this item. File `BLTAudit/GaussOuterSum.lean`.
+- [ ] I5. Three arithmetic steps of §4.2–§4.3 for [HL]: `one_le_sum_sq_of_sum_eq_one` ((L15): integers
+  `Q i` with `∑ i ∈ s, Q i = 1` have `1 ≤ ∑ i ∈ s, Q i ^ 2`, since `Q ≤ Q²` for integers);
+  `gauge_link_le` ((L7): for real `r r₀ R` and `0 < d` with `|r − r₀| ≤ R + 2`,
+  `|2π (r − r₀) / d²| ≤ 2π (R + 2) / d²`); `gauge_error_le` ((L11): for real `d ≥ 3`, `η = 1 / log d`,
+  `R_d = d / √(log d)` and `δ = 2π (R_d + 2) / d²`, `η⁻¹ * d² * δ² ≤ 36 π²`, because
+  `η⁻¹ d² δ² = 4π² (1 + 2 √(log d) / d)²` and `√(log d) ≤ d`). The degree lemma (L12) and the ball growth
+  are not part of this item. File `BLTAudit/LowerBoundBookkeeping.lean`.
+
 ## Not attempted here
 
 - Uniqueness and simplicity of the Gaussian Zak zero in the unit square (Jacobi triple product, Appendix A.3), unless Mathlib already has the triple product.
