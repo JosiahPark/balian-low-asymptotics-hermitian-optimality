@@ -14,14 +14,15 @@ docs/roadmap.html carries the snapshot to publish (CI runs tools/build_roadmap.p
 Then publish <output.html> to the artifact's existing URL with the Artifact tool (read it first).
 Only the Python standard library is used.
 """
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "docs" / "roadmap.html"
 
-SKELETON = ("<!doctype", "<html", "</html", "<head", "</head", "<body", "</body",
-            '<meta charset', '<meta name="viewport"')
+# Lines of the document skeleton. `<header>` is page content, so the tag names are matched whole.
+SKELETON = re.compile(r'\s*(<!doctype\b|</?(html|head|body)[\s>]|<meta charset|<meta name="viewport")', re.I)
 
 LOADER = """// Draw only once live data has arrived (or failed), so the stale snapshot numbers never flash first.
 document.getElementById("stats").textContent = "Loading live data from main…";
@@ -44,7 +45,7 @@ def main():
         if html.count(old) != 1:
             raise SystemExit(f"expected exactly one copy of this block in {PAGE}:\n{old}")
         html = html.replace(old, new)
-    lines = [l for l in html.split("\n") if not l.lstrip().lower().startswith(SKELETON)]
+    lines = [l for l in html.split("\n") if not SKELETON.match(l)]
     out = "\n".join(lines).strip() + "\n"
     if not out.startswith("<style>") or "<title>" not in out[:8000]:
         raise SystemExit("unexpected page layout: the copy must start with the reset <style> line and its <title>")
