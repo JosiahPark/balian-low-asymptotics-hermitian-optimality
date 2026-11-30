@@ -58,13 +58,16 @@ jobs:
           if [ -f verification/STATUS.md ]; then cat verification/STATUS.md >> "$GITHUB_STEP_SUMMARY"; \
           else echo "# Lean verification status: FAIL (build did not finish)" >> "$GITHUB_STEP_SUMMARY"; fi
 
-      # Refresh the snapshot inside docs/roadmap.html from ROADMAP.md and STATUS.json.
-      - name: Rebuild the roadmap page
+      # Refresh docs/roadmap.html (snapshot and map entries) and docs/roadmap.svg (the README picture) from
+      # ROADMAP.md, STATUS.json and docs/roadmap_config.json. ROADMAP_PICTURE=1 lets it write the picture here.
+      - name: Rebuild the roadmap page and picture
         if: always()
         continue-on-error: true
+        env:
+          ROADMAP_PICTURE: "1"
         run: python3 tools/build_roadmap.py
 
-      # Commit status and roadmap page only when their content changed (the keys leave out the build time).
+      # Commit status, roadmap page and picture only when their content changed (the keys leave out the build time).
       - name: Commit status and roadmap page if changed
         if: always() && github.event_name != 'pull_request'
         run: |
@@ -78,11 +81,12 @@ jobs:
           git add verification/.status_key
           [ -f docs/.roadmap_key ] && git add docs/.roadmap_key
           if git diff --cached --quiet; then echo "Status and roadmap unchanged"; exit 0; fi
-          git add verification/STATUS.md verification/STATUS.json docs/roadmap.html
+          git add verification/STATUS.md verification/STATUS.json docs/roadmap.html docs/roadmap.svg
           git -c user.name="lean-verify" -c user.email="lean-verify@users.noreply.github.com" commit -m "Update Lean verification status and roadmap page"
           # main may have moved on during the build (e.g. a follow-up ROADMAP commit); rebase before pushing.
+          # The rebase rewrites the status commit, so it needs the same committer identity.
           for i in 1 2 3; do
-            if git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push; then exit 0; fi
+            if git -c user.name="lean-verify" -c user.email="lean-verify@users.noreply.github.com" pull --rebase -q origin "${GITHUB_REF_NAME}" && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             sleep 5
           done
