@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-30 16:03 UTC at commit `20a1942e746c`.
+Checked 2026-11-30 21:21 UTC at commit `89fbfefcabf2`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 505 of 505
+- Theorems verified with standard axioms only: 513 of 513
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -405,6 +405,14 @@ Checked 2026-11-30 16:03 UTC at commit `20a1942e746c`.
 | BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_le` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_inv_sq_le` | verified (standard axioms only) |
 | BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_cell_error_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.abs_sum_sub_le_of_magnetic` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.abs_sq_norm_mul_sub_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.card_annulusSites_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.zakExt_site` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.norm_mag_sub_one_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.vortexPhase_edge_q_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.vortex_magnetic_site` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.vortex_grid_sum` | verified (standard axioms only) |
 | BLTAudit/VortexModelSum.lean | `BLT.abs_sum_sub_le_of_sites` | verified (standard axioms only) |
 | BLTAudit/VortexModelSum.lean | `BLT.val_add_val_neg` | verified (standard axioms only) |
 | BLTAudit/VortexModelSum.lean | `BLT.val_neg_add_one` | verified (standard axioms only) |
