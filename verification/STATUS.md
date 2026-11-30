@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-11-30 04:43 UTC at commit `628f4246f34d`.
+Checked 2026-11-30 05:28 UTC at commit `55d9b8817ba4`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 466 of 466
+- Theorems verified with standard axioms only: 475 of 475
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -206,6 +206,15 @@ Checked 2026-11-30 04:43 UTC at commit `628f4246f34d`.
 | BLTAudit/GoodPlaquette.lean | `BLT.card_largeEdgesQ_mul_le` | verified (standard axioms only) |
 | BLTAudit/GoodPlaquette.lean | `BLT.card_large_edges_mul_le_zakEnergy` | verified (standard axioms only) |
 | BLTAudit/GoodPlaquette.lean | `BLT.card_large_edges_le_div` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.zakZeroPt_re` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.zakZeroPt_im` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.exists_nat_div_near` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.mem_annulusSites` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.gridPt_sub_zakZeroPt_re` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.gridPt_sub_zakZeroPt_im` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.exists_gridSquare_mem` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.annulus_subset_biUnion_gridSquare` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.biUnion_gridSquare_subset_annulus` | verified (standard axioms only) |
 | BLTAudit/GridSquareUnion.lean | `BLT.mem_reImBox` | verified (standard axioms only) |
 | BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox` | verified (standard axioms only) |
 | BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox_re_eq_zero` | verified (standard axioms only) |
