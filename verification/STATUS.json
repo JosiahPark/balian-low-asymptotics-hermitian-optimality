@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-01 17:38 UTC",
-  "commit": "b32879726c8fbad1fe39f6d0b8e7b4738b25a636",
+  "checked_at": "2026-12-01 17:45 UTC",
+  "commit": "49a6e8f2eccfb4d5cd34689e8ecc46a6f21d96e9",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 540,
-  "verified": 540,
+  "theorems": 546,
+  "verified": 546,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -1944,6 +1944,66 @@
     {
       "file": "BLTAudit/GaussPhaseNearZero.lean",
       "theorem": "BLT.gaussPhase_near_zero_neg_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamQ.lean",
+      "theorem": "BLT.neg_one_val_div",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamQ.lean",
+      "theorem": "BLT.gridPt_zero_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamQ.lean",
+      "theorem": "BLT.gaussPhase_one_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamQ.lean",
+      "theorem": "BLT.norm_sub_zakZeroPt_le_two_of_abs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamQ.lean",
+      "theorem": "BLT.qseam_site_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamQ.lean",
+      "theorem": "BLT.gauss_qseam_sum_le",
       "axioms": [
         "propext",
         "Classical.choice",
