@@ -779,6 +779,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   `gaussPhase_eq_ph_thetaI`, `thetaI_lipschitz_ball`, `norm_ph_thetaI_sub_le` and `norm_thetaI_gridPt_ge`
   of I4 with `gaussZak_ge_linear` of H7, the magnetic factor by `norm_mag_sub_one_le` (H16dg); at most
   `d²` sites. For `d = 1` no site has `p.2.val + 1 < d`. File `BLTAudit/GaussSeamQ.lean`.
+  - Being written by the formalize task since 2026-12-01 17:33 UTC (hourly task)
 - [ ] J2. The `r`-seam sites, under [HZ]: `gauss_rseam_sum_le`: assuming `GaussZeroUnique`, for every
   `0 < R` there is `C` such that for every `d` and every finite set `S` of sites with `R ≤ ρ p`,
   `p.1 ≠ 0` and `p.2.val + 1 = d`, the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed
