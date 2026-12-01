@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-01 03:42 UTC at commit `5e87e8673777`.
+Checked 2026-12-01 03:49 UTC at commit `db39670b62f0`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 536 of 536
+- Theorems verified with standard axioms only: 540 of 540
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -271,6 +271,10 @@ Checked 2026-12-01 03:42 UTC at commit `5e87e8673777`.
 | BLTAudit/LowerBoundArithmetic.lean | `BLT.log_S₀_le` | verified (standard axioms only) |
 | BLTAudit/LowerBoundArithmetic.lean | `BLT.div_mul_le_of_le_mul` | verified (standard axioms only) |
 | BLTAudit/LowerBoundArithmetic.lean | `BLT.lower_bound_arithmetic` | verified (standard axioms only) |
+| BLTAudit/LowerBoundBookkeeping.lean | `BLT.int_le_sq` | verified (standard axioms only) |
+| BLTAudit/LowerBoundBookkeeping.lean | `BLT.one_le_sum_sq_of_sum_eq_one` | verified (standard axioms only) |
+| BLTAudit/LowerBoundBookkeeping.lean | `BLT.gauge_link_le` | verified (standard axioms only) |
+| BLTAudit/LowerBoundBookkeeping.lean | `BLT.gauge_error_le` | verified (standard axioms only) |
 | BLTAudit/LowerBoundZak.lean | `BLT.norm_twistFactor` | verified (standard axioms only) |
 | BLTAudit/LowerBoundZak.lean | `BLT.twistFactor_shift_q` | verified (standard axioms only) |
 | BLTAudit/LowerBoundZak.lean | `BLT.twistFactor_shift_k` | verified (standard axioms only) |
