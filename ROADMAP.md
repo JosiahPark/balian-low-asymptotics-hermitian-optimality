@@ -796,6 +796,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   `zakExt_site_succ` of I4, whose proof does not use `r.val + 1 < d`) with
   `gridPt (q + 1) r = gridPt q r − h` (`gridPt_add_one_fst` of H16df); then the two edges as in
   `outer_site_le` of I4. File `BLTAudit/GaussSeamR.lean`.
+  - Being written by the formalize task since 2026-12-01 18:00 UTC (interactive session, at the author's request)
 - [ ] J3. The Zak energy as a sum over the sites, and a cover of the sites: `siteTerms d ζ p` (a
   definition, the two edge terms of `zakEnergy d ζ` at `p`); `zakEnergy_eq_sum_siteTerms`:
   `zakEnergy d ζ = ∑ p : ZMod d × ZMod d, siteTerms d ζ p` (unfold `zakEnergy`, then
@@ -832,11 +833,156 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   and for a unit-modulus `ζ`, with `aQ d ζ` and `aR ζ`, it is `2π ∑ p ∈ D, plaquetteCharge d ζ p.1 p.2`
   (`plaquetteCharge_spec` of B3). The interpolated map, its degree and the homology of `∂D_C` with the
   circle are not part of this item. File `BLTAudit/CellularStokes.lean`.
+  - Being written by the formalize task since 2026-12-01 18:00 UTC (interactive session, at the author's request)
+
+## K. Removing [HZ]: the zeros of the Gaussian Zak transform
+
+Added 2026-12-01 at the author's request, with his difficulty estimates (8–15 more lemmas for this
+branch). Target: `θ z = 0 ↔ z ∈ z₀ + ℤ + ℤ i` for `θ = thetaI = jacobiTheta₂ (·) i` and
+`z₀ = zakZeroPt = 1/2 − i/2` (the same lattice coset as `(1 + i)/2 + ℤ + ℤ i`); with
+`gaussZeroUnique_iff_theta` (H8) this is [HZ]. Branches K, L and M can run in parallel; within a branch
+the items are in order. None of these items is proved yet.
+
+- [ ] K1. Theta quasi-periodicity and logarithmic derivative (estimated difficulty: moderate):
+  `thetaI_add_one`: `θ (z + 1) = θ z` (Mathlib's `jacobiTheta₂_add_left`); `thetaI_add_I`:
+  `θ (z + i) = exp (π − 2πi z) * θ z` (`jacobiTheta₂_add_left'` at `τ = i`); the derivatives
+  `deriv θ (z + 1) = deriv θ z` and `deriv θ (z + i) = exp (π − 2πi z) * (deriv θ z − 2πi θ z)`
+  (`differentiable_thetaI` of H15, chain rule); `logDeriv_thetaI_add_one` and `logDeriv_thetaI_add_I`
+  (`logDeriv θ (z + i) = logDeriv θ z − 2πi` where `θ z ≠ 0`, Mathlib's `logDeriv`); and
+  `thetaI_add_int_eq_zero_iff`: `θ (z + m + n i) = 0 ↔ θ z = 0` for integers `m n`.
+  File `BLTAudit/ThetaQuasiPeriod.lean`.
+  - Being written by the formalize task since 2026-12-01 18:00 UTC (interactive session, at the author's request)
+- [ ] K2. The zeros of `θ` (estimated difficulty: high; split when attempted): `thetaI_eq_zero_iff`:
+  `θ z = 0 ↔ ∃ m n : ℤ, z = z₀ + m + n i`. Route of A.3: with `ρ = e^{−π}` and `w = e^{2πi z}`, `θ` is
+  the Laurent series `L (w) = ∑ ρ^{r²} w^r` (C1); the product `P (w) = ∏_{k ≥ 1} (1 + ρ^{2k−1} w)(1 + ρ^{2k−1} w⁻¹)`
+  converges on `ℂ*`, both satisfy `f (ρ² w) = ρ⁻¹ w⁻¹ f (w)`, comparing Laurent coefficients gives
+  `L = P / c₀` with `c₀ > 0`, and the zeros of `P` are those of its factors. Alternative: the argument
+  principle on the boundary of a period cell with K1, if Mathlib has it. The zero is simple (`θ′ z₀ ≠ 0`,
+  C5 and H6). File `BLTAudit/ThetaZeros.lean`.
+- [ ] K3. [HZ] unconditionally (estimated difficulty: low): `gaussZeroUnique : GaussZeroUnique`, from K2
+  and `gaussZeroUnique_iff_theta` (H8): for `0 ≤ x, y < 1`, `y − x i = z₀ + m + n i` forces `m = n = 0`.
+  File `BLTAudit/GaussZeroUniqueProof.lean`.
+- [ ] K4. Discharge [HZ] (estimated difficulty: low): the statements of H3, H14, H17 and J4 with the
+  hypothesis `GaussZeroUnique` removed (`gaussZeroUnique` of K3); in particular [HV₂] unconditionally
+  (`vortex2_of_zeroUnique` of J4) and `main_odd_reduced` (H14) from [HA], [HW] and [HLζ] alone.
+  File `BLTAudit/DischargeHZ.lean`.
+
+## L. Removing [HA] and [HWpt]: the finite-Hermite transfer (Appendix A.1–A.2)
+
+Added 2026-12-01 at the author's request, with his difficulty estimates (20–40 more lemmas for this
+branch). L1 is independent of the rest and comes first; L2–L6 prove the uniform Zak approximation [HA]
+(`ZakApproxHyp`, H10) from the finite oscillator. Notation of A.1: `h = 1/d`, nodes `x_j = j h`, the
+sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with form
+`h ∑_j (h⁻² |b_{j+1} − b_j|² + V_d (x_j) |b_j|²)`, `V_d (x) = 4 h⁻² sin² (π h x)`, `H₀ = −∂² + 4π² x²`,
+`φ = gauss`. None of these items is proved yet.
+
+- [ ] L1. [HWpt] from [HA] and [HZ] (estimated difficulty: moderate): `pointwisePhaseHyp_of_approx`:
+  assuming `GaussZeroUnique` and `ZakApproxHyp C`, `PointwisePhaseHyp K` (H17) holds with `K = 2C / c`,
+  `c` of `gaussZak_ge_linear` (H7). Steps: with `a = c_d⁻¹ · d · zak g_d q r` and
+  `b = F (r/d, (−q)/d)`, `‖a − b‖ ≤ C h²` ([HA]) and `‖b‖ ≥ c ρ` with `ρ = ‖gridPt q r − z₀‖ > 0` on the
+  odd grid (H7, `odd_grid_norm_sub_zakZeroPt` of H9), so `‖ph a − ph b‖ ≤ 2 C h² / (c ρ)`
+  (`norm_ph_sub_ph_le` of H11); `ph a = ph (c_d⁻¹) · ph (zak g_d q r)` (`ph_mul` of H11, `ph` of a positive
+  real is `1`) and `gaussPhase d q r = ph b`, so `u₀ = ph c_d` works. Also `transferHyp_of_approx`: [HZ],
+  [HA] and [HV₂] give `TransferHyp C₁ (698 K²)` (`transferHyp_of_pointwise` of H17), and
+  `main_odd_of_approx`: `main_odd_reduced` (H14) from [HZ], [HA], [HV₂] and [HLζ]. The dyadic sum is not
+  redone: `phase_l2_of_pointwise` (H17) already turns the pointwise bound into [HW].
+  File `BLTAudit/PointwiseFromApprox.lean`.
+  - Being written by the formalize task since 2026-12-01 18:00 UTC (interactive session, at the author's request)
+- [ ] L2. The corrected approximate ground state (A.2) (estimated difficulty: high): with
+  `q (x) = π³x⁴/6 − π²x²/4 + π/32`, `ψ = q φ` and `A f = −f⁗/12 − (π⁴/3) x⁴ f`, the continuum identities
+  `(H₀ − 2π) ψ = −(A + π²/2) φ`, `∫ x² φ² = 1/(4π)`, `∫ x⁴ φ² = 3/(16π²)`, `⟨φ, ψ⟩ = 0`, and
+  `q ≥ −π/16`, so `φ + h² ψ > 0` for `h ≤ 1` (`OscillatorGaussian` of D1 for `H₀ φ = 2π φ`).
+  File `BLTAudit/OscillatorQuasimode.lean`.
+- [ ] L3. The residual bound (A5)–(A6) (estimated difficulty: high; split when attempted): for the
+  periodized samples `v_d = S_d (φ + h² ψ)`, `S_d f (j) = ∑_k f (x_j + k d)`, and `Λ_d = 2π − π² h² / 2`,
+  `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` (Taylor remainders for the centred second difference and for
+  `sin² z = z² − z⁴/3 + O(z⁶)`, Schwartz tails of the periodization); `Q_d` related to `gStd` (A6).
+  File `BLTAudit/OscillatorResidual.lean`.
+- [ ] L4. Uniform spectral separation (A4) (estimated difficulty: very high; split when attempted): for
+  large odd `d` every eigenvalue of `Q_d` other than the lowest stays at distance at least a fixed
+  `δ > 0` from `Λ_d`, from `λ₀,d → 2π` and `λ₁,d → 6π`: the interpolation identities (A1), the tail bound
+  (A2), lower semicontinuity (A3), the upper bounds from sampled `φ` and `x φ`, and the first two
+  eigenvalues of `H₀` (`a = ∂ + 2πx`, `H₀ = a* a + 2π`). File `BLTAudit/OscillatorGap.lean`.
+- [ ] L5. Quantitative eigenvector approximation (A7) (estimated difficulty: high): an abstract step for a
+  real symmetric operator with a simple lowest eigenvalue, unit ground vector `h`, the rest of the
+  spectrum at distance `≥ δ` from `Λ`, and a unit `w` with `‖(Q − Λ) w‖ ≤ ε` and `⟨w, h⟩ ≥ 0`:
+  `‖w − h‖ ≤ C ε / δ`; then with L3, L4 and the positive ground vector of D4c,
+  `‖h_d − w_d‖_d ≤ C h⁴`, `w_d = v_d / ‖v_d‖_d`. File `BLTAudit/OscillatorEigenvector.lean`.
+- [ ] L6. The uniform Zak approximation [HA] (A8)–(A9) (estimated difficulty: very high): the exact
+  identity `Z_d S_d f (m, n) = Z f (m/d, n/d)` (A8), the bound `sup |Z_d e| ≤ d ‖e‖_d` (Cauchy–Schwarz),
+  and with L5 and the boundedness of `Z ψ` on the unit square, `ZakApproxHyp C` for some `C` in the
+  coordinates of H10 (`d · zak g_d q r` against `F (r/d, (−q)/d)`). File `BLTAudit/ZakApproxProof.lean`.
+- [ ] L7. Discharge the finite-Hermite hypotheses (estimated difficulty: low): [HA] unconditionally (L6),
+  hence [HN] (H10), [HWpt] (L1, with K3 or under [HZ]) and [HW] (H17), and `HermiteHyp` (H3) from [HV₂]
+  alone. File `BLTAudit/DischargeHA.lean`.
+
+## M. Removing [HLζ]: the vortex lower bound (§4.1–§4.3)
+
+Added 2026-12-01 at the author's request, with his difficulty estimates (25–50 more lemmas for this
+branch). Central target, (L17)–(L18): `2π log T ≤ (1 + C / log d) A_d + K` with
+`T = d / (S₀ √(log d))` and `S₀ = O((log d)³)`; the final arithmetic that turns this into the
+`7π log log d` correction is already proved (`lower_bound_arithmetic`, E5). Notation of §4.1:
+`η = 1 / log d`, `R_d = d / √(log d)`, a unit-modulus twisted array `ζ` with `A_d = zakEnergy d ζ ≤ C₀ log d`.
+None of these items is proved yet.
+
+- [ ] M1. The bad plaquettes and their initial balls (estimated difficulty: moderate): `badPlaquettes d ζ η`,
+  the plaquettes of the `d × d` square with an edge number of modulus `≥ η` (with `largeEdgesR`,
+  `largeEdgesQ` of B4), `#bad ≤ 2 #{large edges}` with the incidence map made concrete (the hypothesis on
+  `inc` of `defect_count`, G2), neutrality of the other plaquettes (`plaquetteCharge_eq_zero_of_small`,
+  B4), and the radius-`10` balls around the centres of the bad plaquettes on the flat torus.
+  File `BLTAudit/BadPlaquettes.lean`.
+- [ ] M2. The sum of the initial radii (L14) (estimated difficulty: moderate): `S₀ = 10 #bad ≤ C₂ (log d)³`
+  when `zakEnergy d ζ ≤ C₀ log d` (`four_mul_card_large_edges_le` of G2, M1). File `BLTAudit/InitialRadii.lean`.
+- [ ] M3. Compatible local phase interpolations (L6)–(L10) (estimated difficulty: high): on a union of good
+  squares in a lifted disk of radius `≤ R_d + O(1)`, the local gauge `ζ′ = e^{2πi q r₀ / d²} ζ`, the
+  principal lifts `b_e = a_e − A′_e` (`gauge_link_le` of I5), consistent vertex lifts on each good square,
+  bilinear interpolants that agree on common edges (`bilinInterp` of E3), and the pointwise bound (L9)
+  against the common weight `W` of (L8). File `BLTAudit/LocalInterpolation.lean`.
+- [ ] M4. The cellular degree lemma (L12) (estimated difficulty: very high; split when attempted): for a
+  circle with a defect-free collar of width `> 2`, the degree of the interpolated map on it equals the sum
+  of the plaquette charges inside (`stokes_cells_gauge` of J5, `plaquetteCharge` of B3, M3).
+  File `BLTAudit/DegreeLemma.lean`.
+- [ ] M5. The ball-growth process with mergers (§4.3) (estimated difficulty: very high; split when
+  attempted): the finite sequence of collision-free intervals, homothetic growth `r_i (t) = t r_i (t₀) / t₀`,
+  merges to radius `r₁ + r₂` (`ball_merge` of E4), the radius sum `t S₀`, the margin invariant
+  `r − |x − c| ≥ 10` for the assigned bad-square centres, and the stop at `T_d = R_d / S₀`.
+  File `BLTAudit/BallGrowth.lean`.
+- [ ] M6. Charge conservation during growth (estimated difficulty: high): the balls partition the bad
+  plaquettes at every time, so their integer charges `Q_i` satisfy `∑ Q_i = 1` (`total_charge_one` of B3)
+  and `∑ Q_i² ≥ 1` (`one_le_sum_sq_of_sum_eq_one` of I5). File `BLTAudit/BallCharges.lean`.
+- [ ] M7. Disjointness and energy accounting of the swept annuli (estimated difficulty: very high): annuli
+  swept in different collision-free intervals are disjoint up to null sets (the union of the balls only
+  grows), and none meets a bad square. File `BLTAudit/SweptAnnuli.lean`.
+- [ ] M8. The annular bounds integrated over the growth parameter (L13), (L16) (estimated difficulty: high):
+  each swept annulus carries `≥ 2π Q_i² log (s / r)` (`annulus_energy` of E2, M4), and the sum over the
+  collision-free intervals is `≥ 2π ∫₁^{T} ∑ Q_i² dt / t ≥ 2π log T` (M6). File `BLTAudit/GrowthIntegral.lean`.
+- [ ] M9. The interpolation and gauge errors globally (L9)–(L11) (estimated difficulty: high): the
+  integrated common weight over the good squares is at most `(1 + C η²) A_d` (`sum_edge_angle_sq_le` of
+  G1), the gauge term is `O(1)` (`gauge_error_le` of I5), hence (L17) `2π log T_d ≤ (1 + C η) A_d + O(1)`
+  (M7, M8). File `BLTAudit/GlobalErrors.lean`.
+- [ ] M10. Discharge [HLζ] (estimated difficulty: moderate): `ZakLowerBoundHyp` (H4) from M2, M9 and
+  `lower_bound_arithmetic` (E5) with `T = d / (S₀ √(log d))`; hence `LowerBoundHyp` (`lowerBound_of_zak`,
+  H4). File `BLTAudit/DischargeHL.lean`.
+
+## N. Assembly without named hypotheses
+
+Added 2026-12-01 at the author's request (3–5 more lemmas). The statement must keep apart what holds
+along odd `d` (the candidate `f_d` and the upper bound) and what holds for all large `d` (the lower bound
+of Theorem 4.1).
+
+- [ ] N1. Theorem 1.1 along odd `d` with no named hypothesis (estimated difficulty: low once J4, K4, L7 and
+  M10 are done): the conclusion of `main_odd_reduced` (H14) and of `milestone_odd` (H3), including
+  `aSeq (2k + 1) / log (2k + 1) → 2π`, from K3, J4, L6, L1 and M10. File `BLTAudit/MainUnconditional.lean`.
+- [ ] N2. Dimension coverage (estimated difficulty: low): the lower bound
+  `2π log d − 7π log log d − C ≤ a_d` for every large `d` (from M10 through `lowerBound_of_zak`, H4),
+  stated separately from the odd-`d` upper bound and limit of N1; record in the docstring that the limit of
+  `a_d / log d` over all `d` is not claimed unless an upper bound for even `d` is proved.
+  File `BLTAudit/DimensionCoverage.lean`.
 
 ## Not attempted here
 
-- Uniqueness and simplicity of the Gaussian Zak zero in the unit square (Jacobi triple product, Appendix A.3), unless Mathlib already has the triple product.
-- Spectral convergence `λ₀,d → 2π`, `λ₁,d → 6π` (A4), the fourth-order approximate ground vector (A5)–(A7), and the uniform Zak approximation (A9).
+- Uniqueness and simplicity of the Gaussian Zak zero in the unit square (Jacobi triple product, Appendix A.3), unless Mathlib already has the triple product. Now planned as section K.
+- Spectral convergence `λ₀,d → 2π`, `λ₁,d → 6π` (A4), the fourth-order approximate ground vector (A5)–(A7), and the uniform Zak approximation (A9). Now planned as section L.
 - The trial-energy asymptotic (U4) and its transfer to the finite-Hermite phase (U12)–(U14): hypothesis `[HU]`.
-- The cellular degree lemma on the twisted torus (L12) and the ball-growth argument (L14)–(L16) as a whole, hence Theorem 4.1: hypothesis `[HL]`.
-- Theorem 1.1 without hypotheses.
+- The cellular degree lemma on the twisted torus (L12) and the ball-growth argument (L14)–(L16) as a whole, hence Theorem 4.1: hypothesis `[HL]`. Now planned as section M.
+- Theorem 1.1 without hypotheses. Now planned as section N.
