@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-01 01:26 UTC",
-  "commit": "cfd6d34c474f32380c48b938cb78b75959f5be94",
+  "checked_at": "2026-12-01 01:36 UTC",
+  "commit": "0e2eef2c9a7e06f733ae6668013afe4b501653dc",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 521,
-  "verified": 521,
+  "theorems": 525,
+  "verified": 525,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -1374,6 +1374,46 @@
     {
       "file": "BLTAudit/GaborZakModulus.lean",
       "theorem": "BLT.ip_gabor_val_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussAnnulusSum.lean",
+      "theorem": "BLT.abs_sq_norm_mul_factor_sub_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussAnnulusSum.lean",
+      "theorem": "BLT.vortexPhase_edge_r_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussAnnulusSum.lean",
+      "theorem": "BLT.gauss_site_error",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussAnnulusSum.lean",
+      "theorem": "BLT.gauss_annulus_sum",
       "axioms": [
         "propext",
         "Classical.choice",

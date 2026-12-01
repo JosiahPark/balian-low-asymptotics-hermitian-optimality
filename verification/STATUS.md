@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-01 01:26 UTC at commit `cfd6d34c474f`.
+Checked 2026-12-01 01:36 UTC at commit `0e2eef2c9a7e`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 521 of 521
+- Theorems verified with standard axioms only: 525 of 525
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -147,6 +147,10 @@ Checked 2026-12-01 01:26 UTC at commit `cfd6d34c474f`.
 | BLTAudit/GaborZakCoordinates.lean | `BLT.gabor_zakIndex` | verified (standard axioms only) |
 | BLTAudit/GaborZakModulus.lean | `BLT.ip_gabor_eq_sum_zak` | verified (standard axioms only) |
 | BLTAudit/GaborZakModulus.lean | `BLT.ip_gabor_val_zero` | verified (standard axioms only) |
+| BLTAudit/GaussAnnulusSum.lean | `BLT.abs_sq_norm_mul_factor_sub_le` | verified (standard axioms only) |
+| BLTAudit/GaussAnnulusSum.lean | `BLT.vortexPhase_edge_r_le` | verified (standard axioms only) |
+| BLTAudit/GaussAnnulusSum.lean | `BLT.gauss_site_error` | verified (standard axioms only) |
+| BLTAudit/GaussAnnulusSum.lean | `BLT.gauss_annulus_sum` | verified (standard axioms only) |
 | BLTAudit/GaussGridLower.lean | `BLT.odd_grid_abs_sub_half` | verified (standard axioms only) |
 | BLTAudit/GaussGridLower.lean | `BLT.odd_grid_norm_sub_zakZeroPt` | verified (standard axioms only) |
 | BLTAudit/GaussGridLower.lean | `BLT.gaussZak_grid_lower` | verified (standard axioms only) |
