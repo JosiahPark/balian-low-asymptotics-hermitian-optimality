@@ -84,6 +84,9 @@ Near the zero, and integrals:
   `continuous_thetaI` [H7, `GaussLinearGlobal`]; `norm_sub_le_of_hasDerivAt`,
   `thetaI_eq_sub_mul_dslope`, `differentiableAt_dslope_thetaI`, `ph_gaussZak` [H15,
   `GaussPhaseNearZero`].
+- `gaussPhase_eq_vortexPhase_mul` (`U = V · ph (D (gridPt q r))` exactly, `D = dslope thetaI z₀`),
+  `ph_dslope_factor_near_zero` (`ph ∘ D` unimodular and Lipschitz on a disk around `z₀`),
+  `ph_dslope_lipschitz` [I2, `GaussPhaseFactor`].
 - `abs_inv_sq_sub_inv_sq_le`, `gridSquare`, `setIntegral_inv_sq_gridSquare` [G4, `SingularCell`];
   `integral_inv_sq_annulus` [H16c, `AnnulusIntegral`].
 
@@ -702,7 +705,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   sites with `ρ p ≤ 4/d`, total at most `648` (at most `81` sites by `card_gridPt_core_le` of H16a, and
   each term is at most `4`, using `norm_mag` of B1). File `BLTAudit/VortexCoreSites.lean`.
   - Done 2026-11-30 23:57 UTC at b7a8d0b: `core_sites_sum_le`, `sum_site_terms_le_of_core`, `mem_coreSites`, `site_terms_le_eight`, `sq_norm_sub_le_four` (verified 518/518). Proved as stated, for every `d ≥ 1` (oddness of `d` is not used) and every `ζ` with `‖ζ p‖ = 1` (no gluing is used). `coreSites d`, a definition of this file, is the finset of the sites with `ρ p ≤ 4/d` (closed, so it contains the paper's sites `ρ < 4h`, and with `annulusSites d R` of H16db it covers every site with `ρ < R`); `sum_site_terms_le_of_core` is the bound over any finite set of such sites. Each of the two terms is at most `4` (`sq_norm_sub_le_four`, with `norm_mag` of B1 for the magnetic factor), and `card_gridPt_core_le` of H16a gives at most `81` sites. Not proved here: the sites with `ρ ≥ 4h` for the Gaussian phase (I3, I4) and the seam edges; so (U4), (3.3), [HV₂] and [HU] are still not proved.
-- [ ] I2. The Gaussian phase is the model phase times a Lipschitz unimodular factor ((U5)–(U6) with the
+- [x] I2. The Gaussian phase is the model phase times a Lipschitz unimodular factor ((U5)–(U6) with the
   gradient bound): with `D = dslope thetaI zakZeroPt` (entire, `D z₀ = θ′(z₀) ≠ 0`),
   `gaussPhase_eq_vortexPhase_mul`: `gaussPhase d q r = vortexPhase d q r * ph (D (gridPt q r))` for all
   `q r` (`ph_gaussZak` and `thetaI_eq_sub_mul_dslope` of H15, `ph_mul` of H11, `vortexPhase` of H16df);
@@ -710,7 +713,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   whenever `‖z − z₀‖ < ρ₀` and `‖w − z₀‖ < ρ₀` (Mathlib's `ContDiffAt.exists_lipschitzOnWith` for `D`,
   which is `ContDiff` as a holomorphic function; `‖D‖ ≥ ‖θ′(z₀)‖ / 2` near `z₀` by
   `norm_sub_le_of_hasDerivAt` of H15; `norm_ph_sub_ph_le` of H11). File `BLTAudit/GaussPhaseFactor.lean`.
-  - Being written by the formalize task since 2026-12-01 01:03 UTC (interactive session)
+  - Done 2026-12-01 01:14 UTC at 79ca178: `gaussPhase_eq_vortexPhase_mul`, `ph_dslope_factor_near_zero`, `ph_dslope_lipschitz` (verified 521/521). Proved as stated. The factorization is exact for every `d ≥ 1` and all `q r` (at a grid point equal to `z₀` both sides are `0`). `ph_dslope_factor_near_zero` is the stronger form that I3 needs: on the disk `‖z − z₀‖ < ρ₀` the factor `ph (D z)` also has modulus `1`. `D` is `ContDiff` by Mathlib's `Differentiable.contDiff` (holomorphic functions), Lipschitz near `z₀` by `ContDiffAt.exists_lipschitzOnWith`, and at least `‖θ′(z₀)‖ / 2` near `z₀` by continuity; `L = 4 K / ‖θ′(z₀)‖` for a Lipschitz constant `K` of `D`, and `ρ₀`, `K`, `L` are not explicit. Not proved here: the edge comparison over the annulus (I3), the sites away from the zero (I4) and the seam edges, so (U4), (U7), (3.3), [HV₂] and [HU] are still not proved.
 - [ ] I3. The annulus for the Gaussian phase ((U7)–(U10) for `U`): `gauss_annulus_sum`: there are
   `R₀ > 0` and `C` such that for every `d` and `6/d ≤ R ≤ R₀`, the two edge terms of
   `zakEnergy d (zakExt d (gaussPhase d))` summed over `annulusSites d R` differ from `2π log (R d / 4)`
