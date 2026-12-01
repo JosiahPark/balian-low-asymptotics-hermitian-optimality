@@ -6,8 +6,8 @@ Theorem 1.1 says that the minimal rescaled critical Gabor energy satisfies
 `lim a_d / log d = 2π`, and the finite-Hermite window `f_d` attains it to relative order
 `O(log log d / log d)` along odd `d`.
 
-The hourly formalize task takes the FIRST unchecked item (`- [ ]`), writes it in the file the item
-names, and ticks it (`- [x]`) only after CI shows it compiled. `- [-]` marks an item that is skipped.
+The hourly formalize task takes the FIRST unchecked item (`- [ ]`) that is not claimed (see below),
+writes it in the file the item names, and ticks it (`- [x]`) only after CI shows it compiled. `- [-]` marks an item that is skipped.
 [docs/roadmap.html](docs/roadmap.html) is an interactive map of this file; CI redraws its snapshot after
 every verification run, and the page also reads this file live from main when opened in a browser.
 [verification/STATUS.md](verification/STATUS.md) lists every theorem with its axioms.
@@ -23,6 +23,73 @@ heartbeat options. Each file starts with a `/-! ... -/` docstring saying what it
 NOT prove. An estimate of the paper that is not proved in Lean may enter only as an explicit, named
 hypothesis. Nothing here may be described as a proof of Theorem 1.1 or Theorem 4.1 unless it has no
 such hypothesis.
+
+Avoiding duplicate work (added 2026-12-01 at the author's request):
+- Claims. Whoever takes an item (the hourly task or an interactive session) first commits one note
+  under it, `  - Being written by the formalize task since <YYYY-MM-DD HH:MM> UTC (<who>)`, and only
+  then drafts its file. The map shows a claimed item as written and moves its "next" marker on. Leave
+  alone an item whose claim is less than 2 hours old, and every item whose `deps` in
+  `docs/roadmap_config.json` include it; take the first unticked item left, or stop. A claim older
+  than 2 hours whose file is not on main has lapsed: replace its note by your own claim. The `Done`
+  note of the tick (or an `Attempt` note) replaces the claim note.
+- Reuse before writing. Look a helper up in the list below (or grep `BLTAudit/`) before proving it,
+  and import its file instead of proving it again. When an item is ticked, add any new general helper
+  of its file to the list.
+- CI commits `docs/roadmap.html` and `docs/roadmap.svg` itself (since 2026-11-30), so nobody redraws or
+  uploads the picture by hand.
+
+### Reusable lemmas
+
+Item and file in brackets; `h = 1/d`, `z₀ = zakZeroPt`, `ρ p = ‖gridPt p.1 p.2 − z₀‖`.
+
+Sums and bookkeeping:
+- `abs_sum_sub_le_of_magnetic` [H16dg, `VortexLatticeSum`]: site errors `|T p − t p| ≤ a c p + b`,
+  `∑ c ≤ E`, `#S ≤ n` and `|∑ t − M| ≤ δ` give `|∑ T − M| ≤ a E + b n + δ`. Narrower copies:
+  `abs_sum_sub_le_of_sites` [H16df] (errors `8 c p`) and `abs_sum_sub_le_of_cells` [H16dc].
+- `card_filter_mul_le_sum` [B4, `GoodPlaquette`]: `#{i ∈ s | P i} · c ≤ ∑ f` when `0 ≤ f`, and
+  `c ≤ f` where `P` holds.
+- `sum_le_sum_range_of_dyadic` [H16b, `VortexDyadicSum`]: bounds `c k` on the dyadic shells
+  `2^k ρ₀ ≤ r ≤ 2^{k+1} ρ₀` add up over `ρ₀ ≤ r < 2^K ρ₀`; geometric sums `sum_range_div_two_pow_le`
+  [H16b] and `sum_range_mul_two_pow` [H16de].
+
+Grid, counts and shell sums:
+- `gridPt`, `abs_val_sub_le_of_gridPt`, `card_le_of_int_box`, `card_gridPt_closedBall_le`
+  (`#{ρ ≤ R} ≤ (2 R d + 1)²`), `card_gridPt_core_le` (at most `81` sites with `ρ ≤ 4h`),
+  `card_gridPt_shell_le`, `sum_gridPt_shell_le` [H16a, `VortexGridSum`].
+- `norm_gridPt_sub_lt_one` (`ρ < 1`) [H17, `PhaseL2FromPointwise`]; `gridPt_add_one_fst`,
+  `gridPt_add_one_snd` (the forward neighbours are `z − h` and `z − h i`), `annulus_site_interior`
+  (`5 ≤ d` and `ρ ≤ 1/4`: no seam) [H16df, `VortexModelSum`].
+- `annulusSites`, `mem_annulusSites` [H16db, `GridSquareCover`]; `card_annulusSites_le` (`≤ d²`)
+  [H16dg]; `coreSites`, `mem_coreSites` [I1, `VortexCoreSites`].
+- `sum_gridPt_annulus_inv_sq_le` (`∑ h²/ρ² ≤ 25 K`) [H16b]; `sum_gridPt_annulus_cube_le`
+  (`∑ h³/ρ³ ≤ 25/2`), `sum_gridPt_inv_le` (`∑ h²/ρ ≤ 100` over `ρ ≥ 4h`) [H16de, `VortexShellSums`];
+  `sum_gridPt_inv_sq_le_log` (the whole odd grid, `≤ 698 log d`) [H17]; `sum_annulusSites_inv_sq`
+  ((U10)) [H16dc, `SingularRiemannSum`].
+
+Phases and edge terms:
+- `ph`, `norm_ph` [H1, `ZakInverse`]; `ph_zero`, `norm_ph_le_one`, `ph_mul`, `norm_ph_sub_ph_le`
+  (`‖ph a − ph b‖ ≤ 2 ‖a − b‖ / ‖b‖`), `norm_ph_sub_ph_le_of_approx` [H11, `PhasePerturbation`].
+- `abs_sq_norm_mul_sub_le` (`|‖m x − y‖² − ‖x − y‖²| ≤ ‖m − 1‖ (2 ‖x − y‖ + ‖m − 1‖)` for
+  `‖x‖ ≤ 1`) [H16dg]; `abs_sq_sub_sq_le`, `abs_norm_add_sq_sub_le` [G5, `TransferEstimate`];
+  `sq_norm_sub_le` (`‖x − y‖² ≤ 2 ‖x‖² + 2 ‖y‖²`), `sq_norm_add_le_mul` [H13, `ZakEnergyCompare`];
+  `sq_norm_sub_le_four`, `site_terms_le_eight` [I1].
+- `norm_mag` [B1, `EdgeEnergy`]; `norm_mag_sub_one_le` (`‖mag d b − 1‖ ≤ 2π/d` for `b < d`) [H16dg].
+- `zakExt_of_lt`, `norm_zakExt`, `isTwisted_zakExt` [H4, `LowerBoundZak`]; `zakExt_site` (the
+  continuation at a site and at its two forward neighbours, when no seam is met) [H16dg].
+- `vortexPhase` [H16df]; `vortexPhase_edge_q_le` (`‖V (q + 1) r − V q r‖ ≤ 2h / ρ`) [H16dg];
+  `vortex_edge_pair` ((U8), (U9)) [H16dd, `VortexEdgeTaylor`].
+
+Near the zero, and integrals:
+- `gaussZak_eq_gauss_mul_thetaI` [H6, `GaussLinearNearZero`]; `gaussZak_ge_linear` (under [HZ]),
+  `continuous_thetaI` [H7, `GaussLinearGlobal`]; `norm_sub_le_of_hasDerivAt`,
+  `thetaI_eq_sub_mul_dslope`, `differentiableAt_dslope_thetaI`, `ph_gaussZak` [H15,
+  `GaussPhaseNearZero`].
+- `abs_inv_sq_sub_inv_sq_le`, `gridSquare`, `setIntegral_inv_sq_gridSquare` [G4, `SingularCell`];
+  `integral_inv_sq_annulus` [H16c, `AnnulusIntegral`].
+
+Angles and the lower bound:
+- `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
+  `sum_edge_angle_sq_le` [G1, `EdgeAngleComparison`].
 
 ## A. Finite Gabor and Zak analysis
 
@@ -641,17 +708,18 @@ edge terms of `zakEnergy d ζ` at `p`" are
   `q r` (`ph_gaussZak` and `thetaI_eq_sub_mul_dslope` of H15, `ph_mul` of H11, `vortexPhase` of H16df);
   and `ph_dslope_lipschitz`: there are `ρ₀ > 0` and `L ≥ 0` with `‖ph (D z) − ph (D w)‖ ≤ L ‖z − w‖`
   whenever `‖z − z₀‖ < ρ₀` and `‖w − z₀‖ < ρ₀` (Mathlib's `ContDiffAt.exists_lipschitzOnWith` for `D`,
-  which is `ContDiff` as a holomorphic function; `‖D‖ ≥ ‖θ′(z₀)‖ / 2` near `z₀`; `norm_ph_sub_ph_le` of
-  H11). File `BLTAudit/GaussPhaseFactor.lean`.
+  which is `ContDiff` as a holomorphic function; `‖D‖ ≥ ‖θ′(z₀)‖ / 2` near `z₀` by
+  `norm_sub_le_of_hasDerivAt` of H15; `norm_ph_sub_ph_le` of H11). File `BLTAudit/GaussPhaseFactor.lean`.
 - [ ] I3. The annulus for the Gaussian phase ((U7)–(U10) for `U`): `gauss_annulus_sum`: there are
   `R₀ > 0` and `C` such that for every `d` and `6/d ≤ R ≤ R₀`, the two edge terms of
   `zakEnergy d (zakExt d (gaussPhase d))` summed over `annulusSites d R` differ from `2π log (R d / 4)`
   by at most `C`. Steps: `R₀ = min (1/4) (ρ₀ / 2)` with `ρ₀` and `L` of I2, so that a site and its two
   forward neighbours lie within `ρ₀` of `z₀`; `zakExt_site` of H16dg on both arrays; an edge of `U`
   differs in length from the same edge of `V` by at most `L h` (`‖m a β′ − b β‖` and `‖m a − b‖` differ
-  by at most `‖β′ − β‖` when `‖β′‖ = 1` and `‖b‖ ≤ 1`), so a site changes by at most
-  `8 L h² / ρ + 4π L h² + 2 L² h²`; then `sum_gridPt_inv_le` of H16de, `card_annulusSites_le` and
-  `vortex_grid_sum` of H16dg, with `C = 150 + 2π log 2 + 800π + 4π² + 800 L + 4π L + 2 L²`.
+  by at most `‖β′ − β‖` when `‖β′‖ = 1` and `‖b‖ ≤ 1`; square with `abs_sq_sub_sq_le` of G5), and an
+  edge of `V` is at most `2h / ρ` (`vortexPhase_edge_q_le` of H16dg, the `r`-edge the same way), so a
+  site changes by at most `8 L h² / ρ + 4π L h² + 2 L² h²`; then `abs_sum_sub_le_of_magnetic`,
+  `card_annulusSites_le` and `vortex_grid_sum` of H16dg and `sum_gridPt_inv_le` of H16de, with `C = 150 + 2π log 2 + 800π + 4π² + 800 L + 4π L + 2 L²`.
   File `BLTAudit/GaussAnnulusSum.lean`.
 - [ ] I4. The sites outside the disk, away from the seams (§3.2, "on basepoints outside B_R(z₀)"),
   under [HZ]: `gauss_outer_sum_le`: assuming `GaussZeroUnique` (H2), for every `0 < R` there is `C` such
@@ -661,7 +729,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   `gauss x ≤ 2^{1/4}`); a bound `M` for `‖θ′‖` on the closed ball of radius `2` around `z₀`
   (compactness), so each edge of `U` is at most `2^{5/4} M h / (c R)` (`norm_ph_sub_ph_le` of H11 and
   the mean value inequality); the magnetic factor adds at most `2π h` (`norm_mag_sub_one_le` of H16dg);
-  at most `d²` sites. The seam edges (`p.1 = 0` or `p.2.val + 1 = d`, where the gluing (U1) and the twist
+  at most `d²` sites (`Finset.card_le_univ`, as in `card_annulusSites_le` of H16dg). The seam edges (`p.1 = 0` or `p.2.val + 1 = d`, where the gluing (U1) and the twist
   of `zakExt` enter) are not part of this item. File `BLTAudit/GaussOuterSum.lean`.
 - [ ] I5. Three arithmetic steps of §4.2–§4.3 for [HL]: `one_le_sum_sq_of_sum_eq_one` ((L15): integers
   `Q i` with `∑ i ∈ s, Q i = 1` have `1 ≤ ∑ i ∈ s, Q i ^ 2`, since `Q ≤ Q²` for integers);
