@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-01 01:08 UTC at commit `8190e9c59134`.
+Checked 2026-12-01 01:14 UTC at commit `79ca1788eb98`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 518 of 518
+- Theorems verified with standard axioms only: 521 of 521
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -167,6 +167,9 @@ Checked 2026-12-01 01:08 UTC at commit `8190e9c59134`.
 | BLTAudit/GaussLinearNearZero.lean | `BLT.gauss_ge_of_abs_le` | verified (standard axioms only) |
 | BLTAudit/GaussLinearNearZero.lean | `BLT.gaussZak_ge_linear_near_zero` | verified (standard axioms only) |
 | BLTAudit/GaussLinearNearZero.lean | `BLT.norm_sub_zakZeroPt_sq` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseFactor.lean | `BLT.gaussPhase_eq_vortexPhase_mul` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseFactor.lean | `BLT.ph_dslope_factor_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseFactor.lean | `BLT.ph_dslope_lipschitz` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_sub_le_of_hasDerivAt` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.differentiable_thetaI` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.thetaI_eq_sub_mul_dslope` | verified (standard axioms only) |

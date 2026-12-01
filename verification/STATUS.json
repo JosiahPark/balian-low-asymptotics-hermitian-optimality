@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-01 01:08 UTC",
-  "commit": "8190e9c59134a103e9e9caddc3a083a50010f9e1",
+  "checked_at": "2026-12-01 01:14 UTC",
+  "commit": "79ca1788eb98fd70166e4adc3062c0d2c5331df2",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 518,
-  "verified": 518,
+  "theorems": 521,
+  "verified": 521,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -1574,6 +1574,36 @@
     {
       "file": "BLTAudit/GaussLinearNearZero.lean",
       "theorem": "BLT.norm_sub_zakZeroPt_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseFactor.lean",
+      "theorem": "BLT.gaussPhase_eq_vortexPhase_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseFactor.lean",
+      "theorem": "BLT.ph_dslope_factor_near_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhaseFactor.lean",
+      "theorem": "BLT.ph_dslope_lipschitz",
       "axioms": [
         "propext",
         "Classical.choice",
