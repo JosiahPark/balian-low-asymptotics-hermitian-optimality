@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-01 18:41 UTC at commit `961db9d630ab`.
+Checked 2026-12-01 19:21 UTC at commit `f78896e42384`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 576 of 576
+- Theorems verified with standard axioms only: 580 of 580
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -359,6 +359,10 @@ Checked 2026-12-01 18:41 UTC at commit `961db9d630ab`.
 | BLTAudit/PlaquetteCharge.lean | `BLT.norm_mul_conj_eq_one` | verified (standard axioms only) |
 | BLTAudit/PlaquetteCharge.lean | `BLT.plaquette_identity` | verified (standard axioms only) |
 | BLTAudit/PlaquetteCharge.lean | `BLT.plaquette_identity_of_isTwisted` | verified (standard axioms only) |
+| BLTAudit/PointwiseFromApprox.lean | `BLT.norm_ph_sub_mul_ph_le` | verified (standard axioms only) |
+| BLTAudit/PointwiseFromApprox.lean | `BLT.pointwisePhaseHyp_of_approx` | verified (standard axioms only) |
+| BLTAudit/PointwiseFromApprox.lean | `BLT.transferHyp_of_approx` | verified (standard axioms only) |
+| BLTAudit/PointwiseFromApprox.lean | `BLT.main_odd_of_approx` | verified (standard axioms only) |
 | BLTAudit/RealQuadForm.lean | `BLT.energy_ofReal` | verified (standard axioms only) |
 | BLTAudit/RealQuadForm.lean | `BLT.gStd_ofReal` | verified (standard axioms only) |
 | BLTAudit/RealQuadForm.lean | `BLT.sum_quad` | verified (standard axioms only) |

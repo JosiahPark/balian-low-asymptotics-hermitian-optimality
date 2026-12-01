@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-01 18:41 UTC",
-  "commit": "961db9d630abb5bba758dc53d37e035d76d0a2eb",
+  "checked_at": "2026-12-01 19:21 UTC",
+  "commit": "f78896e423847b34b79bfd4e5a7b241933022700",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 576,
-  "verified": 576,
+  "theorems": 580,
+  "verified": 580,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3494,6 +3494,46 @@
     {
       "file": "BLTAudit/PlaquetteCharge.lean",
       "theorem": "BLT.plaquette_identity_of_isTwisted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PointwiseFromApprox.lean",
+      "theorem": "BLT.norm_ph_sub_mul_ph_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PointwiseFromApprox.lean",
+      "theorem": "BLT.pointwisePhaseHyp_of_approx",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PointwiseFromApprox.lean",
+      "theorem": "BLT.transferHyp_of_approx",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PointwiseFromApprox.lean",
+      "theorem": "BLT.main_odd_of_approx",
       "axioms": [
         "propext",
         "Classical.choice",
