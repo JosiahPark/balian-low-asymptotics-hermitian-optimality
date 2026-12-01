@@ -818,6 +818,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   (`ZMod.val_injective`); and `site_cover`: for every real `R`, every site lies in `coreSites d` (I1),
   `annulusSites d R` (H16db), `outerSites d R` (I4), `qSeamSites d R`, `rSeamSites d R` or
   `cornerSites d` (`p.2.val + 1 ≤ d` by `ZMod.val_lt`). File `BLTAudit/ZakEnergySites.lean`.
+  - Being written by the formalize task since 2026-12-01 20:13 UTC (hourly task)
 - [ ] J4. [HV₂] from [HZ], the assembly of (U4) for the Gaussian phase array: `vortex2_of_zeroUnique`:
   assuming `GaussZeroUnique`, there are `C₁` and `D` such that
   `|zakEnergy d (zakExt d (gaussPhase d)) − 2π log d| ≤ C₁` for every odd `d ≥ D`, in the form of the
