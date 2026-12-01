@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-01 20:17 UTC at commit `a79fe5b27af0`.
+Checked 2026-12-01 20:25 UTC at commit `dd223e6c9639`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 580 of 580
+- Theorems verified with standard axioms only: 592 of 592
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -560,6 +560,18 @@ Checked 2026-12-01 20:17 UTC at commit `a79fe5b27af0`.
 | BLTAudit/ZakEnergyIdentity.lean | `BLT.sum_sum_zmod_eq_sum_range` | verified (standard axioms only) |
 | BLTAudit/ZakEnergyIdentity.lean | `BLT.zak_energy_identity` | verified (standard axioms only) |
 | BLTAudit/ZakEnergyIdentity.lean | `BLT.zak_energy_identity_of_isTwisted` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.siteTerms_nonneg` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.sum_le_add_of_cover` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.sum_union_le_add` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.zakEnergy_eq_sum_siteTerms` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.sum_siteTerms_le_zakEnergy` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.mem_qSeamSites` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.mem_rSeamSites` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.mem_cornerSites` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.card_cornerSites_le_one` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.site_cover` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.zakEnergy_le_cover` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.sum_cornerSites_siteTerms_le` | verified (standard axioms only) |
 | BLTAudit/ZakGluing.lean | `BLT.exp_two_pi_int_mul_add_one` | verified (standard axioms only) |
 | BLTAudit/ZakGluing.lean | `BLT.gaussZak_term_shift` | verified (standard axioms only) |
 | BLTAudit/ZakGluing.lean | `BLT.gaussZak_add_one_left` | verified (standard axioms only) |

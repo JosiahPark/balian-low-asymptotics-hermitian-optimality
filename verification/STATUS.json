@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-01 20:17 UTC",
-  "commit": "a79fe5b27af086a1563ec8520178227a96d51d34",
+  "checked_at": "2026-12-01 20:25 UTC",
+  "commit": "dd223e6c9639d9174d1929126b612d37efb8a94d",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 580,
-  "verified": 580,
+  "theorems": 592,
+  "verified": 592,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -5502,6 +5502,126 @@
     {
       "file": "BLTAudit/ZakEnergyIdentity.lean",
       "theorem": "BLT.zak_energy_identity_of_isTwisted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.siteTerms_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.sum_le_add_of_cover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.sum_union_le_add",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.zakEnergy_eq_sum_siteTerms",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.sum_siteTerms_le_zakEnergy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.mem_qSeamSites",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.mem_rSeamSites",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.mem_cornerSites",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.card_cornerSites_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.site_cover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.zakEnergy_le_cover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakEnergySites.lean",
+      "theorem": "BLT.sum_cornerSites_siteTerms_le",
       "axioms": [
         "propext",
         "Classical.choice",
