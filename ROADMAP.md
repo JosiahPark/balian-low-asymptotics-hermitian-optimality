@@ -739,6 +739,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   the mean value inequality); the magnetic factor adds at most `2π h` (`norm_mag_sub_one_le` of H16dg);
   at most `d²` sites (`Finset.card_le_univ`, as in `card_annulusSites_le` of H16dg). The seam edges (`p.1 = 0` or `p.2.val + 1 = d`, where the gluing (U1) and the twist
   of `zakExt` enter) are not part of this item. File `BLTAudit/GaussOuterSum.lean`.
+  - Being written by the formalize task since 2026-12-01 02:12 UTC (hourly task)
 - [ ] I5. Three arithmetic steps of §4.2–§4.3 for [HL]: `one_le_sum_sq_of_sum_eq_one` ((L15): integers
   `Q i` with `∑ i ∈ s, Q i = 1` have `1 ≤ ∑ i ∈ s, Q i ^ 2`, since `Q ≤ Q²` for integers);
   `gauge_link_le` ((L7): for real `r r₀ R` and `0 < d` with `|r − r₀| ≤ R + 2`,
