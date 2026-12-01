@@ -51,6 +51,11 @@ Sums and bookkeeping:
 - `sum_le_sum_range_of_dyadic` [H16b, `VortexDyadicSum`]: bounds `c k` on the dyadic shells
   `2^k ρ₀ ≤ r ≤ 2^{k+1} ρ₀` add up over `ρ₀ ≤ r < 2^K ρ₀`; geometric sums `sum_range_div_two_pow_le`
   [H16b] and `sum_range_mul_two_pow` [H16de].
+- `sum_le_add_of_cover` [J3, `ZakEnergySites`]: `∑ T f ≤ ∑ A f + ∑ B f` when `f ≥ 0` on `A ∪ B` and every point of
+  `T` is in `A` or in `B`; `sum_union_le_add` (the case `T = A ∪ B` for `f ≥ 0`).
+- `siteTerms` (the two edge terms of `zakEnergy d ζ` at a site, written as the summands of I1–J2), `siteTerms_nonneg`,
+  `zakEnergy_eq_sum_siteTerms` (`zakEnergy d ζ = ∑ p, siteTerms d ζ p`), `sum_siteTerms_le_zakEnergy`, `zakEnergy_le_cover`
+  (`zakEnergy d ζ` is at most the six partial sums over the sets of `site_cover`) [J3].
 
 Grid, counts and shell sums:
 - `gridPt`, `abs_val_sub_le_of_gridPt`, `card_le_of_int_box`, `card_gridPt_closedBall_le`
@@ -61,6 +66,9 @@ Grid, counts and shell sums:
   (`5 ≤ d` and `ρ ≤ 1/4`: no seam) [H16df, `VortexModelSum`].
 - `annulusSites`, `mem_annulusSites` [H16db, `GridSquareCover`]; `card_annulusSites_le` (`≤ d²`)
   [H16dg]; `coreSites`, `mem_coreSites` [I1, `VortexCoreSites`]; `outerSites`, `mem_outerSites` (`R ≤ ρ p`, `p.1 ≠ 0`, `p.2.val + 1 < d`) [I4, `GaussOuterSum`].
+- `qSeamSites`, `rSeamSites`, `cornerSites` with `mem_qSeamSites`, `mem_rSeamSites`, `mem_cornerSites`; `card_cornerSites_le_one`;
+  `site_cover` (every site is in `coreSites d`, `annulusSites d R`, `outerSites d R`, `qSeamSites d R`, `rSeamSites d R` or
+  `cornerSites d`); `sum_cornerSites_siteTerms_le` (`≤ 8` for a unit-modulus `ζ`) [J3, `ZakEnergySites`].
 - `sum_gridPt_annulus_inv_sq_le` (`∑ h²/ρ² ≤ 25 K`) [H16b]; `sum_gridPt_annulus_cube_le`
   (`∑ h³/ρ³ ≤ 25/2`), `sum_gridPt_inv_le` (`∑ h²/ρ ≤ 100` over `ρ ≥ 4h`) [H16de, `VortexShellSums`];
   `sum_gridPt_inv_sq_le_log` (the whole odd grid, `≤ 698 log d`) [H17]; `sum_annulusSites_inv_sq`
@@ -806,7 +814,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   `gridPt (q + 1) r = gridPt q r − h` (`gridPt_add_one_fst` of H16df); then the two edges as in
   `outer_site_le` of I4. File `BLTAudit/GaussSeamR.lean`.
   - Done 2026-12-01 18:27 UTC at 7fc798d: `gauss_rseam_sum_le`, `rseam_site_le`, `zakExt_gaussPhase_rseam`, `twistFactor_one_eq_exp`, `gridPt_rseam_sub`, `gaussPhase_zero_right`, `zakExt_site_base`, `zakExt_succ_fst`, `ph_of_norm_eq_one` (verified 555/555). Proved as stated, with `GaussZeroUnique` (H2) as a hypothesis only; oddness of `d` is not used, and the constant is that of I4 and J1. `zakExt_gaussPhase_rseam` is the seam step: for `q ≠ 0` and `r.val + 1 = d`, `zakExt d (gaussPhase d) (q.val, r.val + 1) = ph (θ (gridPt q r − h i))`, from `twistFactor d q.val 1 = e^{2πi (−q).val / d}` (`twistFactor_one_eq_exp`, via `val_add_val_neg` of H16df), `gaussZak_add_one_left` of C2 at `x = 0` and `ph_of_norm_eq_one`; `zakExt_succ_fst` is the untwisted `q`-gluing for every `r`, and the new point lies within `2` of `z₀` by `norm_sub_zakZeroPt_le_two_of_abs` of J1. Written in an interactive session. Not proved here: the corner `(0, d − 1)` and the assembly (J3, J4), so (U4), (3.3), [HV₂] and [HU] are still not proved.
-- [ ] J3. The Zak energy as a sum over the sites, and a cover of the sites: `siteTerms d ζ p` (a
+- [x] J3. The Zak energy as a sum over the sites, and a cover of the sites: `siteTerms d ζ p` (a
   definition, the two edge terms of `zakEnergy d ζ` at `p`); `zakEnergy_eq_sum_siteTerms`:
   `zakEnergy d ζ = ∑ p : ZMod d × ZMod d, siteTerms d ζ p` (unfold `zakEnergy`, then
   `sum_sum_zmod_eq_sum_range` of A7c read backwards with `zmod_val_natCast_of_lt` of A7b, and
@@ -818,7 +826,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   (`ZMod.val_injective`); and `site_cover`: for every real `R`, every site lies in `coreSites d` (I1),
   `annulusSites d R` (H16db), `outerSites d R` (I4), `qSeamSites d R`, `rSeamSites d R` or
   `cornerSites d` (`p.2.val + 1 ≤ d` by `ZMod.val_lt`). File `BLTAudit/ZakEnergySites.lean`.
-  - Being written by the formalize task since 2026-12-01 20:13 UTC (hourly task)
+  - Done 2026-12-01 20:25 UTC at dd223e6: `zakEnergy_eq_sum_siteTerms`, `site_cover`, `zakEnergy_le_cover`, `sum_le_add_of_cover`, `sum_union_le_add`, `card_cornerSites_le_one`, `sum_cornerSites_siteTerms_le`, `sum_siteTerms_le_zakEnergy`, `siteTerms_nonneg`, `mem_qSeamSites`, `mem_rSeamSites`, `mem_cornerSites` (verified 592/592). Proved as stated, for every `d` with `NeZero d` and every `ζ` (no unit modulus, no gluing, no oddness); `siteTerms`, `qSeamSites`, `rSeamSites` and `cornerSites` are definitions of this file, and `siteTerms d ζ p` is written exactly as the summands of I1, I3, I4, J1 and J2, so their sums are sums of `siteTerms` by definition. Beyond the item: `zakEnergy_le_cover` bounds `zakEnergy d ζ` by the six partial sums of `siteTerms` over the sets of `site_cover` (from `sum_union_le_add`, the case `T = A ∪ B` of `sum_le_add_of_cover`), `sum_siteTerms_le_zakEnergy` is the lower bound by any set of sites, and `sum_cornerSites_siteTerms_le` bounds the corner by `8` for a unit-modulus `ζ` (`site_terms_le_eight` of I1). Not proved here: the assembly of these bounds into the two-sided (3.3) (J4), so (U4), [HV₂] and [HU] are still not proved.
 - [ ] J4. [HV₂] from [HZ], the assembly of (U4) for the Gaussian phase array: `vortex2_of_zeroUnique`:
   assuming `GaussZeroUnique`, there are `C₁` and `D` such that
   `|zakEnergy d (zakExt d (gaussPhase d)) − 2π log d| ≤ C₁` for every odd `d ≥ D`, in the form of the
