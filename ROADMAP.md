@@ -60,7 +60,7 @@ Grid, counts and shell sums:
   `gridPt_add_one_snd` (the forward neighbours are `z − h` and `z − h i`), `annulus_site_interior`
   (`5 ≤ d` and `ρ ≤ 1/4`: no seam) [H16df, `VortexModelSum`].
 - `annulusSites`, `mem_annulusSites` [H16db, `GridSquareCover`]; `card_annulusSites_le` (`≤ d²`)
-  [H16dg]; `coreSites`, `mem_coreSites` [I1, `VortexCoreSites`].
+  [H16dg]; `coreSites`, `mem_coreSites` [I1, `VortexCoreSites`]; `outerSites`, `mem_outerSites` (`R ≤ ρ p`, `p.1 ≠ 0`, `p.2.val + 1 < d`) [I4, `GaussOuterSum`].
 - `sum_gridPt_annulus_inv_sq_le` (`∑ h²/ρ² ≤ 25 K`) [H16b]; `sum_gridPt_annulus_cube_le`
   (`∑ h³/ρ³ ≤ 25/2`), `sum_gridPt_inv_le` (`∑ h²/ρ ≤ 100` over `ρ ≥ 4h`) [H16de, `VortexShellSums`];
   `sum_gridPt_inv_sq_le_log` (the whole odd grid, `≤ 698 log d`) [H17]; `sum_annulusSites_inv_sq`
@@ -75,12 +75,15 @@ Phases and edge terms:
   `sq_norm_sub_le_four`, `site_terms_le_eight` [I1].
 - `norm_mag` [B1, `EdgeEnergy`]; `norm_mag_sub_one_le` (`‖mag d b − 1‖ ≤ 2π/d` for `b < d`) [H16dg].
 - `zakExt_of_lt`, `norm_zakExt`, `isTwisted_zakExt` [H4, `LowerBoundZak`]; `zakExt_site` (the
-  continuation at a site and at its two forward neighbours, when no seam is met) [H16dg].
+  continuation at a site and at its two forward neighbours, when no seam is met) [H16dg]; `zakExt_site_succ` (the same assuming only `r.val + 1 < d`, so also for `q.val + 1 = d`) [I4, `GaussOuterSum`].
 - `vortexPhase` [H16df]; `vortexPhase_edge_q_le` (`‖V (q + 1) r − V q r‖ ≤ 2h / ρ`) [H16dg];
   `vortex_edge_pair` ((U8), (U9)) [H16dd, `VortexEdgeTaylor`].
 - `vortexPhase_edge_r_le` (the `r`-edge of `V`, `≤ 2h / ρ`), `abs_sq_norm_mul_factor_sub_le`
   (`|‖x β′ − b β‖² − ‖x − b‖²| ≤ ‖β′ − β‖ (2 ‖x − b‖ + ‖β′ − β‖)` for `‖β′‖ = 1`, `‖b‖ ≤ 1`),
   `gauss_site_error`, `gauss_annulus_sum` (the annulus sum for `U`) [I3, `GaussAnnulusSum`].
+- `gaussPhase_eq_ph_thetaI` (`U = ph ∘ θ` at `gridPt`), `norm_ph_thetaI_sub_le` (`‖ph (θ w) − ph (θ z)‖ ≤ 2 M ‖w − z‖ / c₀` when
+  `‖θ z‖ ≥ c₀ > 0` and `‖θ w − θ z‖ ≤ M ‖w − z‖`), `outer_site_le` (the two edge terms of `U` at a site with `q ≠ 0`,
+  `r.val + 1 < d` and `‖θ (gridPt q r)‖ ≥ c₀` total at most `(A² + (A + 2π)²) h²`, `A = 2 M / c₀`) [I4, `GaussOuterSum`].
 
 Near the zero, and integrals:
 - `gaussZak_eq_gauss_mul_thetaI` [H6, `GaussLinearNearZero`]; `gaussZak_ge_linear` (under [HZ]),
@@ -90,6 +93,9 @@ Near the zero, and integrals:
 - `gaussPhase_eq_vortexPhase_mul` (`U = V · ph (D (gridPt q r))` exactly, `D = dslope thetaI z₀`),
   `ph_dslope_factor_near_zero` (`ph ∘ D` unimodular and Lipschitz on a disk around `z₀`),
   `ph_dslope_lipschitz` [I2, `GaussPhaseFactor`].
+- `gauss_le_two` (`gauss x ≤ 2`), `thetaI_lipschitz_ball` (`‖θ w − θ z‖ ≤ M ‖w − z‖` for `‖z − z₀‖, ‖w − z₀‖ ≤ 2`),
+  `norm_gridPt_sub_zakZeroPt_le_two` (the grid lies in that disk), `norm_thetaI_gridPt_ge` (under the linear bound of H7,
+  `‖θ (gridPt q r)‖ ≥ c R / 2` when `ρ ≥ R`) [I4, `GaussOuterSum`].
 - `abs_inv_sq_sub_inv_sq_le`, `gridSquare`, `setIntegral_inv_sq_gridSquare` [G4, `SingularCell`];
   `integral_inv_sq_annulus` [H16c, `AnnulusIntegral`].
 
@@ -729,7 +735,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   `card_annulusSites_le` and `vortex_grid_sum` of H16dg and `sum_gridPt_inv_le` of H16de, with `C = 150 + 2π log 2 + 800π + 4π² + 800 L + 4π L + 2 L²`.
   File `BLTAudit/GaussAnnulusSum.lean`.
   - Done 2026-12-01 01:36 UTC at 0e2eef2: `gauss_annulus_sum`, `gauss_site_error`, `vortexPhase_edge_r_le`, `abs_sq_norm_mul_factor_sub_le` (verified 525/525). Proved as stated, with `R₀ = min (1/4) (ρ₀ / 2)` and `C = 150 + 2π log 2 + 800π + 4π² + 800 L + 4π L + 2 L²` for the `ρ₀`, `L` of `ph_dslope_factor_near_zero` (I2), which are not explicit; oddness of `d` is not used. `gauss_site_error` compares the two edge terms of `zakExt d U` and `zakExt d V` at one site with `4h ≤ ρ ≤ 1/4` and `ρ + h < ρ₀` (bound `8 L h² / ρ + (4π L + 2 L²) h²`); the sum then uses `abs_sum_sub_le_of_magnetic`, `card_annulusSites_le` and `vortex_grid_sum` of H16dg and `sum_gridPt_inv_le` of H16de. `abs_sq_norm_mul_factor_sub_le` is the edge comparison of the item, from `abs_sq_sub_sq_le` of G5. Not proved here: the sites with `ρ ≥ R` (I4) and the seam edges, so (U4), (3.3), [HV₂] and [HU] are still not proved.
-- [ ] I4. The sites outside the disk, away from the seams (§3.2, "on basepoints outside B_R(z₀)"),
+- [x] I4. The sites outside the disk, away from the seams (§3.2, "on basepoints outside B_R(z₀)"),
   under [HZ]: `gauss_outer_sum_le`: assuming `GaussZeroUnique` (H2), for every `0 < R` there is `C` such
   that for every `d`, the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed over the sites
   with `R ≤ ρ p`, `p.1 ≠ 0` and `p.2.val + 1 < d` total at most `C`. Steps: `ph (gaussZak x y) = ph (θ z)`
@@ -739,7 +745,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   the mean value inequality); the magnetic factor adds at most `2π h` (`norm_mag_sub_one_le` of H16dg);
   at most `d²` sites (`Finset.card_le_univ`, as in `card_annulusSites_le` of H16dg). The seam edges (`p.1 = 0` or `p.2.val + 1 = d`, where the gluing (U1) and the twist
   of `zakExt` enter) are not part of this item. File `BLTAudit/GaussOuterSum.lean`.
-  - Being written by the formalize task since 2026-12-01 02:12 UTC (hourly task)
+  - Done 2026-12-01 02:31 UTC at a5a3dd2: `gauss_outer_sum_le`, `gauss_outer_sum_le_of_sites`, `outer_site_le`, `zakExt_site_succ`, `norm_thetaI_gridPt_ge`, `norm_ph_thetaI_sub_le`, `thetaI_lipschitz_ball`, `gauss_le_two`, `gaussPhase_eq_ph_thetaI`, `norm_gridPt_sub_zakZeroPt_le_two`, `mem_outerSites` (verified 536/536). Proved as stated, with `GaussZeroUnique` (H2) as a hypothesis only; oddness of `d` is not used. `outerSites d R`, a definition of this file, is the finset of the sites with `R ≤ ρ p`, `p.1 ≠ 0` and `p.2.val + 1 < d`; `gauss_outer_sum_le_of_sites` is the same bound over any finite set of such sites. The constant is `C = A² + (A + 2π)²` with `A = 4 M / (c R)`, `c` of `gaussZak_ge_linear` (H7) and `M` a Lipschitz constant of `θ` on the disk `‖z − z₀‖ ≤ 2` (`thetaI_lipschitz_ball`: `deriv θ` is continuous, hence bounded on the compact disk; not explicit). The lower bound used is `‖θ (gridPt q r)‖ ≥ c R / 2` (from `gauss ≤ 2`), weaker than the plan's `c ρ / 2^{1/4}` but enough. `zakExt_site_succ` replaces `zakExt_site` of H16dg here: it needs only `r.val + 1 < d`, so the sites with `q.val + 1 = d` are covered (the `q`-gluing is untwisted). Not proved here: the seam edges (`p.1 = 0` or `p.2.val + 1 = d`), so (U4), (3.3), [HV₂] and [HU] are still not proved.
 - [ ] I5. Three arithmetic steps of §4.2–§4.3 for [HL]: `one_le_sum_sq_of_sum_eq_one` ((L15): integers
   `Q i` with `∑ i ∈ s, Q i = 1` have `1 ≤ ∑ i ∈ s, Q i ^ 2`, since `Q ≤ Q²` for integers);
   `gauge_link_le` ((L7): for real `r r₀ R` and `0 < d` with `|r − r₀| ≤ R + 2`,
