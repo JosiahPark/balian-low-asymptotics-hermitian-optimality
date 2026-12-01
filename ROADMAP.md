@@ -710,6 +710,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   whenever `‖z − z₀‖ < ρ₀` and `‖w − z₀‖ < ρ₀` (Mathlib's `ContDiffAt.exists_lipschitzOnWith` for `D`,
   which is `ContDiff` as a holomorphic function; `‖D‖ ≥ ‖θ′(z₀)‖ / 2` near `z₀` by
   `norm_sub_le_of_hasDerivAt` of H15; `norm_ph_sub_ph_le` of H11). File `BLTAudit/GaussPhaseFactor.lean`.
+  - Being written by the formalize task since 2026-12-01 01:03 UTC (interactive session)
 - [ ] I3. The annulus for the Gaussian phase ((U7)–(U10) for `U`): `gauss_annulus_sum`: there are
   `R₀ > 0` and `C` such that for every `d` and `6/d ≤ R ≤ R₀`, the two edge terms of
   `zakEnergy d (zakExt d (gaussPhase d))` summed over `annulusSites d R` differ from `2π log (R d / 4)`
