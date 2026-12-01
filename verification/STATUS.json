@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-01 18:10 UTC",
-  "commit": "611a7195ac4044675423236305562dcf93bcc94b",
+  "checked_at": "2026-12-01 18:26 UTC",
+  "commit": "7fc798da5d3a2856226e5644dc4896ec506f6ef8",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 546,
-  "verified": 546,
+  "theorems": 555,
+  "verified": 555,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -2004,6 +2004,96 @@
     {
       "file": "BLTAudit/GaussSeamQ.lean",
       "theorem": "BLT.gauss_qseam_sum_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamR.lean",
+      "theorem": "BLT.ph_of_norm_eq_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamR.lean",
+      "theorem": "BLT.gaussPhase_zero_right",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamR.lean",
+      "theorem": "BLT.twistFactor_one_eq_exp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamR.lean",
+      "theorem": "BLT.gridPt_rseam_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamR.lean",
+      "theorem": "BLT.zakExt_gaussPhase_rseam",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamR.lean",
+      "theorem": "BLT.zakExt_site_base",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamR.lean",
+      "theorem": "BLT.zakExt_succ_fst",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamR.lean",
+      "theorem": "BLT.rseam_site_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussSeamR.lean",
+      "theorem": "BLT.gauss_rseam_sum_le",
       "axioms": [
         "propext",
         "Classical.choice",

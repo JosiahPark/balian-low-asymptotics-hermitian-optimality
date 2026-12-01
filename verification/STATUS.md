@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-01 18:10 UTC at commit `611a7195ac40`.
+Checked 2026-12-01 18:26 UTC at commit `7fc798da5d3a`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 546 of 546
+- Theorems verified with standard axioms only: 555 of 555
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -210,6 +210,15 @@ Checked 2026-12-01 18:10 UTC at commit `611a7195ac40`.
 | BLTAudit/GaussSeamQ.lean | `BLT.norm_sub_zakZeroPt_le_two_of_abs` | verified (standard axioms only) |
 | BLTAudit/GaussSeamQ.lean | `BLT.qseam_site_le` | verified (standard axioms only) |
 | BLTAudit/GaussSeamQ.lean | `BLT.gauss_qseam_sum_le` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.ph_of_norm_eq_one` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.gaussPhase_zero_right` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.twistFactor_one_eq_exp` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.gridPt_rseam_sub` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.zakExt_gaussPhase_rseam` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.zakExt_site_base` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.zakExt_succ_fst` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.rseam_site_le` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.gauss_rseam_sum_le` | verified (standard axioms only) |
 | BLTAudit/GaussVortexZak.lean | `BLT.scaledEnergy_zakInv` | verified (standard axioms only) |
 | BLTAudit/GaussVortexZak.lean | `BLT.gaussCand_scaledEnergy_eq` | verified (standard axioms only) |
 | BLTAudit/GaussVortexZak.lean | `BLT.vortex_iff_zakEnergy` | verified (standard axioms only) |
