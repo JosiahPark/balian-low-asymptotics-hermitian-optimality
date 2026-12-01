@@ -84,6 +84,10 @@ Phases and edge terms:
 - `gaussPhase_eq_ph_thetaI` (`U = ph ∘ θ` at `gridPt`), `norm_ph_thetaI_sub_le` (`‖ph (θ w) − ph (θ z)‖ ≤ 2 M ‖w − z‖ / c₀` when
   `‖θ z‖ ≥ c₀ > 0` and `‖θ w − θ z‖ ≤ M ‖w − z‖`), `outer_site_le` (the two edge terms of `U` at a site with `q ≠ 0`,
   `r.val + 1 < d` and `‖θ (gridPt q r)‖ ≥ c₀` total at most `(A² + (A + 2π)²) h²`, `A = 2 M / c₀`) [I4, `GaussOuterSum`].
+- `gaussPhase_one_eq` (the `q`-neighbour across the seam: `gaussPhase d 1 r = ph (θ (gridPt 0 r − h))` for `2 ≤ d`),
+  `gridPt_zero_sub` (`gridPt 0 r − h = (−h) − (r.val / d) i`), `neg_one_val_div` (`(−1 : ZMod d).val / d = −(1/d) + 1`),
+  `norm_sub_zakZeroPt_le_two_of_abs` (`‖(y − x i) − z₀‖ ≤ 2` for `|x − 1/2|, |y − 1/2| ≤ 1`), `qseam_site_le` (the site
+  bound of `outer_site_le` at `q = 0`) [J1, `GaussSeamQ`].
 
 Near the zero, and integrals:
 - `gaussZak_eq_gauss_mul_thetaI` [H6, `GaussLinearNearZero`]; `gaussZak_ge_linear` (under [HZ]),
@@ -768,7 +772,7 @@ plaquettes. Notation as in section I. In a numerical check on 2026-12-01 the sea
 J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π log d| < 0.06` for
 `d = 11, 21, 41, 81`. None of these items proves [HZ], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 
-- [ ] J1. The `q`-seam sites (§3.2, "the only seams are identified by the smooth, exact gluing (U1)"),
+- [x] J1. The `q`-seam sites (§3.2, "the only seams are identified by the smooth, exact gluing (U1)"),
   under [HZ]: `gauss_qseam_sum_le`: assuming `GaussZeroUnique` (H2), for every `0 < R` there is `C` such
   that for every `d` and every finite set `S` of sites with `R ≤ ρ p`, `p.1 = 0` and `p.2.val + 1 < d`,
   the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed over `S` total at most `C`. Steps:
@@ -779,7 +783,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   `gaussPhase_eq_ph_thetaI`, `thetaI_lipschitz_ball`, `norm_ph_thetaI_sub_le` and `norm_thetaI_gridPt_ge`
   of I4 with `gaussZak_ge_linear` of H7, the magnetic factor by `norm_mag_sub_one_le` (H16dg); at most
   `d²` sites. For `d = 1` no site has `p.2.val + 1 < d`. File `BLTAudit/GaussSeamQ.lean`.
-  - Being written by the formalize task since 2026-12-01 17:33 UTC (hourly task)
+  - Done 2026-12-01 17:45 UTC at 49a6e8f: `gauss_qseam_sum_le`, `qseam_site_le`, `gaussPhase_one_eq`, `gridPt_zero_sub`, `neg_one_val_div`, `norm_sub_zakZeroPt_le_two_of_abs` (verified 546/546). Proved as stated, with `GaussZeroUnique` (H2) as a hypothesis only; oddness of `d` is not used. The constant is `C = A² + (A + 2π)²` with `A = 4 M / (c R)`, `c` of `gaussZak_ge_linear` (H7) and `M` of `thetaI_lipschitz_ball` (I4), as in I4, and `d²` bounds the number of sites (there are at most `d`, so the sum is even `O(1/d)`; not stated). `gaussPhase_one_eq` is the seam step: for `2 ≤ d`, `gaussPhase d 1 r = ph (θ (gridPt 0 r − h))`, from `(−1 : ZMod d).val / d = −(1/d) + 1` (`neg_one_val_div`, via `val_add_val_neg` of H16df), `gaussZak_add_one_right` of C2 and `ph_gaussZak` of H15; `norm_sub_zakZeroPt_le_two_of_abs` puts the new point `gridPt 0 r − h` (outside the unit square) in the disk of radius `2` where `θ` is Lipschitz. `qseam_site_le` is `outer_site_le` of I4 with that point in place of `gridPt (q + 1) r`. Not proved here: the `r`-seam sites (J2), the corner `(0, d − 1)` and the assembly (J3, J4), so (U4), (3.3), [HV₂] and [HU] are still not proved.
 - [ ] J2. The `r`-seam sites, under [HZ]: `gauss_rseam_sum_le`: assuming `GaussZeroUnique`, for every
   `0 < R` there is `C` such that for every `d` and every finite set `S` of sites with `R ≤ ρ p`,
   `p.1 ≠ 0` and `p.2.val + 1 = d`, the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed
