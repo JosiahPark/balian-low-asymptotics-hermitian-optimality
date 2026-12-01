@@ -757,6 +757,77 @@ edge terms of `zakEnergy d ζ` at `p`" are
   are not part of this item. File `BLTAudit/LowerBoundBookkeeping.lean`.
   - Done 2026-12-01 06:27 UTC at db39670: `one_le_sum_sq_of_sum_eq_one`, `gauge_link_le`, `gauge_error_le`, `int_le_sq` (verified 540/540). Proved as stated, as statements about integers and real numbers only; `gauge_error_le` takes `η`, `R_d` and `δ` as variables with their defining equations, for real `d ≥ 3`, and `int_le_sq` is the helper `q ≤ q ^ 2` for `q : ℤ`. Not proved here: that the plaquette integers are the `Q i` of (L15), that the links of (L7) are those of an actual array, the degree lemma (L12), the ball growth (L14)–(L16) and (L19), so [HL] and Theorem 4.1 are still not proved (H3 and H14 keep them as named hypotheses).
 
+## J. [HV₂] from [HZ]: the seam edges and the assembly of (U4); the cellular chain of (L12)
+
+Added 2026-12-01 by the hourly task (no unticked item was left). I1, I3 and I4 bound the two edge
+terms of `zakEnergy d (zakExt d (gaussPhase d))` on the core, the annulus and the outer sites away from
+the seams. J1 and J2 add the seam sites, J3 writes the Zak energy as a sum over the sites with a cover by
+these sets, and J4 assembles them into [HV₂], the field `vortex2` of `TransferHyp` (H14), under [HZ]
+alone. J5 is the combinatorial half of the degree lemma (L12): discrete Stokes for any finite set of
+plaquettes. Notation as in section I. In a numerical check on 2026-12-01 the seam formulas of J1 and
+J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π log d| < 0.06` for
+`d = 11, 21, 41, 81`. None of these items proves [HZ], [HU], [HL], Theorem 4.1 or Theorem 1.1.
+
+- [ ] J1. The `q`-seam sites (§3.2, "the only seams are identified by the smooth, exact gluing (U1)"),
+  under [HZ]: `gauss_qseam_sum_le`: assuming `GaussZeroUnique` (H2), for every `0 < R` there is `C` such
+  that for every `d` and every finite set `S` of sites with `R ≤ ρ p`, `p.1 = 0` and `p.2.val + 1 < d`,
+  the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed over `S` total at most `C`. Steps:
+  for `2 ≤ d`, `gaussPhase d 1 r = ph (θ (gridPt 0 r − h))` (`(−1 : ZMod d).val = d − 1`,
+  `gaussZak_add_one_right` of C2 at `y = −1/d`, `ph_gaussZak` of H15), a point within `2` of `z₀`; then
+  the bound of `outer_site_le` (I4) goes through with this point in place of `gridPt (q + 1) r`: the
+  neighbours by `zakExt_site_succ` (I4) and `gridPt_add_one_snd` (H16df), the edges by
+  `gaussPhase_eq_ph_thetaI`, `thetaI_lipschitz_ball`, `norm_ph_thetaI_sub_le` and `norm_thetaI_gridPt_ge`
+  of I4 with `gaussZak_ge_linear` of H7, the magnetic factor by `norm_mag_sub_one_le` (H16dg); at most
+  `d²` sites. For `d = 1` no site has `p.2.val + 1 < d`. File `BLTAudit/GaussSeamQ.lean`.
+- [ ] J2. The `r`-seam sites, under [HZ]: `gauss_rseam_sum_le`: assuming `GaussZeroUnique`, for every
+  `0 < R` there is `C` such that for every `d` and every finite set `S` of sites with `R ≤ ρ p`,
+  `p.1 ≠ 0` and `p.2.val + 1 = d`, the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed
+  over `S` total at most `C`. Steps: `zakExt d u (q.val, d) = twistFactor d q.val 1 * u q 0` (the
+  definition of `zakExt`, H4), and for `u = gaussPhase d` this is `ph (θ (gridPt q r − h i))` with
+  `r.val = d − 1` (`gaussZak_add_one_left` of C2 at `x = 0`, `y = (−q).val / d`, where
+  `exp (2πi y) = twistFactor d q.val 1` since `(−q).val = d − q.val` for `q ≠ 0` by `ZMod.neg_val`;
+  `ph_mul` of H11, `ph_gaussZak` of H15), a point within `2` of `z₀`; the `q`-edge is untwisted
+  (`zakExt d u (q.val + 1, r.val) = u (q + 1) r` for every `r`, as in the third part of
+  `zakExt_site_succ` of I4, whose proof does not use `r.val + 1 < d`) with
+  `gridPt (q + 1) r = gridPt q r − h` (`gridPt_add_one_fst` of H16df); then the two edges as in
+  `outer_site_le` of I4. File `BLTAudit/GaussSeamR.lean`.
+- [ ] J3. The Zak energy as a sum over the sites, and a cover of the sites: `siteTerms d ζ p` (a
+  definition, the two edge terms of `zakEnergy d ζ` at `p`); `zakEnergy_eq_sum_siteTerms`:
+  `zakEnergy d ζ = ∑ p : ZMod d × ZMod d, siteTerms d ζ p` (unfold `zakEnergy`, then
+  `sum_sum_zmod_eq_sum_range` of A7c read backwards with `zmod_val_natCast_of_lt` of A7b, and
+  `Fintype.sum_prod_type'`); `sum_le_add_of_cover`: for `f ≥ 0` on `A ∪ B` and every point of `T` in `A`
+  or in `B`, `∑ p ∈ T, f p ≤ ∑ p ∈ A, f p + ∑ p ∈ B, f p` (`Finset.sum_union_inter`,
+  `Finset.sum_le_sum_of_subset_of_nonneg`); the finsets `qSeamSites d R` (`R ≤ ρ p`, `p.1 = 0`,
+  `p.2.val + 1 < d`), `rSeamSites d R` (`R ≤ ρ p`, `p.1 ≠ 0`, `p.2.val + 1 = d`) and `cornerSites d`
+  (`p.1 = 0`, `p.2.val + 1 = d`) with their membership lemmas; `card_cornerSites_le_one`
+  (`ZMod.val_injective`); and `site_cover`: for every real `R`, every site lies in `coreSites d` (I1),
+  `annulusSites d R` (H16db), `outerSites d R` (I4), `qSeamSites d R`, `rSeamSites d R` or
+  `cornerSites d` (`p.2.val + 1 ≤ d` by `ZMod.val_lt`). File `BLTAudit/ZakEnergySites.lean`.
+- [ ] J4. [HV₂] from [HZ], the assembly of (U4) for the Gaussian phase array: `vortex2_of_zeroUnique`:
+  assuming `GaussZeroUnique`, there are `C₁` and `D` such that
+  `|zakEnergy d (zakExt d (gaussPhase d)) − 2π log d| ≤ C₁` for every odd `d ≥ D`, in the form of the
+  field `vortex2` of `TransferHyp` (H14); and `transferHyp_of_zeroUnique`: [HZ] and [HWpt]
+  (`PointwisePhaseHyp K`, H17) give `TransferHyp C₁ (698 K²)` for some `C₁` (`transferHyp_of_pointwise`
+  of H17). Steps: `R₀` and the constant of `gauss_annulus_sum` (I3), `R = R₀` and `D ≥ 6 / R₀`; for odd
+  `d` the array is unimodular (`gaussZak_grid_ne_zero` of H2, `norm_ph` of H1, `norm_zakExt` of H4); the
+  lower bound from the annulus sites alone (`zakEnergy_eq_sum_siteTerms` of J3, nonnegative terms); the
+  upper bound by `site_cover` and `sum_le_add_of_cover` (J3) with `core_sites_sum_le` (I1),
+  `gauss_annulus_sum` (I3), `gauss_outer_sum_le_of_sites` (I4), J1, J2, and for the corner
+  `site_terms_le_eight` (I1) with `card_cornerSites_le_one` (J3); finally
+  `log (R₀ d / 4) = log d + log (R₀ / 4)`. File `BLTAudit/GaussVortexTwoSided.lean`.
+- [ ] J5. Discrete Stokes for any finite set of plaquettes, the cellular chain `D_C` of the proof of
+  Lemma 4.2 (L12): with `χ_D e = if e ∈ D then 1 else 0`, `stokes_cells`: for `bq br : ℤ → ℤ → ℝ` and
+  finsets `D E` of `ℤ × ℤ` such that `E` contains `p`, `(p.1, p.2 + 1)` and `(p.1 + 1, p.2)` for every
+  `p ∈ D`, `∑ p ∈ D, (bq p.1 p.2 + br (p.1 + 1) p.2 − bq p.1 (p.2 + 1) − br p.1 p.2)` equals
+  `∑ e ∈ E, (bq e.1 e.2 * (χ_D e − χ_D (e.1, e.2 − 1)) + br e.1 e.2 * (χ_D (e.1 − 1, e.2) − χ_D e))`
+  (each of the four sums rewritten over `E` with `Finset.sum_ite_mem` or `Finset.sum_nbij'`; an edge whose
+  two plaquettes are both in `D` or both outside it has coefficient `0`, so only the edges of `∂D` count);
+  and `stokes_cells_gauge`: if `aq ar` and integers `N` satisfy (L3) on `D`, the same boundary sum of
+  `bq q r = aq q r − gaugeQ d c r`, `br = ar` is `2π ∑ p ∈ D, N p.1 p.2` (`sum_plaquette_gauge` of G3),
+  and for a unit-modulus `ζ`, with `aQ d ζ` and `aR ζ`, it is `2π ∑ p ∈ D, plaquetteCharge d ζ p.1 p.2`
+  (`plaquetteCharge_spec` of B3). The interpolated map, its degree and the homology of `∂D_C` with the
+  circle are not part of this item. File `BLTAudit/CellularStokes.lean`.
+
 ## Not attempted here
 
 - Uniqueness and simplicity of the Gaussian Zak zero in the unit square (Jacobi triple product, Appendix A.3), unless Mathlib already has the triple product.
