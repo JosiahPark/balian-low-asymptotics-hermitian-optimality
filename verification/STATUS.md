@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-01 18:26 UTC at commit `7fc798da5d3a`.
+Checked 2026-12-01 18:34 UTC at commit `807ab8cf992d`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 555 of 555
+- Theorems verified with standard axioms only: 562 of 562
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -48,6 +48,13 @@ Checked 2026-12-01 18:26 UTC at commit `7fc798da5d3a`.
 | BLTAudit/Candidates.lean | `BLT.val_div_ne_half` | verified (standard axioms only) |
 | BLTAudit/Candidates.lean | `BLT.gaussZak_grid_ne_zero` | verified (standard axioms only) |
 | BLTAudit/Candidates.lean | `BLT.gaussCand_admissible` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.cellInd_of_mem` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.cellInd_of_notMem` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.cellInd_sub_eq_zero_of_iff` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.sum_mul_cellInd_comp` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.stokes_cells` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.stokes_cells_gauge` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.stokes_cells_zak` | verified (standard axioms only) |
 | BLTAudit/CircleEnergy.lean | `BLT.integral_sq_sub_const` | verified (standard axioms only) |
 | BLTAudit/CircleEnergy.lean | `BLT.interval_energy_lower` | verified (standard axioms only) |
 | BLTAudit/CircleEnergy.lean | `BLT.circle_energy` | verified (standard axioms only) |
