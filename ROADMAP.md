@@ -88,6 +88,9 @@ Phases and edge terms:
   `gridPt_zero_sub` (`gridPt 0 r − h = (−h) − (r.val / d) i`), `neg_one_val_div` (`(−1 : ZMod d).val / d = −(1/d) + 1`),
   `norm_sub_zakZeroPt_le_two_of_abs` (`‖(y − x i) − z₀‖ ≤ 2` for `|x − 1/2|, |y − 1/2| ≤ 1`), `qseam_site_le` (the site
   bound of `outer_site_le` at `q = 0`) [J1, `GaussSeamQ`].
+- `zakExt_site_base`, `zakExt_succ_fst` (`zakExt d u` at a site and at its `q`-neighbour, for every `r`: the `q`-gluing is
+  untwisted), `ph_of_norm_eq_one`, `zakExt_gaussPhase_rseam` (across the `r`-seam, `ph (θ (gridPt q r − h i))`),
+  `rseam_site_le` [J2, `GaussSeamR`].
 
 Near the zero, and integrals:
 - `gaussZak_eq_gauss_mul_thetaI` [H6, `GaussLinearNearZero`]; `gaussZak_ge_linear` (under [HZ]),
@@ -102,12 +105,18 @@ Near the zero, and integrals:
   `‖θ (gridPt q r)‖ ≥ c R / 2` when `ρ ≥ R`) [I4, `GaussOuterSum`].
 - `abs_inv_sq_sub_inv_sq_le`, `gridSquare`, `setIntegral_inv_sq_gridSquare` [G4, `SingularCell`];
   `integral_inv_sq_annulus` [H16c, `AnnulusIntegral`].
+- `thetaI_add_one`, `thetaI_add_I` (`θ (z + i) = exp (π − 2π i z) θ z`), `thetaI_add_int`, `deriv_thetaI_add_I`,
+  `logDeriv_thetaI_add_I`, `thetaI_add_int_eq_zero_iff`, `hasDerivAt_thetaI_add_const` [K1, `ThetaQuasiPeriod`].
+- `norm_ph_sub_mul_ph_le` (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`),
+  `pointwisePhaseHyp_of_approx` ([HWpt] from [HZ] and [HA]) [L1, `PointwiseFromApprox`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
   `sum_edge_angle_sq_le` [G1, `EdgeAngleComparison`].
 - `int_le_sq` (`q ≤ q ^ 2` for `q : ℤ`), `one_le_sum_sq_of_sum_eq_one` ((L15)), `gauge_link_le` ((L7)),
   `gauge_error_le` ((L11): `η⁻¹ d² δ² ≤ 36 π²` for `d ≥ 3`) [I5, `LowerBoundBookkeeping`].
+- `cellInd` (`χ_D`), `sum_mul_cellInd_comp`, `stokes_cells` (discrete Stokes for any finite set of plaquettes),
+  `stokes_cells_gauge`, `stokes_cells_zak` [J5, `CellularStokes`].
 
 ## A. Finite Gabor and Zak analysis
 
@@ -784,7 +793,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   of I4 with `gaussZak_ge_linear` of H7, the magnetic factor by `norm_mag_sub_one_le` (H16dg); at most
   `d²` sites. For `d = 1` no site has `p.2.val + 1 < d`. File `BLTAudit/GaussSeamQ.lean`.
   - Done 2026-12-01 17:45 UTC at 49a6e8f: `gauss_qseam_sum_le`, `qseam_site_le`, `gaussPhase_one_eq`, `gridPt_zero_sub`, `neg_one_val_div`, `norm_sub_zakZeroPt_le_two_of_abs` (verified 546/546). Proved as stated, with `GaussZeroUnique` (H2) as a hypothesis only; oddness of `d` is not used. The constant is `C = A² + (A + 2π)²` with `A = 4 M / (c R)`, `c` of `gaussZak_ge_linear` (H7) and `M` of `thetaI_lipschitz_ball` (I4), as in I4, and `d²` bounds the number of sites (there are at most `d`, so the sum is even `O(1/d)`; not stated). `gaussPhase_one_eq` is the seam step: for `2 ≤ d`, `gaussPhase d 1 r = ph (θ (gridPt 0 r − h))`, from `(−1 : ZMod d).val / d = −(1/d) + 1` (`neg_one_val_div`, via `val_add_val_neg` of H16df), `gaussZak_add_one_right` of C2 and `ph_gaussZak` of H15; `norm_sub_zakZeroPt_le_two_of_abs` puts the new point `gridPt 0 r − h` (outside the unit square) in the disk of radius `2` where `θ` is Lipschitz. `qseam_site_le` is `outer_site_le` of I4 with that point in place of `gridPt (q + 1) r`. Not proved here: the `r`-seam sites (J2), the corner `(0, d − 1)` and the assembly (J3, J4), so (U4), (3.3), [HV₂] and [HU] are still not proved.
-- [ ] J2. The `r`-seam sites, under [HZ]: `gauss_rseam_sum_le`: assuming `GaussZeroUnique`, for every
+- [x] J2. The `r`-seam sites, under [HZ]: `gauss_rseam_sum_le`: assuming `GaussZeroUnique`, for every
   `0 < R` there is `C` such that for every `d` and every finite set `S` of sites with `R ≤ ρ p`,
   `p.1 ≠ 0` and `p.2.val + 1 = d`, the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed
   over `S` total at most `C`. Steps: `zakExt d u (q.val, d) = twistFactor d q.val 1 * u q 0` (the
@@ -796,7 +805,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   `zakExt_site_succ` of I4, whose proof does not use `r.val + 1 < d`) with
   `gridPt (q + 1) r = gridPt q r − h` (`gridPt_add_one_fst` of H16df); then the two edges as in
   `outer_site_le` of I4. File `BLTAudit/GaussSeamR.lean`.
-  - Being written by the formalize task since 2026-12-01 18:00 UTC (interactive session, at the author's request)
+  - Done 2026-12-01 18:27 UTC at 7fc798d: `gauss_rseam_sum_le`, `rseam_site_le`, `zakExt_gaussPhase_rseam`, `twistFactor_one_eq_exp`, `gridPt_rseam_sub`, `gaussPhase_zero_right`, `zakExt_site_base`, `zakExt_succ_fst`, `ph_of_norm_eq_one` (verified 555/555). Proved as stated, with `GaussZeroUnique` (H2) as a hypothesis only; oddness of `d` is not used, and the constant is that of I4 and J1. `zakExt_gaussPhase_rseam` is the seam step: for `q ≠ 0` and `r.val + 1 = d`, `zakExt d (gaussPhase d) (q.val, r.val + 1) = ph (θ (gridPt q r − h i))`, from `twistFactor d q.val 1 = e^{2πi (−q).val / d}` (`twistFactor_one_eq_exp`, via `val_add_val_neg` of H16df), `gaussZak_add_one_left` of C2 at `x = 0` and `ph_of_norm_eq_one`; `zakExt_succ_fst` is the untwisted `q`-gluing for every `r`, and the new point lies within `2` of `z₀` by `norm_sub_zakZeroPt_le_two_of_abs` of J1. Written in an interactive session. Not proved here: the corner `(0, d − 1)` and the assembly (J3, J4), so (U4), (3.3), [HV₂] and [HU] are still not proved.
 - [ ] J3. The Zak energy as a sum over the sites, and a cover of the sites: `siteTerms d ζ p` (a
   definition, the two edge terms of `zakEnergy d ζ` at `p`); `zakEnergy_eq_sum_siteTerms`:
   `zakEnergy d ζ = ∑ p : ZMod d × ZMod d, siteTerms d ζ p` (unfold `zakEnergy`, then
@@ -821,7 +830,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   `gauss_annulus_sum` (I3), `gauss_outer_sum_le_of_sites` (I4), J1, J2, and for the corner
   `site_terms_le_eight` (I1) with `card_cornerSites_le_one` (J3); finally
   `log (R₀ d / 4) = log d + log (R₀ / 4)`. File `BLTAudit/GaussVortexTwoSided.lean`.
-- [ ] J5. Discrete Stokes for any finite set of plaquettes, the cellular chain `D_C` of the proof of
+- [x] J5. Discrete Stokes for any finite set of plaquettes, the cellular chain `D_C` of the proof of
   Lemma 4.2 (L12): with `χ_D e = if e ∈ D then 1 else 0`, `stokes_cells`: for `bq br : ℤ → ℤ → ℝ` and
   finsets `D E` of `ℤ × ℤ` such that `E` contains `p`, `(p.1, p.2 + 1)` and `(p.1 + 1, p.2)` for every
   `p ∈ D`, `∑ p ∈ D, (bq p.1 p.2 + br (p.1 + 1) p.2 − bq p.1 (p.2 + 1) − br p.1 p.2)` equals
@@ -833,7 +842,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   and for a unit-modulus `ζ`, with `aQ d ζ` and `aR ζ`, it is `2π ∑ p ∈ D, plaquetteCharge d ζ p.1 p.2`
   (`plaquetteCharge_spec` of B3). The interpolated map, its degree and the homology of `∂D_C` with the
   circle are not part of this item. File `BLTAudit/CellularStokes.lean`.
-  - Being written by the formalize task since 2026-12-01 18:00 UTC (interactive session, at the author's request)
+  - Done 2026-12-01 18:35 UTC at 807ab8c: `stokes_cells`, `stokes_cells_gauge`, `stokes_cells_zak`, `sum_mul_cellInd_comp`, `cellInd_sub_eq_zero_of_iff`, `cellInd_of_mem`, `cellInd_of_notMem` (verified 562/562). Proved as stated; `χ_D` is the definition `cellInd D` of this file, and the form for a unit-modulus `ζ` is the separate theorem `stokes_cells_zak` (as `stokes_rect_zak` in G3). `sum_mul_cellInd_comp` rewrites `∑ e ∈ E, f e * χ_D (σ e)` as `∑ p ∈ D, f (τ p)` for mutually inverse shifts `σ τ`; `cellInd_sub_eq_zero_of_iff` says that an edge whose two plaquettes are both in `D` or both outside it has coefficient `0`. Drafted by a subagent of an interactive session. Not proved here: the principal-branch identity `b_e = a_e − A′_e`, the good collar, the interpolated map and its degree, so (L12), Lemma 4.2, [HL] and Theorem 4.1 are still not proved.
 
 ## K. Removing [HZ]: the zeros of the Gaussian Zak transform
 
@@ -843,7 +852,7 @@ branch). Target: `θ z = 0 ↔ z ∈ z₀ + ℤ + ℤ i` for `θ = thetaI = jaco
 `gaussZeroUnique_iff_theta` (H8) this is [HZ]. Branches K, L and M can run in parallel; within a branch
 the items are in order. None of these items is proved yet.
 
-- [ ] K1. Theta quasi-periodicity and logarithmic derivative (estimated difficulty: moderate):
+- [x] K1. Theta quasi-periodicity and logarithmic derivative (estimated difficulty: moderate):
   `thetaI_add_one`: `θ (z + 1) = θ z` (Mathlib's `jacobiTheta₂_add_left`); `thetaI_add_I`:
   `θ (z + i) = exp (π − 2πi z) * θ z` (`jacobiTheta₂_add_left'` at `τ = i`); the derivatives
   `deriv θ (z + 1) = deriv θ z` and `deriv θ (z + i) = exp (π − 2πi z) * (deriv θ z − 2πi θ z)`
@@ -851,7 +860,7 @@ the items are in order. None of these items is proved yet.
   (`logDeriv θ (z + i) = logDeriv θ z − 2πi` where `θ z ≠ 0`, Mathlib's `logDeriv`); and
   `thetaI_add_int_eq_zero_iff`: `θ (z + m + n i) = 0 ↔ θ z = 0` for integers `m n`.
   File `BLTAudit/ThetaQuasiPeriod.lean`.
-  - Being written by the formalize task since 2026-12-01 18:00 UTC (interactive session, at the author's request)
+  - Done 2026-12-01 18:41 UTC at 961db9d: `thetaI_add_one`, `thetaI_add_I`, `hasDerivAt_thetaI_add_const`, `deriv_thetaI_add_one`, `deriv_thetaI_add_I`, `logDeriv_thetaI_apply`, `logDeriv_thetaI_add_one`, `logDeriv_thetaI_add_I`, `thetaI_add_I_eq_zero_iff`, `thetaI_add_nat`, `thetaI_add_int`, `thetaI_add_nat_mul_I_eq_zero_iff`, `thetaI_add_int_mul_I_eq_zero_iff`, `thetaI_add_int_eq_zero_iff` (verified 576/576). Proved as stated, from Mathlib's `jacobiTheta₂_add_left` and `jacobiTheta₂_add_left'` at `τ = i`, with the factor written `Complex.exp (π − 2π i z)`; `logDeriv θ (z + 1) = logDeriv θ z` needs no hypothesis. Drafted by a subagent of an interactive session. Not proved here: where the zeros of `θ` are (K2) and [HZ] (K3), so nothing toward [HU], [HL] or Theorem 1.1.
 - [ ] K2. The zeros of `θ` (estimated difficulty: high; split when attempted): `thetaI_eq_zero_iff`:
   `θ z = 0 ↔ ∃ m n : ℤ, z = z₀ + m + n i`. Route of A.3: with `ρ = e^{−π}` and `w = e^{2πi z}`, `θ` is
   the Laurent series `L (w) = ∑ ρ^{r²} w^r` (C1); the product `P (w) = ∏_{k ≥ 1} (1 + ρ^{2k−1} w)(1 + ρ^{2k−1} w⁻¹)`
@@ -876,7 +885,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
 `h ∑_j (h⁻² |b_{j+1} − b_j|² + V_d (x_j) |b_j|²)`, `V_d (x) = 4 h⁻² sin² (π h x)`, `H₀ = −∂² + 4π² x²`,
 `φ = gauss`. None of these items is proved yet.
 
-- [ ] L1. [HWpt] from [HA] and [HZ] (estimated difficulty: moderate): `pointwisePhaseHyp_of_approx`:
+- [x] L1. [HWpt] from [HA] and [HZ] (estimated difficulty: moderate): `pointwisePhaseHyp_of_approx`:
   assuming `GaussZeroUnique` and `ZakApproxHyp C`, `PointwisePhaseHyp K` (H17) holds with `K = 2C / c`,
   `c` of `gaussZak_ge_linear` (H7). Steps: with `a = c_d⁻¹ · d · zak g_d q r` and
   `b = F (r/d, (−q)/d)`, `‖a − b‖ ≤ C h²` ([HA]) and `‖b‖ ≥ c ρ` with `ρ = ‖gridPt q r − z₀‖ > 0` on the
@@ -887,7 +896,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `main_odd_of_approx`: `main_odd_reduced` (H14) from [HZ], [HA], [HV₂] and [HLζ]. The dyadic sum is not
   redone: `phase_l2_of_pointwise` (H17) already turns the pointwise bound into [HW].
   File `BLTAudit/PointwiseFromApprox.lean`.
-  - Being written by the formalize task since 2026-12-01 18:00 UTC (interactive session, at the author's request)
+  - Done 2026-12-01 19:21 UTC at f78896e: `pointwisePhaseHyp_of_approx`, `transferHyp_of_approx`, `main_odd_of_approx`, `norm_ph_sub_mul_ph_le` (verified 580/580). Proved as stated: `PointwisePhaseHyp (2 C / c)` with `c` of `gaussZak_ge_linear` (H7), the threshold `D` of [HA] and `u₀ = ph c_d`; `ρ > 0` on the odd grid by `one_div_two_mul_le_norm_gridPt` (H17). `norm_ph_sub_mul_ph_le` is the pointwise step, a general helper (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`, via `norm_ph_sub_ph_le_of_approx` of H11). `main_odd_of_approx` is the conclusion of `main_odd_reduced` (H14) with `C = 698 K²`: along odd `d`, Theorem 1.1 for `f_d` follows from [HZ], [HA], [HV₂] and [HLζ], no longer from [HW] or [HWpt]. Drafted by a subagent of an interactive session. Not proved here: [HA] (L2–L6), [HZ] (K2, K3), [HV₂] (J3, J4) and [HLζ] (section M).
 - [ ] L2. The corrected approximate ground state (A.2) (estimated difficulty: high): with
   `q (x) = π³x⁴/6 − π²x²/4 + π/32`, `ψ = q φ` and `A f = −f⁗/12 − (π⁴/3) x⁴ f`, the continuum identities
   `(H₀ − 2π) ψ = −(A + π²/2) φ`, `∫ x² φ² = 1/(4π)`, `∫ x⁴ φ² = 3/(16π²)`, `⟨φ, ψ⟩ = 0`, and
