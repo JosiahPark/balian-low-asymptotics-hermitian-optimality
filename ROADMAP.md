@@ -725,6 +725,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   site changes by at most `8 L h² / ρ + 4π L h² + 2 L² h²`; then `abs_sum_sub_le_of_magnetic`,
   `card_annulusSites_le` and `vortex_grid_sum` of H16dg and `sum_gridPt_inv_le` of H16de, with `C = 150 + 2π log 2 + 800π + 4π² + 800 L + 4π L + 2 L²`.
   File `BLTAudit/GaussAnnulusSum.lean`.
+  - Being written by the formalize task since 2026-12-01 01:23 UTC (interactive session)
 - [ ] I4. The sites outside the disk, away from the seams (§3.2, "on basepoints outside B_R(z₀)"),
   under [HZ]: `gauss_outer_sum_le`: assuming `GaussZeroUnique` (H2), for every `0 < R` there is `C` such
   that for every `d`, the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed over the sites
