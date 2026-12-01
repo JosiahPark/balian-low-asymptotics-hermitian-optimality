@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-01 02:17 UTC at commit `07799d422c44`.
+Checked 2026-12-01 02:29 UTC at commit `a5a3dd2eb78c`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 525 of 525
+- Theorems verified with standard axioms only: 536 of 536
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -171,6 +171,17 @@ Checked 2026-12-01 02:17 UTC at commit `07799d422c44`.
 | BLTAudit/GaussLinearNearZero.lean | `BLT.gauss_ge_of_abs_le` | verified (standard axioms only) |
 | BLTAudit/GaussLinearNearZero.lean | `BLT.gaussZak_ge_linear_near_zero` | verified (standard axioms only) |
 | BLTAudit/GaussLinearNearZero.lean | `BLT.norm_sub_zakZeroPt_sq` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.gauss_le_two` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.thetaI_lipschitz_ball` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.norm_ph_thetaI_sub_le` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.gaussPhase_eq_ph_thetaI` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.norm_gridPt_sub_zakZeroPt_le_two` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.norm_thetaI_gridPt_ge` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.zakExt_site_succ` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.outer_site_le` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.gauss_outer_sum_le_of_sites` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.mem_outerSites` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.gauss_outer_sum_le` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseFactor.lean | `BLT.gaussPhase_eq_vortexPhase_mul` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseFactor.lean | `BLT.ph_dslope_factor_near_zero` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseFactor.lean | `BLT.ph_dslope_lipschitz` | verified (standard axioms only) |

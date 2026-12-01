@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-01 02:17 UTC",
-  "commit": "07799d422c44bb466da9e8c237c0fcc99e007b35",
+  "checked_at": "2026-12-01 02:29 UTC",
+  "commit": "a5a3dd2eb78c52375bde32327bfaa543c04da128",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 525,
-  "verified": 525,
+  "theorems": 536,
+  "verified": 536,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -1614,6 +1614,116 @@
     {
       "file": "BLTAudit/GaussLinearNearZero.lean",
       "theorem": "BLT.norm_sub_zakZeroPt_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.gauss_le_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.thetaI_lipschitz_ball",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.norm_ph_thetaI_sub_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.gaussPhase_eq_ph_thetaI",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.norm_gridPt_sub_zakZeroPt_le_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.norm_thetaI_gridPt_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.zakExt_site_succ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.outer_site_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.gauss_outer_sum_le_of_sites",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.mem_outerSites",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussOuterSum.lean",
+      "theorem": "BLT.gauss_outer_sum_le",
       "axioms": [
         "propext",
         "Classical.choice",
