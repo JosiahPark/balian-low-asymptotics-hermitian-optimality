@@ -102,6 +102,8 @@ Near the zero, and integrals:
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
   `sum_edge_angle_sq_le` [G1, `EdgeAngleComparison`].
+- `int_le_sq` (`q ≤ q ^ 2` for `q : ℤ`), `one_le_sum_sq_of_sum_eq_one` ((L15)), `gauge_link_le` ((L7)),
+  `gauge_error_le` ((L11): `η⁻¹ d² δ² ≤ 36 π²` for `d ≥ 3`) [I5, `LowerBoundBookkeeping`].
 
 ## A. Finite Gabor and Zak analysis
 
@@ -746,14 +748,14 @@ edge terms of `zakEnergy d ζ` at `p`" are
   at most `d²` sites (`Finset.card_le_univ`, as in `card_annulusSites_le` of H16dg). The seam edges (`p.1 = 0` or `p.2.val + 1 = d`, where the gluing (U1) and the twist
   of `zakExt` enter) are not part of this item. File `BLTAudit/GaussOuterSum.lean`.
   - Done 2026-12-01 02:31 UTC at a5a3dd2: `gauss_outer_sum_le`, `gauss_outer_sum_le_of_sites`, `outer_site_le`, `zakExt_site_succ`, `norm_thetaI_gridPt_ge`, `norm_ph_thetaI_sub_le`, `thetaI_lipschitz_ball`, `gauss_le_two`, `gaussPhase_eq_ph_thetaI`, `norm_gridPt_sub_zakZeroPt_le_two`, `mem_outerSites` (verified 536/536). Proved as stated, with `GaussZeroUnique` (H2) as a hypothesis only; oddness of `d` is not used. `outerSites d R`, a definition of this file, is the finset of the sites with `R ≤ ρ p`, `p.1 ≠ 0` and `p.2.val + 1 < d`; `gauss_outer_sum_le_of_sites` is the same bound over any finite set of such sites. The constant is `C = A² + (A + 2π)²` with `A = 4 M / (c R)`, `c` of `gaussZak_ge_linear` (H7) and `M` a Lipschitz constant of `θ` on the disk `‖z − z₀‖ ≤ 2` (`thetaI_lipschitz_ball`: `deriv θ` is continuous, hence bounded on the compact disk; not explicit). The lower bound used is `‖θ (gridPt q r)‖ ≥ c R / 2` (from `gauss ≤ 2`), weaker than the plan's `c ρ / 2^{1/4}` but enough. `zakExt_site_succ` replaces `zakExt_site` of H16dg here: it needs only `r.val + 1 < d`, so the sites with `q.val + 1 = d` are covered (the `q`-gluing is untwisted). Not proved here: the seam edges (`p.1 = 0` or `p.2.val + 1 = d`), so (U4), (3.3), [HV₂] and [HU] are still not proved.
-- [ ] I5. Three arithmetic steps of §4.2–§4.3 for [HL]: `one_le_sum_sq_of_sum_eq_one` ((L15): integers
+- [x] I5. Three arithmetic steps of §4.2–§4.3 for [HL]: `one_le_sum_sq_of_sum_eq_one` ((L15): integers
   `Q i` with `∑ i ∈ s, Q i = 1` have `1 ≤ ∑ i ∈ s, Q i ^ 2`, since `Q ≤ Q²` for integers);
   `gauge_link_le` ((L7): for real `r r₀ R` and `0 < d` with `|r − r₀| ≤ R + 2`,
   `|2π (r − r₀) / d²| ≤ 2π (R + 2) / d²`); `gauge_error_le` ((L11): for real `d ≥ 3`, `η = 1 / log d`,
   `R_d = d / √(log d)` and `δ = 2π (R_d + 2) / d²`, `η⁻¹ * d² * δ² ≤ 36 π²`, because
   `η⁻¹ d² δ² = 4π² (1 + 2 √(log d) / d)²` and `√(log d) ≤ d`). The degree lemma (L12) and the ball growth
   are not part of this item. File `BLTAudit/LowerBoundBookkeeping.lean`.
-  - Being written by the formalize task since 2026-12-01 03:37 UTC (hourly task)
+  - Done 2026-12-01 06:27 UTC at db39670: `one_le_sum_sq_of_sum_eq_one`, `gauge_link_le`, `gauge_error_le`, `int_le_sq` (verified 540/540). Proved as stated, as statements about integers and real numbers only; `gauge_error_le` takes `η`, `R_d` and `δ` as variables with their defining equations, for real `d ≥ 3`, and `int_le_sq` is the helper `q ≤ q ^ 2` for `q : ℤ`. Not proved here: that the plaquette integers are the `Q i` of (L15), that the links of (L7) are those of an actual array, the degree lemma (L12), the ball growth (L14)–(L16) and (L19), so [HL] and Theorem 4.1 are still not proved (H3 and H14 keep them as named hypotheses).
 
 ## Not attempted here
 
