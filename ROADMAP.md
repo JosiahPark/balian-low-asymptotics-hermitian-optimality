@@ -753,6 +753,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   `R_d = d / √(log d)` and `δ = 2π (R_d + 2) / d²`, `η⁻¹ * d² * δ² ≤ 36 π²`, because
   `η⁻¹ d² δ² = 4π² (1 + 2 √(log d) / d)²` and `√(log d) ≤ d`). The degree lemma (L12) and the ball growth
   are not part of this item. File `BLTAudit/LowerBoundBookkeeping.lean`.
+  - Being written by the formalize task since 2026-12-01 03:37 UTC (hourly task)
 
 ## Not attempted here
 
