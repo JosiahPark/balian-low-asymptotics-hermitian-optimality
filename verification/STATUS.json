@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-01 18:34 UTC",
-  "commit": "807ab8cf992dcaba92e94342a53517f68efdeee9",
+  "checked_at": "2026-12-01 18:41 UTC",
+  "commit": "961db9d630abb5bba758dc53d37e035d76d0a2eb",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 562,
-  "verified": 562,
+  "theorems": 576,
+  "verified": 576,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3844,6 +3844,146 @@
     {
       "file": "BLTAudit/Statements.lean",
       "theorem": "BLT.aMin_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.thetaI_add_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.thetaI_add_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.hasDerivAt_thetaI_add_const",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.deriv_thetaI_add_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.deriv_thetaI_add_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.logDeriv_thetaI_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.logDeriv_thetaI_add_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.logDeriv_thetaI_add_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.thetaI_add_I_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.thetaI_add_nat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.thetaI_add_int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.thetaI_add_nat_mul_I_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.thetaI_add_int_mul_I_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuasiPeriod.lean",
+      "theorem": "BLT.thetaI_add_int_eq_zero_iff",
       "axioms": [
         "propext",
         "Classical.choice",

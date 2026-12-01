@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-01 18:34 UTC at commit `807ab8cf992d`.
+Checked 2026-12-01 18:41 UTC at commit `961db9d630ab`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 562 of 562
+- Theorems verified with standard axioms only: 576 of 576
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -394,6 +394,20 @@ Checked 2026-12-01 18:34 UTC at commit `807ab8cf992d`.
 | BLTAudit/Statements.lean | `BLT.bddBelow_scaledEnergy` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.aMin_nonneg` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.aMin_le` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.hasDerivAt_thetaI_add_const` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.deriv_thetaI_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.deriv_thetaI_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.logDeriv_thetaI_apply` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.logDeriv_thetaI_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.logDeriv_thetaI_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_I_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_nat` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_nat_mul_I_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int_mul_I_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int_eq_zero_iff` | verified (standard axioms only) |
 | BLTAudit/TimeFrequency.lean | `BLT.transl_modul` | verified (standard axioms only) |
 | BLTAudit/TimeFrequency.lean | `BLT.transl_dftU` | verified (standard axioms only) |
 | BLTAudit/TimeFrequency.lean | `BLT.dftU_sub` | verified (standard axioms only) |
