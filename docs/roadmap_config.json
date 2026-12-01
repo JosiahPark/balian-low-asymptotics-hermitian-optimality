@@ -171,7 +171,7 @@
   "K2": ["K1", "C1"],
   "K3": ["K2", "H8"],
   "K4": ["K3", "J4", "H14"],
-  "L1": ["H9", "H10", "H11", "H17"],
+  "L1": ["H7", "H10", "H11", "H14", "H17"],
   "L2": ["D1"],
   "L3": ["L2", "A6"],
   "L4": ["D1", "D4c"],
@@ -204,7 +204,7 @@
    "sub": "a_d ~ 2π log d; f_d relatively optimal",
    "main": true,
    "items": ["F4", "F2", "F1", "H2", "H3", "H14", "H17", "J4", "K4", "L1", "L7", "N1", "N2"],
-   "note": "2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C, and A_d(f_d)/a_d → 1 along odd d. Lean can only reach this from named hypotheses, and none of them is proved here: item F4 uses [HU] and [HL]; along odd d and for the actual candidate f_d, section H reduces them to [HZ], [HA], [HV₂], [HW] and [HLζ] (main_odd_reduced, item H14); H17 replaces [HW] by the pointwise bound [HWpt]."
+   "note": "2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C, and A_d(f_d)/a_d → 1 along odd d. Lean can only reach this from named hypotheses, and none of them is proved here: item F4 uses [HU] and [HL]; along odd d and for the actual candidate f_d, section H reduces them to [HZ], [HA], [HV₂], [HW] and [HLζ] (main_odd_reduced, item H14); H17 replaces [HW] by the pointwise bound [HWpt], and L1 derives [HWpt] from [HZ] and [HA], so along odd d the named hypotheses left are [HZ], [HA], [HV₂] and [HLζ] (main_odd_of_approx)."
   },
   {
    "id": "LIM",
@@ -218,14 +218,14 @@
    "name": "Theorem 4.1",
    "sub": "[HL] lower bound (L19), any phase array",
    "items": ["B3", "B4", "E2", "E3", "E4", "E5", "G1", "G2", "G3", "H4", "I5", "J5", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "N2"],
-   "note": "Hypothesis [HL]. The degree lemma on the twisted torus (L12) and the ball growth (L14)–(L16) are not yet proved (section M, M1–M10, planned). Section E checks one-variable and model versions of the steps, and E5 the final arithmetic; G1–G3 add the edge-angle comparison (L10), the defect count of (L5) and (L14), and discrete Stokes on a rectangle; H4 reduces [HL] to [HLζ], Theorem 4.1 as §4 states it for twisted arrays; I5 checks three arithmetic steps, the gauge-link bound (L7), the gauge-error bound (L11) and the integer step (L15), as statements about numbers only."
+   "note": "Hypothesis [HL]. The degree lemma on the twisted torus (L12) and the ball growth (L14)–(L16) are not yet proved (section M, M1–M10, planned). Section E checks one-variable and model versions of the steps, and E5 the final arithmetic; G1–G3 add the edge-angle comparison (L10), the defect count of (L5) and (L14), and discrete Stokes on a rectangle; H4 reduces [HL] to [HLζ], Theorem 4.1 as §4 states it for twisted arrays; I5 checks three arithmetic steps, the gauge-link bound (L7), the gauge-error bound (L11) and the integer step (L15), as statements about numbers only; J5 proves discrete Stokes for any finite set of plaquettes, the counting part of (L12), with the gauge and the plaquette charges."
   },
   {
    "id": "P31",
    "name": "Proposition 3.1",
    "sub": "[HU] trial energy (U4), transfer (U14)",
    "items": ["C2", "C4", "C5", "G4", "G5", "H5", "H6", "H7", "H9", "H11", "H12", "H13", "H14", "H15", "H16", "H16a", "H16b", "H16c", "H16d", "H16da", "H16db", "H16dc", "H16dd", "H16de", "H16df", "H16dg", "H17", "I1", "I2", "I3", "I4", "J1", "J2", "J3", "J4", "L1"],
-   "note": "Hypothesis [HU]. The vortex Riemann sum (U4) and the bound (U13) on W − U are not proved. Compiled so far: the Gaussian Zak facts of section C; the cell step of (U10) and the abstract transfer estimate (U14) (G4, G5); for odd d, [HV] as a bound on an explicit phase array (H5), |F| ≥ c|z − z₀| near the zero and, under [HZ], on the square and the grid (H6, H7, H9), the phase and energy comparisons behind (U12)–(U14) (H11–H14), the phase near the zero (U6) (H15), and the shell count of the lattice sum with its sums over the dyadic shells (H16a, H16b), the annulus integral of (U10) (H16c), the null overlaps of the grid squares and their cover of the annulus up to strips at the two circles (H16da, H16db), the singular Riemann sum (U10) with an explicit constant (H16dc), (U8) and (U9) for the model phase at one site (H16dd), the sums of h³/r³ and h²/r over the dyadic shells (H16de), the unmagnetized model sum over the annulus with an explicit constant (H16df), the same lattice sum with the magnetic factor and the gauge of the extension, vortex_grid_sum, the statement of H16 (H16dg), the core sites ρ ≤ 4h at a cost of at most 648 for any unit-modulus array (I1), the Gaussian phase as the model phase times a Lipschitz unimodular factor and, with it, the annulus sum (U7)–(U10) for the Gaussian phase array itself (I2, I3), the sites outside the disk ρ ≥ R away from the seams, under [HZ], at a cost of at most a constant depending on R (I4), the same for the sites on the q-seam, through the periodicity of (U1) (J1), and [HW] from a pointwise phase bound [HWpt] with the 1/r profile (H17). Open: the r-seam edges of the Gaussian phase array (J2) and the assembly of the pieces into (U4), that is [HV₂] under [HZ] (J3, J4), and [HWpt] itself."
+   "note": "Hypothesis [HU]. The vortex Riemann sum (U4) and the bound (U13) on W − U are not proved. Compiled so far: the Gaussian Zak facts of section C; the cell step of (U10) and the abstract transfer estimate (U14) (G4, G5); for odd d, [HV] as a bound on an explicit phase array (H5), |F| ≥ c|z − z₀| near the zero and, under [HZ], on the square and the grid (H6, H7, H9), the phase and energy comparisons behind (U12)–(U14) (H11–H14), the phase near the zero (U6) (H15), and the shell count of the lattice sum with its sums over the dyadic shells (H16a, H16b), the annulus integral of (U10) (H16c), the null overlaps of the grid squares and their cover of the annulus up to strips at the two circles (H16da, H16db), the singular Riemann sum (U10) with an explicit constant (H16dc), (U8) and (U9) for the model phase at one site (H16dd), the sums of h³/r³ and h²/r over the dyadic shells (H16de), the unmagnetized model sum over the annulus with an explicit constant (H16df), the same lattice sum with the magnetic factor and the gauge of the extension, vortex_grid_sum, the statement of H16 (H16dg), the core sites ρ ≤ 4h at a cost of at most 648 for any unit-modulus array (I1), the Gaussian phase as the model phase times a Lipschitz unimodular factor and, with it, the annulus sum (U7)–(U10) for the Gaussian phase array itself (I2, I3), the sites outside the disk ρ ≥ R away from the seams, under [HZ], at a cost of at most a constant depending on R (I4), the same for the sites on the q-seam and on the r-seam, through the quasi-periodicity of (U1) (J1, J2), [HW] from a pointwise phase bound [HWpt] with the 1/r profile (H17), and [HWpt] from [HA] and [HZ] (L1). Open: the corner site and the assembly of the pieces into (U4), that is [HV₂] under [HZ] (J3, J4), and [HA] itself (section L)."
   },
   {
    "id": "ZAK",
@@ -249,7 +249,7 @@
    "sub": "Gaussian Zak gluing, zero, conformality",
    "items": ["C2", "C3", "C4", "C5", "H8", "K1", "K2", "K3"],
    "need": ["C2", "C3", "C4", "C5"],
-   "note": "The zero at (1/2, 1/2), ∂_y = i ∂_x there, and A₀ ≠ 0. That it is the only zero in the unit square (Jacobi triple product) is not yet proved; H8 isolates it as the hypothesis [HZ], a statement about Mathlib's jacobiTheta₂, and section K (K1–K3, planned) is the route to it."
+   "note": "The zero at (1/2, 1/2), ∂_y = i ∂_x there, and A₀ ≠ 0. That it is the only zero in the unit square (Jacobi triple product) is not yet proved; H8 isolates it as the hypothesis [HZ], a statement about Mathlib's jacobiTheta₂, and section K is the route to it: K1 proves the quasi-periodicity of θ, of θ′ and of logDeriv θ, and that the zero set of θ is invariant under ℤ + ℤi; K2 and K3 are open."
   },
   {
    "id": "GS",
