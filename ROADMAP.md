@@ -78,6 +78,9 @@ Phases and edge terms:
   continuation at a site and at its two forward neighbours, when no seam is met) [H16dg].
 - `vortexPhase` [H16df]; `vortexPhase_edge_q_le` (`‖V (q + 1) r − V q r‖ ≤ 2h / ρ`) [H16dg];
   `vortex_edge_pair` ((U8), (U9)) [H16dd, `VortexEdgeTaylor`].
+- `vortexPhase_edge_r_le` (the `r`-edge of `V`, `≤ 2h / ρ`), `abs_sq_norm_mul_factor_sub_le`
+  (`|‖x β′ − b β‖² − ‖x − b‖²| ≤ ‖β′ − β‖ (2 ‖x − b‖ + ‖β′ − β‖)` for `‖β′‖ = 1`, `‖b‖ ≤ 1`),
+  `gauss_site_error`, `gauss_annulus_sum` (the annulus sum for `U`) [I3, `GaussAnnulusSum`].
 
 Near the zero, and integrals:
 - `gaussZak_eq_gauss_mul_thetaI` [H6, `GaussLinearNearZero`]; `gaussZak_ge_linear` (under [HZ]),
@@ -714,7 +717,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   which is `ContDiff` as a holomorphic function; `‖D‖ ≥ ‖θ′(z₀)‖ / 2` near `z₀` by
   `norm_sub_le_of_hasDerivAt` of H15; `norm_ph_sub_ph_le` of H11). File `BLTAudit/GaussPhaseFactor.lean`.
   - Done 2026-12-01 01:14 UTC at 79ca178: `gaussPhase_eq_vortexPhase_mul`, `ph_dslope_factor_near_zero`, `ph_dslope_lipschitz` (verified 521/521). Proved as stated. The factorization is exact for every `d ≥ 1` and all `q r` (at a grid point equal to `z₀` both sides are `0`). `ph_dslope_factor_near_zero` is the stronger form that I3 needs: on the disk `‖z − z₀‖ < ρ₀` the factor `ph (D z)` also has modulus `1`. `D` is `ContDiff` by Mathlib's `Differentiable.contDiff` (holomorphic functions), Lipschitz near `z₀` by `ContDiffAt.exists_lipschitzOnWith`, and at least `‖θ′(z₀)‖ / 2` near `z₀` by continuity; `L = 4 K / ‖θ′(z₀)‖` for a Lipschitz constant `K` of `D`, and `ρ₀`, `K`, `L` are not explicit. Not proved here: the edge comparison over the annulus (I3), the sites away from the zero (I4) and the seam edges, so (U4), (U7), (3.3), [HV₂] and [HU] are still not proved.
-- [ ] I3. The annulus for the Gaussian phase ((U7)–(U10) for `U`): `gauss_annulus_sum`: there are
+- [x] I3. The annulus for the Gaussian phase ((U7)–(U10) for `U`): `gauss_annulus_sum`: there are
   `R₀ > 0` and `C` such that for every `d` and `6/d ≤ R ≤ R₀`, the two edge terms of
   `zakEnergy d (zakExt d (gaussPhase d))` summed over `annulusSites d R` differ from `2π log (R d / 4)`
   by at most `C`. Steps: `R₀ = min (1/4) (ρ₀ / 2)` with `ρ₀` and `L` of I2, so that a site and its two
@@ -725,7 +728,7 @@ edge terms of `zakEnergy d ζ` at `p`" are
   site changes by at most `8 L h² / ρ + 4π L h² + 2 L² h²`; then `abs_sum_sub_le_of_magnetic`,
   `card_annulusSites_le` and `vortex_grid_sum` of H16dg and `sum_gridPt_inv_le` of H16de, with `C = 150 + 2π log 2 + 800π + 4π² + 800 L + 4π L + 2 L²`.
   File `BLTAudit/GaussAnnulusSum.lean`.
-  - Being written by the formalize task since 2026-12-01 01:23 UTC (interactive session)
+  - Done 2026-12-01 01:36 UTC at 0e2eef2: `gauss_annulus_sum`, `gauss_site_error`, `vortexPhase_edge_r_le`, `abs_sq_norm_mul_factor_sub_le` (verified 525/525). Proved as stated, with `R₀ = min (1/4) (ρ₀ / 2)` and `C = 150 + 2π log 2 + 800π + 4π² + 800 L + 4π L + 2 L²` for the `ρ₀`, `L` of `ph_dslope_factor_near_zero` (I2), which are not explicit; oddness of `d` is not used. `gauss_site_error` compares the two edge terms of `zakExt d U` and `zakExt d V` at one site with `4h ≤ ρ ≤ 1/4` and `ρ + h < ρ₀` (bound `8 L h² / ρ + (4π L + 2 L²) h²`); the sum then uses `abs_sum_sub_le_of_magnetic`, `card_annulusSites_le` and `vortex_grid_sum` of H16dg and `sum_gridPt_inv_le` of H16de. `abs_sq_norm_mul_factor_sub_le` is the edge comparison of the item, from `abs_sq_sub_sq_le` of G5. Not proved here: the sites with `ρ ≥ R` (I4) and the seam edges, so (U4), (3.3), [HV₂] and [HU] are still not proved.
 - [ ] I4. The sites outside the disk, away from the seams (§3.2, "on basepoints outside B_R(z₀)"),
   under [HZ]: `gauss_outer_sum_le`: assuming `GaussZeroUnique` (H2), for every `0 < R` there is `C` such
   that for every `d`, the two edge terms of `zakEnergy d (zakExt d (gaussPhase d))` summed over the sites
