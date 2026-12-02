@@ -1062,6 +1062,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `|j.val / d + k d| > d/2` add up to at most `C A e^{−c d²}` with explicit `C, c > 0` (compare with a geometric
   series; Mathlib's `summable_exp_neg_mul_sq`-type bounds or `Real.exp` monotonicity). File
   `BLTAudit/PeriodizationTail.lean`.
+  - Being written by the formalize task since 2026-12-02 23:20 UTC (hourly task)
 - [ ] L3e. The residual bound, the statement of L3 (estimated difficulty: high; split when attempted):
   `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` for `v_d = periodize d (φ + h² ψ)` and `Λ_d = 2π − π² h²/2`, from the quasimode identity
   (L2c), L3a–L3d and the boundedness of `x^k φ⁽ⁿ⁾` and `x^k ψ⁽ⁿ⁾`. File `BLTAudit/OscillatorResidual.lean`.
