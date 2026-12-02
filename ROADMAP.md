@@ -141,6 +141,10 @@ Near the zero, and integrals:
   `pointwisePhaseHyp_of_approx` ([HWpt] from [HZ] and [HA]) [L1, `PointwiseFromApprox`].
 - `quasiQ` (`q (x) = π³x⁴/6 − π²x²/4 + π/32` of A.2), `quasiQ_eq_sq`, `quasiQ_ge` (`−π/16 ≤ q`), `one_add_sq_mul_quasiQ_pos`,
   `corrected_state_pos` (`0 < φ + h² q φ` for `|h| ≤ 1`) [L2a, `QuasimodePositive`].
+- `gauss_sq` (`gauss x ^ 2 = √2 e^{−2πx²}`), `integral_gauss_sq`, `integral_sq_mul_gauss_sq`, `integral_four_mul_gauss_sq`
+  (`∫ φ² = 1`, `∫ x² φ² = 1/(4π)`, `∫ x⁴ φ² = 3/(16π²)`), `integral_quasi_mul_gauss_sq` (`⟨φ, q φ⟩ = 0`), `ioi_moment_step`,
+  `integral_sq_mul_exp_neg_mul_sq`, `integral_four_mul_exp_neg_mul_sq` (any `b > 0`), `integrable_of_integral_ne_zero`
+  [L2b, `GaussMoments`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1007,12 +1011,12 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   and `gauss x + h² (quasiQ x * gauss x) > 0` for `|h| ≤ 1` (`1 + h² q ≥ 1 − π/16 > 0`, `Real.pi_lt_four`,
   `gauss` positive). File `BLTAudit/QuasimodePositive.lean`.
   - Done 2026-12-02 19:33 UTC at e0f693d: `quasiQ_eq_sq`, `quasiQ_ge`, `quasiQ_eq_min`, `one_add_sq_mul_quasiQ_pos`, `corrected_state_pos`, `corrected_state_pos_inv` (verified 688/688). Proved as stated, with `gauss` of Basic for `φ` and `gauss_pos` of C3; `quasiQ_eq_min` (equality where `π x² = 3/4`) shows the bound `−π/16` is sharp, and `corrected_state_pos_inv` is the case `h = 1/d`, `1 ≤ d`. The file imports `BLTAudit.ZakZero`. Not proved here: the Gaussian moments and `⟨φ, ψ⟩ = 0` (L2b), the quasimode identity (L2c), and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L2b. Gaussian moments and orthogonality (estimated difficulty: moderate): for `gauss` of Basic,
+- [x] L2b. Gaussian moments and orthogonality (estimated difficulty: moderate): for `gauss` of Basic,
   `∫ gauss² = 1`, `∫ x² gauss² = 1/(4π)`, `∫ x⁴ gauss² = 3/(16π²)` (`gauss x ^ 2 = √2 e^{−2πx²}`;
   Mathlib's `integral_gaussian` and its moment formulas, or integration by parts), hence
   `⟨φ, ψ⟩ = ∫ quasiQ · gauss² = 0` (`π³/6 · 3/(16π²) − π²/4 · 1/(4π) + π/32 = 0`; `quasiQ` of L2a).
   File `BLTAudit/GaussMoments.lean`.
-  - Being written by the formalize task since 2026-12-02 19:18 UTC (hourly task)
+  - Done 2026-12-02 19:52 UTC at 679bb0c: `integral_gauss_sq`, `integral_sq_mul_gauss_sq`, `integral_four_mul_gauss_sq`, `integral_quasi_mul_gauss_sq`, `gauss_sq`, `integral_sq_mul_exp_neg_mul_sq`, `integral_four_mul_exp_neg_mul_sq`, `ioi_moment_step`, `ioi_moment_two`, `ioi_moment_four`, `abs_rpow_four`, `sqrt_two_mul_sqrt_pi_div`, `integrable_of_integral_ne_zero` (verified 701/701 in the CI run on 679bb0c, whose Build and Axiom audit steps passed; only its status commit lost a race with the L2a tick, so STATUS.json is rewritten by the next run). Proved as stated. The moments come from Mathlib's `integral_rpow_mul_exp_neg_mul_rpow` with `p = 2` through the recursion `ioi_moment_step` (`∫_{x>0} x^{s+2} e^{−bx²} = (s+1)/(2b) ∫_{x>0} x^s e^{−bx²}`, by `Real.Gamma_add_one` and `Real.rpow_sub`), started from `integral_gaussian_Ioi` and moved to the whole line by `integral_comp_abs`, so no value of `Γ(1/2)` and no integration by parts is needed; the whole-line forms hold for every `b > 0` (`∫ x² e^{−bx²} = √(π/b)/(2b)`, `∫ x⁴ e^{−bx²} = 3√(π/b)/(4b²)`). Integrability of `x^k gauss²` is read off from the nonzero integrals (`integrable_of_integral_ne_zero`, via `integral_undef`). In `integral_quasi_mul_gauss_sq` the polynomial is written out (`π ^ 3 * x ^ 4 / 6 - π ^ 2 * x ^ 2 / 4 + π / 32`, literally the body of `quasiQ` of L2a), because L2a was being written concurrently; the file imports only `BLTAudit.Basic`. Not proved here: the quasimode identity (L2c), the residual bound (L3) and the rest of section L, so nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L2c. The quasimode identity (estimated difficulty: moderate): with `ψ = quasiQ · φ` and `φ = e^{−πx²}`
   (`oscPhi` of D1; linear, so `gauss` follows), explicit `HasDerivAt` chains for `ψ, ψ′` and for
   `φ′, φ″, φ‴` (D1 gives `φ′, φ″`), and the pointwise identity
