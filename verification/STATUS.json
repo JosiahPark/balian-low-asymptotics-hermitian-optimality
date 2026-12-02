@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 19:40 UTC",
-  "commit": "fdeda8b5eba2ba70f63a01ae73466cbcc0e568c7",
+  "checked_at": "2026-12-02 19:56 UTC",
+  "commit": "8e0c6d7021b194bc933bee4e95824fd5ebde9d6b",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 688,
-  "verified": 688,
+  "theorems": 701,
+  "verified": 701,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -1794,6 +1794,136 @@
     {
       "file": "BLTAudit/GaussLinearNearZero.lean",
       "theorem": "BLT.norm_sub_zakZeroPt_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.integrable_of_integral_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.ioi_moment_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.ioi_moment_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.ioi_moment_four",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.abs_rpow_four",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.integral_sq_mul_exp_neg_mul_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.integral_four_mul_exp_neg_mul_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.gauss_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.sqrt_two_mul_sqrt_pi_div",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.integral_gauss_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.integral_sq_mul_gauss_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.integral_four_mul_gauss_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussMoments.lean",
+      "theorem": "BLT.integral_quasi_mul_gauss_sq",
       "axioms": [
         "propext",
         "Classical.choice",

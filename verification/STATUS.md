@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 19:40 UTC at commit `fdeda8b5eba2`.
+Checked 2026-12-02 19:56 UTC at commit `8e0c6d7021b1`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 688 of 688
+- Theorems verified with standard axioms only: 701 of 701
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -189,6 +189,19 @@ Checked 2026-12-02 19:40 UTC at commit `fdeda8b5eba2`.
 | BLTAudit/GaussLinearNearZero.lean | `BLT.gauss_ge_of_abs_le` | verified (standard axioms only) |
 | BLTAudit/GaussLinearNearZero.lean | `BLT.gaussZak_ge_linear_near_zero` | verified (standard axioms only) |
 | BLTAudit/GaussLinearNearZero.lean | `BLT.norm_sub_zakZeroPt_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integrable_of_integral_ne_zero` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.ioi_moment_step` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.ioi_moment_two` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.ioi_moment_four` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.abs_rpow_four` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_sq_mul_exp_neg_mul_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_four_mul_exp_neg_mul_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.gauss_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.sqrt_two_mul_sqrt_pi_div` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_gauss_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_sq_mul_gauss_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_four_mul_gauss_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_quasi_mul_gauss_sq` | verified (standard axioms only) |
 | BLTAudit/GaussOuterSum.lean | `BLT.gauss_le_two` | verified (standard axioms only) |
 | BLTAudit/GaussOuterSum.lean | `BLT.thetaI_lipschitz_ball` | verified (standard axioms only) |
 | BLTAudit/GaussOuterSum.lean | `BLT.norm_ph_thetaI_sub_le` | verified (standard axioms only) |
