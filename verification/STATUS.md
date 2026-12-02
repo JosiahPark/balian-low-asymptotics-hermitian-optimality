@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 21:50 UTC at commit `860be2c5b771`.
+Checked 2026-12-02 21:57 UTC at commit `3bf115aa0b47`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 717 of 717
+- Theorems verified with standard axioms only: 720 of 720
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -55,6 +55,9 @@ Checked 2026-12-02 21:50 UTC at commit `860be2c5b771`.
 | BLTAudit/CellularStokes.lean | `BLT.stokes_cells` | verified (standard axioms only) |
 | BLTAudit/CellularStokes.lean | `BLT.stokes_cells_gauge` | verified (standard axioms only) |
 | BLTAudit/CellularStokes.lean | `BLT.stokes_cells_zak` | verified (standard axioms only) |
+| BLTAudit/CentredDifference.lean | `BLT.abs_le_of_hasDerivAt_pow_bound` | verified (standard axioms only) |
+| BLTAudit/CentredDifference.lean | `BLT.centred_difference_of_hasDerivAt` | verified (standard axioms only) |
+| BLTAudit/CentredDifference.lean | `BLT.centred_difference` | verified (standard axioms only) |
 | BLTAudit/CircleEnergy.lean | `BLT.integral_sq_sub_const` | verified (standard axioms only) |
 | BLTAudit/CircleEnergy.lean | `BLT.interval_energy_lower` | verified (standard axioms only) |
 | BLTAudit/CircleEnergy.lean | `BLT.circle_energy` | verified (standard axioms only) |
