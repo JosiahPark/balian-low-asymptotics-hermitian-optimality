@@ -96,6 +96,7 @@
   "K2b": "half product zeros",
   "K2c": "full product periodic",
   "K2d": "product zeros simple",
+  "K2e": "quotient entire, periodic",
   "K3": "GaussZeroUnique",
   "K4": "discharge [HZ]",
   "L1": "[HWpt] from [HA]",
@@ -177,6 +178,7 @@
   "K2b": ["K2a", "H6"],
   "K2c": ["K2a", "K2b", "H6"],
   "K2d": ["K2c"],
+  "K2e": ["K1", "K2c", "K2d"],
   "K3": ["K2", "H8"],
   "K4": ["K3", "J4", "H14"],
   "L1": ["H7", "H10", "H11", "H14", "H17"],
@@ -255,9 +257,9 @@
    "id": "A10",
    "name": "(U1), (A10)",
    "sub": "Gaussian Zak gluing, zero, conformality",
-   "items": ["C2", "C3", "C4", "C5", "H8", "K1", "K2", "K2a", "K2b", "K2c", "K2d", "K3"],
+   "items": ["C2", "C3", "C4", "C5", "H8", "K1", "K2", "K2a", "K2b", "K2c", "K2d", "K2e", "K3"],
    "need": ["C2", "C3", "C4", "C5"],
-   "note": "The zero at (1/2, 1/2), ∂_y = i ∂_x there, and A₀ ≠ 0. That it is the only zero in the unit square (Jacobi triple product) is not yet proved; H8 isolates it as the hypothesis [HZ], a statement about Mathlib's jacobiTheta₂, and section K is the route to it: K1 proves the quasi-periodicity of θ, of θ′ and of logDeriv θ, and that the zero set of θ is invariant under ℤ + ℤi; K2 is split into K2a–K2f (the route through the triple product P (z) = A (z) A (−z) and Liouville), of which K2a (the half product A converges and is entire), K2b (its shift A (z) = (1 + ρ e^{2πiz}) A (z + i) and its zeros z₀ + m − k i, k ≥ 0) are done, and so are K2c (the full product P (z) = A (z) A (−z): it is entire, P (z + 1) = P (z), P (z + i) = exp (π − 2π i z) P (z) as for θ, and its zeros are exactly z₀ + m + n i, m, n ∈ ℤ) and K2d (those zeros are simple: P′ ≠ 0 at each of them, by differentiating the shift identity at z₀ and transporting along ℤ + ℤi); K2e, K2f and K3 are open."
+   "note": "The zero at (1/2, 1/2), ∂_y = i ∂_x there, and A₀ ≠ 0. That it is the only zero in the unit square (Jacobi triple product) is not yet proved; H8 isolates it as the hypothesis [HZ], a statement about Mathlib's jacobiTheta₂, and section K is the route to it: K1 proves the quasi-periodicity of θ, of θ′ and of logDeriv θ, and that the zero set of θ is invariant under ℤ + ℤi; K2 is split into K2a–K2f (the route through the triple product P (z) = A (z) A (−z) and Liouville), of which K2a (the half product A converges and is entire), K2b (its shift A (z) = (1 + ρ e^{2πiz}) A (z + i) and its zeros z₀ + m − k i, k ≥ 0) are done, and so are K2c (the full product P (z) = A (z) A (−z): it is entire, P (z + 1) = P (z), P (z + i) = exp (π − 2π i z) P (z) as for θ, and its zeros are exactly z₀ + m + n i, m, n ∈ ℤ), K2d (those zeros are simple: P′ ≠ 0 at each of them, by differentiating the shift identity at z₀ and transporting along ℤ + ℤi) and K2e (the quotient θ / P, with θ′ / P′ at the zeros of P, is entire and has the periods 1 and i, and θ = (θ / P) P); K2f and K3 are open."
   },
   {
    "id": "GS",
