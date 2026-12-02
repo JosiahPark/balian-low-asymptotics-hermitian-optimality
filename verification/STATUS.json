@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 15:16 UTC",
-  "commit": "774e11a6b28eba582fa1d6c4877868d0d6e68b15",
+  "checked_at": "2026-12-02 15:34 UTC",
+  "commit": "533e247613cc70454a528c48844c09e9d0c63571",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 665,
-  "verified": 665,
+  "theorems": 671,
+  "verified": 671,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -2284,6 +2284,66 @@
     {
       "file": "BLTAudit/GaussZeroTheta.lean",
       "theorem": "BLT.jacobiTheta\u2082_zakZeroPt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussZeroUniqueProof.lean",
+      "theorem": "BLT.zakZeroPt_re_half",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussZeroUniqueProof.lean",
+      "theorem": "BLT.zakZeroPt_im_half",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussZeroUniqueProof.lean",
+      "theorem": "BLT.exists_int_of_gaussZak_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussZeroUniqueProof.lean",
+      "theorem": "BLT.gaussZeroUnique",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussZeroUniqueProof.lean",
+      "theorem": "BLT.gaussZak_eq_zero_iff_half",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussZeroUniqueProof.lean",
+      "theorem": "BLT.jacobiTheta\u2082_ne_zero_of_mem_square",
       "axioms": [
         "propext",
         "Classical.choice",

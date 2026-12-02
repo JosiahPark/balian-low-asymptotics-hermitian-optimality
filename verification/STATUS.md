@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 15:16 UTC at commit `774e11a6b28e`.
+Checked 2026-12-02 15:34 UTC at commit `533e247613cc`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 665 of 665
+- Theorems verified with standard axioms only: 671 of 671
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -238,6 +238,12 @@ Checked 2026-12-02 15:16 UTC at commit `774e11a6b28e`.
 | BLTAudit/GaussZeroTheta.lean | `BLT.gaussZak_eq_zero_iff` | verified (standard axioms only) |
 | BLTAudit/GaussZeroTheta.lean | `BLT.gaussZeroUnique_iff_theta` | verified (standard axioms only) |
 | BLTAudit/GaussZeroTheta.lean | `BLT.jacobiTheta₂_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.zakZeroPt_re_half` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.zakZeroPt_im_half` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.exists_int_of_gaussZak_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.gaussZeroUnique` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.gaussZak_eq_zero_iff_half` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.jacobiTheta₂_ne_zero_of_mem_square` | verified (standard axioms only) |
 | BLTAudit/GoodPlaquette.lean | `BLT.abs_aR_le_pi` | verified (standard axioms only) |
 | BLTAudit/GoodPlaquette.lean | `BLT.abs_aQ_le_pi` | verified (standard axioms only) |
 | BLTAudit/GoodPlaquette.lean | `BLT.int_eq_zero_of_four_small` | verified (standard axioms only) |
