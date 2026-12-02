@@ -118,6 +118,9 @@ Near the zero, and integrals:
   `integral_inv_sq_annulus` [H16c, `AnnulusIntegral`].
 - `thetaI_add_one`, `thetaI_add_I` (`θ (z + i) = exp (π − 2π i z) θ z`), `thetaI_add_int`, `deriv_thetaI_add_I`,
   `logDeriv_thetaI_add_I`, `thetaI_add_int_eq_zero_iff`, `hasDerivAt_thetaI_add_const` [K1, `ThetaQuasiPeriod`].
+- `thetaRho` (`ρ = e^{−π}`), `thetaRho_pos`, `thetaRho_lt_one`, `summable_rho_pow`, `thetaHalfTerm`, `norm_thetaHalfTerm`,
+  `differentiable_thetaHalfTerm`, `thetaHalfProd` (`∏' k, (1 + ρ^{2k+1} e^{2πiz})`), `multipliable_thetaHalfProd`,
+  `hasProd_thetaHalfProd`, `differentiable_thetaHalfProd`, `continuous_thetaHalfProd` [K2a, `ThetaProduct`].
 - `norm_ph_sub_mul_ph_le` (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`),
   `pointwisePhaseHyp_of_approx` ([HWpt] from [HZ] and [HA]) [L1, `PointwiseFromApprox`].
 
@@ -882,7 +885,7 @@ the items are in order. None of these items is proved yet.
   principle on the boundary of a period cell with K1, if Mathlib has it. The zero is simple (`θ′ z₀ ≠ 0`,
   C5 and H6). File `BLTAudit/ThetaZeros.lean`. (split into K2a, K2b, K2c, K2d, K2e, K2f)
   - Split 2026-12-02 by the hourly task (the item asks for a split when attempted). Route: the product of A.3 in the variable `z`, without Laurent series. `P (z) = A (z) A (−z)` with `A (z) = ∏_{k ≥ 0} (1 + ρ^{2k+1} e^{2πiz})`, `ρ = e^{−π}`, has the quasi-periodicity of `θ` (K1) and simple zeros exactly at `z₀ + ℤ + ℤ i`; so `θ / P` extends to an entire function periodic in `1` and `i`, constant by Liouville, and `θ = c P` with `c ≠ 0`. Nothing was attempted and no Lean file was written; `BLTAudit/ThetaZeros.lean` is now the file of K2f. A numerical check on 2026-12-02 gave `|θ (z) − c A (z) A (−z)| < 1e-13` with `c = ∏_{m ≥ 1} (1 − ρ^{2m})` (the Jacobi triple product), and the shift identities of K2b and K2c to within `1e-8`, at three points. The product tools are in Mathlib at the pinned version: `multipliable_one_add_of_summable` and `tprod_one_add_ne_zero_of_summable` (`Mathlib/Analysis/SpecialFunctions/Log/Summable.lean`), `tprod_of_exists_eq_zero`, `tprod_eq_zero_mul'`, `hasProdLocallyUniformlyOn_of_forall_compact`, `Summable.hasProdUniformlyOn_nat_one_add`, `HasProdLocallyUniformlyOn.differentiableOn`, with the worked pattern of `ModularForm.multipliableLocallyUniformlyOn_one_sub_pow`, `ModularForm.differentiableOn_tprod_one_sub_pow` and `ModularForm.eta_tprod_ne_zero` (`Mathlib/NumberTheory/ModularForms/DedekindEta.lean`); `Complex.differentiableOn_dslope` (removable singularities), `Differentiable.apply_eq_apply_of_bounded` (Liouville), `jacobiTheta_eq_jacobiTheta₂` and `norm_jacobiTheta_sub_one_le`.
-- [ ] K2a. The half product converges and is entire: with `ρ = Real.exp (−π)`,
+- [x] K2a. The half product converges and is entire: with `ρ = Real.exp (−π)`,
   `thetaHalfProd z = ∏' k : ℕ, (1 + ρ ^ (2 k + 1) * cexp (2π i z))` (a definition);
   `multipliable_thetaHalfProd` (for every `z`: `multipliable_one_add_of_summable`, the norms are
   `ρ ‖cexp (2π i z)‖ (ρ²)^k`, a geometric series); and
@@ -893,7 +896,7 @@ the items are in order. None of these items is proved yet.
   Mathlib's `ModularForm.multipliableLocallyUniformlyOn_one_sub_pow` and
   `ModularForm.differentiableOn_tprod_one_sub_pow` do for `∏ (1 − q^{n+1})`). File
   `BLTAudit/ThetaProduct.lean`.
-  - Being written by the formalize task since 2026-12-02 03:55 UTC (hourly task)
+  - Done 2026-12-02 04:12 UTC at 3a134fd: `differentiable_thetaHalfProd`, `hasProdLocallyUniformlyOn_thetaHalfProd`, `multipliable_thetaHalfProd`, `hasProd_thetaHalfProd`, `continuous_thetaHalfProd`, `differentiable_thetaHalfTerm`, `summable_norm_thetaHalfTerm`, `norm_thetaHalfTerm`, `summable_rho_pow`, `thetaRho_pos`, `thetaRho_lt_one` (verified 608/608). Proved as stated; `thetaRho` (`ρ = Real.exp (−π)`), `thetaHalfTerm k z` (`ρ ^ (2k+1) * cexp (2π i z)`, with the power taken in `ℝ` and cast to `ℂ`) and `thetaHalfProd z = ∏' k : ℕ, (1 + thetaHalfTerm k z)` are definitions of this file. Multipliability at each `z` is Mathlib's `multipliable_one_add_of_summable`; locally uniform convergence on `ℂ` uses `hasProdLocallyUniformlyOn_of_forall_compact` with `Summable.hasProdUniformlyOn_nat_one_add` and the bound `‖e^{2πiz}‖ ≤ M` on each compact set; holomorphy is `TendstoLocallyUniformlyOn.differentiableOn` with `Differentiable.fun_finsetProd` for the partial products. The file imports only `BLTAudit.Basic`. Not proved here: the shift identity and the zeros of the half product (K2b) and the rest of K2, so neither the zeros of `θ` nor [HZ].
 - [ ] K2b. Shift and zeros of the half product: `thetaHalfProd_shift`:
   `thetaHalfProd z = (1 + ρ * cexp (2π i z)) * thetaHalfProd (z + i)` (`tprod_eq_zero_mul'` with the
   multipliability of K2a, and `cexp (2π i (z + i)) = ρ² cexp (2π i z)`);
