@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 06:55 UTC at commit `1b11011d7db6`.
+Checked 2026-12-02 07:02 UTC at commit `9c4223f714f8`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 639 of 639
+- Theorems verified with standard axioms only: 657 of 657
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -459,6 +459,24 @@ Checked 2026-12-02 06:55 UTC at commit `1b11011d7db6`.
 | BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_nat_mul_I_eq_zero_iff` | verified (standard axioms only) |
 | BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int_mul_I_eq_zero_iff` | verified (standard axioms only) |
 | BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.slopeQuot_of_ne` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.slopeQuot_of_eq` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.differentiableAt_slopeQuot_of_ne` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.differentiableAt_dslope_of_entire` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.eq_sub_mul_dslope_of_eq_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.differentiableAt_slopeQuot_of_simple_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_of_ne` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_of_eq` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaI_eq_zero_of_thetaProd_eq_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.differentiable_thetaQuot` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.continuous_thetaQuot` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.add_int_mul_eq_of_add_eq` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int_mul_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int_add_int_mul_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaI_eq_thetaQuot_mul_thetaProd` | verified (standard axioms only) |
 | BLTAudit/TimeFrequency.lean | `BLT.transl_modul` | verified (standard axioms only) |
 | BLTAudit/TimeFrequency.lean | `BLT.transl_dftU` | verified (standard axioms only) |
 | BLTAudit/TimeFrequency.lean | `BLT.dftU_sub` | verified (standard axioms only) |

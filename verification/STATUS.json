@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 06:55 UTC",
-  "commit": "1b11011d7db6cf8d27b04533f52b2301ea8737ca",
+  "checked_at": "2026-12-02 07:02 UTC",
+  "commit": "9c4223f714f82540bbb9a3c9fa398e222022382f",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 639,
-  "verified": 639,
+  "theorems": 657,
+  "verified": 657,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -4494,6 +4494,186 @@
     {
       "file": "BLTAudit/ThetaQuasiPeriod.lean",
       "theorem": "BLT.thetaI_add_int_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.slopeQuot_of_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.slopeQuot_of_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.differentiableAt_slopeQuot_of_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.differentiableAt_dslope_of_entire",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.eq_sub_mul_dslope_of_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.differentiableAt_slopeQuot_of_simple_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.thetaQuot_of_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.thetaQuot_of_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.thetaI_eq_zero_of_thetaProd_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.differentiable_thetaQuot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.continuous_thetaQuot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.thetaQuot_add_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.thetaQuot_add_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.add_int_mul_eq_of_add_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.thetaQuot_add_int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.thetaQuot_add_int_mul_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.thetaQuot_add_int_add_int_mul_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaQuotient.lean",
+      "theorem": "BLT.thetaI_eq_thetaQuot_mul_thetaProd",
       "axioms": [
         "propext",
         "Classical.choice",
