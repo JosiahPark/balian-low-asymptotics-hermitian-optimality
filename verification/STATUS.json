@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 06:21 UTC",
-  "commit": "70c452cd2e757ecacf8ed4a9cf631b78227946d8",
+  "checked_at": "2026-12-02 06:28 UTC",
+  "commit": "854d87938adc43553cdd3a17316f1c63a9541b57",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 624,
-  "verified": 624,
+  "theorems": 639,
+  "verified": 639,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -4144,6 +4144,156 @@
     {
       "file": "BLTAudit/ThetaProductPeriodic.lean",
       "theorem": "BLT.thetaProd_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.hasDerivAt_entire_add_const",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.thetaHalfTerm_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.thetaRho_mul_exp_zakZeroPt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.deriv_thetaHalfProd_zakZeroPt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.one_add_nat_mul_I_ne_int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.thetaHalfProd_zakZeroPt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.thetaHalfProd_zakZeroPt_add_I_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.thetaHalfProd_neg_zakZeroPt_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.hasDerivAt_thetaProd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.deriv_thetaProd_zakZeroPt_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.deriv_thetaProd_add_int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.deriv_thetaProd_add_I_of_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.deriv_thetaProd_add_I_ne_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.deriv_thetaProd_zakZeroPt_add_int_mul_I_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductSimpleZero.lean",
+      "theorem": "BLT.deriv_thetaProd_ne_zero",
       "axioms": [
         "propext",
         "Classical.choice",

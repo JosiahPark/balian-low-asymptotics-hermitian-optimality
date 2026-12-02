@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 06:21 UTC at commit `70c452cd2e75`.
+Checked 2026-12-02 06:28 UTC at commit `854d87938adc`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 624 of 624
+- Theorems verified with standard axioms only: 639 of 639
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -424,6 +424,21 @@ Checked 2026-12-02 06:21 UTC at commit `70c452cd2e75`.
 | BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_I` | verified (standard axioms only) |
 | BLTAudit/ThetaProductPeriodic.lean | `BLT.two_mul_zakZeroPt` | verified (standard axioms only) |
 | BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.hasDerivAt_entire_add_const` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfTerm_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaRho_mul_exp_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaHalfProd_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.one_add_nat_mul_I_ne_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfProd_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfProd_zakZeroPt_add_I_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfProd_neg_zakZeroPt_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.hasDerivAt_thetaProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_zakZeroPt_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_add_I_of_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_add_I_ne_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_zakZeroPt_add_int_mul_I_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_ne_zero` | verified (standard axioms only) |
 | BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_eq_exp` | verified (standard axioms only) |
 | BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_succ` | verified (standard axioms only) |
 | BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfProd_shift` | verified (standard axioms only) |
