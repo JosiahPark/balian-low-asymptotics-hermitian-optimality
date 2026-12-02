@@ -905,6 +905,7 @@ the items are in order. None of these items is proved yet.
   `thetaHalfProd_eq_zero_iff`: `thetaHalfProd z = 0 ↔ ∃ k : ℕ, ∃ m : ℤ, z = z₀ + m − k i`
   (`tprod_of_exists_eq_zero` one way, `tprod_one_add_ne_zero_of_summable` the other, as in
   `ModularForm.eta_tprod_ne_zero`). File `BLTAudit/ThetaProductZeros.lean`.
+  - Being written by the formalize task since 2026-12-02 04:26 UTC (hourly task)
 - [ ] K2c. The product has the quasi-periodicity of `θ`:
   `thetaProd z = thetaHalfProd z * thetaHalfProd (−z)` (a definition), `differentiable_thetaProd`;
   `thetaProd_add_one`; `thetaProd_add_I`: `thetaProd (z + i) = cexp (π − 2π i z) * thetaProd z`, the
