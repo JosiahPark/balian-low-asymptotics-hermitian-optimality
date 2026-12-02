@@ -139,6 +139,8 @@ Near the zero, and integrals:
 - `zakZeroPt_re_half`, `zakZeroPt_im_half` (`re z₀ = 1/2`, `im z₀ = −1/2`), `exists_int_of_gaussZak_eq_zero` (`F (x, y) = 0 → ∃ m n : ℤ, y = 1/2 + m ∧ x = 1/2 − n`), `gaussZeroUnique` ([HZ] as a theorem: `GaussZeroUnique`), `gaussZak_eq_zero_iff_half` (`F (x, y) = 0 ↔ x = 1/2 ∧ y = 1/2` for `0 ≤ x, y < 1`), `jacobiTheta₂_ne_zero_of_mem_square` (`θ (y − x i) ≠ 0` on `[0, 1)²` minus its centre) [K3, `GaussZeroUniqueProof`].
 - `norm_ph_sub_mul_ph_le` (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`),
   `pointwisePhaseHyp_of_approx` ([HWpt] from [HZ] and [HA]) [L1, `PointwiseFromApprox`].
+- `quasiQ` (`q (x) = π³x⁴/6 − π²x²/4 + π/32` of A.2), `quasiQ_eq_sq`, `quasiQ_ge` (`−π/16 ≤ q`), `one_add_sq_mul_quasiQ_pos`,
+  `corrected_state_pos` (`0 < φ + h² q φ` for `|h| ≤ 1`) [L2a, `QuasimodePositive`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1000,11 +1002,11 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `q ≥ −π/16`, so `φ + h² ψ > 0` for `h ≤ 1` (`OscillatorGaussian` of D1 for `H₀ φ = 2π φ`).
   File `BLTAudit/OscillatorQuasimode.lean`. (split into L2a, L2b, L2c)
   - Split 2026-12-02 18:25 UTC by the formalize task: three independent parts (a polynomial bound, Gaussian moments, a fourth-order differential identity) are too much for one file checked without a compiler.
-- [ ] L2a. Positivity of the corrected state (estimated difficulty: low): `quasiQ x = π³x⁴/6 − π²x²/4 + π/32`,
+- [x] L2a. Positivity of the corrected state (estimated difficulty: low): `quasiQ x = π³x⁴/6 − π²x²/4 + π/32`,
   `quasiQ_ge : −π/16 ≤ quasiQ x` (with `u = π x² ≥ 0`, `quasiQ = π (u²/6 − u/4 + 1/32) = π ((u − 3/4)²/6 − 1/16)`),
   and `gauss x + h² (quasiQ x * gauss x) > 0` for `|h| ≤ 1` (`1 + h² q ≥ 1 − π/16 > 0`, `Real.pi_lt_four`,
   `gauss` positive). File `BLTAudit/QuasimodePositive.lean`.
-  - Being written by the formalize task since 2026-12-02 18:54 UTC (hourly task)
+  - Done 2026-12-02 19:33 UTC at e0f693d: `quasiQ_eq_sq`, `quasiQ_ge`, `quasiQ_eq_min`, `one_add_sq_mul_quasiQ_pos`, `corrected_state_pos`, `corrected_state_pos_inv` (verified 688/688). Proved as stated, with `gauss` of Basic for `φ` and `gauss_pos` of C3; `quasiQ_eq_min` (equality where `π x² = 3/4`) shows the bound `−π/16` is sharp, and `corrected_state_pos_inv` is the case `h = 1/d`, `1 ≤ d`. The file imports `BLTAudit.ZakZero`. Not proved here: the Gaussian moments and `⟨φ, ψ⟩ = 0` (L2b), the quasimode identity (L2c), and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L2b. Gaussian moments and orthogonality (estimated difficulty: moderate): for `gauss` of Basic,
   `∫ gauss² = 1`, `∫ x² gauss² = 1/(4π)`, `∫ x⁴ gauss² = 3/(16π²)` (`gauss x ^ 2 = √2 e^{−2πx²}`;
   Mathlib's `integral_gaussian` and its moment formulas, or integration by parts), hence
