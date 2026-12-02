@@ -839,6 +839,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   `gauss_annulus_sum` (I3), `gauss_outer_sum_le_of_sites` (I4), J1, J2, and for the corner
   `site_terms_le_eight` (I1) with `card_cornerSites_le_one` (J3); finally
   `log (R₀ d / 4) = log d + log (R₀ / 4)`. File `BLTAudit/GaussVortexTwoSided.lean`.
+  - Being written by the formalize task since 2026-12-02 02:19 UTC (hourly task)
 - [x] J5. Discrete Stokes for any finite set of plaquettes, the cellular chain `D_C` of the proof of
   Lemma 4.2 (L12): with `χ_D e = if e ∈ D then 1 else 0`, `stokes_cells`: for `bq br : ℤ → ℤ → ℝ` and
   finsets `D E` of `ℤ × ℤ` such that `E` contains `p`, `(p.1, p.2 + 1)` and `(p.1 + 1, p.2)` for every
