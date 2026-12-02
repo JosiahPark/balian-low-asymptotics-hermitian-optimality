@@ -931,6 +931,7 @@ the items are in order. None of these items is proved yet.
   `deriv thetaProd (a + i) = cexp (π − 2π i a) * deriv thetaProd a` (differentiate the identities of
   K2c, as `deriv_thetaI_add_I` of K1 does for `θ`); then induction on `m` and `n` (`Int.induction_on`)
   over `a = z₀ + m + n i`. File `BLTAudit/ThetaProductSimpleZero.lean`.
+  - Being written by the formalize task since 2026-12-02 06:16 UTC (hourly task)
 - [ ] K2e. The quotient `θ / P` is entire and doubly periodic:
   `thetaQuot z = if thetaProd z = 0 then deriv thetaI z / deriv thetaProd z else thetaI z / thetaProd z`
   (a definition); `differentiable_thetaQuot`: where `thetaProd z ≠ 0`, `thetaQuot = thetaI / thetaProd`
