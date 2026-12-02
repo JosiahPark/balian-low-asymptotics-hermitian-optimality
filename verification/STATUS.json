@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 19:26 UTC",
-  "commit": "5bf973866dfa2ad68459a41cad047ec47be25bec",
+  "checked_at": "2026-12-02 19:33 UTC",
+  "commit": "e0f693df61997d7afc93105a8d0697ffe8474d5b",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 682,
-  "verified": 682,
+  "theorems": 688,
+  "verified": 688,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3754,6 +3754,66 @@
     {
       "file": "BLTAudit/PointwiseFromApprox.lean",
       "theorem": "BLT.main_odd_of_approx",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodePositive.lean",
+      "theorem": "BLT.quasiQ_eq_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodePositive.lean",
+      "theorem": "BLT.quasiQ_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodePositive.lean",
+      "theorem": "BLT.quasiQ_eq_min",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodePositive.lean",
+      "theorem": "BLT.one_add_sq_mul_quasiQ_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodePositive.lean",
+      "theorem": "BLT.corrected_state_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodePositive.lean",
+      "theorem": "BLT.corrected_state_pos_inv",
       "axioms": [
         "propext",
         "Classical.choice",
