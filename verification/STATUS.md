@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 21:19 UTC at commit `e0593f3f304f`.
+Checked 2026-12-02 21:25 UTC at commit `d956513c1488`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 711 of 711
+- Theorems verified with standard axioms only: 717 of 717
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -364,6 +364,12 @@ Checked 2026-12-02 21:19 UTC at commit `e0593f3f304f`.
 | BLTAudit/OscillatorGaussian.lean | `BLT.gauss_eq_mul_oscPhi` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPhi_eigenfunction` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPsi_eigenfunction` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.cos_two_pi_val_div_sq` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.oscQ_apply` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.ip_oscQ` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.re_ip_oscQ` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.im_ip_oscQ` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.re_ip_oscQ_eq_sum` | verified (standard axioms only) |
 | BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_mul_oscPhi` | verified (standard axioms only) |
 | BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_poly6` | verified (standard axioms only) |
 | BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_oscPhiDD` | verified (standard axioms only) |

@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 21:19 UTC",
-  "commit": "e0593f3f304f049725227f3753d1bb8b8bab8490",
+  "checked_at": "2026-12-02 21:25 UTC",
+  "commit": "d956513c14885e1f593e691aafd65ca9a516de1a",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 711,
-  "verified": 711,
+  "theorems": 717,
+  "verified": 717,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3544,6 +3544,66 @@
     {
       "file": "BLTAudit/OscillatorGaussian.lean",
       "theorem": "BLT.const_mul_oscPsi_eigenfunction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorOperator.lean",
+      "theorem": "BLT.cos_two_pi_val_div_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorOperator.lean",
+      "theorem": "BLT.oscQ_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorOperator.lean",
+      "theorem": "BLT.ip_oscQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorOperator.lean",
+      "theorem": "BLT.re_ip_oscQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorOperator.lean",
+      "theorem": "BLT.im_ip_oscQ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorOperator.lean",
+      "theorem": "BLT.re_ip_oscQ_eq_sum",
       "axioms": [
         "propext",
         "Classical.choice",
