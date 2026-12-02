@@ -965,6 +965,7 @@ the items are in order. None of these items is proved yet.
 - [ ] K3. [HZ] unconditionally (estimated difficulty: low): `gaussZeroUnique : GaussZeroUnique`, from K2
   and `gaussZeroUnique_iff_theta` (H8): for `0 ≤ x, y < 1`, `y − x i = z₀ + m + n i` forces `m = n = 0`.
   File `BLTAudit/GaussZeroUniqueProof.lean`.
+  - Being written by the formalize task since 2026-12-02 15:09 UTC (hourly task)
 - [ ] K4. Discharge [HZ] (estimated difficulty: low): the statements of H3, H14, H17 and J4 with the
   hypothesis `GaussZeroUnique` removed (`gaussZeroUnique` of K3); in particular [HV₂] unconditionally
   (`vortex2_of_zeroUnique` of J4) and `main_odd_reduced` (H14) from [HA], [HW] and [HLζ] alone.
