@@ -960,6 +960,7 @@ the items are in order. None of these items is proved yet.
   `norm_jacobiTheta_sub_one_le`: `‖θ (i) − 1‖ ≤ 2 e^{−π} / (1 − e^{−π}) < 1`); and `thetaI_eq_zero_iff`:
   `thetaI z = 0 ↔ ∃ m n : ℤ, z = zakZeroPt + m + n * I` (`thetaProd_eq_zero_iff` of K2c). File
   `BLTAudit/ThetaZeros.lean`.
+  - Being written by the formalize task since 2026-12-02 07:22 UTC (hourly task)
 - [ ] K3. [HZ] unconditionally (estimated difficulty: low): `gaussZeroUnique : GaussZeroUnique`, from K2
   and `gaussZeroUnique_iff_theta` (H8): for `0 ≤ x, y < 1`, `y − x i = z₀ + m + n i` forces `m = n = 0`.
   File `BLTAudit/GaussZeroUniqueProof.lean`.
