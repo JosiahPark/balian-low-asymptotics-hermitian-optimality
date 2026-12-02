@@ -148,6 +148,9 @@ Near the zero, and integrals:
   (`∫ φ² = 1`, `∫ x² φ² = 1/(4π)`, `∫ x⁴ φ² = 3/(16π²)`), `integral_quasi_mul_gauss_sq` (`⟨φ, q φ⟩ = 0`), `ioi_moment_step`,
   `integral_sq_mul_exp_neg_mul_sq`, `integral_four_mul_exp_neg_mul_sq` (any `b > 0`), `integrable_of_integral_ne_zero`
   [L2b, `GaussMoments`].
+- `oscQ` (`Q_d = d² • gStd` on `ZMod (d * d) → ℂ`), `oscQ_apply` (pointwise: `d² (2 b_j − b_{j−1} − b_{j+1}) + 4 d² sin² (π j.val / d²) b_j`),
+  `ip_oscQ`, `re_ip_oscQ` (`Re ⟨b, Q_d b⟩ = d² energy b`), `re_ip_oscQ_eq_sum`, `cos_two_pi_val_div_sq`
+  (`cos (2π j / d²) = 1 − 2 sin² (π j / d²)`) [L3a, `OscillatorOperator`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1032,13 +1035,13 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `sin² z = z² − z⁴/3 + O(z⁶)`, Schwartz tails of the periodization); `Q_d` related to `gStd` (A6).
   File `BLTAudit/OscillatorResidual.lean`. (split into L3a, L3b, L3c, L3d, L3e)
   - Split 2026-12-02 20:25 UTC by the formalize task: four independent ingredients (the operator `Q_d` and (A6), a Taylor bound for the centred second difference, the expansion of `sin²`, the tails of the periodization) and their assembly are too much for one file of about 150 lines. Nothing was attempted and no Lean file was written.
-- [ ] L3a. The discrete operator (A6) (estimated difficulty: low): `oscQ d b = (d ^ 2 : ℂ) • gStd b` on
+- [x] L3a. The discrete operator (A6) (estimated difficulty: low): `oscQ d b = (d ^ 2 : ℂ) • gStd b` on
   `ZMod (d * d) → ℂ` (so `Q_d = h⁻² G_N`, `N = d²`), its pointwise form
   `oscQ d b j = d² (2 b j − b (j − 1) − b (j + 1)) + 4 d² sin² (π j.val / d²) b j` (`4 − 2 cos 2t = 2 + 4 sin² t`), i.e.
   `h⁻² (2 b_j − b_{j−1} − b_{j+1}) + V_d (x_j) b_j` with `x_j = j.val / d`, and its quadratic form
   `re (ip b (oscQ d b)) = d² energy b` (`energy_eq_re_ip_gStd` of A6), which is `h⁻¹` times the form
   `h ∑ (h⁻² |b_{j+1} − b_j|² + V_d (x_j) |b_j|²)` of A.1. File `BLTAudit/OscillatorOperator.lean`.
-  - Being written by the formalize task since 2026-12-02 21:13 UTC (hourly task)
+  - Done 2026-12-02 21:26 UTC at d956513: `oscQ_apply`, `ip_oscQ`, `re_ip_oscQ`, `im_ip_oscQ`, `re_ip_oscQ_eq_sum`, `cos_two_pi_val_div_sq` (verified 717/717). Proved as stated, with `oscQ d b = (d : ℂ)^2 • gStd b` for `[NeZero (d * d)]`; `re_ip_oscQ_eq_sum` writes `Re ⟨b, Q_d b⟩` as `∑_j (d² |b_j − b_{j+1}|² + 4 d² sin² (π j.val / d²) |b_j|²)` (via `sum_norm_sq_diffOp_dftU` of A6), the form of A.1 divided by `h`, and `im_ip_oscQ` shows the form is real. The file imports `BLTAudit.GStandardForm`. Not proved here: the spectrum of `Q_d` (L4), the residual bound (L3b–L3e), and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L3b. The centred second difference (estimated difficulty: moderate): for `f : ℝ → ℝ` with
   `ContDiff ℝ 6 f` and `|iteratedDeriv 6 f| ≤ M` on `[x − h, x + h]`, `0 ≤ h`,
   `|f (x + h) + f (x − h) − 2 f x − h² f″ x − h⁴ f⁗ x / 12| ≤ M h⁶ / 360` (Taylor with Lagrange remainder on each
