@@ -1054,6 +1054,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   for every real `z` (`sin² z = (1 − cos 2z)/2` and the Lagrange remainder of `cos` at order 6), hence for
   `h > 0` and `V x = 4 h⁻² sin² (π h x)`: `|V x − (4π² x² − (4π⁴/3) h² x⁴)| ≤ (8π⁶/45) h⁴ x⁶`.
   File `BLTAudit/SinSquareTaylor.lean`.
+  - Being written by the formalize task since 2026-12-02 22:12 UTC (hourly task)
 - [ ] L3d. Tails of the periodization (estimated difficulty: moderate): `periodize d f j = ∑' k : ℤ, f (j.val / d + k d)`
   for `j : ZMod (d * d)`; for `f` with `|f x| ≤ A (1 + x⁴) e^{−πx²}` the series is summable, and the terms with
   `|j.val / d + k d| > d/2` add up to at most `C A e^{−c d²}` with explicit `C, c > 0` (compare with a geometric
