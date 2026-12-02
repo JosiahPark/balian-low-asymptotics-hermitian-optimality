@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 04:31 UTC at commit `2e52461f7616`.
+Checked 2026-12-02 04:37 UTC at commit `ee2f666a4ffb`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 608 of 608
+- Theorems verified with standard axioms only: 614 of 614
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -414,6 +414,12 @@ Checked 2026-12-02 04:31 UTC at commit `2e52461f7616`.
 | BLTAudit/ThetaProduct.lean | `BLT.hasProdLocallyUniformlyOn_thetaHalfProd` | verified (standard axioms only) |
 | BLTAudit/ThetaProduct.lean | `BLT.differentiable_thetaHalfProd` | verified (standard axioms only) |
 | BLTAudit/ThetaProduct.lean | `BLT.continuous_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_eq_exp` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_succ` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfProd_shift` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.one_add_thetaHalfTerm_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.one_add_thetaHalfTerm_zero_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfProd_eq_zero_iff` | verified (standard axioms only) |
 | BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_one` | verified (standard axioms only) |
 | BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_I` | verified (standard axioms only) |
 | BLTAudit/ThetaQuasiPeriod.lean | `BLT.hasDerivAt_thetaI_add_const` | verified (standard axioms only) |
