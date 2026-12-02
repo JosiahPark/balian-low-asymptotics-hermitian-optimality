@@ -104,6 +104,7 @@
   "L2": "4th-order quasimode",
   "L2a": "quasimode positivity",
   "L2b": "Gaussian moments",
+  "L2c": "quasimode identity",
   "L3": "residual (A5)–(A6)",
   "L4": "spectral gap (A4)",
   "L5": "eigenvector (A7)",
@@ -189,6 +190,7 @@
   "L2": ["D1"],
   "L2a": ["C3"],
   "L2b": [],
+  "L2c": ["D1", "L2a"],
   "L3": ["L2", "A6"],
   "L4": ["D1", "D4c"],
   "L5": ["L3", "L4", "D4c"],
@@ -279,8 +281,8 @@
    "id": "OSC",
    "name": "(A4)–(A9)",
    "sub": "oscillator approximation of g₀",
-   "items": ["D1", "H10", "L2", "L2a", "L2b", "L3", "L4", "L5", "L6"],
-   "note": "Spectral convergence (A4), the fourth-order approximate ground vector (A5)–(A7) and the uniform Zak approximation (A9) are not yet proved (section L, L2–L6, planned; of L2, L2a (the positivity of the corrected state φ + h²ψ) and L2b (the Gaussian moments and ⟨φ, ψ⟩ = 0) are done, the quasimode identity L2c is not); D1 checks the continuum eigenfunctions only. H10 takes (A9) as the named hypothesis [HA] and derives from it, with [HZ], that Z g_d has no zero for large odd d; K4 drops [HZ] there (nonvanish_of_approx_uncond), since K3 proves it."
+   "items": ["D1", "H10", "L2", "L2a", "L2b", "L2c", "L3", "L4", "L5", "L6"],
+   "note": "Spectral convergence (A4), the fourth-order approximate ground vector (A5)–(A7) and the uniform Zak approximation (A9) are not yet proved (section L, L2–L6, planned; of L2, L2a (the positivity of the corrected state φ + h²ψ) and L2b (the Gaussian moments and ⟨φ, ψ⟩ = 0) are done, and L2c (the quasimode identity (H₀ − 2π)ψ = −(A + π²/2)φ, with A f = −f⁗/12 − (4π⁴/3)x⁴f as in the paper; the roadmap had π⁴/3, which makes it false) are done, so all of L2 is); D1 checks the continuum eigenfunctions only. H10 takes (A9) as the named hypothesis [HA] and derives from it, with [HZ], that Z g_d has no zero for large odd d; K4 drops [HZ] there (nonvanish_of_approx_uncond), since K3 proves it."
   }
  ]
 }
