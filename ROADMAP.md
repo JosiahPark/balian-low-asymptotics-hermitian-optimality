@@ -949,6 +949,7 @@ the items are in order. None of these items is proved yet.
   `thetaQuot_add_one`, `thetaQuot_add_I` (`thetaI` and `thetaProd` have the same multipliers, K1 and
   K2c, and at the zeros so do their derivatives, `deriv_thetaI_add_I` of K1 and the step of K2d). File
   `BLTAudit/ThetaQuotient.lean`.
+  - Being written by the formalize task since 2026-12-02 06:49 UTC (hourly task)
 - [ ] K2f. The zeros of `θ`, the statement of K2: `thetaQuot` is bounded (continuous and periodic in `1`
   and `i`, so bounded by its maximum on the compact square `[0, 1] × [0, 1]`,
   `IsCompact.exists_bound_of_continuousOn`, after reducing `z` by `⌊re z⌋` and `⌊im z⌋`), hence
