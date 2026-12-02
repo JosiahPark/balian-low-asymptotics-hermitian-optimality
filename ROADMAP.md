@@ -967,11 +967,11 @@ the items are in order. None of these items is proved yet.
   and `gaussZeroUnique_iff_theta` (H8): for `0 ≤ x, y < 1`, `y − x i = z₀ + m + n i` forces `m = n = 0`.
   File `BLTAudit/GaussZeroUniqueProof.lean`.
   - Done 2026-12-02 15:36 UTC at 533e247: `gaussZeroUnique`, `exists_int_of_gaussZak_eq_zero`, `gaussZak_eq_zero_iff_half`, `jacobiTheta₂_ne_zero_of_mem_square`, `zakZeroPt_re_half`, `zakZeroPt_im_half` (verified 671/671). Proved as stated: [HZ] (`GaussZeroUnique`) is now a theorem. `exists_int_of_gaussZak_eq_zero` takes the real and imaginary parts of `y − x i = z₀ + m + n i`, which `thetaI_eq_zero_iff` (K2f) gives from `gaussZak_eq_zero_iff` (H8) for any real `x y`: `y = 1/2 + m` and `x = 1/2 − n` with `m n : ℤ`. `gaussZeroUnique` then uses `0 ≤ x, y < 1` to get `−1 < m < 1` and `−1 < n < 1` (`linarith` and `exact_mod_cast`), so `m = n = 0` by `omega` and `x = y = 1/2`. Beyond the item: `gaussZak_eq_zero_iff_half` (`F (x, y) = 0 ↔ (x, y) = (1/2, 1/2)` on `[0, 1)²`, the converse being `gaussZak_half_half` of C3) and `jacobiTheta₂_ne_zero_of_mem_square` (the right-hand side of `gaussZeroUnique_iff_theta` of H8). `zakZeroPt_re_half` and `zakZeroPt_im_half` restate `zakZeroPt_re` and `zakZeroPt_im` of the grid-square file under new names, so as not to import that file. The file imports `BLTAudit.ThetaZeros`, `BLTAudit.GaussZeroTheta` and `BLTAudit.ZakZero`. Not proved here: K4 (`GaussZeroUnique` is still a hypothesis in the statements of H3, H14, H17 and J4), [HA] (section L) and [HLζ] (section M), so nothing toward [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [x] K4. Discharge [HZ] (estimated difficulty: low): the statements of H3, H14, H17 and J4 with the
+- [ ] K4. Discharge [HZ] (estimated difficulty: low): the statements of H3, H14, H17 and J4 with the
   hypothesis `GaussZeroUnique` removed (`gaussZeroUnique` of K3); in particular [HV₂] unconditionally
   (`vortex2_of_zeroUnique` of J4) and `main_odd_reduced` (H14) from [HA], [HW] and [HLζ] alone.
   File `BLTAudit/DischargeHZ.lean`.
-  - Done 2026-12-02 16:36 UTC at 9fb0eeb: `gaussCand_admissible_odd`, `vortex2_uncond`, `gaussianTrialHyp_uncond`, `aMin_le_odd_uncond`, `milestone_odd_of_lowerBound`, `milestone_odd_of_zak`, `nonvanish_of_approx_uncond`, `pointwisePhaseHyp_of_approx_uncond`, `transferHyp_of_pointwise_uncond`, `main_odd_reduced_uncond`, `main_odd_of_approx_uncond` (verified 682/682). Proved as stated: each theorem is the earlier one (H2, H3, H10, H14, J4, L1) applied to `gaussZeroUnique` (K3). With no named hypothesis: [HV₂] (`vortex2_uncond`), `GaussianTrialHyp C₁` of H3 (`gaussianTrialHyp_uncond`), admissibility of the Gaussian trial window for odd `d`, and the trial bound `aMin d ≤ 2π log d + C` for large odd `d` (`aMin_le_odd_uncond`, beyond the item). From the remaining named hypotheses only: the milestone `aSeq (2k+1) / log (2k+1) → 2π` from [HL] alone or [HLζ] alone (`milestone_odd_of_lowerBound`, `milestone_odd_of_zak`, with `lowerBound_of_zak` of H4); `main_odd_reduced_uncond` from [HA], [HW] and [HLζ]; and `main_odd_of_approx_uncond`, the conclusion of `main_odd_of_approx` (L1) from [HA] and [HLζ] alone, since [HV₂] is now `vortex2_uncond`. Committed through the web editor because the upload page's commit job failed twice (GitHub returned 404 for the job). Not proved here: [HA] (section L) and [HLζ] or [HL] (section M), so neither Theorem 1.1 nor Theorem 4.1 is proved; the upper bound is only along odd `d`.
+  - Being written by the formalize task since 2026-12-02 16:13 UTC (hourly task)
 
 ## L. Removing [HA] and [HWpt]: the finite-Hermite transfer (Appendix A.1–A.2)
 
@@ -994,25 +994,10 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   redone: `phase_l2_of_pointwise` (H17) already turns the pointwise bound into [HW].
   File `BLTAudit/PointwiseFromApprox.lean`.
   - Done 2026-12-01 19:21 UTC at f78896e: `pointwisePhaseHyp_of_approx`, `transferHyp_of_approx`, `main_odd_of_approx`, `norm_ph_sub_mul_ph_le` (verified 580/580). Proved as stated: `PointwisePhaseHyp (2 C / c)` with `c` of `gaussZak_ge_linear` (H7), the threshold `D` of [HA] and `u₀ = ph c_d`; `ρ > 0` on the odd grid by `one_div_two_mul_le_norm_gridPt` (H17). `norm_ph_sub_mul_ph_le` is the pointwise step, a general helper (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`, via `norm_ph_sub_ph_le_of_approx` of H11). `main_odd_of_approx` is the conclusion of `main_odd_reduced` (H14) with `C = 698 K²`: along odd `d`, Theorem 1.1 for `f_d` follows from [HZ], [HA], [HV₂] and [HLζ], no longer from [HW] or [HWpt]. Drafted by a subagent of an interactive session. Not proved here: [HA] (L2–L6), [HZ] (K2, K3), [HV₂] (J3, J4) and [HLζ] (section M).
-- [-] L2. The corrected approximate ground state (A.2) (estimated difficulty: high): with
+- [ ] L2. The corrected approximate ground state (A.2) (estimated difficulty: high): with
   `q (x) = π³x⁴/6 − π²x²/4 + π/32`, `ψ = q φ` and `A f = −f⁗/12 − (π⁴/3) x⁴ f`, the continuum identities
   `(H₀ − 2π) ψ = −(A + π²/2) φ`, `∫ x² φ² = 1/(4π)`, `∫ x⁴ φ² = 3/(16π²)`, `⟨φ, ψ⟩ = 0`, and
   `q ≥ −π/16`, so `φ + h² ψ > 0` for `h ≤ 1` (`OscillatorGaussian` of D1 for `H₀ φ = 2π φ`).
-  File `BLTAudit/OscillatorQuasimode.lean`. (split into L2a, L2b, L2c)
-  - Split 2026-12-02 18:35 UTC by the formalize task: three independent parts (a polynomial bound, Gaussian moments, a fourth-order differential identity) are too much for one file checked without a compiler.
-- [ ] L2a. Positivity of the corrected state (estimated difficulty: low): `quasiQ x = π³x⁴/6 − π²x²/4 + π/32`,
-  `quasiQ_ge : −π/16 ≤ quasiQ x` (with `u = π x² ≥ 0`, `quasiQ = π ((u − 3/4)²/6 − 1/16)`), and
-  `0 < gauss x + h² (quasiQ x * gauss x)` for `|h| ≤ 1` (`1 + h² q ≥ 1 − π/16 > 0`, `Real.pi_lt_four`,
-  `gauss` positive). File `BLTAudit/QuasimodePositive.lean`.
-- [ ] L2b. Gaussian moments and orthogonality (estimated difficulty: moderate): for `gauss` of Basic,
-  `∫ gauss² = 1`, `∫ x² gauss² = 1/(4π)`, `∫ x⁴ gauss² = 3/(16π²)` (`gauss x ^ 2 = √2 e^{−2πx²}`;
-  Mathlib's `integral_gaussian` and its moment formulas, or integration by parts), hence
-  `⟨φ, ψ⟩ = ∫ quasiQ · gauss² = 0` (`π³/6 · 3/(16π²) − π²/4 · 1/(4π) + π/32 = 0`; `quasiQ` of L2a).
-  File `BLTAudit/GaussMoments.lean`.
-- [ ] L2c. The quasimode identity (estimated difficulty: moderate): with `ψ = quasiQ · φ` and `φ = e^{−πx²}`
-  (`oscPhi` of D1; linear, so `gauss` follows), explicit `HasDerivAt` chains for `ψ, ψ′` and for
-  `φ′, φ″, φ‴` (D1 gives `φ′, φ″`), and the pointwise identity
-  `−ψ″ + 4π²x²ψ − 2πψ = φ⁗/12 + (π⁴/3) x⁴ φ − (π²/2) φ`, i.e. `(H₀ − 2π) ψ = −(A + π²/2) φ`.
   File `BLTAudit/OscillatorQuasimode.lean`.
 - [ ] L3. The residual bound (A5)–(A6) (estimated difficulty: high; split when attempted): for the
   periodized samples `v_d = S_d (φ + h² ψ)`, `S_d f (j) = ∑_k f (x_j + k d)`, and `Λ_d = 2π − π² h² / 2`,
