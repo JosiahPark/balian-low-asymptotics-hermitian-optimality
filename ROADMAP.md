@@ -141,6 +141,9 @@ Near the zero, and integrals:
   `pointwisePhaseHyp_of_approx` ([HWpt] from [HZ] and [HA]) [L1, `PointwiseFromApprox`].
 - `quasiQ` (`q (x) = π³x⁴/6 − π²x²/4 + π/32` of A.2), `quasiQ_eq_sq`, `quasiQ_ge` (`−π/16 ≤ q`), `one_add_sq_mul_quasiQ_pos`,
   `corrected_state_pos` (`0 < φ + h² q φ` for `|h| ≤ 1`) [L2a, `QuasimodePositive`].
+- `hasDerivAt_mul_oscPhi` (`(P φ)′ = (P′ − 2πxP) φ` for `φ = oscPhi`), `hasDerivAt_poly6` (derivative of a polynomial of degree `≤ 6` with
+  explicit coefficients), `oscPhiD3`, `oscPhiD4` (`φ‴`, `φ⁗`), `quasiPsi`, `quasiPsiD`, `quasiPsiDD` (`ψ = qφ`, `ψ′`, `ψ″`), `quasimode_identity`
+  (`(H₀ − 2π) ψ = −(A + π²/2) φ`, `A f = −f⁗/12 − (4π⁴/3) x⁴ f`) [L2c, `OscillatorQuasimode`].
 - `gauss_sq` (`gauss x ^ 2 = √2 e^{−2πx²}`), `integral_gauss_sq`, `integral_sq_mul_gauss_sq`, `integral_four_mul_gauss_sq`
   (`∫ φ² = 1`, `∫ x² φ² = 1/(4π)`, `∫ x⁴ φ² = 3/(16π²)`), `integral_quasi_mul_gauss_sq` (`⟨φ, q φ⟩ = 0`), `ioi_moment_step`,
   `integral_sq_mul_exp_neg_mul_sq`, `integral_four_mul_exp_neg_mul_sq` (any `b > 0`), `integrable_of_integral_ne_zero`
@@ -1001,7 +1004,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   File `BLTAudit/PointwiseFromApprox.lean`.
   - Done 2026-12-01 19:21 UTC at f78896e: `pointwisePhaseHyp_of_approx`, `transferHyp_of_approx`, `main_odd_of_approx`, `norm_ph_sub_mul_ph_le` (verified 580/580). Proved as stated: `PointwisePhaseHyp (2 C / c)` with `c` of `gaussZak_ge_linear` (H7), the threshold `D` of [HA] and `u₀ = ph c_d`; `ρ > 0` on the odd grid by `one_div_two_mul_le_norm_gridPt` (H17). `norm_ph_sub_mul_ph_le` is the pointwise step, a general helper (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`, via `norm_ph_sub_ph_le_of_approx` of H11). `main_odd_of_approx` is the conclusion of `main_odd_reduced` (H14) with `C = 698 K²`: along odd `d`, Theorem 1.1 for `f_d` follows from [HZ], [HA], [HV₂] and [HLζ], no longer from [HW] or [HWpt]. Drafted by a subagent of an interactive session. Not proved here: [HA] (L2–L6), [HZ] (K2, K3), [HV₂] (J3, J4) and [HLζ] (section M).
 - [-] L2. The corrected approximate ground state (A.2) (estimated difficulty: high): with
-  `q (x) = π³x⁴/6 − π²x²/4 + π/32`, `ψ = q φ` and `A f = −f⁗/12 − (π⁴/3) x⁴ f`, the continuum identities
+  `q (x) = π³x⁴/6 − π²x²/4 + π/32`, `ψ = q φ` and `A f = −f⁗/12 − (4π⁴/3) x⁴ f` (corrected 2026-12-02 from `π⁴/3`, see L2c), the continuum identities
   `(H₀ − 2π) ψ = −(A + π²/2) φ`, `∫ x² φ² = 1/(4π)`, `∫ x⁴ φ² = 3/(16π²)`, `⟨φ, ψ⟩ = 0`, and
   `q ≥ −π/16`, so `φ + h² ψ > 0` for `h ≤ 1` (`OscillatorGaussian` of D1 for `H₀ φ = 2π φ`).
   File `BLTAudit/OscillatorQuasimode.lean`. (split into L2a, L2b, L2c)
@@ -1017,12 +1020,12 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `⟨φ, ψ⟩ = ∫ quasiQ · gauss² = 0` (`π³/6 · 3/(16π²) − π²/4 · 1/(4π) + π/32 = 0`; `quasiQ` of L2a).
   File `BLTAudit/GaussMoments.lean`.
   - Done 2026-12-02 19:52 UTC at 679bb0c: `integral_gauss_sq`, `integral_sq_mul_gauss_sq`, `integral_four_mul_gauss_sq`, `integral_quasi_mul_gauss_sq`, `gauss_sq`, `integral_sq_mul_exp_neg_mul_sq`, `integral_four_mul_exp_neg_mul_sq`, `ioi_moment_step`, `ioi_moment_two`, `ioi_moment_four`, `abs_rpow_four`, `sqrt_two_mul_sqrt_pi_div`, `integrable_of_integral_ne_zero` (verified 701/701 in the CI run on 679bb0c, whose Build and Axiom audit steps passed; only its status commit lost a race with the L2a tick, so STATUS.json is rewritten by the next run). Proved as stated. The moments come from Mathlib's `integral_rpow_mul_exp_neg_mul_rpow` with `p = 2` through the recursion `ioi_moment_step` (`∫_{x>0} x^{s+2} e^{−bx²} = (s+1)/(2b) ∫_{x>0} x^s e^{−bx²}`, by `Real.Gamma_add_one` and `Real.rpow_sub`), started from `integral_gaussian_Ioi` and moved to the whole line by `integral_comp_abs`, so no value of `Γ(1/2)` and no integration by parts is needed; the whole-line forms hold for every `b > 0` (`∫ x² e^{−bx²} = √(π/b)/(2b)`, `∫ x⁴ e^{−bx²} = 3√(π/b)/(4b²)`). Integrability of `x^k gauss²` is read off from the nonzero integrals (`integrable_of_integral_ne_zero`, via `integral_undef`). In `integral_quasi_mul_gauss_sq` the polynomial is written out (`π ^ 3 * x ^ 4 / 6 - π ^ 2 * x ^ 2 / 4 + π / 32`, literally the body of `quasiQ` of L2a), because L2a was being written concurrently; the file imports only `BLTAudit.Basic`. Not proved here: the quasimode identity (L2c), the residual bound (L3) and the rest of section L, so nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L2c. The quasimode identity (estimated difficulty: moderate): with `ψ = quasiQ · φ` and `φ = e^{−πx²}`
+- [x] L2c. The quasimode identity (estimated difficulty: moderate): with `ψ = quasiQ · φ` and `φ = e^{−πx²}`
   (`oscPhi` of D1; linear, so `gauss` follows), explicit `HasDerivAt` chains for `ψ, ψ′` and for
   `φ′, φ″, φ‴` (D1 gives `φ′, φ″`), and the pointwise identity
-  `−ψ″ + 4π²x²ψ − 2πψ = φ⁗/12 + (π⁴/3) x⁴ φ − (π²/2) φ`, i.e. `(H₀ − 2π) ψ = −(A + π²/2) φ`.
+  `−ψ″ + 4π²x²ψ − 2πψ = φ⁗/12 + (4π⁴/3) x⁴ φ − (π²/2) φ` (corrected from `π⁴/3`), i.e. `(H₀ − 2π) ψ = −(A + π²/2) φ`.
   File `BLTAudit/OscillatorQuasimode.lean`.
-  - Being written by the formalize task since 2026-12-02 20:13 UTC (hourly task)
+  - Done 2026-12-02 20:34 UTC at 60c91f7: `quasimode_identity`, `quasiA_oscPhi`, `quasiH0_psi`, `quasimode_identity_const_mul`, `hasDerivAt_oscPhiDD`, `hasDerivAt_oscPhiD3`, `hasDerivAt_quasiPsi`, `hasDerivAt_quasiPsiD`, `hasDerivAt_mul_oscPhi`, `hasDerivAt_poly6` (verified 711/711). The statement as first written was false: with `A f = −f⁗/12 − (π⁴/3) x⁴ f` the two sides differ by `π⁴x⁴φ`. The paper's (A5) has `−(4/3) π⁴ x⁴ f` (from `4h⁻² sin²(πhx) = 4π²x² − (4/3) π⁴ h² x⁴ + O(h⁴)`), and its displayed formulas `A φ = (−(8/3)π⁴x⁴ + 4π³x² − π²) φ` and `(H₀ − 2π) ψ = ((8/3)π⁴x⁴ − 4π³x² + π²/2) φ` hold with it; the identity is proved with `4/3`, and the item text above and L2 are corrected. Explicit polynomials: `φ‴ = (12π²x − 8π³x³) φ` (`oscPhiD3`), `φ⁗ = (12π² − 48π³x² + 16π⁴x⁴) φ` (`oscPhiD4`), `ψ′` (`quasiPsiD`) and `ψ″` (`quasiPsiDD`), all checked symbolically before the build. `quasimode_identity_const_mul` gives it for `c φ`, so for `gauss = 2^{1/4} φ`. The first build failed in `hasDerivAt_poly6` (`HasDerivAt.mul` states the product as `c * d` in the function ring, which `ring` cannot read), fixed with `Pi.mul_apply` at 60c91f7. The file imports `BLTAudit.OscillatorGaussian` and `BLTAudit.QuasimodePositive`. Not proved here: the expansion (A5) and the residual bound (A6) (L3), and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L3. The residual bound (A5)–(A6) (estimated difficulty: high; split when attempted): for the
   periodized samples `v_d = S_d (φ + h² ψ)`, `S_d f (j) = ∑_k f (x_j + k d)`, and `Λ_d = 2π − π² h² / 2`,
   `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` (Taylor remainders for the centred second difference and for
