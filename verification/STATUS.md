@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 16:28 UTC at commit `8c743c9c3387`.
+Checked 2026-12-02 16:35 UTC at commit `9fb0eeb931ad`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 671 of 671
+- Theorems verified with standard axioms only: 682 of 682
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -66,6 +66,17 @@ Checked 2026-12-02 16:28 UTC at commit `8c743c9c3387`.
 | BLTAudit/DefectCount.lean | `BLT.four_mul_le_pi_sq_mul_log_cube` | verified (standard axioms only) |
 | BLTAudit/DefectCount.lean | `BLT.defect_count` | verified (standard axioms only) |
 | BLTAudit/DefectCount.lean | `BLT.four_mul_card_large_edges_le` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.gaussCand_admissible_odd` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.vortex2_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.gaussianTrialHyp_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.aMin_le_odd_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.milestone_odd_of_lowerBound` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.milestone_odd_of_zak` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.nonvanish_of_approx_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.pointwisePhaseHyp_of_approx_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.transferHyp_of_pointwise_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.main_odd_reduced_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.main_odd_of_approx_uncond` | verified (standard axioms only) |
 | BLTAudit/DiscreteStokes.lean | `BLT.sum_range_sub_succ_shift` | verified (standard axioms only) |
 | BLTAudit/DiscreteStokes.lean | `BLT.sum_range_succ_sub_shift` | verified (standard axioms only) |
 | BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect` | verified (standard axioms only) |

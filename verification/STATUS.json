@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 16:28 UTC",
-  "commit": "8c743c9c33875d06a8f5d4cc40bb5e48cb46aebd",
+  "checked_at": "2026-12-02 16:35 UTC",
+  "commit": "9fb0eeb931ad11ba0874e44e20f28c51047082f1",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 671,
-  "verified": 671,
+  "theorems": 682,
+  "verified": 682,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -564,6 +564,116 @@
     {
       "file": "BLTAudit/DefectCount.lean",
       "theorem": "BLT.four_mul_card_large_edges_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.gaussCand_admissible_odd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.vortex2_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.gaussianTrialHyp_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.aMin_le_odd_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.milestone_odd_of_lowerBound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.milestone_odd_of_zak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.nonvanish_of_approx_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.pointwisePhaseHyp_of_approx_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.transferHyp_of_pointwise_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.main_odd_reduced_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/DischargeHZ.lean",
+      "theorem": "BLT.main_odd_of_approx_uncond",
       "axioms": [
         "propext",
         "Classical.choice",
