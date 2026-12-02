@@ -1066,9 +1066,39 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   series; Mathlib's `summable_exp_neg_mul_sq`-type bounds or `Real.exp` monotonicity). File
   `BLTAudit/PeriodizationTail.lean`.
   - Done 2026-12-02 23:31 UTC at 866ad77: `periodize_tail_le`, `tail_sum_le`, `summable_shift_terms`, `tailTerm_le`, `tailTerm_nonneg`, `abs_term_le`, `abs_le_exp_neg_sq`, `summable_exp_abs_int`, `tailConst_pos`, `sq_ge_of_far`, `sq_ge_all`, `sub_one_mul_le_abs`, `weight_le_exp`, `one_add_pow_four_le_exp`, `exp_abs_natCast_div`, `exp_abs_neg_natCast_div` (verified 745/745). Proved as stated, with explicit constants `c = 1/16` and `C = e^{1/4} tailConst`, `tailConst = ∑_{k ∈ ℤ} e^{−|k|/4} > 0`: for `A ≥ 0`, `d ≥ 1` and `|f y| ≤ A (1 + y⁴) e^{−πy²}`, the series of `periodize d f j` is summable and the terms with `|x_j + k d| > d/2` (in absolute value, `tailTerm`) add up to at most `A e^{1/4} e^{−d²/16} tailConst`. The general forms `summable_shift_terms`, `tail_sum_le` hold for any real `x ∈ [0, d)`. Route: `1 + y⁴ ≤ e^{2y²}` and `π > 3` give `|f y| ≤ A e^{−y²}` (`abs_le_exp_neg_sq`); `|x + k d| ≥ (|k| − 1) d` (`sub_one_mul_le_abs`) and `|x + k d| > d/2` give `(x + k d)² ≥ d²/16 + |k|/4 − 1/4` (`sq_ge_of_far`); `∑ e^{−|k|/4}` is summable by splitting ℤ into two geometric series. The first build (2606478) failed on two names absent from this Mathlib (`Real.exp_lt_one`, `le_or_lt`), fixed at 866ad77. The file imports only `BLTAudit.Basic`. Not proved here: the residual bound (L3e), bounds on derivatives of the periodization, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L3e. The residual bound, the statement of L3 (estimated difficulty: high; split when attempted):
+- [-] L3e. The residual bound, the statement of L3 (estimated difficulty: high; split when attempted):
   `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` for `v_d = periodize d (φ + h² ψ)` and `Λ_d = 2π − π² h²/2`, from the quasimode identity
-  (L2c), L3a–L3d and the boundedness of `x^k φ⁽ⁿ⁾` and `x^k ψ⁽ⁿ⁾`. File `BLTAudit/OscillatorResidual.lean`.
+  (L2c), L3a–L3d and the boundedness of `x^k φ⁽ⁿ⁾` and `x^k ψ⁽ⁿ⁾`. File `BLTAudit/OscillatorResidual.lean`. (split into L3e1, L3e2, L3e3, L3e4, L3e5, L3e6)
+  - Split 2026-12-02 23:45 UTC (interactive run): the bound needs derivative chains of φ and ψ to order six, Gaussian bounds for them, the pointwise expansion, the passage of the periodization through `Q_d` and a sampled-norm sum, too much for one file of about 150 lines. Nothing was attempted and no Lean file was written; `BLTAudit/OscillatorResidual.lean` is now the file of L3e6. Notation below: `h = 1/d`, `x_j = j.val / d`, `u = oscPhi + h² quasiPsi` (`φ = oscPhi` of D1, `ψ = quasiPsi` of L2c; `gauss = 2^{1/4} φ` follows by linearity).
+- [ ] L3e1. Polynomial–Gaussian derivative chains (estimated difficulty: moderate): for `P : Polynomial ℝ`,
+  `polyPhi P y = P.eval y * oscPhi y`, `phiStep P = Polynomial.derivative P − 2π X P`, `hasDerivAt_polyPhi`:
+  `HasDerivAt (polyPhi P) (polyPhi (phiStep P) y) y` (`hasDerivAt_mul_oscPhi` of L2c with `Polynomial.hasDerivAt`), and for
+  `polyChain P k = phiStep^[k] P` the chain `∀ k < 6, ∀ t, HasDerivAt (F k) (F (k + 1) t) t` with `F k = polyPhi (polyChain P k)`, in the
+  form of `centred_difference_of_hasDerivAt` (L3b); identify `polyPhi 1 = oscPhi`, `polyPhi (polyChain 1 2) = oscPhiDD`,
+  `polyPhi (polyChain 1 4) = oscPhiD4` and `polyPhi qPoly = quasiPsi`, `polyPhi (polyChain qPoly 2) = quasiPsiDD` for the polynomial
+  `qPoly` of `quasiQ` (L2a). File `BLTAudit/PolyGaussChain.lean`.
+- [ ] L3e2. Gaussian bounds for polynomial–Gaussians (estimated difficulty: moderate): for every `P : Polynomial ℝ` there is
+  `C ≥ 0` with `|polyPhi P (y + s)| ≤ C e^{−y²}` for all `y` and `|s| ≤ 1` (`(y + s)² ≥ y²/2 − 1`, `|P.eval z| ≤ (∑ |aᵢ|)(1 + |z|)^n`,
+  and `(1 + |y|)^n e^{−(π/2 − 1) y²}` bounded, e.g. from `Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero`). Uses `polyPhi` of L3e1.
+  File `BLTAudit/PolyGaussBound.lean`.
+- [ ] L3e3. The pointwise residual (estimated difficulty: high; split when attempted): with
+  `R h y = −h⁻² (u (y + h) + u (y − h) − 2 u y) + (4 h⁻² sin² (π h y) − (2π − π² h²/2)) u y`, there is `C` with `|R h y| ≤ C h⁴ e^{−y²}` for
+  `0 < h ≤ 1` and all `y`: `centred_difference_of_hasDerivAt` (L3b) on the chains of L3e1 for `φ` and `ψ`, `potential_taylor` (L3c), the
+  orders `h⁰` and `h²` cancel by `oscPhi_eigen` (D1) and `quasimode_identity` (L2c), and the `h⁴` terms and remainders are bounded by
+  L3e2. File `BLTAudit/PointwiseResidual.lean`.
+- [ ] L3e4. The periodization through `Q_d` (estimated difficulty: moderate): for `f : ℝ → ℝ` with
+  `∀ x, Summable (fun k : ℤ => f (x + k d))` and `1 ≤ d`, `oscQ d (fun j => (periodize d f j : ℂ)) j = ∑' k : ℤ, (D f) (x_j + k d)` with
+  `(D f) y = d² (2 f y − f (y − h) − f (y + h)) + 4 d² sin² (π y / d) f y`: the neighbours `j ± 1` in `ZMod (d * d)` sit at `x_j ± h` up to a
+  shift of `k` (at the wraparound `x_{j±1} = x_j ± h ∓ d`), `sin² (π y / d)` is `d`-periodic, the potential of `oscQ_apply` (L3a) is
+  `4 d² sin² (π x_j / d)`, and `tsum` is linear on summable families. Uses `periodize` of L3d. File `BLTAudit/PeriodizedOperator.lean`.
+- [ ] L3e5. Sampled sums of Gaussian-dominated periodizations (estimated difficulty: moderate): for `|g y| ≤ B e^{−y²}` (all `y`) and
+  `1 ≤ d`, `∀ x, Summable (fun k : ℤ => g (x + k d))`, and with an absolute constant `K`,
+  `h ∑_{j : ZMod (d * d)} (∑' k : ℤ, |g (x_j + k d)|)² ≤ K B²` (`∑_k e^{−(x + k d)²} ≤ c e^{−dist(x, dℤ)²}`, then a Riemann-type bound
+  `h ∑_{m ∈ ℤ} e^{−2 (m h)²} ≤ c′`; `summable_exp_abs_int` of L3d may help). File `BLTAudit/SampledGaussSum.lean`.
+- [ ] L3e6. The residual bound, the statement of L3 (estimated difficulty: moderate once L3e3–L3e5 are done): with
+  `sampledNorm d b = √(h ∑_j ‖b j‖²)`, `v_d j = (periodize d u j : ℂ)` and `Λ_d = 2π − π² h²/2`, there are `C, D` with
+  `sampledNorm d (oscQ d v_d − (Λ_d : ℂ) • v_d) ≤ C h⁴` for `d ≥ D`: by L3e4 the `j`-th entry is `∑' k, R h (x_j + k d)` (the summands are
+  `d² (…) + V u − Λ_d u = R h`), then L3e3 and L3e5. File `BLTAudit/OscillatorResidual.lean`.
 - [ ] L4. Uniform spectral separation (A4) (estimated difficulty: very high; split when attempted): for
   large odd `d` every eigenvalue of `Q_d` other than the lowest stays at distance at least a fixed
   `δ > 0` from `Λ_d`, from `λ₀,d → 2π` and `λ₁,d → 6π`: the interpolation identities (A1), the tail bound
