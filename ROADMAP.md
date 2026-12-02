@@ -874,13 +874,70 @@ the items are in order. None of these items is proved yet.
   `thetaI_add_int_eq_zero_iff`: `θ (z + m + n i) = 0 ↔ θ z = 0` for integers `m n`.
   File `BLTAudit/ThetaQuasiPeriod.lean`.
   - Done 2026-12-01 18:41 UTC at 961db9d: `thetaI_add_one`, `thetaI_add_I`, `hasDerivAt_thetaI_add_const`, `deriv_thetaI_add_one`, `deriv_thetaI_add_I`, `logDeriv_thetaI_apply`, `logDeriv_thetaI_add_one`, `logDeriv_thetaI_add_I`, `thetaI_add_I_eq_zero_iff`, `thetaI_add_nat`, `thetaI_add_int`, `thetaI_add_nat_mul_I_eq_zero_iff`, `thetaI_add_int_mul_I_eq_zero_iff`, `thetaI_add_int_eq_zero_iff` (verified 576/576). Proved as stated, from Mathlib's `jacobiTheta₂_add_left` and `jacobiTheta₂_add_left'` at `τ = i`, with the factor written `Complex.exp (π − 2π i z)`; `logDeriv θ (z + 1) = logDeriv θ z` needs no hypothesis. Drafted by a subagent of an interactive session. Not proved here: where the zeros of `θ` are (K2) and [HZ] (K3), so nothing toward [HU], [HL] or Theorem 1.1.
-- [ ] K2. The zeros of `θ` (estimated difficulty: high; split when attempted): `thetaI_eq_zero_iff`:
+- [-] K2. The zeros of `θ` (estimated difficulty: high; split when attempted): `thetaI_eq_zero_iff`:
   `θ z = 0 ↔ ∃ m n : ℤ, z = z₀ + m + n i`. Route of A.3: with `ρ = e^{−π}` and `w = e^{2πi z}`, `θ` is
   the Laurent series `L (w) = ∑ ρ^{r²} w^r` (C1); the product `P (w) = ∏_{k ≥ 1} (1 + ρ^{2k−1} w)(1 + ρ^{2k−1} w⁻¹)`
   converges on `ℂ*`, both satisfy `f (ρ² w) = ρ⁻¹ w⁻¹ f (w)`, comparing Laurent coefficients gives
   `L = P / c₀` with `c₀ > 0`, and the zeros of `P` are those of its factors. Alternative: the argument
   principle on the boundary of a period cell with K1, if Mathlib has it. The zero is simple (`θ′ z₀ ≠ 0`,
-  C5 and H6). File `BLTAudit/ThetaZeros.lean`.
+  C5 and H6). File `BLTAudit/ThetaZeros.lean`. (split into K2a, K2b, K2c, K2d, K2e, K2f)
+  - Split 2026-12-02 by the hourly task (the item asks for a split when attempted). Route: the product of A.3 in the variable `z`, without Laurent series. `P (z) = A (z) A (−z)` with `A (z) = ∏_{k ≥ 0} (1 + ρ^{2k+1} e^{2πiz})`, `ρ = e^{−π}`, has the quasi-periodicity of `θ` (K1) and simple zeros exactly at `z₀ + ℤ + ℤ i`; so `θ / P` extends to an entire function periodic in `1` and `i`, constant by Liouville, and `θ = c P` with `c ≠ 0`. Nothing was attempted and no Lean file was written; `BLTAudit/ThetaZeros.lean` is now the file of K2f. A numerical check on 2026-12-02 gave `|θ (z) − c A (z) A (−z)| < 1e-13` with `c = ∏_{m ≥ 1} (1 − ρ^{2m})` (the Jacobi triple product), and the shift identities of K2b and K2c to within `1e-8`, at three points. The product tools are in Mathlib at the pinned version: `multipliable_one_add_of_summable` and `tprod_one_add_ne_zero_of_summable` (`Mathlib/Analysis/SpecialFunctions/Log/Summable.lean`), `tprod_of_exists_eq_zero`, `tprod_eq_zero_mul'`, `hasProdLocallyUniformlyOn_of_forall_compact`, `Summable.hasProdUniformlyOn_nat_one_add`, `HasProdLocallyUniformlyOn.differentiableOn`, with the worked pattern of `ModularForm.multipliableLocallyUniformlyOn_one_sub_pow`, `ModularForm.differentiableOn_tprod_one_sub_pow` and `ModularForm.eta_tprod_ne_zero` (`Mathlib/NumberTheory/ModularForms/DedekindEta.lean`); `Complex.differentiableOn_dslope` (removable singularities), `Differentiable.apply_eq_apply_of_bounded` (Liouville), `jacobiTheta_eq_jacobiTheta₂` and `norm_jacobiTheta_sub_one_le`.
+- [ ] K2a. The half product converges and is entire: with `ρ = Real.exp (−π)`,
+  `thetaHalfProd z = ∏' k : ℕ, (1 + ρ ^ (2 k + 1) * cexp (2π i z))` (a definition);
+  `multipliable_thetaHalfProd` (for every `z`: `multipliable_one_add_of_summable`, the norms are
+  `ρ ‖cexp (2π i z)‖ (ρ²)^k`, a geometric series); and
+  `differentiable_thetaHalfProd : Differentiable ℂ thetaHalfProd` (on a compact `K`,
+  `‖cexp (2π i z)‖ ≤ M` by continuity, so the terms are dominated by `M ρ^{2k+1}`;
+  `hasProdLocallyUniformlyOn_of_forall_compact` on `Set.univ` with
+  `Summable.hasProdUniformlyOn_nat_one_add`, then `HasProdLocallyUniformlyOn.differentiableOn`, as
+  Mathlib's `ModularForm.multipliableLocallyUniformlyOn_one_sub_pow` and
+  `ModularForm.differentiableOn_tprod_one_sub_pow` do for `∏ (1 − q^{n+1})`). File
+  `BLTAudit/ThetaProduct.lean`.
+- [ ] K2b. Shift and zeros of the half product: `thetaHalfProd_shift`:
+  `thetaHalfProd z = (1 + ρ * cexp (2π i z)) * thetaHalfProd (z + i)` (`tprod_eq_zero_mul'` with the
+  multipliability of K2a, and `cexp (2π i (z + i)) = ρ² cexp (2π i z)`);
+  `one_add_rho_pow_mul_exp_eq_zero_iff`: `1 + ρ^{2k+1} cexp (2π i z) = 0 ↔ ∃ m : ℤ, z = z₀ + m − k i`
+  (write `−ρ^{−(2k+1)} = cexp ((2k+1) π + π i)` and use `Complex.exp_eq_exp_iff_exists_int`); and
+  `thetaHalfProd_eq_zero_iff`: `thetaHalfProd z = 0 ↔ ∃ k : ℕ, ∃ m : ℤ, z = z₀ + m − k i`
+  (`tprod_of_exists_eq_zero` one way, `tprod_one_add_ne_zero_of_summable` the other, as in
+  `ModularForm.eta_tprod_ne_zero`). File `BLTAudit/ThetaProductZeros.lean`.
+- [ ] K2c. The product has the quasi-periodicity of `θ`:
+  `thetaProd z = thetaHalfProd z * thetaHalfProd (−z)` (a definition), `differentiable_thetaProd`;
+  `thetaProd_add_one`; `thetaProd_add_I`: `thetaProd (z + i) = cexp (π − 2π i z) * thetaProd z`, the
+  factor of `thetaI_add_I` (K1) (from `thetaHalfProd_shift` of K2b at `z` and at `−z − i`:
+  `(1 + ρ w) thetaProd (z + i) = (1 + ρ⁻¹ w⁻¹) thetaProd z` with `w = cexp (2π i z)`, and
+  `1 + ρ⁻¹ w⁻¹ = cexp (π − 2π i z) (1 + ρ w)`; where `1 + ρ w = 0` both sides are `0`, by the same two identities); and
+  `thetaProd_eq_zero_iff`: `thetaProd z = 0 ↔ ∃ m n : ℤ, z = z₀ + m + n i` (K2b for both factors;
+  `−z = z₀ + m − k i ↔ z = z₀ + (−m − 1) + (k + 1) i`). File `BLTAudit/ThetaProductPeriodic.lean`.
+- [ ] K2d. The zeros of the product are simple: `deriv_thetaProd_ne_zero`:
+  `thetaProd a = 0 → deriv thetaProd a ≠ 0`. Steps: at `z₀`,
+  `deriv thetaHalfProd z₀ = −2π i · thetaHalfProd (z₀ + i)` (differentiate `thetaHalfProd_shift` of K2b;
+  `ρ cexp (2π i z₀) = −1`), and `thetaHalfProd (z₀ + i)`, `thetaHalfProd (−z₀)` are not `0` (K2b), so
+  the product rule gives `deriv thetaProd z₀ ≠ 0`; at a zero `a`,
+  `deriv thetaProd (a + 1) = deriv thetaProd a` and
+  `deriv thetaProd (a + i) = cexp (π − 2π i a) * deriv thetaProd a` (differentiate the identities of
+  K2c, as `deriv_thetaI_add_I` of K1 does for `θ`); then induction on `m` and `n` (`Int.induction_on`)
+  over `a = z₀ + m + n i`. File `BLTAudit/ThetaProductSimpleZero.lean`.
+- [ ] K2e. The quotient `θ / P` is entire and doubly periodic:
+  `thetaQuot z = if thetaProd z = 0 then deriv thetaI z / deriv thetaProd z else thetaI z / thetaProd z`
+  (a definition); `differentiable_thetaQuot`: where `thetaProd z ≠ 0`, `thetaQuot = thetaI / thetaProd`
+  on a neighbourhood (`ContinuousAt.eventually_ne`); at a zero `a` of `thetaProd`, `thetaI a = 0`
+  (`thetaI_zakZeroPt` of H6 and `thetaI_add_int_eq_zero_iff` of K1), and
+  `thetaQuot = dslope thetaI a / dslope thetaProd a` on a neighbourhood of `a` (`sub_smul_dslope`,
+  `dslope_same`, and `dslope thetaProd a ≠ 0` near `a` by K2d and continuity), differentiable at `a` by
+  `Complex.differentiableOn_dslope` (as in `differentiableAt_dslope_thetaI` of H15); and
+  `thetaQuot_add_one`, `thetaQuot_add_I` (`thetaI` and `thetaProd` have the same multipliers, K1 and
+  K2c, and at the zeros so do their derivatives, `deriv_thetaI_add_I` of K1 and the step of K2d). File
+  `BLTAudit/ThetaQuotient.lean`.
+- [ ] K2f. The zeros of `θ`, the statement of K2: `thetaQuot` is bounded (continuous and periodic in `1`
+  and `i`, so bounded by its maximum on the compact square `[0, 1] × [0, 1]`,
+  `IsCompact.exists_bound_of_continuousOn`, after reducing `z` by `⌊re z⌋` and `⌊im z⌋`), hence
+  constant, `= c`, by Liouville (`Differentiable.apply_eq_apply_of_bounded`); `thetaI_eq_mul_thetaProd`:
+  `thetaI z = c * thetaProd z` for all `z` (where `thetaProd z = 0` both sides vanish, by K2c and K1);
+  `c ≠ 0`, because `thetaI 0 = jacobiTheta i ≠ 0` (`jacobiTheta_eq_jacobiTheta₂` and
+  `norm_jacobiTheta_sub_one_le`: `‖θ (i) − 1‖ ≤ 2 e^{−π} / (1 − e^{−π}) < 1`); and `thetaI_eq_zero_iff`:
+  `thetaI z = 0 ↔ ∃ m n : ℤ, z = zakZeroPt + m + n * I` (`thetaProd_eq_zero_iff` of K2c). File
+  `BLTAudit/ThetaZeros.lean`.
 - [ ] K3. [HZ] unconditionally (estimated difficulty: low): `gaussZeroUnique : GaussZeroUnique`, from K2
   and `gaussZeroUnique_iff_theta` (H8): for `0 ≤ x, y < 1`, `y − x i = z₀ + m + n i` forces `m = n = 0`.
   File `BLTAudit/GaussZeroUniqueProof.lean`.
