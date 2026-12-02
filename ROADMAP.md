@@ -971,6 +971,7 @@ the items are in order. None of these items is proved yet.
   hypothesis `GaussZeroUnique` removed (`gaussZeroUnique` of K3); in particular [HV₂] unconditionally
   (`vortex2_of_zeroUnique` of J4) and `main_odd_reduced` (H14) from [HA], [HW] and [HLζ] alone.
   File `BLTAudit/DischargeHZ.lean`.
+  - Being written by the formalize task since 2026-12-02 16:13 UTC (hourly task)
 
 ## L. Removing [HA] and [HWpt]: the finite-Hermite transfer (Appendix A.1–A.2)
 
