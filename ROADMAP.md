@@ -893,6 +893,7 @@ the items are in order. None of these items is proved yet.
   Mathlib's `ModularForm.multipliableLocallyUniformlyOn_one_sub_pow` and
   `ModularForm.differentiableOn_tprod_one_sub_pow` do for `∏ (1 − q^{n+1})`). File
   `BLTAudit/ThetaProduct.lean`.
+  - Being written by the formalize task since 2026-12-02 03:55 UTC (hourly task)
 - [ ] K2b. Shift and zeros of the half product: `thetaHalfProd_shift`:
   `thetaHalfProd z = (1 + ρ * cexp (2π i z)) * thetaHalfProd (z + i)` (`tprod_eq_zero_mul'` with the
   multipliability of K2a, and `cexp (2π i (z + i)) = ρ² cexp (2π i z)`);
