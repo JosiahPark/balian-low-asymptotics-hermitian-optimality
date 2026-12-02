@@ -994,27 +994,26 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   redone: `phase_l2_of_pointwise` (H17) already turns the pointwise bound into [HW].
   File `BLTAudit/PointwiseFromApprox.lean`.
   - Done 2026-12-01 19:21 UTC at f78896e: `pointwisePhaseHyp_of_approx`, `transferHyp_of_approx`, `main_odd_of_approx`, `norm_ph_sub_mul_ph_le` (verified 580/580). Proved as stated: `PointwisePhaseHyp (2 C / c)` with `c` of `gaussZak_ge_linear` (H7), the threshold `D` of [HA] and `u₀ = ph c_d`; `ρ > 0` on the odd grid by `one_div_two_mul_le_norm_gridPt` (H17). `norm_ph_sub_mul_ph_le` is the pointwise step, a general helper (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`, via `norm_ph_sub_ph_le_of_approx` of H11). `main_odd_of_approx` is the conclusion of `main_odd_reduced` (H14) with `C = 698 K²`: along odd `d`, Theorem 1.1 for `f_d` follows from [HZ], [HA], [HV₂] and [HLζ], no longer from [HW] or [HWpt]. Drafted by a subagent of an interactive session. Not proved here: [HA] (L2–L6), [HZ] (K2, K3), [HV₂] (J3, J4) and [HLζ] (section M).
-- [-] L2. The corrected approximate ground state (A.2) (estimated difficulty: high; split into L2a, L2b, L2c): with
-  `q (x) = π³x⁴/6 − π²x²/4 + π/32`, `ψ = q φ` and `A f = −f⁗/12 − (4π⁴/3) x⁴ f`, the continuum identities
+- [-] L2. The corrected approximate ground state (A.2) (estimated difficulty: high): with
+  `q (x) = π³x⁴/6 − π²x²/4 + π/32`, `ψ = q φ` and `A f = −f⁗/12 − (π⁴/3) x⁴ f`, the continuum identities
   `(H₀ − 2π) ψ = −(A + π²/2) φ`, `∫ x² φ² = 1/(4π)`, `∫ x⁴ φ² = 3/(16π²)`, `⟨φ, ψ⟩ = 0`, and
   `q ≥ −π/16`, so `φ + h² ψ > 0` for `h ≤ 1` (`OscillatorGaussian` of D1 for `H₀ φ = 2π φ`).
+  File `BLTAudit/OscillatorQuasimode.lean`. (split into L2a, L2b, L2c)
+  - Split 2026-12-02 18:25 UTC by the formalize task: three independent parts (a polynomial bound, Gaussian moments, a fourth-order differential identity) are too much for one file checked without a compiler.
+- [ ] L2a. Positivity of the corrected state (estimated difficulty: low): `quasiQ x = π³x⁴/6 − π²x²/4 + π/32`,
+  `quasiQ_ge : −π/16 ≤ quasiQ x` (with `u = π x² ≥ 0`, `quasiQ = π (u²/6 − u/4 + 1/32) = π ((u − 3/4)²/6 − 1/16)`),
+  and `gauss x + h² (quasiQ x * gauss x) > 0` for `|h| ≤ 1` (`1 + h² q ≥ 1 − π/16 > 0`, `Real.pi_lt_four`,
+  `gauss` positive). File `BLTAudit/QuasimodePositive.lean`.
+- [ ] L2b. Gaussian moments and orthogonality (estimated difficulty: moderate): for `gauss` of Basic,
+  `∫ gauss² = 1`, `∫ x² gauss² = 1/(4π)`, `∫ x⁴ gauss² = 3/(16π²)` (`gauss x ^ 2 = √2 e^{−2πx²}`;
+  Mathlib's `integral_gaussian` and its moment formulas, or integration by parts), hence
+  `⟨φ, ψ⟩ = ∫ quasiQ · gauss² = 0` (`π³/6 · 3/(16π²) − π²/4 · 1/(4π) + π/32 = 0`; `quasiQ` of L2a).
+  File `BLTAudit/GaussMoments.lean`.
+- [ ] L2c. The quasimode identity (estimated difficulty: moderate): with `ψ = quasiQ · φ` and `φ = e^{−πx²}`
+  (`oscPhi` of D1; linear, so `gauss` follows), explicit `HasDerivAt` chains for `ψ, ψ′` and for
+  `φ′, φ″, φ‴` (D1 gives `φ′, φ″`), and the pointwise identity
+  `−ψ″ + 4π²x²ψ − 2πψ = φ⁗/12 + (π⁴/3) x⁴ φ − (π²/2) φ`, i.e. `(H₀ − 2π) ψ = −(A + π²/2) φ`.
   File `BLTAudit/OscillatorQuasimode.lean`.
-  - Split 2026-12-02 by the formalize task (three independent pieces). Correction: this item first read
-    `(π⁴/3) x⁴ f` in `A`; the paper's (A5) has `(4π⁴/3) x⁴ f` (from `4h⁻² sin² (πhx) = 4π²x² − (4/3)π⁴h²x⁴ + …`),
-    and only with `4π⁴/3` does `(H₀ − 2π) ψ = −(A + π²/2) φ` hold (checked symbolically, as were the moments).
-- [ ] L2a. The correction polynomial and positivity (estimated difficulty: low): `oscQ x = π³x⁴/6 − π²x²/4 + π/32`,
-  `oscQ_ge`: `−π/16 ≤ oscQ x` (with `s = π x²`, `oscQ x / π = s²/6 − s/4 + 1/32 = (s − 3/4)²/6 − 1/16`), and
-  `gauss_add_corr_pos`: `0 < gauss x + h ^ 2 * (oscQ x * gauss x)` for `|h| ≤ 1` (`1 − π/16 > 0` by
-  `Real.pi_lt_four`; `gauss x > 0`). File `BLTAudit/OscillatorQuasimodePoly.lean`.
-- [ ] L2b. Gaussian moments and orthogonality (estimated difficulty: moderate): over `ℝ`, `∫ gauss² = 1`,
-  `∫ x² gauss² = 1/(4π)`, `∫ x⁴ gauss² = 3/(16π²)` (`gauss x ^ 2 = √2 · e^{−2πx²}`; Mathlib's `integral_gaussian`
-  and a moment formula such as `integral_rpow_mul_exp_neg_mul_sq`, or integration by parts), hence
-  `⟨φ, ψ⟩ = ∫ oscQ x · gauss x ^ 2 = 0`. Uses `oscQ` of L2a. File `BLTAudit/GaussMoments.lean`.
-- [ ] L2c. The quasimode identity (estimated difficulty: moderate): pointwise `HasDerivAt` chains for
-  `ψ = oscQ · φ` up to `ψ''` and for `φ = oscPhi` up to `φ⁗` (`hasDerivAt_oscPhi`, `hasDerivAt_oscPhiD` of D1 for
-  the first two), and `−ψ'' + 4π²x²ψ − 2πψ = φ⁗/12 + (4π⁴/3) x⁴ φ − (π²/2) φ`, i.e. `(H₀ − 2π) ψ = −(A + π²/2) φ`;
-  also the paper's intermediate forms `A φ = (−(8/3)π⁴x⁴ + 4π³x² − π²) φ` and
-  `(H₀ − 2π) ψ = ((8/3)π⁴x⁴ − 4π³x² + π²/2) φ`. Uses L2a and D1. File `BLTAudit/OscillatorQuasimode.lean`.
 - [ ] L3. The residual bound (A5)–(A6) (estimated difficulty: high; split when attempted): for the
   periodized samples `v_d = S_d (φ + h² ψ)`, `S_d f (j) = ∑_k f (x_j + k d)`, and `Λ_d = 2π − π² h² / 2`,
   `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` (Taylor remainders for the centred second difference and for
