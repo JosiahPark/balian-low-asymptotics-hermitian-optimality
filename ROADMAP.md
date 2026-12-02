@@ -1022,6 +1022,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `φ′, φ″, φ‴` (D1 gives `φ′, φ″`), and the pointwise identity
   `−ψ″ + 4π²x²ψ − 2πψ = φ⁗/12 + (π⁴/3) x⁴ φ − (π²/2) φ`, i.e. `(H₀ − 2π) ψ = −(A + π²/2) φ`.
   File `BLTAudit/OscillatorQuasimode.lean`.
+  - Being written by the formalize task since 2026-12-02 20:13 UTC (hourly task)
 - [ ] L3. The residual bound (A5)–(A6) (estimated difficulty: high; split when attempted): for the
   periodized samples `v_d = S_d (φ + h² ψ)`, `S_d f (j) = ∑_k f (x_j + k d)`, and `Λ_d = 2π − π² h² / 2`,
   `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` (Taylor remainders for the centred second difference and for
