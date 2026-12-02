@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 05:27 UTC at commit `b4ae3b7490d5`.
+Checked 2026-12-02 05:36 UTC at commit `7d3ec4b1fa63`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 614 of 614
+- Theorems verified with standard axioms only: 624 of 624
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -414,6 +414,16 @@ Checked 2026-12-02 05:27 UTC at commit `b4ae3b7490d5`.
 | BLTAudit/ThetaProduct.lean | `BLT.hasProdLocallyUniformlyOn_thetaHalfProd` | verified (standard axioms only) |
 | BLTAudit/ThetaProduct.lean | `BLT.differentiable_thetaHalfProd` | verified (standard axioms only) |
 | BLTAudit/ThetaProduct.lean | `BLT.continuous_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.differentiable_thetaProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaHalfTerm_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaHalfProd_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaRho_cast` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_factor` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.two_mul_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_eq_zero_iff` | verified (standard axioms only) |
 | BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_eq_exp` | verified (standard axioms only) |
 | BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_succ` | verified (standard axioms only) |
 | BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfProd_shift` | verified (standard axioms only) |

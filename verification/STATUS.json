@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 05:27 UTC",
-  "commit": "b4ae3b7490d5271275ad91faa2cbbe1800b12c4b",
+  "checked_at": "2026-12-02 05:36 UTC",
+  "commit": "7d3ec4b1fa63047389fc9928c9c09eff100b466d",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 614,
-  "verified": 614,
+  "theorems": 624,
+  "verified": 624,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -4044,6 +4044,106 @@
     {
       "file": "BLTAudit/ThetaProduct.lean",
       "theorem": "BLT.continuous_thetaHalfProd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.differentiable_thetaProd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.thetaHalfTerm_add_int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.thetaHalfProd_add_int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.thetaProd_add_int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.thetaProd_add_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.thetaRho_cast",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.thetaProd_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.thetaProd_add_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.two_mul_zakZeroPt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProductPeriodic.lean",
+      "theorem": "BLT.thetaProd_eq_zero_iff",
       "axioms": [
         "propext",
         "Classical.choice",
