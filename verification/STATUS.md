@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 02:24 UTC at commit `028d3fd26bef`.
+Checked 2026-12-02 02:31 UTC at commit `9aaae01d191b`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 592 of 592
+- Theorems verified with standard axioms only: 597 of 597
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -226,6 +226,11 @@ Checked 2026-12-02 02:24 UTC at commit `028d3fd26bef`.
 | BLTAudit/GaussSeamR.lean | `BLT.zakExt_succ_fst` | verified (standard axioms only) |
 | BLTAudit/GaussSeamR.lean | `BLT.rseam_site_le` | verified (standard axioms only) |
 | BLTAudit/GaussSeamR.lean | `BLT.gauss_rseam_sum_le` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.norm_zakExt_gaussPhase` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.zakEnergy_gauss_two_sided_of_parts` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.vortex2_of_zeroUnique` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.transferHyp_of_zeroUnique` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.gaussianTrialHyp_of_zeroUnique` | verified (standard axioms only) |
 | BLTAudit/GaussVortexZak.lean | `BLT.scaledEnergy_zakInv` | verified (standard axioms only) |
 | BLTAudit/GaussVortexZak.lean | `BLT.gaussCand_scaledEnergy_eq` | verified (standard axioms only) |
 | BLTAudit/GaussVortexZak.lean | `BLT.vortex_iff_zakEnergy` | verified (standard axioms only) |
