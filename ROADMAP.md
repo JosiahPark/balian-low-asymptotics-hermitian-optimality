@@ -128,6 +128,12 @@ Near the zero, and integrals:
   (`P z = A z · A (−z)`), `differentiable_thetaProd`, `thetaProd_add_int`, `thetaProd_add_one`, `thetaProd_factor`,
   `thetaProd_add_I` (`P (z + i) = exp (π − 2π i z) P z`), `two_mul_zakZeroPt` (`2 z₀ = 1 − i`), `thetaProd_eq_zero_iff`
   (`P z = 0 ↔ z = z₀ + m + n i`, `m n : ℤ`) [K2c, `ThetaProductPeriodic`].
+- `hasDerivAt_entire_add_const` (`w ↦ f (w + c)` has derivative `deriv f (z + c)` for entire `f`), `thetaHalfTerm_zero`,
+  `thetaRho_mul_exp_zakZeroPt` (`ρ e^{2πi z₀} = −1`), `deriv_thetaHalfProd_zakZeroPt` (`A′ z₀ = −2π i A (z₀ + i)`),
+  `one_add_nat_mul_I_ne_int` (`(1 + k) i ≠ m`), `thetaHalfProd_zakZeroPt` (`A z₀ = 0`), `thetaHalfProd_zakZeroPt_add_I_ne_zero`,
+  `thetaHalfProd_neg_zakZeroPt_ne_zero`, `hasDerivAt_thetaProd`, `deriv_thetaProd_zakZeroPt_ne_zero`, `deriv_thetaProd_add_int`
+  (`P′ (z + n) = P′ z`), `deriv_thetaProd_add_I_of_zero` (`P′ (a + i) = exp (π − 2π i a) P′ a` at a zero `a` of `P`),
+  `deriv_thetaProd_add_I_ne_zero_iff`, `deriv_thetaProd_ne_zero` (`P a = 0 → P′ a ≠ 0`) [K2d, `ThetaProductSimpleZero`].
 - `norm_ph_sub_mul_ph_le` (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`),
   `pointwisePhaseHyp_of_approx` ([HWpt] from [HZ] and [HA]) [L1, `PointwiseFromApprox`].
 
@@ -922,7 +928,7 @@ the items are in order. None of these items is proved yet.
   `thetaProd_eq_zero_iff`: `thetaProd z = 0 ↔ ∃ m n : ℤ, z = z₀ + m + n i` (K2b for both factors;
   `−z = z₀ + m − k i ↔ z = z₀ + (−m − 1) + (k + 1) i`). File `BLTAudit/ThetaProductPeriodic.lean`.
   - Done 2026-12-02 05:37 UTC at 7d3ec4b: `differentiable_thetaProd`, `thetaHalfTerm_add_int`, `thetaHalfProd_add_int`, `thetaProd_add_int`, `thetaProd_add_one`, `thetaRho_cast`, `thetaProd_factor`, `thetaProd_add_I`, `two_mul_zakZeroPt`, `thetaProd_eq_zero_iff` (verified 624/624). Proved as stated, with `thetaProd z = thetaHalfProd z * thetaHalfProd (-z)` a definition of this file and the zeros written `z = zakZeroPt + m + n * I`, `m n : ℤ`. `thetaProd_add_I` needs no case split: `thetaHalfProd_shift` (K2b) at `z` and at `−z − i`, with `thetaProd_factor` (`1 + ρ e^{2πi (−z − i)} = exp (π − 2π i z) (1 + ρ e^{2πiz})`, where `ρ = exp (−π)` is `thetaRho_cast`), gives `thetaProd (z + i) = exp (π − 2π i z) · thetaProd z`. Beyond the item: the `ℤ`-periodicity `thetaProd_add_int` (for the induction of K2d) and `two_mul_zakZeroPt` (`2 z₀ = 1 − i`). The file imports `BLTAudit.ThetaProductZeros` only and does not mention `θ`. Not proved here: simplicity of the zeros (K2d), the quotient `θ / thetaProd` (K2e), `θ = c · thetaProd` and the zeros of `θ` (K2f), so neither [HZ] nor anything toward [HU], [HL] or Theorem 1.1.
-- [ ] K2d. The zeros of the product are simple: `deriv_thetaProd_ne_zero`:
+- [x] K2d. The zeros of the product are simple: `deriv_thetaProd_ne_zero`:
   `thetaProd a = 0 → deriv thetaProd a ≠ 0`. Steps: at `z₀`,
   `deriv thetaHalfProd z₀ = −2π i · thetaHalfProd (z₀ + i)` (differentiate `thetaHalfProd_shift` of K2b;
   `ρ cexp (2π i z₀) = −1`), and `thetaHalfProd (z₀ + i)`, `thetaHalfProd (−z₀)` are not `0` (K2b), so
@@ -931,7 +937,7 @@ the items are in order. None of these items is proved yet.
   `deriv thetaProd (a + i) = cexp (π − 2π i a) * deriv thetaProd a` (differentiate the identities of
   K2c, as `deriv_thetaI_add_I` of K1 does for `θ`); then induction on `m` and `n` (`Int.induction_on`)
   over `a = z₀ + m + n i`. File `BLTAudit/ThetaProductSimpleZero.lean`.
-  - Being written by the formalize task since 2026-12-02 06:16 UTC (hourly task)
+  - Done 2026-12-02 06:29 UTC at 854d879: `deriv_thetaProd_ne_zero`, `deriv_thetaProd_zakZeroPt_ne_zero`, `deriv_thetaHalfProd_zakZeroPt`, `hasDerivAt_thetaProd`, `deriv_thetaProd_add_int`, `deriv_thetaProd_add_I_of_zero`, `deriv_thetaProd_add_I_ne_zero_iff`, `deriv_thetaProd_zakZeroPt_add_int_mul_I_ne_zero`, `hasDerivAt_entire_add_const`, `thetaHalfTerm_zero`, `thetaRho_mul_exp_zakZeroPt`, `one_add_nat_mul_I_ne_int`, `thetaHalfProd_zakZeroPt`, `thetaHalfProd_zakZeroPt_add_I_ne_zero`, `thetaHalfProd_neg_zakZeroPt_ne_zero` (verified 639/639). Proved as stated: `thetaProd a = 0 → deriv thetaProd a ≠ 0`. At `z₀`, `deriv thetaHalfProd z₀ = −2π i · thetaHalfProd (z₀ + i)` (differentiate `thetaHalfProd_shift` of K2b, where `ρ e^{2πi z₀} = −1`), and `thetaHalfProd (z₀ + i)`, `thetaHalfProd (−z₀)` are not `0` because `(1 + k) i` is never an integer (the zeros of K2b), so `deriv thetaProd z₀ = A′ (z₀) A (−z₀) ≠ 0`; at a zero `a` of the product, `deriv thetaProd (a + 1) = deriv thetaProd a` and `deriv thetaProd (a + i) = exp (π − 2π i a) · deriv thetaProd a` (differentiate `thetaProd_add_int` and `thetaProd_add_I` of K2c, using `thetaProd a = 0`), and `Int.induction_on` carries the nonvanishing along `z₀ + n i`, then `deriv_thetaProd_add_int` along `z₀ + m + n i`. The file imports `BLTAudit.ThetaProductPeriodic` only and does not mention `θ`. Not proved here: the quotient `θ / thetaProd` (K2e), `θ = c · thetaProd` and the zeros of `θ` (K2f), so neither [HZ] nor anything toward [HU], [HL] or Theorem 1.1.
 - [ ] K2e. The quotient `θ / P` is entire and doubly periodic:
   `thetaQuot z = if thetaProd z = 0 then deriv thetaI z / deriv thetaProd z else thetaI z / thetaProd z`
   (a definition); `differentiable_thetaQuot`: where `thetaProd z ≠ 0`, `thetaQuot = thetaI / thetaProd`
