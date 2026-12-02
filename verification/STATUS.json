@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 07:27 UTC",
-  "commit": "3acaa1c15658fff0ec015f0155f315da8e02634c",
+  "checked_at": "2026-12-02 07:33 UTC",
+  "commit": "4e75a163672209967b19a0f9c4ac0ed1544a189f",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 657,
-  "verified": 657,
+  "theorems": 665,
+  "verified": 665,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -4674,6 +4674,86 @@
     {
       "file": "BLTAudit/ThetaQuotient.lean",
       "theorem": "BLT.thetaI_eq_thetaQuot_mul_thetaProd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaZeros.lean",
+      "theorem": "BLT.exists_reduce",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaZeros.lean",
+      "theorem": "BLT.exists_bound_thetaQuot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaZeros.lean",
+      "theorem": "BLT.isBounded_range_thetaQuot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaZeros.lean",
+      "theorem": "BLT.thetaQuot_eq_thetaConst",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaZeros.lean",
+      "theorem": "BLT.thetaI_eq_mul_thetaProd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaZeros.lean",
+      "theorem": "BLT.thetaConst_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaZeros.lean",
+      "theorem": "BLT.thetaI_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaZeros.lean",
+      "theorem": "BLT.jacobiTheta\u2082_I_eq_zero_iff",
       "axioms": [
         "propext",
         "Classical.choice",

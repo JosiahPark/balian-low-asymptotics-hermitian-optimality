@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 07:27 UTC at commit `3acaa1c15658`.
+Checked 2026-12-02 07:33 UTC at commit `4e75a1636722`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 657 of 657
+- Theorems verified with standard axioms only: 665 of 665
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -477,6 +477,14 @@ Checked 2026-12-02 07:27 UTC at commit `3acaa1c15658`.
 | BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int_mul_I` | verified (standard axioms only) |
 | BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int_add_int_mul_I` | verified (standard axioms only) |
 | BLTAudit/ThetaQuotient.lean | `BLT.thetaI_eq_thetaQuot_mul_thetaProd` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.exists_reduce` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.exists_bound_thetaQuot` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.isBounded_range_thetaQuot` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.thetaQuot_eq_thetaConst` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.thetaI_eq_mul_thetaProd` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.thetaConst_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.thetaI_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.jacobiTheta₂_I_eq_zero_iff` | verified (standard axioms only) |
 | BLTAudit/TimeFrequency.lean | `BLT.transl_modul` | verified (standard axioms only) |
 | BLTAudit/TimeFrequency.lean | `BLT.transl_dftU` | verified (standard axioms only) |
 | BLTAudit/TimeFrequency.lean | `BLT.dftU_sub` | verified (standard axioms only) |
