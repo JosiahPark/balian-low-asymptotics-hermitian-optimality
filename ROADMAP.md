@@ -1046,6 +1046,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `ContDiff ℝ 6 f` and `|iteratedDeriv 6 f| ≤ M` on `[x − h, x + h]`, `0 ≤ h`,
   `|f (x + h) + f (x − h) − 2 f x − h² f″ x − h⁴ f⁗ x / 12| ≤ M h⁶ / 360` (Taylor with Lagrange remainder on each
   side, Mathlib's `taylor_mean_remainder_lagrange`; the odd terms cancel). File `BLTAudit/CentredDifference.lean`.
+  - Being written by the formalize task since 2026-12-02 21:45 UTC (interactive run)
 - [ ] L3c. The expansion of the potential (estimated difficulty: low): `|sin z ^ 2 − (z² − z⁴/3)| ≤ 2 z⁶ / 45`
   for every real `z` (`sin² z = (1 − cos 2z)/2` and the Lagrange remainder of `cos` at order 6), hence for
   `h > 0` and `V x = 4 h⁻² sin² (π h x)`: `|V x − (4π² x² − (4π⁴/3) h² x⁴)| ≤ (8π⁶/45) h⁴ x⁶`.
