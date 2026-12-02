@@ -99,6 +99,9 @@ Phases and edge terms:
 - `zakExt_site_base`, `zakExt_succ_fst` (`zakExt d u` at a site and at its `q`-neighbour, for every `r`: the `q`-gluing is
   untwisted), `ph_of_norm_eq_one`, `zakExt_gaussPhase_rseam` (across the `r`-seam, `ph (θ (gridPt q r − h i))`),
   `rseam_site_le` [J2, `GaussSeamR`].
+- `norm_zakExt_gaussPhase` (`‖zakExt d (gaussPhase d) p‖ = 1` for odd `d` under [HZ]), `zakEnergy_gauss_two_sided_of_parts` (the
+  two-sided bound on `zakEnergy d (zakExt d (gaussPhase d))` for one `d` from the annulus, outer and seam partial sums) [J4,
+  `GaussVortexTwoSided`].
 
 Near the zero, and integrals:
 - `gaussZak_eq_gauss_mul_thetaI` [H6, `GaussLinearNearZero`]; `gaussZak_ge_linear` (under [HZ]),
@@ -827,7 +830,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   `annulusSites d R` (H16db), `outerSites d R` (I4), `qSeamSites d R`, `rSeamSites d R` or
   `cornerSites d` (`p.2.val + 1 ≤ d` by `ZMod.val_lt`). File `BLTAudit/ZakEnergySites.lean`.
   - Done 2026-12-01 20:25 UTC at dd223e6: `zakEnergy_eq_sum_siteTerms`, `site_cover`, `zakEnergy_le_cover`, `sum_le_add_of_cover`, `sum_union_le_add`, `card_cornerSites_le_one`, `sum_cornerSites_siteTerms_le`, `sum_siteTerms_le_zakEnergy`, `siteTerms_nonneg`, `mem_qSeamSites`, `mem_rSeamSites`, `mem_cornerSites` (verified 592/592). Proved as stated, for every `d` with `NeZero d` and every `ζ` (no unit modulus, no gluing, no oddness); `siteTerms`, `qSeamSites`, `rSeamSites` and `cornerSites` are definitions of this file, and `siteTerms d ζ p` is written exactly as the summands of I1, I3, I4, J1 and J2, so their sums are sums of `siteTerms` by definition. Beyond the item: `zakEnergy_le_cover` bounds `zakEnergy d ζ` by the six partial sums of `siteTerms` over the sets of `site_cover` (from `sum_union_le_add`, the case `T = A ∪ B` of `sum_le_add_of_cover`), `sum_siteTerms_le_zakEnergy` is the lower bound by any set of sites, and `sum_cornerSites_siteTerms_le` bounds the corner by `8` for a unit-modulus `ζ` (`site_terms_le_eight` of I1). Not proved here: the assembly of these bounds into the two-sided (3.3) (J4), so (U4), [HV₂] and [HU] are still not proved.
-- [ ] J4. [HV₂] from [HZ], the assembly of (U4) for the Gaussian phase array: `vortex2_of_zeroUnique`:
+- [x] J4. [HV₂] from [HZ], the assembly of (U4) for the Gaussian phase array: `vortex2_of_zeroUnique`:
   assuming `GaussZeroUnique`, there are `C₁` and `D` such that
   `|zakEnergy d (zakExt d (gaussPhase d)) − 2π log d| ≤ C₁` for every odd `d ≥ D`, in the form of the
   field `vortex2` of `TransferHyp` (H14); and `transferHyp_of_zeroUnique`: [HZ] and [HWpt]
@@ -839,7 +842,7 @@ J2 held for `d = 5, 7, 9`, and `|zakEnergy d (zakExt d (gaussPhase d)) − 2π l
   `gauss_annulus_sum` (I3), `gauss_outer_sum_le_of_sites` (I4), J1, J2, and for the corner
   `site_terms_le_eight` (I1) with `card_cornerSites_le_one` (J3); finally
   `log (R₀ d / 4) = log d + log (R₀ / 4)`. File `BLTAudit/GaussVortexTwoSided.lean`.
-  - Being written by the formalize task since 2026-12-02 02:19 UTC (hourly task)
+  - Done 2026-12-02 02:32 UTC at 9aaae01: `vortex2_of_zeroUnique`, `transferHyp_of_zeroUnique`, `gaussianTrialHyp_of_zeroUnique`, `zakEnergy_gauss_two_sided_of_parts`, `norm_zakExt_gaussPhase` (verified 597/597). Proved as stated, with `GaussZeroUnique` (H2) as a hypothesis only; oddness of `d` enters only through the unit modulus of the array (`norm_zakExt_gaussPhase`). `vortex2_of_zeroUnique` gives `C₁` and `D` with `|zakEnergy d (zakExt d (gaussPhase d)) − 2π log d| ≤ C₁` for every odd `d ≥ D`, with `R = R₀` of I3, `D > 6 / R₀` and `C₁ = 2π |log (R₀ / 4)| + |C_A| + 656 + |C_O| + |C_Q| + |C_R|` (not explicit, since the constants of I3, I4, J1 and J2 are not); `zakEnergy_gauss_two_sided_of_parts` is the bound for one `d` from the annulus, outer and seam partial sums (the core costs at most `648` by I1, the corner at most `8` by J3). Beyond the item: `gaussianTrialHyp_of_zeroUnique`, [HZ] alone gives `GaussianTrialHyp C₁` of H3 (that is, [HV] follows from [HZ]). Not proved here: [HZ] (K2, K3), [HA] (section L), [HW] or [HWpt], and [HLζ] (section M), so [HU], [HL], Theorem 4.1 and Theorem 1.1 are still not proved unconditionally.
 - [x] J5. Discrete Stokes for any finite set of plaquettes, the cellular chain `D_C` of the proof of
   Lemma 4.2 (L12): with `χ_D e = if e ∈ D then 1 else 0`, `stokes_cells`: for `bq br : ℤ → ℤ → ℝ` and
   finsets `D E` of `ℤ × ℤ` such that `E` contains `p`, `(p.1, p.2 + 1)` and `(p.1 + 1, p.2)` for every
