@@ -917,6 +917,7 @@ the items are in order. None of these items is proved yet.
   `1 + ρ⁻¹ w⁻¹ = cexp (π − 2π i z) (1 + ρ w)`; where `1 + ρ w = 0` both sides are `0`, by the same two identities); and
   `thetaProd_eq_zero_iff`: `thetaProd z = 0 ↔ ∃ m n : ℤ, z = z₀ + m + n i` (K2b for both factors;
   `−z = z₀ + m − k i ↔ z = z₀ + (−m − 1) + (k + 1) i`). File `BLTAudit/ThetaProductPeriodic.lean`.
+  - Being written by the formalize task since 2026-12-02 05:21 UTC (hourly task)
 - [ ] K2d. The zeros of the product are simple: `deriv_thetaProd_ne_zero`:
   `thetaProd a = 0 → deriv thetaProd a ≠ 0`. Steps: at `z₀`,
   `deriv thetaHalfProd z₀ = −2π i · thetaHalfProd (z₀ + i)` (differentiate `thetaHalfProd_shift` of K2b;
