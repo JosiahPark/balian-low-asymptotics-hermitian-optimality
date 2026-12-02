@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 04:00 UTC",
-  "commit": "ebc10d66faeb20d1473111058448f14399d57064",
+  "checked_at": "2026-12-02 04:12 UTC",
+  "commit": "3a134fda0ec0fc5dcbb0e902adc49ef6cffcb453",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 597,
-  "verified": 597,
+  "theorems": 608,
+  "verified": 608,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3934,6 +3934,116 @@
     {
       "file": "BLTAudit/Statements.lean",
       "theorem": "BLT.aMin_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.thetaRho_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.thetaRho_lt_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.summable_rho_pow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.norm_thetaHalfTerm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.summable_norm_thetaHalfTerm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.multipliable_thetaHalfProd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.hasProd_thetaHalfProd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.differentiable_thetaHalfTerm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.hasProdLocallyUniformlyOn_thetaHalfProd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.differentiable_thetaHalfProd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ThetaProduct.lean",
+      "theorem": "BLT.continuous_thetaHalfProd",
       "axioms": [
         "propext",
         "Classical.choice",

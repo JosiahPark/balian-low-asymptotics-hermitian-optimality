@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 04:00 UTC at commit `ebc10d66faeb`.
+Checked 2026-12-02 04:12 UTC at commit `3a134fda0ec0`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 597 of 597
+- Theorems verified with standard axioms only: 608 of 608
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -403,6 +403,17 @@ Checked 2026-12-02 04:00 UTC at commit `ebc10d66faeb`.
 | BLTAudit/Statements.lean | `BLT.bddBelow_scaledEnergy` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.aMin_nonneg` | verified (standard axioms only) |
 | BLTAudit/Statements.lean | `BLT.aMin_le` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.thetaRho_pos` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.thetaRho_lt_one` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.summable_rho_pow` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.norm_thetaHalfTerm` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.summable_norm_thetaHalfTerm` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.multipliable_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.hasProd_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.differentiable_thetaHalfTerm` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.hasProdLocallyUniformlyOn_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.differentiable_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.continuous_thetaHalfProd` | verified (standard axioms only) |
 | BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_one` | verified (standard axioms only) |
 | BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_I` | verified (standard axioms only) |
 | BLTAudit/ThetaQuasiPeriod.lean | `BLT.hasDerivAt_thetaI_add_const` | verified (standard axioms only) |
