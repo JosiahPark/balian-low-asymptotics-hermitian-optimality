@@ -156,6 +156,9 @@ Near the zero, and integrals:
   `|F₀(x+h) + F₀(x−h) − 2F₀(x) − h²F₂(x) − h⁴F₄(x)/12| ≤ M h⁶/360`), `centred_difference` [L3b, `CentredDifference`].
 - `abs_sin_le_self_of_nonneg` (`|sin t| ≤ t` for `t ≥ 0`), `sin_sq_taylor` (`|sin² z − (z² − z⁴/3)| ≤ 2z⁶/45`),
   `potential_taylor` (`|4h⁻² sin²(πhx) − (4π²x² − (4π⁴/3)h²x⁴)| ≤ (8π⁶/45)h⁴x⁶`, `h > 0`) [L3c, `SinSquareTaylor`].
+- `periodize` (`S_d f (j) = ∑_k f (j.val / d + k d)` on `ZMod (d * d)`), `tailTerm`, `tailConst` (`∑_{k ∈ ℤ} e^{−|k|/4}`), `summable_exp_abs_int`,
+  `abs_le_exp_neg_sq` (`|f y| ≤ A (1 + y⁴) e^{−πy²}` ⟹ `|f y| ≤ A e^{−y²}`), `sub_one_mul_le_abs` (`(|k| − 1) d ≤ |x + k d|` for `0 ≤ x < d`),
+  `summable_shift_terms`, `tail_sum_le` (tail `≤ A e^{1/4} e^{−d²/16} tailConst`), `periodize_tail_le` [L3d, `PeriodizationTail`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1057,12 +1060,12 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `h > 0` and `V x = 4 h⁻² sin² (π h x)`: `|V x − (4π² x² − (4π⁴/3) h² x⁴)| ≤ (8π⁶/45) h⁴ x⁶`.
   File `BLTAudit/SinSquareTaylor.lean`.
   - Done 2026-12-02 22:29 UTC at 68395e6: `sin_sq_taylor`, `sin_sq_taylor_nonneg`, `potential_taylor`, `abs_sin_le_self_of_nonneg`, `abs_sinT4_le`, `hasDerivAt_sinT0`–`hasDerivAt_sinT3` (verified 729/729). Proved as stated, with `V x` written `4 / h ^ 2 * Real.sin (Real.pi * h * x) ^ 2` for `h > 0`, and without `cos`'s Lagrange remainder: `abs_le_of_hasDerivAt_pow_bound` of L3b is applied five times along the chain `g = sin² t − t² + t⁴/3`, …, `g⁗ = 16 sin² t ≤ 16 t²` (`sinT0`–`sinT4`) for `t ≥ 0`, and `z < 0` follows by evenness; `abs_sin_le_self_of_nonneg` (`|sin t| ≤ t`, `t ≥ 0`) comes from the same lemma with `k = 0`. The file imports `BLTAudit.CentredDifference`. Not proved here: the periodization (L3d), the residual bound (L3e), and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L3d. Tails of the periodization (estimated difficulty: moderate): `periodize d f j = ∑' k : ℤ, f (j.val / d + k d)`
+- [x] L3d. Tails of the periodization (estimated difficulty: moderate): `periodize d f j = ∑' k : ℤ, f (j.val / d + k d)`
   for `j : ZMod (d * d)`; for `f` with `|f x| ≤ A (1 + x⁴) e^{−πx²}` the series is summable, and the terms with
   `|j.val / d + k d| > d/2` add up to at most `C A e^{−c d²}` with explicit `C, c > 0` (compare with a geometric
   series; Mathlib's `summable_exp_neg_mul_sq`-type bounds or `Real.exp` monotonicity). File
   `BLTAudit/PeriodizationTail.lean`.
-  - Being written by the formalize task since 2026-12-02 23:20 UTC (hourly task)
+  - Done 2026-12-02 23:31 UTC at 866ad77: `periodize_tail_le`, `tail_sum_le`, `summable_shift_terms`, `tailTerm_le`, `tailTerm_nonneg`, `abs_term_le`, `abs_le_exp_neg_sq`, `summable_exp_abs_int`, `tailConst_pos`, `sq_ge_of_far`, `sq_ge_all`, `sub_one_mul_le_abs`, `weight_le_exp`, `one_add_pow_four_le_exp`, `exp_abs_natCast_div`, `exp_abs_neg_natCast_div` (verified 745/745). Proved as stated, with explicit constants `c = 1/16` and `C = e^{1/4} tailConst`, `tailConst = ∑_{k ∈ ℤ} e^{−|k|/4} > 0`: for `A ≥ 0`, `d ≥ 1` and `|f y| ≤ A (1 + y⁴) e^{−πy²}`, the series of `periodize d f j` is summable and the terms with `|x_j + k d| > d/2` (in absolute value, `tailTerm`) add up to at most `A e^{1/4} e^{−d²/16} tailConst`. The general forms `summable_shift_terms`, `tail_sum_le` hold for any real `x ∈ [0, d)`. Route: `1 + y⁴ ≤ e^{2y²}` and `π > 3` give `|f y| ≤ A e^{−y²}` (`abs_le_exp_neg_sq`); `|x + k d| ≥ (|k| − 1) d` (`sub_one_mul_le_abs`) and `|x + k d| > d/2` give `(x + k d)² ≥ d²/16 + |k|/4 − 1/4` (`sq_ge_of_far`); `∑ e^{−|k|/4}` is summable by splitting ℤ into two geometric series. The first build (2606478) failed on two names absent from this Mathlib (`Real.exp_lt_one`, `le_or_lt`), fixed at 866ad77. The file imports only `BLTAudit.Basic`. Not proved here: the residual bound (L3e), bounds on derivatives of the periodization, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L3e. The residual bound, the statement of L3 (estimated difficulty: high; split when attempted):
   `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` for `v_d = periodize d (φ + h² ψ)` and `Λ_d = 2π − π² h²/2`, from the quasimode identity
   (L2c), L3a–L3d and the boundedness of `x^k φ⁽ⁿ⁾` and `x^k ψ⁽ⁿ⁾`. File `BLTAudit/OscillatorResidual.lean`.
