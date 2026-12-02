@@ -121,6 +121,9 @@ Near the zero, and integrals:
 - `thetaRho` (`ρ = e^{−π}`), `thetaRho_pos`, `thetaRho_lt_one`, `summable_rho_pow`, `thetaHalfTerm`, `norm_thetaHalfTerm`,
   `differentiable_thetaHalfTerm`, `thetaHalfProd` (`∏' k, (1 + ρ^{2k+1} e^{2πiz})`), `multipliable_thetaHalfProd`,
   `hasProd_thetaHalfProd`, `differentiable_thetaHalfProd`, `continuous_thetaHalfProd` [K2a, `ThetaProduct`].
+- `thetaHalfTerm_eq_exp` (`ρ^{2k+1} e^{2πiz} = exp (−π (2k+1) + 2πiz)`), `thetaHalfTerm_succ`, `thetaHalfProd_shift`
+  (`A z = (1 + ρ e^{2πiz}) A (z + i)`), `one_add_thetaHalfTerm_eq_zero_iff`, `one_add_thetaHalfTerm_zero_zakZeroPt`,
+  `thetaHalfProd_eq_zero_iff` (`A z = 0 ↔ z = z₀ + m − k i`, `k ∈ ℕ`, `m ∈ ℤ`) [K2b, `ThetaProductZeros`].
 - `norm_ph_sub_mul_ph_le` (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`),
   `pointwisePhaseHyp_of_approx` ([HWpt] from [HZ] and [HA]) [L1, `PointwiseFromApprox`].
 
@@ -897,7 +900,7 @@ the items are in order. None of these items is proved yet.
   `ModularForm.differentiableOn_tprod_one_sub_pow` do for `∏ (1 − q^{n+1})`). File
   `BLTAudit/ThetaProduct.lean`.
   - Done 2026-12-02 04:12 UTC at 3a134fd: `differentiable_thetaHalfProd`, `hasProdLocallyUniformlyOn_thetaHalfProd`, `multipliable_thetaHalfProd`, `hasProd_thetaHalfProd`, `continuous_thetaHalfProd`, `differentiable_thetaHalfTerm`, `summable_norm_thetaHalfTerm`, `norm_thetaHalfTerm`, `summable_rho_pow`, `thetaRho_pos`, `thetaRho_lt_one` (verified 608/608). Proved as stated; `thetaRho` (`ρ = Real.exp (−π)`), `thetaHalfTerm k z` (`ρ ^ (2k+1) * cexp (2π i z)`, with the power taken in `ℝ` and cast to `ℂ`) and `thetaHalfProd z = ∏' k : ℕ, (1 + thetaHalfTerm k z)` are definitions of this file. Multipliability at each `z` is Mathlib's `multipliable_one_add_of_summable`; locally uniform convergence on `ℂ` uses `hasProdLocallyUniformlyOn_of_forall_compact` with `Summable.hasProdUniformlyOn_nat_one_add` and the bound `‖e^{2πiz}‖ ≤ M` on each compact set; holomorphy is `TendstoLocallyUniformlyOn.differentiableOn` with `Differentiable.fun_finsetProd` for the partial products. The file imports only `BLTAudit.Basic`. Not proved here: the shift identity and the zeros of the half product (K2b) and the rest of K2, so neither the zeros of `θ` nor [HZ].
-- [ ] K2b. Shift and zeros of the half product: `thetaHalfProd_shift`:
+- [x] K2b. Shift and zeros of the half product: `thetaHalfProd_shift`:
   `thetaHalfProd z = (1 + ρ * cexp (2π i z)) * thetaHalfProd (z + i)` (`tprod_eq_zero_mul'` with the
   multipliability of K2a, and `cexp (2π i (z + i)) = ρ² cexp (2π i z)`);
   `one_add_rho_pow_mul_exp_eq_zero_iff`: `1 + ρ^{2k+1} cexp (2π i z) = 0 ↔ ∃ m : ℤ, z = z₀ + m − k i`
@@ -905,7 +908,7 @@ the items are in order. None of these items is proved yet.
   `thetaHalfProd_eq_zero_iff`: `thetaHalfProd z = 0 ↔ ∃ k : ℕ, ∃ m : ℤ, z = z₀ + m − k i`
   (`tprod_of_exists_eq_zero` one way, `tprod_one_add_ne_zero_of_summable` the other, as in
   `ModularForm.eta_tprod_ne_zero`). File `BLTAudit/ThetaProductZeros.lean`.
-  - Being written by the formalize task since 2026-12-02 04:26 UTC (hourly task)
+  - Done 2026-12-02 04:38 UTC at ee2f666: `thetaHalfProd_shift`, `thetaHalfProd_eq_zero_iff`, `one_add_thetaHalfTerm_eq_zero_iff`, `thetaHalfTerm_succ`, `thetaHalfTerm_eq_exp`, `one_add_thetaHalfTerm_zero_zakZeroPt` (verified 614/614). Proved as stated, with `ρ` written `(thetaRho : ℂ)` and `z₀ = zakZeroPt`; the zeros are stated as `z = zakZeroPt + m − k * I` with `k : ℕ`, `m : ℤ`. `thetaHalfTerm_eq_exp` writes `ρ^{2k+1} e^{2πiz}` as `exp (−π (2k+1) + 2πiz)` (`Real.exp_nat_mul`, `Complex.ofReal_exp`), from which `thetaHalfTerm_succ` (`thetaHalfTerm (k + 1) z = thetaHalfTerm k (z + i)`, the form of `e^{2πi (z + i)} = ρ² e^{2πiz}` used for the shift) and the zero condition follow by `Complex.exp_eq_exp_iff_exists_int` and `linear_combination` with `I² = −1`; the shift is `tprod_eq_zero_mul'`; the zeros of the product use `tprod_of_exists_eq_zero` and `tprod_one_add_ne_zero_of_summable`. `one_add_thetaHalfTerm_zero_zakZeroPt` (`1 + ρ e^{2πiz₀} = 0`, beyond the item) is for K2d. Not proved here: the full product, its quasi-periodicity and zeros (K2c) and the rest of K2, so neither the zeros of `θ` nor [HZ].
 - [ ] K2c. The product has the quasi-periodicity of `θ`:
   `thetaProd z = thetaHalfProd z * thetaHalfProd (−z)` (a definition), `differentiable_thetaProd`;
   `thetaProd_add_one`; `thetaProd_add_I`: `thetaProd (z + i) = cexp (π − 2π i z) * thetaProd z`, the
