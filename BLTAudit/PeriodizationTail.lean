@@ -56,7 +56,9 @@ lemma exp_abs_neg_natCast_div (n : ℕ) :
 
 theorem summable_exp_abs_int : Summable (fun k : ℤ => Real.exp (-|(k : ℝ)| / 4)) := by
   have h0 : 0 ≤ Real.exp (-1 / 4) := (Real.exp_pos _).le
-  have h1 : Real.exp (-1 / 4) < 1 := Real.exp_lt_one.mpr (by norm_num)
+  have h1 : Real.exp (-1 / 4) < 1 := by
+    have h := Real.exp_lt_exp.mpr (show (-1 / 4 : ℝ) < 0 by norm_num)
+    rwa [Real.exp_zero] at h
   have hg := summable_geometric_of_lt_one h0 h1
   have hp : Summable (fun n : ℕ => Real.exp (-|((n : ℤ) : ℝ)| / 4)) :=
     hg.congr fun n => (exp_abs_natCast_div n).symm
@@ -101,13 +103,14 @@ lemma abs_le_exp_neg_sq {f : ℝ → ℝ} {A : ℝ} (hA : 0 ≤ A)
 
 lemma sub_one_mul_le_abs {d x : ℝ} (hx0 : 0 ≤ x) (hxd : x < d) (k : ℤ) :
     (|(k : ℝ)| - 1) * d ≤ |x + (k : ℝ) * d| := by
-  rcases le_or_lt 0 k with hk | hk
+  by_cases hk : 0 ≤ k
   · have hk' : (0 : ℝ) ≤ k := by exact_mod_cast hk
     rw [abs_of_nonneg hk']
     calc ((k : ℝ) - 1) * d ≤ (k : ℝ) * d := by nlinarith
       _ ≤ x + (k : ℝ) * d := by linarith
       _ ≤ |x + (k : ℝ) * d| := le_abs_self _
-  · have hk' : (k : ℝ) < 0 := by exact_mod_cast hk
+  · have hk0 : k < 0 := not_le.mp hk
+    have hk' : (k : ℝ) < 0 := by exact_mod_cast hk0
     rw [abs_of_neg hk']
     calc (-(k : ℝ) - 1) * d = -(d + (k : ℝ) * d) := by ring
       _ ≤ -(x + (k : ℝ) * d) := by linarith
