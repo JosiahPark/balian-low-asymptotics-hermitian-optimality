@@ -151,6 +151,9 @@ Near the zero, and integrals:
 - `oscQ` (`Q_d = d² • gStd` on `ZMod (d * d) → ℂ`), `oscQ_apply` (pointwise: `d² (2 b_j − b_{j−1} − b_{j+1}) + 4 d² sin² (π j.val / d²) b_j`),
   `ip_oscQ`, `re_ip_oscQ` (`Re ⟨b, Q_d b⟩ = d² energy b`), `re_ip_oscQ_eq_sum`, `cos_two_pi_val_div_sq`
   (`cos (2π j / d²) = 1 − 2 sin² (π j / d²)`) [L3a, `OscillatorOperator`].
+- `abs_le_of_hasDerivAt_pow_bound` (`φ 0 = 0`, `|φ′ t| ≤ C t^k` on `[0, h]` ⟹ `|φ t| ≤ C/(k+1) t^(k+1)`),
+  `centred_difference_of_hasDerivAt` (chain `F 0, …, F 6` of `HasDerivAt`, `|F 6| ≤ M` on `[x − h, x + h]` ⟹
+  `|F₀(x+h) + F₀(x−h) − 2F₀(x) − h²F₂(x) − h⁴F₄(x)/12| ≤ M h⁶/360`), `centred_difference` [L3b, `CentredDifference`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1042,11 +1045,11 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `re (ip b (oscQ d b)) = d² energy b` (`energy_eq_re_ip_gStd` of A6), which is `h⁻¹` times the form
   `h ∑ (h⁻² |b_{j+1} − b_j|² + V_d (x_j) |b_j|²)` of A.1. File `BLTAudit/OscillatorOperator.lean`.
   - Done 2026-12-02 21:26 UTC at d956513: `oscQ_apply`, `ip_oscQ`, `re_ip_oscQ`, `im_ip_oscQ`, `re_ip_oscQ_eq_sum`, `cos_two_pi_val_div_sq` (verified 717/717). Proved as stated, with `oscQ d b = (d : ℂ)^2 • gStd b` for `[NeZero (d * d)]`; `re_ip_oscQ_eq_sum` writes `Re ⟨b, Q_d b⟩` as `∑_j (d² |b_j − b_{j+1}|² + 4 d² sin² (π j.val / d²) |b_j|²)` (via `sum_norm_sq_diffOp_dftU` of A6), the form of A.1 divided by `h`, and `im_ip_oscQ` shows the form is real. The file imports `BLTAudit.GStandardForm`. Not proved here: the spectrum of `Q_d` (L4), the residual bound (L3b–L3e), and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L3b. The centred second difference (estimated difficulty: moderate): for `f : ℝ → ℝ` with
+- [x] L3b. The centred second difference (estimated difficulty: moderate): for `f : ℝ → ℝ` with
   `ContDiff ℝ 6 f` and `|iteratedDeriv 6 f| ≤ M` on `[x − h, x + h]`, `0 ≤ h`,
   `|f (x + h) + f (x − h) − 2 f x − h² f″ x − h⁴ f⁗ x / 12| ≤ M h⁶ / 360` (Taylor with Lagrange remainder on each
   side, Mathlib's `taylor_mean_remainder_lagrange`; the odd terms cancel). File `BLTAudit/CentredDifference.lean`.
-  - Being written by the formalize task since 2026-12-02 21:45 UTC (interactive run)
+  - Done 2026-12-02 21:58 UTC at 3bf115a: `centred_difference`, `centred_difference_of_hasDerivAt`, `abs_le_of_hasDerivAt_pow_bound` (verified 720/720). Proved as stated (`f″`, `f⁗` written `iteratedDeriv 2 f x`, `iteratedDeriv 4 f x`), but without `taylor_mean_remainder_lagrange`: `abs_le_of_hasDerivAt_pow_bound` (`φ 0 = 0` and `|φ′ t| ≤ C t^k` on `[0, h]` give `|φ t| ≤ C/(k+1) t^(k+1)`, by monotonicity) is applied six times to `g (t) = f (x + t) + f (x − t) − 2 f x − t² f″ x − t⁴ f⁗ x / 12`. `centred_difference_of_hasDerivAt` is the same bound for an explicit chain `F 0, …, F 6` of `HasDerivAt` (the form L3e needs, with the chains of L2c); `centred_difference` derives it from `ContDiff ℝ 6 f` via `ContDiff.differentiable_iteratedDeriv`. The file imports only `BLTAudit.Basic`. Not proved here: bounds on the sixth derivatives of `φ`, `ψ`, and L3c–L3e, so nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L3c. The expansion of the potential (estimated difficulty: low): `|sin z ^ 2 − (z² − z⁴/3)| ≤ 2 z⁶ / 45`
   for every real `z` (`sin² z = (1 − cos 2z)/2` and the Lagrange remainder of `cos` at order 6), hence for
   `h > 0` and `V x = 4 h⁻² sin² (π h x)`: `|V x − (4π² x² − (4π⁴/3) h² x⁴)| ≤ (8π⁶/45) h⁴ x⁶`.
