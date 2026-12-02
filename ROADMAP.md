@@ -1010,6 +1010,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   Mathlib's `integral_gaussian` and its moment formulas, or integration by parts), hence
   `⟨φ, ψ⟩ = ∫ quasiQ · gauss² = 0` (`π³/6 · 3/(16π²) − π²/4 · 1/(4π) + π/32 = 0`; `quasiQ` of L2a).
   File `BLTAudit/GaussMoments.lean`.
+  - Being written by the formalize task since 2026-12-02 19:18 UTC (hourly task)
 - [ ] L2c. The quasimode identity (estimated difficulty: moderate): with `ψ = quasiQ · φ` and `φ = e^{−πx²}`
   (`oscPhi` of D1; linear, so `gauss` follows), explicit `HasDerivAt` chains for `ψ, ψ′` and for
   `φ′, φ″, φ‴` (D1 gives `φ′, φ″`), and the pointwise identity
