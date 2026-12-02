@@ -1038,6 +1038,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `h⁻² (2 b_j − b_{j−1} − b_{j+1}) + V_d (x_j) b_j` with `x_j = j.val / d`, and its quadratic form
   `re (ip b (oscQ d b)) = d² energy b` (`energy_eq_re_ip_gStd` of A6), which is `h⁻¹` times the form
   `h ∑ (h⁻² |b_{j+1} − b_j|² + V_d (x_j) |b_j|²)` of A.1. File `BLTAudit/OscillatorOperator.lean`.
+  - Being written by the formalize task since 2026-12-02 21:13 UTC (hourly task)
 - [ ] L3b. The centred second difference (estimated difficulty: moderate): for `f : ℝ → ℝ` with
   `ContDiff ℝ 6 f` and `|iteratedDeriv 6 f| ≤ M` on `[x − h, x + h]`, `0 ≤ h`,
   `|f (x + h) + f (x − h) − 2 f x − h² f″ x − h⁴ f⁗ x / 12| ≤ M h⁶ / 360` (Taylor with Lagrange remainder on each
