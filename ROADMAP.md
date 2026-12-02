@@ -1004,6 +1004,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `quasiQ_ge : −π/16 ≤ quasiQ x` (with `u = π x² ≥ 0`, `quasiQ = π (u²/6 − u/4 + 1/32) = π ((u − 3/4)²/6 − 1/16)`),
   and `gauss x + h² (quasiQ x * gauss x) > 0` for `|h| ≤ 1` (`1 + h² q ≥ 1 − π/16 > 0`, `Real.pi_lt_four`,
   `gauss` positive). File `BLTAudit/QuasimodePositive.lean`.
+  - Being written by the formalize task since 2026-12-02 18:54 UTC (hourly task)
 - [ ] L2b. Gaussian moments and orthogonality (estimated difficulty: moderate): for `gauss` of Basic,
   `∫ gauss² = 1`, `∫ x² gauss² = 1/(4π)`, `∫ x⁴ gauss² = 3/(16π²)` (`gauss x ^ 2 = √2 e^{−2πx²}`;
   Mathlib's `integral_gaussian` and its moment formulas, or integration by parts), hence
