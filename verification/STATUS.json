@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-02 22:18 UTC",
-  "commit": "e4003b456de9de8f39dfc7c49292f750ba3dbaa3",
+  "checked_at": "2026-12-02 22:26 UTC",
+  "commit": "68395e6cfe1a152f2ea7ff87fe8777823d2e1354",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 720,
-  "verified": 720,
+  "theorems": 729,
+  "verified": 729,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -4264,6 +4264,96 @@
     {
       "file": "BLTAudit/RelativeOptimality.lean",
       "theorem": "BLT.relative_optimality",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SinSquareTaylor.lean",
+      "theorem": "BLT.abs_sin_le_self_of_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SinSquareTaylor.lean",
+      "theorem": "BLT.hasDerivAt_sinT0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SinSquareTaylor.lean",
+      "theorem": "BLT.hasDerivAt_sinT1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SinSquareTaylor.lean",
+      "theorem": "BLT.hasDerivAt_sinT2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SinSquareTaylor.lean",
+      "theorem": "BLT.hasDerivAt_sinT3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SinSquareTaylor.lean",
+      "theorem": "BLT.abs_sinT4_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SinSquareTaylor.lean",
+      "theorem": "BLT.sin_sq_taylor_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SinSquareTaylor.lean",
+      "theorem": "BLT.sin_sq_taylor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SinSquareTaylor.lean",
+      "theorem": "BLT.potential_taylor",
       "axioms": [
         "propext",
         "Classical.choice",

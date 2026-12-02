@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-02 22:18 UTC at commit `e4003b456de9`.
+Checked 2026-12-02 22:26 UTC at commit `68395e6cfe1a`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 720 of 720
+- Theorems verified with standard axioms only: 729 of 729
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -436,6 +436,15 @@ Checked 2026-12-02 22:18 UTC at commit `e4003b456de9`.
 | BLTAudit/RelativeOptimality.lean | `BLT.tendsto_loglog_div_log` | verified (standard axioms only) |
 | BLTAudit/RelativeOptimality.lean | `BLT.tendsto_div_log_of_bounds` | verified (standard axioms only) |
 | BLTAudit/RelativeOptimality.lean | `BLT.relative_optimality` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.abs_sin_le_self_of_nonneg` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT0` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT1` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT2` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT3` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.abs_sinT4_le` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.sin_sq_taylor_nonneg` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.sin_sq_taylor` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.potential_taylor` | verified (standard axioms only) |
 | BLTAudit/SingularCell.lean | `BLT.abs_inv_sq_sub_inv_sq_le` | verified (standard axioms only) |
 | BLTAudit/SingularCell.lean | `BLT.norm_mem_Icc_of_cell` | verified (standard axioms only) |
 | BLTAudit/SingularCell.lean | `BLT.inv_sq_cell` | verified (standard axioms only) |
