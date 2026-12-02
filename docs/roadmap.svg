@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 2562" width="960" height="2562" role="img" aria-labelledby="rm-t rm-d" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-<title id="rm-t">Sharp finite Balian–Low roadmap: 111 of 131 items done</title>
+<title id="rm-t">Sharp finite Balian–Low roadmap: 112 of 131 items done</title>
 <desc id="rm-d">Theorem 1.1: in progress; Limit constant: in progress; Theorem 4.1: in progress; Proposition 3.1: in progress; §2 Zak formulation: proved; (L1)–(L5): proved; (U1), (A10): proved; §1 ground vector: proved; (A4)–(A9): in progress.</desc>
 <style>.bg{fill:#f6f7f4}.band{fill:#e9ebe5}.box{fill:#fff;stroke:#d0d4cc}.tt{font-size:17px;font-weight:600;fill:#1d2430}.sm{font-size:12px;fill:#5d6675}.lbl{font-size:11px;font-weight:600;letter-spacing:.07em;fill:#5d6675}.ref{font-size:11px;fill:#5d6675}.rn{font-size:13px;font-weight:600;fill:#1d2430}.rs{font-size:11px;fill:#5d6675}.st{font-size:11px;font-weight:600;fill:#1d2430}.id{font-family:ui-monospace, Menlo, Consolas, monospace;font-size:11.5px;font-weight:600;fill:#1d2430}.nm{font-family:ui-monospace, Menlo, Consolas, monospace;font-size:11px;fill:#1d2430}.ct{font-size:10px;font-weight:600;letter-spacing:.06em;fill:#5d6675}.ct.nx{fill:#2b4a7a}.next{stroke:#2b4a7a;stroke-width:2}.dash{stroke-dasharray:4 3}.g{fill:#2e8a57}.a{fill:#c48413}.s{fill:#8b93a1}.gs{stroke:#2e8a57}.as{stroke:#c48413}.ss{stroke:#8b93a1}.rg{fill:#d7eedf;stroke:#2e8a57;stroke-width:1.5}.ra{fill:#f7e6c2;stroke:#c48413;stroke-width:1.5}.ro{fill:#e3e6ea;stroke:#8b93a1;stroke-width:1.5;stroke-dasharray:4 3}.ic{fill:none;stroke-width:1.6}.ck{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}@media (prefers-color-scheme: dark){.bg{fill:#14181f}.band{fill:#1a1f27}.box{fill:#1b2029;stroke:#2e3542}.tt,.rn,.st,.id,.nm{fill:#e4e7ec}.sm,.lbl,.ref,.rs,.ct{fill:#9aa3b2}.ct.nx{fill:#8fb0e6}.next{stroke:#8fb0e6}.g{fill:#5cc08a}.a{fill:#e6a93c}.s{fill:#8e97a6}.gs{stroke:#5cc08a}.as{stroke:#e6a93c}.ss{stroke:#8e97a6}.rg{fill:#1e3a2b;stroke:#5cc08a}.ra{fill:#3d3018;stroke:#e6a93c}.ro{fill:#262c36;stroke:#8e97a6}.ck{stroke:#14181f}}</style>
 <rect class="bg" x="0" y="0" width="960" height="2562"/>
 <text x="20" y="34" class="tt">Sharp finite Balian–Low roadmap</text>
-<text x="20" y="54" class="sm">111 of 131 roadmap items done · 720 of 720 Lean theorems verified, all pass the axiom audit · build 2026-12-02 21:57 UTC</text>
+<text x="20" y="54" class="sm">112 of 131 roadmap items done · 720 of 720 Lean theorems verified, all pass the axiom audit · build 2026-12-02 22:04 UTC</text>
 <circle class="g" cx="26" cy="72" r="6"/><path class="ck" d="M23.2 72.2 l2 2 l3.8 -4.4"/>
 <text x="37" y="76" class="sm">done or proved: compiled, standard axioms only</text>
 <circle class="ic as" cx="359" cy="72" r="5.2"/><path class="a" d="M359 66.8 a5.2 5.2 0 0 0 0 10.4 z"/>
@@ -624,7 +624,7 @@
 <circle class="g" cx="770.4" cy="2033" r="5"/><path class="ck" d="M767.6 2033.2 l2 2 l3.8 -4.4"/>
 <text x="780.4" y="2036.5" class="ct">DONE</text>
 <rect class="band" x="20" y="2066" width="920" height="196" rx="6"/>
-<text x="30" y="2085" class="lbl">L. REMOVING [HA] AND [HWPT]: THE FINITE-HERMITE TRANSFER (APPENDIX A.1–A.2) · 6 OF 15 DONE</text>
+<text x="30" y="2085" class="lbl">L. REMOVING [HA] AND [HWPT]: THE FINITE-HERMITE TRANSFER (APPENDIX A.1–A.2) · 7 OF 15 DONE</text>
 <text x="930" y="2085" class="ref" text-anchor="end">A.1–A.2 · §3.2</text>
 <rect class="box" x="30.0" y="2096" width="173.6" height="46" rx="4"/>
 <text x="38.0" y="2114" class="id">L1</text>
@@ -664,8 +664,8 @@
 <rect class="box" x="393.2" y="2150" width="173.6" height="46" rx="4"/>
 <text x="401.2" y="2168" class="id">L3b</text>
 <text x="431.8" y="2168" class="nm">The centred secon…</text>
-<circle class="ic as" cx="407.2" cy="2183" r="4.2"/><path class="a" d="M407.2 2178.8 a4.2 4.2 0 0 0 0 8.4 z"/>
-<text x="417.2" y="2186.5" class="ct">WRITTEN</text>
+<circle class="g" cx="407.2" cy="2183" r="5"/><path class="ck" d="M404.4 2183.2 l2 2 l3.8 -4.4"/>
+<text x="417.2" y="2186.5" class="ct">DONE</text>
 <rect class="box next" x="574.8" y="2150" width="173.6" height="46" rx="4"/>
 <text x="582.8" y="2168" class="id">L3c</text>
 <text x="613.4" y="2168" class="nm">The expansion of…</text>
