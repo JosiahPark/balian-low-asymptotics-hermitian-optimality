@@ -59,10 +59,15 @@ theorem hasDerivAt_poly6 (a0 a1 a2 a3 a4 a5 a6 x : ℝ) :
       fun s : ℝ => a0 + s * (a1 + s * (a2 + s * (a3 + s * (a4 + s * (a5 + s * a6))))) := by
     funext s
     ring
+  -- `HasDerivAt.mul` states the product as `c * d` in the function ring; unfold it pointwise.
+  try simp only [Pi.mul_apply] at h1
   first
     | (rw [hfun]
-       exact h1.congr_deriv (by ring))
-    | (convert h1 using 1 <;> (first | (funext s; ring) | ring))
+       exact h1.congr_deriv (by (try simp only [Pi.mul_apply]); ring))
+    | (convert h1 using 1 <;>
+        (first
+          | (funext s; (try simp only [Pi.mul_apply]); ring)
+          | ((try simp only [Pi.mul_apply]); ring)))
 
 /-- `φ‴(x) = (12π²x − 8π³x³) φ(x)`. -/
 def oscPhiD3 (x : ℝ) : ℝ := (12 * π ^ 2 * x - 8 * π ^ 3 * x ^ 3) * oscPhi x
