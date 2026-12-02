@@ -93,6 +93,7 @@
   "K1": "θ quasi-periodicity",
   "K2": "zeros of θ",
   "K2a": "half product entire",
+  "K2b": "half product zeros",
   "K3": "GaussZeroUnique",
   "K4": "discharge [HZ]",
   "L1": "[HWpt] from [HA]",
@@ -171,6 +172,7 @@
   "K1": ["H6", "H15"],
   "K2": ["K1", "C1"],
   "K2a": [],
+  "K2b": ["K2a", "H6"],
   "K3": ["K2", "H8"],
   "K4": ["K3", "J4", "H14"],
   "L1": ["H7", "H10", "H11", "H14", "H17"],
@@ -249,9 +251,9 @@
    "id": "A10",
    "name": "(U1), (A10)",
    "sub": "Gaussian Zak gluing, zero, conformality",
-   "items": ["C2", "C3", "C4", "C5", "H8", "K1", "K2", "K2a", "K3"],
+   "items": ["C2", "C3", "C4", "C5", "H8", "K1", "K2", "K2a", "K2b", "K3"],
    "need": ["C2", "C3", "C4", "C5"],
-   "note": "The zero at (1/2, 1/2), ∂_y = i ∂_x there, and A₀ ≠ 0. That it is the only zero in the unit square (Jacobi triple product) is not yet proved; H8 isolates it as the hypothesis [HZ], a statement about Mathlib's jacobiTheta₂, and section K is the route to it: K1 proves the quasi-periodicity of θ, of θ′ and of logDeriv θ, and that the zero set of θ is invariant under ℤ + ℤi; K2 is split into K2a–K2f (the route through the triple product P (z) = A (z) A (−z) and Liouville), of which K2a, the half product A converges and is entire, is done; K2b–K2f and K3 are open."
+   "note": "The zero at (1/2, 1/2), ∂_y = i ∂_x there, and A₀ ≠ 0. That it is the only zero in the unit square (Jacobi triple product) is not yet proved; H8 isolates it as the hypothesis [HZ], a statement about Mathlib's jacobiTheta₂, and section K is the route to it: K1 proves the quasi-periodicity of θ, of θ′ and of logDeriv θ, and that the zero set of θ is invariant under ℤ + ℤi; K2 is split into K2a–K2f (the route through the triple product P (z) = A (z) A (−z) and Liouville), of which K2a (the half product A converges and is entire) and K2b (its shift A (z) = (1 + ρ e^{2πiz}) A (z + i) and its zeros z₀ + m − k i, k ≥ 0) are done; K2c–K2f and K3 are open."
   },
   {
    "id": "GS",
