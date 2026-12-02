@@ -1026,11 +1026,34 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `−ψ″ + 4π²x²ψ − 2πψ = φ⁗/12 + (4π⁴/3) x⁴ φ − (π²/2) φ` (corrected from `π⁴/3`), i.e. `(H₀ − 2π) ψ = −(A + π²/2) φ`.
   File `BLTAudit/OscillatorQuasimode.lean`.
   - Done 2026-12-02 20:34 UTC at 60c91f7: `quasimode_identity`, `quasiA_oscPhi`, `quasiH0_psi`, `quasimode_identity_const_mul`, `hasDerivAt_oscPhiDD`, `hasDerivAt_oscPhiD3`, `hasDerivAt_quasiPsi`, `hasDerivAt_quasiPsiD`, `hasDerivAt_mul_oscPhi`, `hasDerivAt_poly6` (verified 711/711). The statement as first written was false: with `A f = −f⁗/12 − (π⁴/3) x⁴ f` the two sides differ by `π⁴x⁴φ`. The paper's (A5) has `−(4/3) π⁴ x⁴ f` (from `4h⁻² sin²(πhx) = 4π²x² − (4/3) π⁴ h² x⁴ + O(h⁴)`), and its displayed formulas `A φ = (−(8/3)π⁴x⁴ + 4π³x² − π²) φ` and `(H₀ − 2π) ψ = ((8/3)π⁴x⁴ − 4π³x² + π²/2) φ` hold with it; the identity is proved with `4/3`, and the item text above and L2 are corrected. Explicit polynomials: `φ‴ = (12π²x − 8π³x³) φ` (`oscPhiD3`), `φ⁗ = (12π² − 48π³x² + 16π⁴x⁴) φ` (`oscPhiD4`), `ψ′` (`quasiPsiD`) and `ψ″` (`quasiPsiDD`), all checked symbolically before the build. `quasimode_identity_const_mul` gives it for `c φ`, so for `gauss = 2^{1/4} φ`. The first build failed in `hasDerivAt_poly6` (`HasDerivAt.mul` states the product as `c * d` in the function ring, which `ring` cannot read), fixed with `Pi.mul_apply` at 60c91f7. The file imports `BLTAudit.OscillatorGaussian` and `BLTAudit.QuasimodePositive`. Not proved here: the expansion (A5) and the residual bound (A6) (L3), and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L3. The residual bound (A5)–(A6) (estimated difficulty: high; split when attempted): for the
+- [-] L3. The residual bound (A5)–(A6) (estimated difficulty: high; split when attempted): for the
   periodized samples `v_d = S_d (φ + h² ψ)`, `S_d f (j) = ∑_k f (x_j + k d)`, and `Λ_d = 2π − π² h² / 2`,
   `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` (Taylor remainders for the centred second difference and for
   `sin² z = z² − z⁴/3 + O(z⁶)`, Schwartz tails of the periodization); `Q_d` related to `gStd` (A6).
-  File `BLTAudit/OscillatorResidual.lean`.
+  File `BLTAudit/OscillatorResidual.lean`. (split into L3a, L3b, L3c, L3d, L3e)
+  - Split 2026-12-02 20:25 UTC by the formalize task: four independent ingredients (the operator `Q_d` and (A6), a Taylor bound for the centred second difference, the expansion of `sin²`, the tails of the periodization) and their assembly are too much for one file of about 150 lines. Nothing was attempted and no Lean file was written.
+- [ ] L3a. The discrete operator (A6) (estimated difficulty: low): `oscQ d b = (d ^ 2 : ℂ) • gStd b` on
+  `ZMod (d * d) → ℂ` (so `Q_d = h⁻² G_N`, `N = d²`), its pointwise form
+  `oscQ d b j = d² (2 b j − b (j − 1) − b (j + 1)) + 4 d² sin² (π j.val / d²) b j` (`4 − 2 cos 2t = 2 + 4 sin² t`), i.e.
+  `h⁻² (2 b_j − b_{j−1} − b_{j+1}) + V_d (x_j) b_j` with `x_j = j.val / d`, and its quadratic form
+  `re (ip b (oscQ d b)) = d² energy b` (`energy_eq_re_ip_gStd` of A6), which is `h⁻¹` times the form
+  `h ∑ (h⁻² |b_{j+1} − b_j|² + V_d (x_j) |b_j|²)` of A.1. File `BLTAudit/OscillatorOperator.lean`.
+- [ ] L3b. The centred second difference (estimated difficulty: moderate): for `f : ℝ → ℝ` with
+  `ContDiff ℝ 6 f` and `|iteratedDeriv 6 f| ≤ M` on `[x − h, x + h]`, `0 ≤ h`,
+  `|f (x + h) + f (x − h) − 2 f x − h² f″ x − h⁴ f⁗ x / 12| ≤ M h⁶ / 360` (Taylor with Lagrange remainder on each
+  side, Mathlib's `taylor_mean_remainder_lagrange`; the odd terms cancel). File `BLTAudit/CentredDifference.lean`.
+- [ ] L3c. The expansion of the potential (estimated difficulty: low): `|sin z ^ 2 − (z² − z⁴/3)| ≤ 2 z⁶ / 45`
+  for every real `z` (`sin² z = (1 − cos 2z)/2` and the Lagrange remainder of `cos` at order 6), hence for
+  `h > 0` and `V x = 4 h⁻² sin² (π h x)`: `|V x − (4π² x² − (4π⁴/3) h² x⁴)| ≤ (8π⁶/45) h⁴ x⁶`.
+  File `BLTAudit/SinSquareTaylor.lean`.
+- [ ] L3d. Tails of the periodization (estimated difficulty: moderate): `periodize d f j = ∑' k : ℤ, f (j.val / d + k d)`
+  for `j : ZMod (d * d)`; for `f` with `|f x| ≤ A (1 + x⁴) e^{−πx²}` the series is summable, and the terms with
+  `|j.val / d + k d| > d/2` add up to at most `C A e^{−c d²}` with explicit `C, c > 0` (compare with a geometric
+  series; Mathlib's `summable_exp_neg_mul_sq`-type bounds or `Real.exp` monotonicity). File
+  `BLTAudit/PeriodizationTail.lean`.
+- [ ] L3e. The residual bound, the statement of L3 (estimated difficulty: high; split when attempted):
+  `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` for `v_d = periodize d (φ + h² ψ)` and `Λ_d = 2π − π² h²/2`, from the quasimode identity
+  (L2c), L3a–L3d and the boundedness of `x^k φ⁽ⁿ⁾` and `x^k ψ⁽ⁿ⁾`. File `BLTAudit/OscillatorResidual.lean`.
 - [ ] L4. Uniform spectral separation (A4) (estimated difficulty: very high; split when attempted): for
   large odd `d` every eigenvalue of `Q_d` other than the lowest stays at distance at least a fixed
   `δ > 0` from `Λ_d`, from `λ₀,d → 2π` and `λ₁,d → 6π`: the interpolation identities (A1), the tail bound
