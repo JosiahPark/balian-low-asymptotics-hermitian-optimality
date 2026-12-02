@@ -154,6 +154,8 @@ Near the zero, and integrals:
 - `abs_le_of_hasDerivAt_pow_bound` (`φ 0 = 0`, `|φ′ t| ≤ C t^k` on `[0, h]` ⟹ `|φ t| ≤ C/(k+1) t^(k+1)`),
   `centred_difference_of_hasDerivAt` (chain `F 0, …, F 6` of `HasDerivAt`, `|F 6| ≤ M` on `[x − h, x + h]` ⟹
   `|F₀(x+h) + F₀(x−h) − 2F₀(x) − h²F₂(x) − h⁴F₄(x)/12| ≤ M h⁶/360`), `centred_difference` [L3b, `CentredDifference`].
+- `abs_sin_le_self_of_nonneg` (`|sin t| ≤ t` for `t ≥ 0`), `sin_sq_taylor` (`|sin² z − (z² − z⁴/3)| ≤ 2z⁶/45`),
+  `potential_taylor` (`|4h⁻² sin²(πhx) − (4π²x² − (4π⁴/3)h²x⁴)| ≤ (8π⁶/45)h⁴x⁶`, `h > 0`) [L3c, `SinSquareTaylor`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1050,11 +1052,11 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `|f (x + h) + f (x − h) − 2 f x − h² f″ x − h⁴ f⁗ x / 12| ≤ M h⁶ / 360` (Taylor with Lagrange remainder on each
   side, Mathlib's `taylor_mean_remainder_lagrange`; the odd terms cancel). File `BLTAudit/CentredDifference.lean`.
   - Done 2026-12-02 21:58 UTC at 3bf115a: `centred_difference`, `centred_difference_of_hasDerivAt`, `abs_le_of_hasDerivAt_pow_bound` (verified 720/720). Proved as stated (`f″`, `f⁗` written `iteratedDeriv 2 f x`, `iteratedDeriv 4 f x`), but without `taylor_mean_remainder_lagrange`: `abs_le_of_hasDerivAt_pow_bound` (`φ 0 = 0` and `|φ′ t| ≤ C t^k` on `[0, h]` give `|φ t| ≤ C/(k+1) t^(k+1)`, by monotonicity) is applied six times to `g (t) = f (x + t) + f (x − t) − 2 f x − t² f″ x − t⁴ f⁗ x / 12`. `centred_difference_of_hasDerivAt` is the same bound for an explicit chain `F 0, …, F 6` of `HasDerivAt` (the form L3e needs, with the chains of L2c); `centred_difference` derives it from `ContDiff ℝ 6 f` via `ContDiff.differentiable_iteratedDeriv`. The file imports only `BLTAudit.Basic`. Not proved here: bounds on the sixth derivatives of `φ`, `ψ`, and L3c–L3e, so nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L3c. The expansion of the potential (estimated difficulty: low): `|sin z ^ 2 − (z² − z⁴/3)| ≤ 2 z⁶ / 45`
+- [x] L3c. The expansion of the potential (estimated difficulty: low): `|sin z ^ 2 − (z² − z⁴/3)| ≤ 2 z⁶ / 45`
   for every real `z` (`sin² z = (1 − cos 2z)/2` and the Lagrange remainder of `cos` at order 6), hence for
   `h > 0` and `V x = 4 h⁻² sin² (π h x)`: `|V x − (4π² x² − (4π⁴/3) h² x⁴)| ≤ (8π⁶/45) h⁴ x⁶`.
   File `BLTAudit/SinSquareTaylor.lean`.
-  - Being written by the formalize task since 2026-12-02 22:12 UTC (hourly task)
+  - Done 2026-12-02 22:29 UTC at 68395e6: `sin_sq_taylor`, `sin_sq_taylor_nonneg`, `potential_taylor`, `abs_sin_le_self_of_nonneg`, `abs_sinT4_le`, `hasDerivAt_sinT0`–`hasDerivAt_sinT3` (verified 729/729). Proved as stated, with `V x` written `4 / h ^ 2 * Real.sin (Real.pi * h * x) ^ 2` for `h > 0`, and without `cos`'s Lagrange remainder: `abs_le_of_hasDerivAt_pow_bound` of L3b is applied five times along the chain `g = sin² t − t² + t⁴/3`, …, `g⁗ = 16 sin² t ≤ 16 t²` (`sinT0`–`sinT4`) for `t ≥ 0`, and `z < 0` follows by evenness; `abs_sin_le_self_of_nonneg` (`|sin t| ≤ t`, `t ≥ 0`) comes from the same lemma with `k = 0`. The file imports `BLTAudit.CentredDifference`. Not proved here: the periodization (L3d), the residual bound (L3e), and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L3d. Tails of the periodization (estimated difficulty: moderate): `periodize d f j = ∑' k : ℤ, f (j.val / d + k d)`
   for `j : ZMod (d * d)`; for `f` with `|f x| ≤ A (1 + x⁴) e^{−πx²}` the series is summable, and the terms with
   `|j.val / d + k d| > d/2` add up to at most `C A e^{−c d²}` with explicit `C, c > 0` (compare with a geometric
