@@ -163,6 +163,9 @@ Near the zero, and integrals:
   `hasDerivAt_polyChain` (`(polyPhi (polyChain P k))′ = polyPhi (polyChain P (k+1))`), `polyPhi_centred_difference` (L3b for `polyPhi P`),
   `polyPhi_chain_succ_eq` (identify a chain step by `HasDerivAt.unique`), `qPoly`, `eval_qPoly` (`quasiQ` as a polynomial), `polyPhi_chain_one_four`,
   `polyPhi_chain_qPoly_two` (and the lower steps: `oscPhi … oscPhiD4`, `quasiPsi … quasiPsiDD` as chains) [L3e1, `PolyGaussChain`].
+- `abs_pow_le_factorial_exp` (`|z|^n ≤ (1 + n!) e^{z²}`), `sq_le_two_mul_add_sq_add_two` (`y² ≤ 2 (y + s)² + 2` for `|s| ≤ 1`),
+  `polyPhi_gauss_bound` (`|polyPhi P (y + s)| ≤ C e^{−y²}`, `|s| ≤ 1`), `polyPhi_abs_le`, `polyChain_gauss_bound` (one `C` for all
+  `polyPhi (polyChain P k)`, `k ≤ 6`) [L3e2, `PolyGaussBound`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1082,11 +1085,11 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `polyPhi (polyChain 1 4) = oscPhiD4` and `polyPhi qPoly = quasiPsi`, `polyPhi (polyChain qPoly 2) = quasiPsiDD` for the polynomial
   `qPoly` of `quasiQ` (L2a). File `BLTAudit/PolyGaussChain.lean`.
   - Done 2026-12-03 01:00 UTC at bece8e8: `hasDerivAt_polyPhi`, `hasDerivAt_polyChain`, `polyChain_chain`, `polyPhi_centred_difference`, `polyPhi_chain_succ_eq`, `polyChain_zero`, `polyChain_succ`, `polyPhi_one`, `polyPhi_chain_one_one`, `polyPhi_chain_one_two`, `polyPhi_chain_one_three`, `polyPhi_chain_one_four`, `eval_qPoly`, `polyPhi_qPoly`, `polyPhi_chain_qPoly_one`, `polyPhi_chain_qPoly_two` (verified 761/761, first build). Proved as stated, with `phiStep P = derivative P − C (2π) X P`; `hasDerivAt_polyChain` holds for every `k`, and `polyPhi_centred_difference` is L3b applied to `F k = polyPhi (polyChain P k)` (the bound `M` on `polyPhi (polyChain P 6)` stays a hypothesis, for L3e2). The identifications with `oscPhi, …, oscPhiD4` and `quasiPsi, quasiPsiD, quasiPsiDD` come from the chains of D1 and L2c by uniqueness of derivatives (`polyPhi_chain_succ_eq`, `HasDerivAt.unique`), so no polynomial is expanded. The file imports `BLTAudit.OscillatorGaussian`, `BLTAudit.QuasimodePositive`, `BLTAudit.OscillatorQuasimode` and `BLTAudit.CentredDifference`. Not proved here: Gaussian bounds (L3e2), L3e3–L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1. (A first run on 2026-12-03 claimed the item at 00:13 UTC and lost the browser before uploading; the file was pushed at 00:54 UTC in the same session.)
-- [ ] L3e2. Gaussian bounds for polynomial–Gaussians (estimated difficulty: moderate): for every `P : Polynomial ℝ` there is
+- [x] L3e2. Gaussian bounds for polynomial–Gaussians (estimated difficulty: moderate): for every `P : Polynomial ℝ` there is
   `C ≥ 0` with `|polyPhi P (y + s)| ≤ C e^{−y²}` for all `y` and `|s| ≤ 1` (`(y + s)² ≥ y²/2 − 1`, `|P.eval z| ≤ (∑ |aᵢ|)(1 + |z|)^n`,
   and `(1 + |y|)^n e^{−(π/2 − 1) y²}` bounded, e.g. from `Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero`). Uses `polyPhi` of L3e1.
   File `BLTAudit/PolyGaussBound.lean`.
-  - Being written by the formalize task since 2026-12-03 01:12 UTC (hourly task)
+  - Done 2026-12-03 01:35 UTC at efb90ae: `abs_pow_le_factorial_exp`, `abs_pow_mul_oscPhi_le`, `sq_le_two_mul_add_sq_add_two`, `polyPhi_gauss_bound`, `polyPhi_abs_le`, `polyChain_gauss_bound` (verified 767/767, first build). Proved as stated, with the explicit constant `C = ∑_{i ≤ natDegree P} |coeff i| (1 + i!) e²`, and by a different route than the hint: `|z|^n ≤ (1 + n!) e^{z²}` (`Real.pow_div_factorial_le_exp`), then `e^{z²} e^{−πz²} ≤ e^{−2z²}` (`π ≥ 3`) and `y² ≤ 2 (y + s)² + 2` for `|s| ≤ 1`. `polyChain_gauss_bound` gives one constant for `polyPhi (polyChain P k)`, `k ≤ 6` (the bound L3e3 needs for the chains of L3e1). The file imports `BLTAudit.PolyGaussChain`. Not proved here: L3e3–L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L3e3. The pointwise residual (estimated difficulty: high; split when attempted): with
   `R h y = −h⁻² (u (y + h) + u (y − h) − 2 u y) + (4 h⁻² sin² (π h y) − (2π − π² h²/2)) u y`, there is `C` with `|R h y| ≤ C h⁴ e^{−y²}` for
   `0 < h ≤ 1` and all `y`: `centred_difference_of_hasDerivAt` (L3b) on the chains of L3e1 for `φ` and `ψ`, `potential_taylor` (L3c), the
