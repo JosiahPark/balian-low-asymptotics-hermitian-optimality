@@ -182,6 +182,9 @@ Near the zero, and integrals:
   `x + Dℤ`, `D ≥ 1`), `quasiU_gauss_bound`, `perOp_quasiU`, `residual_entry`, `oscillator_residual` (L3) [L3e6, `OscillatorResidual`].
 - `oscForm` (`h ∑_j (d² ‖b j − b (j+1)‖² + 4d² sin² (π j.val / d²) ‖b j‖²) = h Re ⟨b, Q_d b⟩`, `oscForm_eq_re_ip`), `potential_ge_sq`
   (`16 min (x, D − x)² ≤ 4D² sin² (πx/D)` for `0 ≤ x ≤ D`), `node_potential_ge`, `kinetic_le_oscForm`, `moment_le_oscForm` [L4a, `OscillatorTail`].
+- `integral_quad` (`∫₀^h (α + β s + γ s²) = α h + β h²/2 + γ h³/3`), `cellI` (`(1 − s/h) a + (s/h) b` on one cell), `hasDerivAt_cellI`,
+  `integral_cellI` (`∫₀^h ‖cellI‖² = h (‖a‖² + ‖b‖² + Re (a conj b))/3`), `integral_cellI_sub`, and the sums over `ZMod N`: `sum_integral_cellJ`,
+  `sum_integral_cellI_deriv`, `sum_integral_cellI`, `sum_integral_cellI_sub` (the identities (A1), left-endpoint `J`) [L4b, `InterpolationIdentities`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1171,7 +1174,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   (`h ∑_j d² ‖b j − b (j + 1)‖² ≤ oscForm d b`) and `moment_le_oscForm` (`h ∑_j ρ (x_j)² ‖b j‖² ≤ oscForm d b / 16`), the finite part of (A2).
   File `BLTAudit/OscillatorTail.lean`.
   - Done 2026-12-03 04:03 UTC at cc4a78a: `oscForm_eq_re_ip`, `potential_ge_sq`, `node_potential_ge`, `kinetic_le_oscForm`, `moment_le_oscForm` (verified 805/805, first build). Proved as stated, for complex `b`. `potential_ge_sq` holds for any real `D > 0` and `0 ≤ x ≤ D`: by `Real.sin_pi_sub` reduce to `ρ = min x (D − x) ≤ D/2`, then `Real.mul_le_sin`. The file imports `BLTAudit.OscillatorOperator`. Not proved here: the interpolation identities (L4b), the integral form of (A2), compactness (L4g) or anything about eigenvalues; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L4b. The interpolation identities (A1) (estimated difficulty: moderate): on the cell `[x_j, x_j + h]` let
+- [x] L4b. The interpolation identities (A1) (estimated difficulty: moderate): on the cell `[x_j, x_j + h]` let
   `I b (x_j + s) = (1 − s/h) b j + (s/h) b (j + 1)` and `J b = b j`. Per cell, as interval integrals over `s ∈ [0, h]`:
   `∫ ‖J b‖² = h ‖b j‖²`, `∫ ‖(I b)′‖² = h⁻¹ ‖b (j + 1) − b j‖²`, `∫ ‖I b‖² = h (‖b j‖² + ‖b (j + 1)‖² + Re (b j · conj (b (j + 1))))/3` and
   `∫ ‖I b − J b‖² = (h/3) ‖b (j + 1) − b j‖²`. Summed over `j : ZMod (d * d)` (the last cell joins across the seam), these give
@@ -1179,7 +1182,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   with `K_d = h ∑_j h⁻² ‖b (j + 1) − b j‖²`. (The paper writes `h²/12` in the last identity, which is the value for the centred
   Voronoi cells it uses for `J_d`. With `J b = b j` on `[x_j, x_j + h)` the constant is `h²/3`. Prove the version that holds, and
   record which convention it uses.) File `BLTAudit/InterpolationIdentities.lean`.
-  - Being written by the formalize task since 2026-12-03 04:20 UTC (hourly task)
+  - Done 2026-12-03 04:45 UTC at b56b226: `integral_quad`, `integral_cellJ`, `hasDerivAt_cellI`, `integral_cellI_deriv`, `integral_cellI`, `integral_cellI'`, `integral_cellI_sub`, `sum_integral_cellJ`, `sum_integral_cellI_deriv`, `sum_integral_cellI`, `sum_integral_cellI_sub` (verified 816/816, first build). Proved for every `h > 0` and every `ZMod N` with `[NeZero N]` (so for `h = 1/d`, `N = d²`), as per-cell interval integrals in the local variable `s ∈ [0, h]`, with `cellI h a b s = (1 − s/h) a + (s/h) b` and `K = h ∑_j h⁻² ‖b (j + 1) − b j‖²`. Convention: the left-endpoint step function `J b = b j` on `[x_j, x_j + h)`, so `‖I b − J b‖² = (h²/3) K`; the paper's `h²/12` is the value for its centred cells. The file imports `BLTAudit.GStandardForm` (A6, for `sum_zmod_add_one`). Not proved here: the step functions as functions on `ℝ` or the circle, compactness and lower semicontinuity (L4g), anything about eigenvalues (L4c–L4h); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4c. The second eigenvalue, the easy half of min–max (estimated difficulty: moderate): for a symmetric linear map `T` on a
   finite-dimensional real inner product space, with `LinearMap.IsSymmetric.eigenvalues` and `eigenvectorBasis` (Mathlib), sorted
   `λ₀ ≤ λ₁ ≤ …`: `⟪x, T x⟫ ≥ λ₀ ‖x‖²`; `⟪x, T x⟫ ≥ λ₁ ‖x‖²` when `x` is orthogonal to a `λ₀`-eigenvector; and for every
