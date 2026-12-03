@@ -52,7 +52,7 @@ theorem perVec_combo {d : ℕ} (hd : 1 ≤ d) (α β : ℝ) :
   refine PiLp.ext (fun j => ?_)
   simp only [perVec_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, periodize_oscCombo hd]
 
-theorem inner_perVec (d : ℕ) (f g : ℝ → ℝ) :
+theorem inner_perVec (d : ℕ) [NeZero (d * d)] (f g : ℝ → ℝ) :
     inner ℝ (perVec d f) (perVec d g) = ∑ j : ZMod (d * d), periodize d f j * periodize d g j := by
   rw [PiLp.inner_apply]
   refine sum_congr rfl (fun j _ => ?_)
@@ -157,7 +157,7 @@ theorem second_upper_abstract {u v x : E} {a b L w K c : ℝ} (hw : 0 < w) (hc :
 end Abstract
 
 /-- The sampled square sum of a periodization is `h ⟪S_d f, S_d f⟫`. -/
-theorem sampled_eq_inner (d : ℕ) (f : ℝ → ℝ) :
+theorem sampled_eq_inner (d : ℕ) [NeZero (d * d)] (f : ℝ → ℝ) :
     ∑ j : ZMod (d * d), periodize d f j ^ 2 = inner ℝ (perVec d f) (perVec d f) := by
   rw [inner_perVec]
   refine sum_congr rfl (fun j _ => ?_)
