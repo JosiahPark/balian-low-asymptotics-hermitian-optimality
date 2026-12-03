@@ -1281,6 +1281,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   support, `q₀ (u) ≥ 2π ∫ u²`, and `q₀ (u) ≥ 6π ∫ u²` when `∫ u · oscPhi = 0` (L4f2 with `w = u / oscPhi`, then L4f3 with `m = 0`). The
   docstring must record that the limits produced in L4g are not known to lie in this class: extending the bounds to `u ∈ L²` with
   `u′, x u ∈ L²` needs a density argument (or `H¹`) that this Mathlib lacks. File `BLTAudit/OscillatorContinuumGap.lean`.
+  - Being written by the formalize task since 2026-12-03 18:44 UTC (Codex, verification/l4f4)
 - [ ] L4g. Compactness and lower semicontinuity (A2)–(A3) (estimated difficulty: very high; split when attempted): for real
   `‖·‖_d`-unit vectors `b_d` with `oscForm d (b_d) ≤ C`, the step functions `J_d b_d` (extended by zero off the circle) have a
   subsequence converging in `L² (ℝ)` to some `u`, with `q₀ (u) ≤ liminf oscForm d (b_d)`, and limits of inner products of two such
