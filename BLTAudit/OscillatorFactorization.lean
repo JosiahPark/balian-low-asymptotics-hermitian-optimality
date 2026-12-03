@@ -28,7 +28,8 @@ def oscContinuumForm (u : ℝ → ℝ) : ℝ :=
 private theorem factorization_square_support (f : ℝ → ℝ)
     (hf : HasCompactSupport f) : HasCompactSupport (fun x => f x ^ 2) := by
   have h : HasCompactSupport (f * f) := hf.mul_right
-  simpa only [Pi.mul_apply, pow_two] using h
+  change HasCompactSupport (fun x => f x * f x) at h
+  simpa only [pow_two] using h
 
 /-- Ground-state factorization on the real compactly supported C¹ class. -/
 theorem osc_continuum_factorization (u : ℝ → ℝ)
@@ -66,7 +67,7 @@ theorem osc_continuum_factorization (u : ℝ → ℝ)
       (hu.differentiable one_ne_zero x).hasDerivAt
     have h := (hasDerivAt_id' x).mul (hd.pow 2)
     have h' : HasDerivAt g (u x ^ 2 + 2 * x * u x * deriv u x) x := by
-      convert h using 1 <;> simp [g, id_eq, pow_succ] <;> ring
+      convert h using 1 <;> simp [pow_succ] <;> ring
     exact h'.deriv
   have hUsq : Integrable (fun x : ℝ => u x ^ 2) :=
     (hu.continuous.pow 2).integrable_of_hasCompactSupport hU
@@ -84,6 +85,7 @@ theorem osc_continuum_factorization (u : ℝ → ℝ)
         ∫ x : ℝ, (deriv u x + p x) ^ 2 + 2 * Real.pi * u x ^ 2 := by
     apply integral_congr_ae
     exact Filter.Eventually.of_forall fun x => by
+      dsimp only
       rw [hGformula]
       dsimp [p]
       ring
