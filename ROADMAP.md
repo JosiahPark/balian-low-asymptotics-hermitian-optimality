@@ -187,6 +187,8 @@ Near the zero, and integrals:
   `sum_integral_cellI_deriv`, `sum_integral_cellI`, `sum_integral_cellI_sub` (the identities (A1), left-endpoint `J`) [L4b, `InterpolationIdentities`].
 - `inner_self_apply_eq_sum` (`⟪x, T x⟫ = ∑ μ_i ⟪b_i, x⟫²` for symmetric `T`), `norm_sq_eq_sum`, `mul_norm_sq_le_inner`, `mul_norm_sq_le_inner_of_orth`,
   `lowest_mul_norm_sq_le` (`λ₀ ‖x‖² ≤ ⟪x, T x⟫`), `second_mul_norm_sq_le_of_orth`, `exists_comb_orth`, `second_le_of_two` (min–max for `λ₁`) [L4c, `MinMaxSecond`].
+- `val_neg_div` (`x_{−j} = −x_j + m d`), `periodize_neg` (`S_d f (−j) = S_d (f ∘ neg) (j)`, no summability needed), `sum_periodize_even_odd`
+  (`∑_j S_d f (j) S_d g (j) = 0` for even `f`, odd `g`), `oscPhi_neg`, `oscPsi_neg`, `sum_periodize_oscPhi_oscPsi` [L4d1, `PeriodizeParity`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1197,16 +1199,17 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `F′` Gaussian-dominated (mean value on each cell), the products of periodizations (cross terms `k ≠ k′` are `O(e^{−c d²})` by
   L3d), `oscQ_periodize` (L3e4) with the expansions of L3e3a–L3e3b, and the Gaussian moments of L2b. File `BLTAudit/SampledGram.lean`. (split into L4d1, L4d2, L4d3)
   - Split 2026-12-03 05:35 UTC (interactive session). L4e needs less than the limits stated here, and that weaker need avoids Riemann sums and integrals over `ℝ` altogether. For `g = α φ + β xφ`: the parity `j ↦ −j` makes `⟨S_d φ, S_d (xφ)⟩_d = 0` exactly; `‖S_d φ‖_d²` and `‖S_d (xφ)‖_d²` have explicit positive lower bounds; and `H₀ g = 2πα φ + 6πβ xφ` (D1) together with `Q_d S_d g = S_d (perOp d g)` (L3e4) and `perOp d g − H₀ g = O(h²)` (L3e3a–L3e3b) give `⟨S_d g, Q_d S_d g⟩_d ≤ (6π + C h²) ‖S_d g‖_d²`. So L4d is replaced by the three items below. The convergence `⟨S_d f, S_d g⟩_d → ⟨f, g⟩_{L²}` is not needed and is not stated. Nothing was attempted; `BLTAudit/SampledGram.lean` is now the file of L4d3.
-- [ ] L4d1. Parity of periodizations (estimated difficulty: moderate): `periodize_neg`: for `j : ZMod (d * d)` and `f` with
+- [x] L4d1. Parity of periodizations (estimated difficulty: moderate): `periodize_neg`: for `j : ZMod (d * d)` and `f` with
   `∀ x, Summable (fun k : ℤ => f (x + k d))`, `periodize d f (−j) = periodize d (fun y => f (−y)) j` (`x_{−j} = −x_j + m d` for some
   `m : ℤ`, as in `val_sub_one_div` of L3e4, then `tsum_shift_int` and the reindexing `k ↦ −k`). Hence, for even `f` and odd `g`,
   `∑_j periodize d f j · periodize d g j = 0` (the sum is invariant under `j ↦ −j` and changes sign), in particular
   `⟨S_d φ, S_d (xφ)⟩_d = 0` for `φ = oscPhi`, `xφ = oscPsi` (D1). File `BLTAudit/PeriodizeParity.lean`.
-  - Being written by the formalize task since 2026-12-03 05:35 UTC (interactive session)
+  - Done 2026-12-03 06:00 UTC at 92d8edb: `val_neg_div`, `periodize_neg`, `sum_periodize_even_odd`, `oscPhi_neg`, `oscPsi_neg`, `sum_periodize_oscPhi_oscPsi` (verified 832/832, first build). Proved in a stronger form: `periodize_neg` needs no summability hypothesis (a shift of the summation index and `k ↦ −k` are bijections of `ℤ`, so `tsum` is unchanged even for non-summable series). `val_neg_div` gives `x_{−j} = −x_j + m d` for some `m : ℤ`, also at `j = 0`. The file imports `BLTAudit.OscillatorGaussian`, `BLTAudit.PeriodizationTail` and `BLTAudit.PeriodizedOperator`. Not proved here: L4d2, L4d3, anything about eigenvalues; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4d2. Lower bounds for the sampled norms (estimated difficulty: moderate): `h ∑_j (periodize d oscPhi j)² ≥ e^{−2π}` for
   `d ≥ 1` (all terms of `S_d φ` are positive, so `S_d φ ≥ φ` at the nodes; the `d` nodes `x_j ∈ [0, 1)` have `φ (x_j)² ≥ e^{−2π}`), and
   `h ∑_j (periodize d oscPsi j)² ≥ c₁ > 0` for `d ≥ D` (at the nodes `x_j ∈ [1/2, 1)`, `S_d (xφ) = xφ + (tail ≤ C e^{−d²/16})` by L3d,
   and `x φ (x) ≥ e^{−π}/2` there). File `BLTAudit/SampledNormLower.lean`.
+  - Being written by the formalize task since 2026-12-03 06:00 UTC (interactive session)
 - [ ] L4d3. The sampled form of `α φ + β xφ` (estimated difficulty: moderate): with `g = α φ + β xφ` and `v = (periodize d g ·)`,
   `|Re ⟨v, Q_d v⟩_d − (2π α ⟨v, S_d φ⟩_d + 6π β ⟨v, S_d (xφ)⟩_d)| ≤ C h² (α² + β²)` for `d ≥ 1`, with `‖·‖_d` the sampled norm:
   `oscQ_periodize` (L3e4), `perOp d g − H₀ g = O(h²)` with a Gaussian bound (L3e3a coarse form for `P = 1` and `P = X`, L3e3b coarse
