@@ -110,6 +110,7 @@
   "L3b": "centred difference",
   "L3c": "sin² expansion",
   "L3d": "periodization tail",
+  "L3e1": "poly–Gauss chains",
   "L4": "spectral gap (A4)",
   "L5": "eigenvector (A7)",
   "L6": "[HA] (A8)–(A9)",
@@ -200,6 +201,7 @@
   "L3b": [],
   "L3c": ["L3b"],
   "L3d": [],
+  "L3e1": ["D1", "L2a", "L2c", "L3b"],
   "L4": ["D1", "D4c"],
   "L5": ["L3", "L4", "D4c"],
   "L6": ["L5", "H10"],
@@ -289,8 +291,8 @@
    "id": "OSC",
    "name": "(A4)–(A9)",
    "sub": "oscillator approximation of g₀",
-   "items": ["D1", "H10", "L2", "L2a", "L2b", "L2c", "L3", "L3a", "L3b", "L3c", "L3d", "L4", "L5", "L6"],
-   "note": "Spectral convergence (A4), the fourth-order approximate ground vector (A5)–(A7) and the uniform Zak approximation (A9) are not yet proved (section L, L2–L6, planned; of L2, L2a (the positivity of the corrected state φ + h²ψ) and L2b (the Gaussian moments and ⟨φ, ψ⟩ = 0) are done, and L2c (the quasimode identity (H₀ − 2π)ψ = −(A + π²/2)φ, with A f = −f⁗/12 − (4π⁴/3)x⁴f as in the paper; the roadmap had π⁴/3, which makes it false) are done, so all of L2 is; of L3, L3a (the operator Q_d = d² G_N, its pointwise form and its quadratic form) L3b (the centred second difference to fourth order, error M h⁶/360), L3c (sin² z = z² − z⁴/3 up to 2z⁶/45, hence the expansion of the potential V_d) and L3d (the periodization S_d f converges for |f| ≤ A(1 + x⁴)e^{−πx²}, and its terms with |x_j + kd| > d/2 add up to at most C A e^{−d²/16}) are done); D1 checks the continuum eigenfunctions only. H10 takes (A9) as the named hypothesis [HA] and derives from it, with [HZ], that Z g_d has no zero for large odd d; K4 drops [HZ] there (nonvanish_of_approx_uncond), since K3 proves it."
+   "items": ["D1", "H10", "L2", "L2a", "L2b", "L2c", "L3", "L3a", "L3b", "L3c", "L3d", "L3e1", "L4", "L5", "L6"],
+   "note": "Spectral convergence (A4), the fourth-order approximate ground vector (A5)–(A7) and the uniform Zak approximation (A9) are not yet proved (section L, L2–L6, planned; of L2, L2a (the positivity of the corrected state φ + h²ψ) and L2b (the Gaussian moments and ⟨φ, ψ⟩ = 0) are done, and L2c (the quasimode identity (H₀ − 2π)ψ = −(A + π²/2)φ, with A f = −f⁗/12 − (4π⁴/3)x⁴f as in the paper; the roadmap had π⁴/3, which makes it false) are done, so all of L2 is; of L3, L3a (the operator Q_d = d² G_N, its pointwise form and its quadratic form) L3b (the centred second difference to fourth order, error M h⁶/360), L3c (sin² z = z² − z⁴/3 up to 2z⁶/45, hence the expansion of the potential V_d) and L3d (the periodization S_d f converges for |f| ≤ A(1 + x⁴)e^{−πx²}, and its terms with |x_j + kd| > d/2 add up to at most C A e^{−d²/16}) are done, and of the split residual bound L3e, L3e1 (the derivative chains (Pφ)′ = (P′ − 2πxP)φ for polynomials P, identified with φ, …, φ⁗ and ψ, ψ′, ψ″) is done); D1 checks the continuum eigenfunctions only. H10 takes (A9) as the named hypothesis [HA] and derives from it, with [HZ], that Z g_d has no zero for large odd d; K4 drops [HZ] there (nonvanish_of_approx_uncond), since K3 proves it."
   }
  ]
 }
