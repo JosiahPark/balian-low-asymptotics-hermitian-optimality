@@ -24,15 +24,19 @@ theorem osc_continuum_test_bounds (u : ℝ → ℝ) (hu : ContDiff ℝ 1 u)
   intro horth
   obtain ⟨w, hw, hws, heq⟩ := ground_substitution_converse u hu hs
   have hmean : (∫ x, oscPhi x ^ 2 * w x) = 0 := by
-    rw [← ground_substitution_mean, ← funext heq]
+    rw [← ground_substitution_mean]
+    simp only [← heq]
     exact horth
   have hp := gauss_poincare w hw hws
   dsimp only at hp
   rw [hmean, zero_div] at hp
-  simp only [sub_zero, ← mul_pow, ← heq] at hp
+  have hnorm (x : ℝ) : oscPhi x ^ 2 * w x ^ 2 = u x ^ 2 := by
+    rw [← mul_pow, ← heq]
+  simp only [sub_zero, hnorm] at hp
   have henergy := ground_substitution_energy w hw hws
-  rw [← funext heq] at henergy
-  simp only [← heq] at henergy
+  have hform : oscContinuumForm (fun x => oscPhi x * w x) = oscContinuumForm u :=
+    congrArg oscContinuumForm (funext heq).symm
+  simp only [hform, ← heq] at henergy
   linarith
 
 end BLT
