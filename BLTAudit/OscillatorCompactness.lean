@@ -187,7 +187,7 @@ theorem osc_cross_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   rw [norm_sub_rev] at hc
   have htri : ‖x-y‖ ≤ ‖x-b (j+1)‖ + ‖b (j+1)-b i‖ + ‖b i-y‖ := by
     simpa only [← dist_eq_norm] using
-      (dist_triangle x (b i) y).trans (add_le_add_right (dist_triangle x (b (j+1)) (b i)) _)
+      (dist_triangle x (b i) y).trans (add_le_add (dist_triangle x (b (j+1)) (b i)) (le_refl (dist (b i) y)))
   have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
   change ‖b (j+1)-b i‖^2 ≤ _ at hb
   change ‖x-y‖^2 ≤ _
