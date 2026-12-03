@@ -1262,6 +1262,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `(u′ + 2πx u)² = u′² + 4π² x² u² + 2π x (u²)′`, and `∫ x (u²)′ = −∫ u²` by integration by parts on an interval `[−R, R]` containing the
   support (`intervalIntegral.integral_mul_deriv_eq_deriv_mul`, then `intervalIntegral.integral_of_le` and the vanishing outside), with the
   integrability of continuous compactly supported functions (`Continuous.integrable_of_hasCompactSupport`). File `BLTAudit/OscillatorFactorization.lean`.
+  - Being written by the formalize task since 2026-12-03 08:15 UTC (hourly task)
 - [ ] L4f2. The ground-state substitution (estimated difficulty: moderate): for `w` real, `C¹` with compact support and `u = oscPhi · w`:
   `u′ + 2πx u = oscPhi · w′` pointwise (`hasDerivAt_oscPhi` of D1), so by L4f1 `q₀ (u) − 2π ∫ u² = ∫ oscPhi² w′²`, and
   `∫ u · oscPhi = ∫ oscPhi² w`; conversely every `u` of the class is `oscPhi · (u / oscPhi)` with `u / oscPhi` of the class
