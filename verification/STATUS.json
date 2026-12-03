@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 05:16 UTC",
-  "commit": "fb2c7e689b151a2188d1d2678ffa24214352b1d0",
+  "checked_at": "2026-12-03 05:23 UTC",
+  "commit": "e58133b5a38473787d8b4c604c37b37b07817eff",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 816,
-  "verified": 816,
+  "theorems": 826,
+  "verified": 826,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3624,6 +3624,106 @@
     {
       "file": "BLTAudit/MainOdd.lean",
       "theorem": "BLT.main_odd_conditional",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.inner_eigvec_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.inner_self_apply_eq_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.norm_sq_eq_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.mul_norm_sq_le_inner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.mul_norm_sq_le_inner_of_orth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.exists_comb_orth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.lowest_mul_norm_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.second_le_eigenvalues",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.second_mul_norm_sq_le_of_orth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MinMaxSecond.lean",
+      "theorem": "BLT.second_le_of_two",
       "axioms": [
         "propext",
         "Classical.choice",

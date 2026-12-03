@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 05:16 UTC at commit `fb2c7e689b15`.
+Checked 2026-12-03 05:23 UTC at commit `e58133b5a384`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 816 of 816
+- Theorems verified with standard axioms only: 826 of 826
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -372,6 +372,16 @@ Checked 2026-12-03 05:16 UTC at commit `fb2c7e689b15`.
 | BLTAudit/MainOdd.lean | `BLT.milestone_odd_bounds` | verified (standard axioms only) |
 | BLTAudit/MainOdd.lean | `BLT.milestone_odd` | verified (standard axioms only) |
 | BLTAudit/MainOdd.lean | `BLT.main_odd_conditional` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.inner_eigvec_apply` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.inner_self_apply_eq_sum` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.norm_sq_eq_sum` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.mul_norm_sq_le_inner` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.mul_norm_sq_le_inner_of_orth` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.exists_comb_orth` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.lowest_mul_norm_sq_le` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.second_le_eigenvalues` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.second_mul_norm_sq_le_of_orth` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.second_le_of_two` | verified (standard axioms only) |
 | BLTAudit/NonvanishFromApprox.lean | `BLT.nonvanish_of_approx` | verified (standard axioms only) |
 | BLTAudit/NonvanishFromApprox.lean | `BLT.hermiteHyp_of_approx` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPhi` | verified (standard axioms only) |
