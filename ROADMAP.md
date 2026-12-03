@@ -203,8 +203,8 @@ Near the zero, and integrals:
 - `perVec` (`S_d f` as a real vector), `finrank_oscR`, `periodize_oscCombo`, `perVec_combo`, `inner_perVec`, `form_bound_inner`, `le_add_div_of_mul_le`,
   `lowest_upper_abstract`, `second_upper_abstract` (min–max arithmetic), `sampled_eq_inner`, `lowest_upper` (`λ₀,d ≤ 2π + C h²`), `second_upper`
   (`λ₁,d ≤ 6π + C h²`) [L4e2, `OscillatorUpper`].
-
 - `oscContinuumForm`, `osc_continuum_factorization`, `osc_continuum_lower` (factorization and the `2π` lower bound for real compactly supported C¹ functions) [L4f1, `OscillatorFactorization`].
+- `ground_substitution_deriv`, `ground_substitution_energy`, `ground_substitution_mean`, `ground_substitution_converse` (the substitution `u = oscPhi · w` on the test class) [L4f2, `GroundSubstitution`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1265,11 +1265,11 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   support (`intervalIntegral.integral_mul_deriv_eq_deriv_mul`, then `intervalIntegral.integral_of_le` and the vanishing outside), with the
   integrability of continuous compactly supported functions (`Continuous.integrable_of_hasCompactSupport`). File `BLTAudit/OscillatorFactorization.lean`.
   - Done in [verification run 347](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47150451195) at 2718731: the build and axiom audit passed (878/878). The factorization and lower bound hold for real compactly supported C¹ functions.
-- [ ] L4f2. The ground-state substitution (estimated difficulty: moderate): for `w` real, `C¹` with compact support and `u = oscPhi · w`:
+- [x] L4f2. The ground-state substitution (estimated difficulty: moderate): for `w` real, `C¹` with compact support and `u = oscPhi · w`:
   `u′ + 2πx u = oscPhi · w′` pointwise (`hasDerivAt_oscPhi` of D1), so by L4f1 `q₀ (u) − 2π ∫ u² = ∫ oscPhi² w′²`, and
   `∫ u · oscPhi = ∫ oscPhi² w`; conversely every `u` of the class is `oscPhi · (u / oscPhi)` with `u / oscPhi` of the class
   (`oscPhi > 0`). File `BLTAudit/GroundSubstitution.lean`.
-  - Being written by the formalize task since 2026-12-03 16:34 UTC (Codex, verification/l4f1-l4f2)
+  - Done in [verification run 349](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47153201618) at ad1c64c: build and axiom audit passed (882/882). Division by the positive Gaussian gives the converse on the same real compactly supported C¹ class.
 - [ ] L4f3. The Gaussian Poincaré inequality (estimated difficulty: very high; split when attempted): for `w` real, `C¹` with compact support,
   with `γ = oscPhi²` and `m = ∫ γ w / ∫ γ`: `4π ∫ γ (w − m)² ≤ ∫ γ w′²`. Possible routes: the one-dimensional covariance or Muckenhoupt
   argument with `G (x) = γ (x)⁻¹ ∫_{−∞}^x γ (w − m)` (an explicit ODE solution, so no distribution theory), or the commutator identity
