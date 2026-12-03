@@ -1,3 +1,7 @@
+import BLTAudit.OscillatorGaussian
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
@@ -7,8 +11,11 @@ import Mathlib.Tactic.Ring
 /-!
 # Weighted centering for the Gaussian Poincaré inequality
 
-The weighted mean minimizes the squared deviation among constant centers.
-This is the centering step of L4f3. The derivative estimate remains open.
+On real compactly supported C¹ functions, the Gaussian-weighted variance
+is bounded by the weighted derivative energy divided by 4π. The proof
+centers first at zero and integrates the interval derivative estimate
+against the Gaussian using integration by parts. Extension to the
+limiting form domain and the spectral gap remain open.
 -/
 
 open MeasureTheory
@@ -69,5 +76,72 @@ theorem sq_sub_le_interval_deriv_energy (w : ℝ → ℝ) (hw : ContDiff ℝ 1 w
   · have h := ordered b a hba
     rw [intervalIntegral.integral_symm a b] at h
     nlinarith only [h]
+
+/-- Sharp one-dimensional Gaussian Poincaré inequality on the real compactly
+supported C¹ test class, in the oscillator normalization. -/
+theorem gauss_poincare (w : ℝ → ℝ) (hw : ContDiff ℝ 1 w) (hs : HasCompactSupport w) :
+    let g := fun x => oscPhi x ^ 2
+    let m := (∫ x, g x * w x) / (∫ x, g x)
+    4 * Real.pi * (∫ x, g x * (w x - m)^2) ≤ ∫ x, g x * (deriv w x)^2 := by
+  let g : ℝ → ℝ := fun x => Real.exp (-(2 * Real.pi) * x^2)
+  have hphi (x : ℝ) : oscPhi x ^ 2 = g x := by
+    rw [oscPhi, pow_two, ← Real.exp_add]
+    change Real.exp _ = Real.exp _
+    congr 1
+    ring
+  dsimp only
+  simp_rw [hphi]
+  have hp : 0 < 2 * Real.pi := by positivity
+  have hg : Integrable g := integrable_exp_neg_mul_sq hp
+  have hmass : 0 < ∫ x, g x := by
+    change 0 < ∫ x : ℝ, Real.exp (-(2 * Real.pi) * x^2)
+    rw [integral_gaussian]
+    positivity
+  have gc : Continuous g := by dsimp [g]; fun_prop
+  have gpos (x : ℝ) : 0 ≤ g x := (Real.exp_pos _).le
+  let D : ℝ → ℝ := fun x => deriv w x ^ 2
+  let F : ℝ → ℝ := fun x => ∫ y in 0..x, D y
+  have Dc : Continuous D := hw.continuous_deriv_one.pow 2
+  have sqsupport (v : ℝ → ℝ) (h : HasCompactSupport v) :
+      HasCompactSupport (fun x => v x ^ 2) := by
+    have h' : HasCompactSupport (v*v) := h.mul_right
+    change HasCompactSupport (fun x => v x * v x) at h'
+    simpa only [pow_two] using h'
+  have Ds : HasCompactSupport D := sqsupport _ hs.deriv
+  have Di := Dc.integrable_of_hasCompactSupport Ds
+  have Fd (x : ℝ) : HasDerivAt F (D x) x :=
+    intervalIntegral.integral_hasDerivAt_right (Dc.intervalIntegrable _ _)
+      Dc.aestronglyMeasurable.stronglyMeasurableAtFilter Dc.continuousAt
+  have Fc : Continuous F := continuous_iff_continuousAt.mpr fun x => (Fd x).continuousAt
+  have Fb : ∀ᵐ x, ‖F x‖ ≤ ∫ y, ‖D y‖ := Filter.Eventually.of_forall fun x =>
+    intervalIntegral.norm_integral_le_integral_norm_uIoc.trans
+      (setIntegral_le_integral Di.norm (Filter.Eventually.of_forall fun y => norm_nonneg _))
+  have gx : Integrable (fun x => x * g x) := integrable_mul_exp_neg_mul_sq hp
+  have J := gx.mul_bdd Fc.aestronglyMeasurable Fb
+  have gd (x : ℝ) : HasDerivAt g (-(4*Real.pi) * (x*g x)) x := by
+    have h := (((hasDerivAt_id' x).pow 2).const_mul (-(2*Real.pi))).exp
+    apply h.congr_deriv
+    dsimp [g]
+    ring
+  have gdint : Integrable (g * D) :=
+    (gc.mul Dc).integrable_of_hasCompactSupport Ds.mul_left
+  have byparts := integral_mul_deriv_eq_deriv_mul_of_integrable
+    (u := g) (v := F) (fun x _ => gd x) (fun x _ => Fd x) gdint
+    (show Integrable ((fun x => -(4*Real.pi) * (x*g x)) * F) by
+      simpa only [Pi.mul_def, mul_assoc] using J.const_mul (-(4*Real.pi)))
+    (hg.mul_bdd Fc.aestronglyMeasurable Fb)
+  have hid : (∫ x, g x * D x) = (4*Real.pi) * ∫ x, (x*g x)*F x := by
+    simpa only [mul_assoc, integral_const_mul, neg_mul, integral_neg, neg_neg] using byparts
+  have hcmp : (∫ x, g x * (w x - w 0)^2) ≤ ∫ x, (x*g x)*F x := by
+    apply integral_mono_of_nonneg (Filter.Eventually.of_forall fun x => mul_nonneg (gpos x) (sq_nonneg _)) J
+    exact Filter.Eventually.of_forall fun x => by
+      have h := mul_le_mul_of_nonneg_left (sq_sub_le_interval_deriv_energy w hw 0 x) (gpos x)
+      simpa only [sub_zero, F, D, mul_left_comm, mul_assoc, mul_comm] using h
+  have hcenter := weighted_mean_minimizes_sq g w hg
+    ((gc.mul hw.continuous).integrable_of_hasCompactSupport hs.mul_left)
+    ((gc.mul (hw.continuous.pow 2)).integrable_of_hasCompactSupport
+      (show HasCompactSupport (g * (fun x => w x ^ 2)) from (sqsupport w hs).mul_left))
+    hmass (w 0)
+  exact (mul_le_mul_of_nonneg_left (hcenter.trans hcmp) (by positivity : 0 ≤ 4*Real.pi)).trans_eq hid.symm
 
 end BLT
