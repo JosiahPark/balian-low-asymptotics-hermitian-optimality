@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 00:18 UTC",
-  "commit": "74b9a33fd8acda8427026bf6e6b3ab378612f2cc",
+  "checked_at": "2026-12-03 01:00 UTC",
+  "commit": "bece8e8390d3474fb7b214ad97e86abf4580fd07",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 745,
-  "verified": 745,
+  "theorems": 761,
+  "verified": 761,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -4234,6 +4234,166 @@
     {
       "file": "BLTAudit/PointwiseFromApprox.lean",
       "theorem": "BLT.main_odd_of_approx",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyChain_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyChain_succ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.hasDerivAt_polyPhi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.hasDerivAt_polyChain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyChain_chain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_centred_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_chain_succ_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_chain_one_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_chain_one_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_chain_one_three",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_chain_one_four",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.eval_qPoly",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_qPoly",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_chain_qPoly_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussChain.lean",
+      "theorem": "BLT.polyPhi_chain_qPoly_two",
       "axioms": [
         "propext",
         "Classical.choice",

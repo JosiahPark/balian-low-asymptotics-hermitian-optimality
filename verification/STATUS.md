@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 00:18 UTC at commit `74b9a33fd8ac`.
+Checked 2026-12-03 01:00 UTC at commit `bece8e8390d3`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 745 of 745
+- Theorems verified with standard axioms only: 761 of 761
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -433,6 +433,22 @@ Checked 2026-12-03 00:18 UTC at commit `74b9a33fd8ac`.
 | BLTAudit/PointwiseFromApprox.lean | `BLT.pointwisePhaseHyp_of_approx` | verified (standard axioms only) |
 | BLTAudit/PointwiseFromApprox.lean | `BLT.transferHyp_of_approx` | verified (standard axioms only) |
 | BLTAudit/PointwiseFromApprox.lean | `BLT.main_odd_of_approx` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyChain_zero` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyChain_succ` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.hasDerivAt_polyPhi` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.hasDerivAt_polyChain` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyChain_chain` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_centred_difference` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_succ_eq` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_one` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_one` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_two` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_three` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_four` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.eval_qPoly` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_qPoly` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_qPoly_one` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_qPoly_two` | verified (standard axioms only) |
 | BLTAudit/QuasimodePositive.lean | `BLT.quasiQ_eq_sq` | verified (standard axioms only) |
 | BLTAudit/QuasimodePositive.lean | `BLT.quasiQ_ge` | verified (standard axioms only) |
 | BLTAudit/QuasimodePositive.lean | `BLT.quasiQ_eq_min` | verified (standard axioms only) |
