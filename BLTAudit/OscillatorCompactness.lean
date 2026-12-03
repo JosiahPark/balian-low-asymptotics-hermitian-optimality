@@ -91,4 +91,44 @@ theorem osc_grid_translate_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
       field_simp [hd'] <;> ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hkin (sq_nonneg _)
 
+/-- A path of at most one period uses each edge at most once. -/
+theorem cyclic_point_shift_sq_le {N : ℕ} [NeZero N] (b : ZMod N → ℂ)
+    (j : ZMod N) (k : ℕ) (hk : k ≤ N) :
+    ‖b j - b (j+k)‖^2 ≤ (k : ℝ) * ∑ i, ‖b i - b (i+1)‖^2 := by
+  let δ (j : ZMod N) := b j - b (j + 1)
+  have point :
+      ‖b j - b (j + k)‖^2 ≤ (k : ℝ) * ∑ t ∈ range k, ‖δ (j + t)‖^2 := by
+    have tel : ∑ t ∈ range k, δ (j + t) = b j - b (j + k) := by
+      simpa only [δ, Nat.cast_zero, add_zero, Nat.cast_succ, add_assoc] using
+        sum_range_sub' (fun t : ℕ => b (j + t)) k
+    rw [← tel]
+    calc
+      _ ≤ (∑ t ∈ range k, ‖δ (j + t)‖)^2 :=
+        pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) _
+      _ ≤ _ := by simpa only [card_range] using
+          (sq_sum_le_card_mul_sum_sq (s := range k) (f := fun t : ℕ => ‖δ (j+t)‖))
+  apply point.trans
+  apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg k)
+  have inj : Set.InjOn (fun t : ℕ => j + (t : ZMod N)) (range k) := by
+    intro a ha b hb hab
+    have eq := congrArg ZMod.val (add_left_cancel hab)
+    simpa only [ZMod.val_natCast_of_lt ((mem_range.mp ha).trans_le hk),
+      ZMod.val_natCast_of_lt ((mem_range.mp hb).trans_le hk)] using eq
+  rw [← sum_image inj (f := fun i => ‖δ i‖^2)]
+  exact sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun i _ _ => sq_nonneg _)
+
+/-- A bounded oscillator form gives a uniform one-half Hölder estimate at grid nodes. -/
+theorem osc_grid_point_shift_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (j : ZMod (d*d)) (k : ℕ) (hk : k ≤ d*d)
+    {C : ℝ} (hC : oscForm d b ≤ C) :
+    ‖b j - b (j+k)‖^2 ≤ ((k : ℝ)/d) * C := by
+  have hd' : (d : ℝ) ≠ 0 := (Nat.cast_pos.mpr hd).ne'
+  have hkin := (kinetic_le_oscForm b).trans hC
+  rw [← Finset.mul_sum] at hkin
+  calc
+    _ ≤ _ := cyclic_point_shift_sq_le b j k hk
+    _ = ((k : ℝ)/d) * (1/(d : ℝ) * ((d : ℝ)^2 * ∑ i, ‖b i - b (i+1)‖^2)) := by
+      field_simp [hd'] <;> ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left hkin (by positivity)
+
 end BLT
