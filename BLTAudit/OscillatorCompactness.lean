@@ -50,4 +50,45 @@ theorem osc_interpolation_error_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   simpa only [one_div, inv_inv, norm_sub_rev] using (kinetic_le_oscForm b).trans hC
 
+/-- A shift by k grid cells costs at most k² times the one-cell difference energy. -/
+theorem cyclic_shift_sq_le {N : ℕ} [NeZero N] (b : ZMod N → ℂ) (k : ℕ) :
+    ∑ j, ‖b j - b (j + k)‖^2 ≤
+      (k : ℝ)^2 * ∑ j, ‖b j - b (j + 1)‖^2 := by
+  let δ (j : ZMod N) := b j - b (j + 1)
+  have point (j : ZMod N) :
+      ‖b j - b (j + k)‖^2 ≤ (k : ℝ) * ∑ t ∈ range k, ‖δ (j + t)‖^2 := by
+    have tel : ∑ t ∈ range k, δ (j + t) = b j - b (j + k) := by
+      simpa only [δ, Nat.cast_zero, add_zero, Nat.cast_succ, add_assoc] using
+        sum_range_sub' (fun t : ℕ => b (j + t)) k
+    rw [← tel]
+    calc
+      _ ≤ (∑ t ∈ range k, ‖δ (j + t)‖)^2 :=
+        pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) _
+      _ ≤ _ := by simpa only [card_range] using
+          (sq_sum_le_card_mul_sum_sq (s := range k) (f := fun t : ℕ => ‖δ (j+t)‖))
+  calc
+    _ ≤ ∑ j, (k : ℝ) * ∑ t ∈ range k, ‖δ (j+t)‖^2 := sum_le_sum fun j _ => point j
+    _ = (k : ℝ) * ∑ t ∈ range k, ∑ j : ZMod N, ‖δ (j+t)‖^2 := by
+      rw [← mul_sum, sum_comm]
+    _ = _ := by
+      have shift (t : ℕ) : (∑ j : ZMod N, ‖δ (j+t)‖^2) = ∑ j, ‖δ j‖^2 :=
+        Fintype.sum_equiv (Equiv.addRight (t : ZMod N)) _ _ fun _ => rfl
+      simp only [shift, sum_const, card_range, nsmul_eq_mul, δ]
+      ring
+
+/-- On a grid of spacing 1/d, the squared sampled L² change under a displacement
+k/d is bounded by (k/d)² times the oscillator form bound. -/
+theorem osc_grid_translate_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (k : ℕ) {C : ℝ} (hC : oscForm d b ≤ C) :
+    (1/(d : ℝ)) * ∑ j, ‖b j - b (j+k)‖^2 ≤ ((k : ℝ)/d)^2 * C := by
+  have hd' : (d : ℝ) ≠ 0 := (Nat.cast_pos.mpr hd).ne'
+  have hkin := (kinetic_le_oscForm b).trans hC
+  rw [← Finset.mul_sum] at hkin
+  calc
+    _ ≤ (1/(d : ℝ)) * ((k : ℝ)^2 * ∑ j, ‖b j - b (j+1)‖^2) :=
+      mul_le_mul_of_nonneg_left (cyclic_shift_sq_le b k) (by positivity)
+    _ = ((k : ℝ)/d)^2 * (1/(d : ℝ) * ((d : ℝ)^2 * ∑ j, ‖b j - b (j+1)‖^2)) := by
+      field_simp [hd'] <;> ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left hkin (sq_nonneg _)
+
 end BLT
