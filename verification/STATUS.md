@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 07:10 UTC at commit `921115a11a55`.
+Checked 2026-12-03 07:19 UTC at commit `544b3f301528`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 856 of 856
+- Theorems verified with standard axioms only: 864 of 864
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -416,6 +416,14 @@ Checked 2026-12-03 07:10 UTC at commit `921115a11a55`.
 | BLTAudit/OscillatorQuasimode.lean | `BLT.quasiA_oscPhi` | verified (standard axioms only) |
 | BLTAudit/OscillatorQuasimode.lean | `BLT.quasiH0_psi` | verified (standard axioms only) |
 | BLTAudit/OscillatorQuasimode.lean | `BLT.quasimode_identity_const_mul` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.sum_mul_gStdR_comm` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.gStdRL_apply` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.gStdRL_isSymmetric` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.oscQR_apply` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.oscQR_isSymmetric` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.re_ip_oscQ_eq_inner` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.re_ip_ofReal_eq_inner` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.norm_sq_eq_sum_sq` | verified (standard axioms only) |
 | BLTAudit/OscillatorResidual.lean | `BLT.summable_shift_of_gauss` | verified (standard axioms only) |
 | BLTAudit/OscillatorResidual.lean | `BLT.quasiU_gauss_bound` | verified (standard axioms only) |
 | BLTAudit/OscillatorResidual.lean | `BLT.perOp_quasiU` | verified (standard axioms only) |
