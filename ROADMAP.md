@@ -1195,26 +1195,22 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `f, g ∈ {φ, xφ}`, `⟨S_d f, S_d g⟩_d → ⟨f, g⟩_{L²}` and `⟨S_d f, Q_d S_d g⟩_d → ⟨f, H₀ g⟩` (`= 2π ⟨f, g⟩` and `6π ⟨f, g⟩` on `φ` and `xφ`;
   `⟨φ, xφ⟩ = 0`), with an explicit rate `O(h)`. Route: a Riemann-sum bound `|h ∑_{m ∈ ℤ} F (m h) − ∫ F| ≤ C h` for `F` with `F`,
   `F′` Gaussian-dominated (mean value on each cell), the products of periodizations (cross terms `k ≠ k′` are `O(e^{−c d²})` by
-  L3d), `oscQ_periodize` (L3e4) with the expansions of L3e3a–L3e3b, and the Gaussian moments of L2b. File `BLTAudit/SampledGram.lean`. (split into L4d1, L4d2, L4d3, L4d4)
-  - Split 2026-12-03 05:36 UTC (hourly task): four ingredients of different kinds (a Riemann-sum estimate on `ℝ`, the reduction of sampled products of periodizations to sums over `ℤ`, the Gram limits, the form limits) do not fit in one file of about 150 lines. Nothing was attempted; `BLTAudit/SampledGram.lean` is now the file of L4d3.
-- [ ] L4d1. A Riemann-sum bound for Gaussian-dominated functions (estimated difficulty: moderate): for `F : ℝ → ℝ` with
-  `HasDerivAt F (F′ y) y` for all `y`, `|F y| ≤ B e^{−y²}` and `|F′ y| ≤ B e^{−y²}`, there is an absolute constant `C` with
-  `|h ∑' m : ℤ, F (m h) − ∫ y, F y| ≤ C B h` for `0 < h ≤ 1` (summability of the samples included): on each cell `[m h, (m + 1) h]`,
-  `|h F (m h) − ∫_{cell} F| ≤ h ∫_{cell} |F′|` (mean value / `intervalIntegral.integral_eq_sub_of_hasDerivAt`), summed with
-  `intervalIntegral.sum_integral_adjacent_intervals`-type gluing and integrability of `e^{−y²}` (`integrable_exp_neg_mul_sq`).
-  Pure real analysis, no periodization. File `BLTAudit/RiemannSumGauss.lean`.
-- [ ] L4d2. Sampled products of periodizations (estimated difficulty: moderate): for `|f y|, |g y| ≤ B e^{−y²}` and `d ≥ 1`,
-  `|h ∑_{j : ZMod (d * d)} periodize d f j · periodize d g j − h ∑' m : ℤ, f (m h) g (m h)| ≤ C B² e^{−d/4}` (`h = 1/d`, `C` absolute;
-  any explicit bound that is `O(h)` will do): write `m = j.val + k d²`, so the diagonal `k = k′` gives the sum over `ℤ` exactly and
-  the cross terms `k ≠ k′` are small because `|x + k d|` or `|x + k′ d|` is at least `d/2`. Reuse `abs_shift_tsum_le`,
-  `exp_shift_le` (L3e5), `summable_shift_of_gauss` (L3e6) and `tsum_shift_int` (L3e4). File `BLTAudit/SampledProduct.lean`.
-- [ ] L4d3. The sampled Gram matrix (estimated difficulty: moderate once L4d1–L4d2 are done): for `f, g ∈ {φ, xφ}` (`φ = oscPhi`),
-  `|⟨S_d f, S_d g⟩_d − ∫ f g| ≤ C h` for `d ≥ 1`, with `∫ φ² = 1/√2`, `∫ (xφ)² = 1/(4π√2)` (or the values in the normalization of
-  L2b) and `∫ φ · xφ = 0` (odd integrand): L4d2, then L4d1 for `F = f g`, and the Gaussian moments of L2b. File `BLTAudit/SampledGram.lean`.
-- [ ] L4d4. The sampled form (estimated difficulty: high): for `f, g ∈ {φ, xφ}`, `|⟨S_d f, Q_d S_d g⟩_d − c_g ∫ f g| ≤ C h` with
-  `c_φ = 2π`, `c_{xφ} = 6π`: by `oscQ_periodize` (L3e4) `Q_d S_d g = S_d (perOp d g)`, and `perOp d g = c_g g + h² r_h` with `r_h`
-  Gaussian-dominated uniformly in `h` (the expansions of L3e3a–L3e3b, as in `perOp_quasiU` of L3e6, and `oscPhi_eigen` of D1 with
-  its analogue for `xφ`); then L4d2 and L4d3. File `BLTAudit/SampledForm.lean`.
+  L3d), `oscQ_periodize` (L3e4) with the expansions of L3e3a–L3e3b, and the Gaussian moments of L2b. File `BLTAudit/SampledGram.lean`. (split into L4d1, L4d2, L4d3)
+  - Split 2026-12-03 05:35 UTC (interactive session). L4e needs less than the limits stated here, and that weaker need avoids Riemann sums and integrals over `ℝ` altogether. For `g = α φ + β xφ`: the parity `j ↦ −j` makes `⟨S_d φ, S_d (xφ)⟩_d = 0` exactly; `‖S_d φ‖_d²` and `‖S_d (xφ)‖_d²` have explicit positive lower bounds; and `H₀ g = 2πα φ + 6πβ xφ` (D1) together with `Q_d S_d g = S_d (perOp d g)` (L3e4) and `perOp d g − H₀ g = O(h²)` (L3e3a–L3e3b) give `⟨S_d g, Q_d S_d g⟩_d ≤ (6π + C h²) ‖S_d g‖_d²`. So L4d is replaced by the three items below. The convergence `⟨S_d f, S_d g⟩_d → ⟨f, g⟩_{L²}` is not needed and is not stated. Nothing was attempted; `BLTAudit/SampledGram.lean` is now the file of L4d3.
+- [ ] L4d1. Parity of periodizations (estimated difficulty: moderate): `periodize_neg`: for `j : ZMod (d * d)` and `f` with
+  `∀ x, Summable (fun k : ℤ => f (x + k d))`, `periodize d f (−j) = periodize d (fun y => f (−y)) j` (`x_{−j} = −x_j + m d` for some
+  `m : ℤ`, as in `val_sub_one_div` of L3e4, then `tsum_shift_int` and the reindexing `k ↦ −k`). Hence, for even `f` and odd `g`,
+  `∑_j periodize d f j · periodize d g j = 0` (the sum is invariant under `j ↦ −j` and changes sign), in particular
+  `⟨S_d φ, S_d (xφ)⟩_d = 0` for `φ = oscPhi`, `xφ = oscPsi` (D1). File `BLTAudit/PeriodizeParity.lean`.
+  - Being written by the formalize task since 2026-12-03 05:35 UTC (interactive session)
+- [ ] L4d2. Lower bounds for the sampled norms (estimated difficulty: moderate): `h ∑_j (periodize d oscPhi j)² ≥ e^{−2π}` for
+  `d ≥ 1` (all terms of `S_d φ` are positive, so `S_d φ ≥ φ` at the nodes; the `d` nodes `x_j ∈ [0, 1)` have `φ (x_j)² ≥ e^{−2π}`), and
+  `h ∑_j (periodize d oscPsi j)² ≥ c₁ > 0` for `d ≥ D` (at the nodes `x_j ∈ [1/2, 1)`, `S_d (xφ) = xφ + (tail ≤ C e^{−d²/16})` by L3d,
+  and `x φ (x) ≥ e^{−π}/2` there). File `BLTAudit/SampledNormLower.lean`.
+- [ ] L4d3. The sampled form of `α φ + β xφ` (estimated difficulty: moderate): with `g = α φ + β xφ` and `v = (periodize d g ·)`,
+  `|Re ⟨v, Q_d v⟩_d − (2π α ⟨v, S_d φ⟩_d + 6π β ⟨v, S_d (xφ)⟩_d)| ≤ C h² (α² + β²)` for `d ≥ 1`, with `‖·‖_d` the sampled norm:
+  `oscQ_periodize` (L3e4), `perOp d g − H₀ g = O(h²)` with a Gaussian bound (L3e3a coarse form for `P = 1` and `P = X`, L3e3b coarse
+  form, `oscPhi_eigen` and `oscPsi_eigen` of D1), `sampled_gauss_sum` (L3e5) and Cauchy–Schwarz. File `BLTAudit/SampledGram.lean`.
 - [ ] L4e. The upper bounds (estimated difficulty: moderate once L4c–L4d are done): for large `d`, `λ₀,d ≤ 2π + C h` and
   `λ₁,d ≤ 6π + C h`, where `λ₀,d ≤ λ₁,d` are the two lowest eigenvalues of `Q_d` (on real vectors, as in D4): L4c on the span of
   `S_d φ` and `S_d (xφ)`, which is two-dimensional for large `d` by L4d. File `BLTAudit/OscillatorUpper.lean`.
