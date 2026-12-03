@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 03:56 UTC",
-  "commit": "305ec055eac09314bedf8555e119580c2e8f342f",
+  "checked_at": "2026-12-03 04:03 UTC",
+  "commit": "cc4a78aa9cff4d64fb7ec6e09d99d636a5aa25c3",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 800,
-  "verified": 800,
+  "theorems": 805,
+  "verified": 805,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3854,6 +3854,56 @@
     {
       "file": "BLTAudit/OscillatorResidual.lean",
       "theorem": "BLT.oscillator_residual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTail.lean",
+      "theorem": "BLT.potential_ge_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTail.lean",
+      "theorem": "BLT.oscForm_eq_re_ip",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTail.lean",
+      "theorem": "BLT.node_potential_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTail.lean",
+      "theorem": "BLT.kinetic_le_oscForm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTail.lean",
+      "theorem": "BLT.moment_le_oscForm",
       "axioms": [
         "propext",
         "Classical.choice",
