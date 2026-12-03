@@ -1165,6 +1165,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   with `K_d = h ∑_j h⁻² ‖b (j + 1) − b j‖²`. (The paper writes `h²/12` in the last identity, which is the value for the centred
   Voronoi cells it uses for `J_d`. With `J b = b j` on `[x_j, x_j + h)` the constant is `h²/3`. Prove the version that holds, and
   record which convention it uses.) File `BLTAudit/InterpolationIdentities.lean`.
+  - Being written by the formalize task since 2026-12-03 04:20 UTC (hourly task)
 - [ ] L4c. The second eigenvalue, the easy half of min–max (estimated difficulty: moderate): for a symmetric linear map `T` on a
   finite-dimensional real inner product space, with `LinearMap.IsSymmetric.eigenvalues` and `eigenvectorBasis` (Mathlib), sorted
   `λ₀ ≤ λ₁ ≤ …`: `⟪x, T x⟫ ≥ λ₀ ‖x‖²`; `⟪x, T x⟫ ≥ λ₁ ‖x‖²` when `x` is orthogonal to a `λ₀`-eigenvector; and for every
