@@ -1237,11 +1237,37 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `oscQR d` (L4e1), `λ₀,d ≤ 2π + C h²` (`lowest_mul_norm_sq_le` of L4c with `S_d φ`) and `λ₁,d ≤ 6π + C h²` (`second_le_of_two` of L4c
   on the span of `S_d φ` and `S_d (xφ)`, linearly independent by L4d1–L4d2, and `sampled_form_bound` of L4d3; the cross term vanishes by
   L4d1). File `BLTAudit/OscillatorUpper.lean`.
-- [ ] L4f. The first two eigenvalues of `H₀` (estimated difficulty: very high; split when attempted): in a stated class of
+- [-] L4f. The first two eigenvalues of `H₀` (estimated difficulty: very high; split when attempted): in a stated class of
   functions (for example `u` with `u, u′, x u ∈ L²`, enough for the limits produced in L4g), `q₀ (u) = ∫ |u′|² + 4π² x² |u|² ≥ 2π ‖u‖²`
   (from `q₀ (u) = ‖u′ + 2πx u‖² + 2π ‖u‖²`), and `q₀ (u) ≥ 6π ‖u‖²` when `⟨u, φ⟩ = 0` (the paper's argument through
   `H₀ a = a (H₀ − 4π)` and the cutoff estimate). Mathlib has no `H¹` or distributional ODE theory: when this is attempted, either
-  prove it in the class where the argument goes through, or record exactly what is missing. File `BLTAudit/OscillatorContinuumGap.lean`.
+  prove it in the class where the argument goes through, or record exactly what is missing. File `BLTAudit/OscillatorContinuumGap.lean`. (split into L4f1, L4f2, L4f3, L4f4)
+  - Split 2026-12-03 07:20 UTC (hourly task): the item needs an integration by parts on `ℝ`, the ground-state substitution, a sharp weighted
+  Poincaré inequality and the passage to the class of L4g, too much for one file of about 150 lines. Route, avoiding `H¹` and Hermite
+  completeness: for real `u` write `u = φ w` (`φ = oscPhi > 0`, `a φ = φ′ + 2πx φ = 0`), so `u′ + 2πx u = φ w′`; then
+  `q₀ (u) − 2π ‖u‖² = ∫ φ² w′²` and `⟨u, φ⟩ = ∫ φ² w`, and the second bound is the Gaussian Poincaré inequality for the weight
+  `φ² = e^{−2πx²}` (variance `1/(4π)`): `∫ φ² w′² ≥ 4π ∫ φ² w²` when `∫ φ² w = 0`. For the gap (A4) in L4h any constant `c > 0` in place
+  of `4π` already gives a fixed `δ > 0`; the sharp `4π` is needed only for `λ₁,d → 6π`. Nothing was attempted;
+  `BLTAudit/OscillatorContinuumGap.lean` is now the file of L4f4. Class used below: real `u : ℝ → ℝ`, `C¹` with compact support
+  (`ContDiff ℝ 1 u`, `HasCompactSupport u`), integrals as Bochner integrals over `ℝ`.
+- [ ] L4f1. The ground-state factorization (estimated difficulty: moderate): for real `u`, `C¹` with compact support,
+  `∫ u′² + 4π² x² u² = ∫ (u′ + 2πx u)² + 2π ∫ u²`, hence `q₀ (u) ≥ 2π ∫ u²`. Route: pointwise
+  `(u′ + 2πx u)² = u′² + 4π² x² u² + 2π x (u²)′`, and `∫ x (u²)′ = −∫ u²` by integration by parts on an interval `[−R, R]` containing the
+  support (`intervalIntegral.integral_mul_deriv_eq_deriv_mul`, then `intervalIntegral.integral_of_le` and the vanishing outside), with the
+  integrability of continuous compactly supported functions (`Continuous.integrable_of_hasCompactSupport`). File `BLTAudit/OscillatorFactorization.lean`.
+- [ ] L4f2. The ground-state substitution (estimated difficulty: moderate): for `w` real, `C¹` with compact support and `u = oscPhi · w`:
+  `u′ + 2πx u = oscPhi · w′` pointwise (`hasDerivAt_oscPhi` of D1), so by L4f1 `q₀ (u) − 2π ∫ u² = ∫ oscPhi² w′²`, and
+  `∫ u · oscPhi = ∫ oscPhi² w`; conversely every `u` of the class is `oscPhi · (u / oscPhi)` with `u / oscPhi` of the class
+  (`oscPhi > 0`). File `BLTAudit/GroundSubstitution.lean`.
+- [ ] L4f3. The Gaussian Poincaré inequality (estimated difficulty: very high; split when attempted): for `w` real, `C¹` with compact support,
+  with `γ = oscPhi²` and `m = ∫ γ w / ∫ γ`: `4π ∫ γ (w − m)² ≤ ∫ γ w′²`. Possible routes: the one-dimensional covariance or Muckenhoupt
+  argument with `G (x) = γ (x)⁻¹ ∫_{−∞}^x γ (w − m)` (an explicit ODE solution, so no distribution theory), or the commutator identity
+  `(L w)′ = L (w′) + 4π w′` for `L w = −w″ + 4πx w′`. A proof with some explicit `c > 0` in place of `4π` is worth recording as a weaker
+  version (it suffices for the gap of L4h, not for `λ₁,d → 6π`). File `BLTAudit/GaussPoincare.lean`.
+- [ ] L4f4. The statement of L4f in the class (estimated difficulty: moderate once L4f1–L4f3 are done): for real `u`, `C¹` with compact
+  support, `q₀ (u) ≥ 2π ∫ u²`, and `q₀ (u) ≥ 6π ∫ u²` when `∫ u · oscPhi = 0` (L4f2 with `w = u / oscPhi`, then L4f3 with `m = 0`). The
+  docstring must record that the limits produced in L4g are not known to lie in this class: extending the bounds to `u ∈ L²` with
+  `u′, x u ∈ L²` needs a density argument (or `H¹`) that this Mathlib lacks. File `BLTAudit/OscillatorContinuumGap.lean`.
 - [ ] L4g. Compactness and lower semicontinuity (A2)–(A3) (estimated difficulty: very high; split when attempted): for real
   `‖·‖_d`-unit vectors `b_d` with `oscForm d (b_d) ≤ C`, the step functions `J_d b_d` (extended by zero off the circle) have a
   subsequence converging in `L² (ℝ)` to some `u`, with `q₀ (u) ≤ liminf oscForm d (b_d)`, and limits of inner products of two such
