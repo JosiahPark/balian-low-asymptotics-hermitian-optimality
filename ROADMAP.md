@@ -1077,6 +1077,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   form of `centred_difference_of_hasDerivAt` (L3b); identify `polyPhi 1 = oscPhi`, `polyPhi (polyChain 1 2) = oscPhiDD`,
   `polyPhi (polyChain 1 4) = oscPhiD4` and `polyPhi qPoly = quasiPsi`, `polyPhi (polyChain qPoly 2) = quasiPsiDD` for the polynomial
   `qPoly` of `quasiQ` (L2a). File `BLTAudit/PolyGaussChain.lean`.
+  - Being written by the formalize task since 2026-12-03 00:13 UTC (hourly task)
 - [ ] L3e2. Gaussian bounds for polynomial–Gaussians (estimated difficulty: moderate): for every `P : Polynomial ℝ` there is
   `C ≥ 0` with `|polyPhi P (y + s)| ≤ C e^{−y²}` for all `y` and `|s| ≤ 1` (`(y + s)² ≥ y²/2 − 1`, `|P.eval z| ≤ (∑ |aᵢ|)(1 + |z|)^n`,
   and `(1 + |y|)^n e^{−(π/2 − 1) y²}` bounded, e.g. from `Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero`). Uses `polyPhi` of L3e1.
