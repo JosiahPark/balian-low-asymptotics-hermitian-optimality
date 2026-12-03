@@ -180,6 +180,8 @@ Near the zero, and integrals:
   `SampledGaussSum`].
 - `sampledNorm` (`√(h ∑_j ‖b j‖²)`), `quasiV` (`v_d`), `residualVec`, `summable_shift_of_gauss` (`|g| ≤ B e^{−y²}` gives summability along every
   `x + Dℤ`, `D ≥ 1`), `quasiU_gauss_bound`, `perOp_quasiU`, `residual_entry`, `oscillator_residual` (L3) [L3e6, `OscillatorResidual`].
+- `oscForm` (`h ∑_j (d² ‖b j − b (j+1)‖² + 4d² sin² (π j.val / d²) ‖b j‖²) = h Re ⟨b, Q_d b⟩`, `oscForm_eq_re_ip`), `potential_ge_sq`
+  (`16 min (x, D − x)² ≤ 4D² sin² (πx/D)` for `0 ≤ x ≤ D`), `node_potential_ge`, `kinetic_le_oscForm`, `moment_le_oscForm` [L4a, `OscillatorTail`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1149,12 +1151,12 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   (A2), lower semicontinuity (A3), the upper bounds from sampled `φ` and `x φ`, and the first two
   eigenvalues of `H₀` (`a = ∂ + 2πx`, `H₀ = a* a + 2π`). File `BLTAudit/OscillatorGap.lean`. (split into L4a, L4b, L4c, L4d, L4e, L4f, L4g, L4h)
   - Split 2026-12-03 03:50 UTC (interactive session; Josiah chose the paper's route, with the finite parts first): (A4) needs the finite form bounds and interpolation identities (A1)–(A2), the easy half of min–max for the second eigenvalue, sampled Gram and form limits for `φ` and `xφ`, the first two eigenvalues of `H₀`, and the compactness and lower-semicontinuity step (A3). That is far too much for one file. The finite parts come first (L4a–L4e). L4f and L4g need tools this Mathlib lacks: `H¹` and distributional ODE theory for `H₀`, and a Rellich-type compactness theorem. Nothing was attempted; `BLTAudit/OscillatorGap.lean` is now the file of L4h. Notation: `h = 1/d`, `x_j = j.val / d` for `j : ZMod (d * d)`, `ρ (x) = min x (d − x)` (the distance of `x ∈ [0, d)` to `dℤ`), `‖b‖_d² = h ∑_j ‖b j‖²` (`sampledNorm` of L3e6), `φ = oscPhi`, `S_d = periodize`.
-- [ ] L4a. The form and its tail bound (estimated difficulty: moderate): `oscForm d b = h ∑_j (d² ‖b j − b (j + 1)‖² + 4 d² sin² (π j.val / d²) ‖b j‖²)`
+- [x] L4a. The form and its tail bound (estimated difficulty: moderate): `oscForm d b = h ∑_j (d² ‖b j − b (j + 1)‖² + 4 d² sin² (π j.val / d²) ‖b j‖²)`
   (`= h · Re ⟨b, Q_d b⟩` by `re_ip_oscQ_eq_sum` of L3a); `potential_ge_sq`: `16 ρ (x)² ≤ 4 d² sin² (π x / d)` for `0 ≤ x < d`
   (`sin t ≥ 2t/π` on `[0, π/2]`, e.g. `Real.mul_le_sin`, and `sin² (π x / d) = sin² (π (d − x) / d)`); hence `kinetic_le_oscForm`
   (`h ∑_j d² ‖b j − b (j + 1)‖² ≤ oscForm d b`) and `moment_le_oscForm` (`h ∑_j ρ (x_j)² ‖b j‖² ≤ oscForm d b / 16`), the finite part of (A2).
   File `BLTAudit/OscillatorTail.lean`.
-  - Being written by the formalize task since 2026-12-03 03:50 UTC (interactive session)
+  - Done 2026-12-03 04:03 UTC at cc4a78a: `oscForm_eq_re_ip`, `potential_ge_sq`, `node_potential_ge`, `kinetic_le_oscForm`, `moment_le_oscForm` (verified 805/805, first build). Proved as stated, for complex `b`. `potential_ge_sq` holds for any real `D > 0` and `0 ≤ x ≤ D`: by `Real.sin_pi_sub` reduce to `ρ = min x (D − x) ≤ D/2`, then `Real.mul_le_sin`. The file imports `BLTAudit.OscillatorOperator`. Not proved here: the interpolation identities (L4b), the integral form of (A2), compactness (L4g) or anything about eigenvalues; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4b. The interpolation identities (A1) (estimated difficulty: moderate): on the cell `[x_j, x_j + h]` let
   `I b (x_j + s) = (1 − s/h) b j + (s/h) b (j + 1)` and `J b = b j`. Per cell, as interval integrals over `s ∈ [0, h]`:
   `∫ ‖J b‖² = h ‖b j‖²`, `∫ ‖(I b)′‖² = h⁻¹ ‖b (j + 1) − b j‖²`, `∫ ‖I b‖² = h (‖b j‖² + ‖b (j + 1)‖² + Re (b j · conj (b (j + 1))))/3` and
