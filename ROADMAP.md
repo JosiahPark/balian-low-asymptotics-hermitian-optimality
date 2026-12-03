@@ -204,12 +204,13 @@ systems and no Zak transform.
   (that is, `T M = e^{2πi/N} M T`) and `transl (dftU f) = dftU (modul f)` (that is, `F* T F = M`).
   File `BLTAudit/TimeFrequency.lean`.
   - Done 2026-11-20 15:11 UTC at 43d02d6: `transl_modul`, `transl_dftU`, `dftU_sub`, `diffOp_dftU`
-- [-] A3. Finite Zak transform for `N = d²`: `∑ q, ∑ r, ‖zak f q r‖ ^ 2 = ∑ j, ‖f j‖ ^ 2`;
+- [x] A3. Finite Zak transform for `N = d²`: `∑ q, ∑ r, ‖zak f q r‖ ^ 2 = ∑ j, ‖f j‖ ^ 2`;
   `zak (transl f) q r = zak f q (r + 1)` when `r.val + 1 < d`, and
   `zak (transl f) q r = ZMod.stdAddChar (-q) * zak f q 0` when `r.val + 1 = d` (the seam);
   `zak (modul f) q r = Complex.exp (2πi r.val / d²) * zak f (q + 1) r`.
   File `BLTAudit/FiniteZak.lean`. (split into A3a, A3b, A3c)
   - Split 2026-11-20: three separate index computations in `ZMod (d * d)`, too large for one file of about 150 lines. Nothing was attempted and `BLTAudit/FiniteZak.lean` was not written.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (A3a, A3b, A3c) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] A3a. The finite Zak transform is unitary: for `f : ZMod (d * d) → ℂ`,
   `∑ q, ∑ r, ‖zak f q r‖ ^ 2 = ∑ j, ‖f j‖ ^ 2`, by Parseval (A1) on `ZMod d` in the variable `b` for
   each fixed `r`, and the bijection `(b, r) ↦ b.val * d + r.val` from `ZMod d × ZMod d` onto
@@ -226,10 +227,11 @@ systems and no Zak transform.
   `mag d r.val` (the character of `ZMod (d * d)` at `b.val * d + r.val` is
   `e^{2πi b.val / d} · e^{2πi r.val / d²}`). File `BLTAudit/FiniteZakModulation.lean`.
   - Done 2026-11-20 18:05 UTC at 2917950: `zak_modul`, `stdAddChar_natCast`. The factor is stated as `Complex.exp (2 * π * I * r.val / d ^ 2)`; its identification with `mag d r.val` is not stated as a lemma.
-- [-] A4. Critical Gabor criterion, sufficiency (§2): if `‖zak f q r‖ = 1 / d` for all `q r`, then the
+- [x] A4. Critical Gabor criterion, sufficiency (§2): if `‖zak f q r‖ = 1 / d` for all `q r`, then the
   `d²` vectors `gabor f n m` (`n m < d`) are orthonormal for `ip`, hence a basis of `ℂ^{d²}`.
   File `BLTAudit/ZakCriterion.lean`. (split into A4a, A4b, A4c, A4d, A4e)
   - Split 2026-11-20: five separate steps (closed form of `gabor`, two index computations in `ZMod (d * d)`, a correlation identity on `ZMod d`, the orthonormality sum, linear independence with span), about 220 lines in all, too large for one file of about 150 lines. Nothing was attempted and no Lean file was written; `BLTAudit/ZakCriterion.lean` is now the file of A4d. The five statements below passed a numerical check for `d ≤ 5` on 2026-11-20.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (A4a, A4b, A4c, A4d, A4e) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] A4a. Closed form of the Gabor vectors: for `f : ZMod N → ℂ`, `k : ℕ` and `j : ZMod N`,
   `(transl^[k] f) j = f (j + k)` and `(modul^[k] f) j = ZMod.stdAddChar (k * j) * f j`; hence for
   `f : ZMod (d * d) → ℂ` and all `n m : ℕ`,
@@ -259,10 +261,11 @@ systems and no Zak transform.
   `fun p : Fin d × Fin d => gabor f p.1 p.2` is linearly independent and spans `ZMod (d * d) → ℂ`
   (it has `d * d = finrank` members; uses A4d). File `BLTAudit/GaborBasis.lean`.
   - Done 2026-11-20 20:22 UTC at 81f9fe1: `linearIndependent_gabor`, `span_gabor_eq_top`, `linearIndependent_of_ip_orthonormal`, `ip_sum_smul_right`, `ip_zero_right`. Linear independence and `span = ⊤` are two theorems; the family is not packaged as a Mathlib `Basis`.
-- [-] A5. Critical Gabor criterion, necessity: orthonormality of `{gabor f n m : n m < d}` forces
+- [x] A5. Critical Gabor criterion, necessity: orthonormality of `{gabor f n m : n m < d}` forces
   `‖zak f q r‖ = 1 / d` for all `q r`, so admissible vectors correspond exactly to unit-modulus arrays
   `ζ = d • zak f`. File `BLTAudit/ZakCriterionConverse.lean`. (split into A5a, A5b, A5c)
   - Split 2026-11-20: three separate steps (Gabor inner products through `‖zak f q r‖ ^ 2`, a two-variable Fourier uniqueness statement on `ZMod d`, the conclusion with the equivalence), about 200 lines in all, too large for one file of about 150 lines. Nothing was attempted and no Lean file was written; `BLTAudit/ZakCriterionConverse.lean` is now the file of A5c. The three statements below passed a numerical check for `d ≤ 5` on 2026-11-20.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (A5a, A5b, A5c) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] A5a. Gabor inner products through the Zak modulus, with no hypothesis on `f`: for
   `f : ZMod (d * d) → ℂ` and all `n m n' m' : ℕ`, `ip (gabor f n m) (gabor f n' m')`
   `= ∑ r, conj (ZMod.stdAddChar ((m : ZMod d) * r)) * ZMod.stdAddChar ((m' : ZMod d) * r)`
@@ -288,13 +291,14 @@ systems and no Zak transform.
   that is, `D*D + F*D*DF` acts as `(4 − 2cos(2πj/N)) f(j) − f(j−1) − f(j+1)` (uses A1, A2).
   File `BLTAudit/GStandardForm.lean`.
   - Done 2026-11-21 00:35 UTC at ad4e270: `energy_eq_re_ip_gStd`, `im_ip_gStd`, `re_ip_gStd`, `sum_norm_sq_diffOp`, `sum_norm_sq_diffOp_dftU`, `norm_sq_one_sub_stdAddChar`, `stdAddChar_eq_exp_ofReal`, `sum_re_conj_mul_sub_one`, `sum_im_conj_mul_sub_one`, `complex_norm_sub_sq`, `sum_zmod_add_one`. Proved as an identity of quadratic forms; the operator identity `gStd f = D*D f + F*D*D F f` is not stated (the adjoints `D*`, `F*` are not defined). Also uses `stdAddChar_natCast` of A3c.
-- [-] A7. Zak energy identity (§2): for `f : ZMod (d * d) → ℂ` and any `ζ : ℤ × ℤ → ℂ` with
+- [x] A7. Zak energy identity (§2): for `f : ZMod (d * d) → ℂ` and any `ζ : ℤ × ℤ → ℂ` with
   `ζ (q, r) = d * zak f q r` on `0 ≤ q, r < d` and the gluing `shift_q`, `shift_r` of `IsTwisted`,
   `d ^ 2 * energy f = zakEnergy d ζ` (uses A1–A3). Unit modulus is not needed. A numerical check of
   this identity for `d ≤ 7` passed on 2026-11-19; if a convention still fails in Lean, prove the
   corrected identity and record the difference in the docstring and in a note under this item.
   File `BLTAudit/ZakEnergyIdentity.lean`. (split into A7a, A7b, A7c)
   - Split 2026-11-21: three separate steps (the two halves of `energy` in Zak coordinates, the array `ζ` across the two seams, the sum over `ZMod d` as a sum over `range d` with the assembly), about 190 lines in all, too large for one file of about 150 lines. Nothing was attempted and no Lean file was written; `BLTAudit/ZakEnergyIdentity.lean` is now the file of A7c. The three statements below passed a numerical check for `d ≤ 6` on 2026-11-21.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (A7a, A7b, A7c) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] A7a. Energy in Zak coordinates, with no array `ζ`: for `f g : ZMod (d * d) → ℂ` and
   `q r : ZMod d`, `zak (f - g) q r = zak f q r - zak g q r`;
   `∑ j, ‖diffOp f j‖ ^ 2 = ∑ q, ∑ r, ‖zak f q r - zak (transl f) q r‖ ^ 2` (`parseval_zak` of A3a at
@@ -330,11 +334,12 @@ systems and no Zak transform.
   `zakEnergy d ζ = ∑ q r < d, (4 sin²(aR ζ q r / 2) + 4 sin²(aQ d ζ q r / 2))`.
   File `BLTAudit/EdgeEnergy.lean`.
   - Done 2026-11-21 03:54 UTC at ffa15cb: `zakEnergy_eq_sum_sin_sq`, `zakEnergy_eq_sum_sin_sq_of_isTwisted`, `norm_sub_sq_eq_four_sin_sq`, `norm_sub_one_sq_of_norm_eq_one`, `norm_mag`, `norm_sq_edgeR`, `norm_sq_edgeQ`. Only unit modulus is used. The sum is over naturals `q r < d`, as in the definition of `zakEnergy`; the paper's sum over `q, r (mod d)` is the same once the periodicity of B2 is known.
-- [-] B2. Plaquette identity (L3): for `IsTwisted d ζ` with `0 < d`, the edge numbers `aQ d ζ` and
+- [x] B2. Plaquette identity (L3): for `IsTwisted d ζ` with `0 < d`, the edge numbers `aQ d ζ` and
   `aR ζ` are `d`-periodic in `q` and in `r`, and
   `aQ d ζ q r + aR ζ (q+1) r − aQ d ζ q (r+1) − aR ζ q r = −2π/d² + 2π n` for some `n : ℤ`.
   File `BLTAudit/PlaquetteCharge.lean`. (split into B2a, B2b)
   - Split 2026-11-21: two separate steps (four periodicity statements, two of which need the twist factors and the magnetic factor to cancel across the seam, and the plaquette identity through the product of the four edge phases), about 215 lines in all, too large for one file of about 150 lines. A draft was written but not committed, and no Lean file is on main; `BLTAudit/PlaquetteCharge.lean` is now the file of B2b.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (B2a, B2b) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] B2a. Periodic edge numbers: for `IsTwisted d ζ` and integers `q r`, `aR ζ (q + d) r = aR ζ q r`,
   `aR ζ q (r + d) = aR ζ q r`, `aQ d ζ (q + d) r = aQ d ζ q r` and, if `0 < d`,
   `aQ d ζ q (r + d) = aQ d ζ q r` (in `r` the twist factor `e^{−2πiq/d}` meets its conjugate; for `aQ`,
@@ -375,10 +380,11 @@ systems and no Zak transform.
   `y − x * I` (from C1), hence `∂_y gaussZak = I * ∂_x gaussZak` at `(1/2, 1/2)`.
   File `BLTAudit/ZakConformal.lean`.
   - Done 2026-11-21 17:44 UTC at cb5e057: `deriv_gaussZak_snd_zero`, `hasDerivAt_gaussZak_fst_zero`, `hasDerivAt_gaussZak_snd_zero`, `exp_mul_gaussZak`, `exp_mul_gaussZak_holomorphic`, `hasDerivAt_gaussZak_fst`, `hasDerivAt_gaussZak_snd`, `hasDerivAt_gauss`, `im_I_pos`. The holomorphic statement is `e^{πx²} * gaussZak x y = Θ (y − x * I)` for all real `x y`, with the entire function `Θ z = 2^{1/4} * jacobiTheta₂ z I`. The conformality is stated for the two one-variable derivatives `deriv (fun t : ℝ => gaussZak (1/2) t) (1/2)` and `deriv (fun s : ℝ => gaussZak s (1/2)) (1/2)`, both of which exist (as `HasDerivAt`). The `x`-derivative at the zero is `zakA0 = gauss (1/2) * (jacobiTheta₂' (1/2 − (1/2) * I) I * (−I))`, defined in this file with Mathlib's `jacobiTheta₂'`; it is the number `A₀` of (A10), and the `y`-derivative is `I * zakA0`. The two partial derivatives are computed at every point; at the zero the term with `gauss'` vanishes by `jacobiTheta_zakZero` of C3. Joint differentiability of `gaussZak` on `ℝ²`, the expansion (U2) and `zakA0 ≠ 0` (C5) are not stated.
-- [-] C5. Nonvanishing derivative (A10): with `A₀ = ∂ₓ gaussZak` at `(1/2, 1/2)`,
+- [x] C5. Nonvanishing derivative (A10): with `A₀ = ∂ₓ gaussZak` at `(1/2, 1/2)`,
   `A₀ = −4π ∑_{k ≥ 0} (−1)^k (k + 1/2) gauss (k + 1/2)`, and this alternating series has strictly
   decreasing terms, so `A₀ ≠ 0`. File `BLTAudit/ZakDerivNonzero.lean`. (split into C5a, C5b, C5c, C5d)
   - Split 2026-11-21: four separate steps (the series of `A₀` over `ℤ` from Mathlib's series of `jacobiTheta₂'`, its folding to a series over `ℕ` by pairing `n ↔ 1 − n`, the positivity and strict decrease of the terms, the alternating-series bound with the conclusion), about 400 lines in all, too large for one file of about 150 lines. Nothing was attempted and no Lean file was written; `BLTAudit/ZakDerivNonzero.lean` is now the file of C5d. The four statements below passed a numerical check on 2026-11-21 (`zakA0 ≈ −3.38769`).
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (C5a, C5b, C5c, C5d) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] C5a. Series of `A₀` over `ℤ`: with `zakA0` of C4 (so that `∂ₓ gaussZak = zakA0` at `(1/2, 1/2)`),
   `HasSum (fun n : ℤ => 2 * π * n * (gauss (1/2 − n) * Complex.exp (2πi n (1/2)))) zakA0` in `ℂ`: the
   summand is `2πn` times the summand of `gaussZak (1/2) (1/2)` (Mathlib's `hasSum_jacobiTheta₂'_term`
@@ -421,11 +427,12 @@ systems and no Zak transform.
   `j` (a zero entry forces its two neighbours to vanish, all the way around `ZMod N`).
   File `BLTAudit/GStdPositive.lean`.
   - Done 2026-11-21 22:48 UTC at 0f6ab65: `gStd_eigvec_pos`, `gStd_eigvec_pos'`, `gStd_eigvec_eq_zero_of_zero`, `gStd_eigvec_zero_succ`. The eigenvalue equation is stated pointwise, `gStd (fun i => (v i : ℂ)) j = μ * v j`, and as an equation of vectors in the primed version.
-- [-] D4. Simple positive ground state (§1): among real vectors, the minimizers of `energy` on the unit
+- [x] D4. Simple positive ground state (§1): among real vectors, the minimizers of `energy` on the unit
   sphere form a line spanned by an entrywise strictly positive vector (a minimizer's modulus is a
   minimizer by D2 and A6, hence strictly positive by D3; two orthogonal vectors cannot both have
   constant sign). File `BLTAudit/GroundState.lean`. (split into D4a, D4b, D4c)
   - Split 2026-11-21: three separate steps (a minimizer is an eigenvector, a minimizer exists, positivity with uniqueness up to sign), about 300 lines in all, too large for one file of about 150 lines. Nothing was attempted and no Lean file was written; `BLTAudit/GroundState.lean` is now the file of D4c. Below, "real unit vector" means `v : ZMod N → ℝ` with `∑ j, v j ^ 2 = 1`, and "minimizer" means a real unit vector `v` with `energy (fun j => (v j : ℂ)) ≤ energy (fun j => (u j : ℂ))` for every real unit vector `u`.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (D4a, D4b, D4c) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] D4a. A minimizer is an eigenvector: if `v` is a minimizer and `λ = energy (fun j => (v j : ℂ))`, then
   `gStd (fun i => (v i : ℂ)) j = λ * v j` for every `j` (in the form of the hypothesis of D3). Route: by
   `re_ip_gStd` of A6, for real `u` the energy is the real quadratic form
@@ -664,12 +671,13 @@ After H11–H14: `main_odd_reduced` derives Theorem 1.1 along odd `d` for `f_d` 
   its conjugate) by a numerical check first and record it in the docstring.
   File `BLTAudit/GaussPhaseNearZero.lean`.
   - Done 2026-11-29 21:25 UTC at ceadfe2: `gaussPhase_near_zero`, `gaussPhase_near_zero_neg_I`, `gaussKappa_eq_neg_I`, `ph_thetaI_near_zero`, `thetaI_taylor_near_zero`, `norm_ph_sub_ph_linear_le`, `norm_sub_le_of_hasDerivAt`, `norm_gaussKappa`, `ph_gaussZak`, `ph_ofReal_of_pos`, `ph_ofReal_of_neg`, `ph_neg_I`, `ph_zakA0`, `zakA0_im`, `zakA0_eq_ofReal`, `differentiable_thetaI`, `thetaI_eq_sub_mul_dslope`, `dslope_thetaI_zakZeroPt`, `differentiableAt_dslope_thetaI` (verified 423/423). Proved as stated, with `V` itself (not its conjugate) and `0 ≤ K`. The constant is the definition `gaussKappa = ph (θ'(z₀))`, and `gaussKappa_eq_neg_I` proves `κ = −i` exactly (`zakA0` is real and negative, C5); `gaussPhase_near_zero_neg_I` is the same bound with `−i` in place of `κ`. Numerical check before the proof: `θ'(z₀) ≈ −6.24799 i`, and the maximum of `‖ph F − (−i) ph (z − z₀)‖ / r` on circles `‖z − z₀‖ = r` is `3.151, 3.144, 3.142, 3.1416` at `r = 0.2, 0.1, 0.05, 0.01` (limit `π`), against `2/r` with the conjugate. In the paper's variable `s + i t = i · ((y − x i) − z₀)` this is `e^{iα} = a/|a| = −1` in (U6), and the theorem is the bound `|R_*(z)| ≤ C r` of (U6). The Taylor bound `‖θ z − (z − z₀) θ'(z₀)‖ ≤ M ‖z − z₀‖²` comes from Mathlib's `Complex.differentiableOn_dslope` (removable singularity) for the entire `θ`, not from a derivative of `θ'`; `thetaI_ge_linear_near_zero` of H6 was not needed. `ρ` and `K` are not explicit; the gradient bound `|∇R_*| ≤ C` of (U6), the grid and the edge sums are not stated, so nothing here proves (3.3), [HV] or [HV₂].
-- [-] H16. The lattice sum of the model vortex, the main term of (3.3): `vortex_grid_sum`: for odd `d`,
+- [x] H16. The lattice sum of the model vortex, the main term of (3.3): `vortex_grid_sum`: for odd `d`,
   the Zak energy of the pure model phase `V` sampled on the odd grid around `z₀` (with the gauge of
   `zakExt`) restricted to the annulus `4h ≤ |z − z₀| ≤ R` equals `2π log (R/(4h)) + O(1)`; first state
   and prove only the cell step `inv_sq_cell` of G4 and the shell count `#{grid points with
   ρ ≤ |z − z₀| < 2ρ} ≤ C (ρ/h)²`. File `BLTAudit/VortexGridSum.lean`. (split into H16a, H16b, H16c, H16d)
   - Split 2026-11-29: the first step that the item names (the shell count, and the cell step of G4 summed over one shell) is H16a and is proved. What is left is recorded as H16b (the sum over the dyadic shells), H16c (the annulus integral) and H16d (the strips, (U8), (U9) and the statement `vortex_grid_sum`). `vortex_grid_sum` is not stated or proved anywhere yet.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (H16a, H16b, H16c, H16d) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] H16a. The shell count (§3.2, after (U7)): with `h = 1/d`, `gridPt q r = (−q)/d − (r/d) i` (the point
   `z = y − x i` of `gaussPhase d q r`) and `z₀ = zakZeroPt`: `card_gridPt_shell_le`: for `h ≤ ρ`, a finset
   of grid indices with `‖gridPt − z₀‖ ≤ 2ρ` has at most `25 (ρ/h)²` elements; hence
@@ -691,12 +699,13 @@ After H11–H14: `main_odd_reduced` derives Theorem 1.1 along odd `d` for `f_d` 
   Mathlib's `Complex.polarCoord` and `Complex.integral_comp_polarCoord_symm`, then
   `∫ ρ in r₁..r₂, ρ⁻¹ = Real.log (r₂ / r₁)` as in E2). File `BLTAudit/AnnulusIntegral.lean`.
   - Done 2026-11-30 01:19 UTC at 5c56b32: `integral_inv_sq_annulus`, `polar_annulus_integrand`, `annulusBox_subset_target`, `measurableSet_annulus`, `integrableOn_inv_sq_annulus` (verified 453/453). Proved as stated, for `0 < r₁ ≤ r₂` (for `r₁ = r₂` both sides are `0`), with the zero `z₀` of (U10) moved to `0` as in G4. The proof applies Mathlib's `Complex.integral_comp_polarCoord_symm` to the indicator of the annulus (`polar_annulus_integrand`: on the target `(0, ∞) × (−π, π)` of `polarCoord`, `ρ` times that indicator at `ρ e^{iθ}` is the indicator of the box `[r₁, r₂) × (−π, π)` applied to `ρ⁻¹`), then `MeasureTheory.setIntegral_prod_mul` on the box and Mathlib's `integral_inv_of_pos`; nothing of E2 is used, and the file imports only the shared definitions. Extra: `integrableOn_inv_sq_annulus` (for `0 < r₁` and any `r₂`, `w ↦ (‖w‖²)⁻¹` is integrable on the annulus). Not proved here: any comparison of the lattice sum with this integral (the null overlaps of the grid squares, the strips at the two circles), which is H16d; so (U10), (3.3), [HV] and [HV₂] are still not proved.
-- [-] H16d. What is left of H16: the squares of distinct grid points overlap only in null sets, and
+- [x] H16d. What is left of H16: the squares of distinct grid points overlap only in null sets, and
   their union over `4h ≤ r < R` differs from the annulus only in strips of width `O(h)` at the two
   circles, which gives (U10) from H16b and H16c; (U8) and (U9) for the model phase `V`; then
   `vortex_grid_sum`. Too large for one file: split it when it is reached.
   File `BLTAudit/VortexLatticeSum.lean`. (split into H16da, H16db, H16dc, H16dd, H16de, H16df, H16dg)
   - Split 2026-11-30 by the hourly task, as the item itself asks. H16da and H16db compare the union of the grid squares with the annulus (null overlaps; the strips), H16dc is (U10), H16dd is (U8) and (U9) at one site, H16de has the two shell sums that H16b does not give, H16df is the unmagnetized model sum, and H16dg is `vortex_grid_sum` with the magnetic factor and the gauge of `zakExt`. Notation of all seven: `h = 1/d`, `ρ p = ‖gridPt p.1 p.2 − zakZeroPt‖` and `Q p = gridSquare (gridPt p.1 p.2 − zakZeroPt) (1/d)` for a grid index `p : ZMod d × ZMod d` (`gridPt` of H16a, `gridSquare` of G4); no statement needs `d` odd. Numerical check of the statements before the split, with these exact definitions, at `d = 25, 37, 45, 101, 301, 1001` and those of `R = 6/d, 9/d, 0.1, 0.25` with `6/d ≤ R ≤ 1/4`: `∑ h²/ρ² − 2π log (R d / 4)` lies in `[−0.19, −0.10]` (H16dc); the model edge sum minus `2π log (R d / 4)` lies in `[−0.17, −0.06]` (H16df) and, with the magnetic factor, in `[−0.13, 0.75]` (H16dg); `∑ h³/ρ³ ≤ 1.52` and `∑ h²/ρ ≤ 3.50` (H16de); on random samples the two quotients of H16dd are at most `0.87` (bound `4`) and `1.71` (bound `8`). The split itself proves nothing; `vortex_grid_sum` is still not stated or proved anywhere.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (H16da, H16db, H16dc, H16dd, H16de, H16df, H16dg) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] H16da. Null overlaps of the grid squares (§3.2, before (U10)): `setIntegral_biUnion_gridSquare`:
   for a finset `S` of grid indices and `f : ℂ → ℝ` integrable on `Q p` for every `p ∈ S`,
   `∫ w in ⋃ p ∈ S, Q p, f w = ∑ p ∈ S, ∫ w in Q p, f w`. Steps: `volume_gridSquare_inter_eq_zero`: for
@@ -936,7 +945,7 @@ the items are in order. None of these items is proved yet.
   `thetaI_add_int_eq_zero_iff`: `θ (z + m + n i) = 0 ↔ θ z = 0` for integers `m n`.
   File `BLTAudit/ThetaQuasiPeriod.lean`.
   - Done 2026-12-01 18:41 UTC at 961db9d: `thetaI_add_one`, `thetaI_add_I`, `hasDerivAt_thetaI_add_const`, `deriv_thetaI_add_one`, `deriv_thetaI_add_I`, `logDeriv_thetaI_apply`, `logDeriv_thetaI_add_one`, `logDeriv_thetaI_add_I`, `thetaI_add_I_eq_zero_iff`, `thetaI_add_nat`, `thetaI_add_int`, `thetaI_add_nat_mul_I_eq_zero_iff`, `thetaI_add_int_mul_I_eq_zero_iff`, `thetaI_add_int_eq_zero_iff` (verified 576/576). Proved as stated, from Mathlib's `jacobiTheta₂_add_left` and `jacobiTheta₂_add_left'` at `τ = i`, with the factor written `Complex.exp (π − 2π i z)`; `logDeriv θ (z + 1) = logDeriv θ z` needs no hypothesis. Drafted by a subagent of an interactive session. Not proved here: where the zeros of `θ` are (K2) and [HZ] (K3), so nothing toward [HU], [HL] or Theorem 1.1.
-- [-] K2. The zeros of `θ` (estimated difficulty: high; split when attempted): `thetaI_eq_zero_iff`:
+- [x] K2. The zeros of `θ` (estimated difficulty: high; split when attempted): `thetaI_eq_zero_iff`:
   `θ z = 0 ↔ ∃ m n : ℤ, z = z₀ + m + n i`. Route of A.3: with `ρ = e^{−π}` and `w = e^{2πi z}`, `θ` is
   the Laurent series `L (w) = ∑ ρ^{r²} w^r` (C1); the product `P (w) = ∏_{k ≥ 1} (1 + ρ^{2k−1} w)(1 + ρ^{2k−1} w⁻¹)`
   converges on `ℂ*`, both satisfy `f (ρ² w) = ρ⁻¹ w⁻¹ f (w)`, comparing Laurent coefficients gives
@@ -944,6 +953,7 @@ the items are in order. None of these items is proved yet.
   principle on the boundary of a period cell with K1, if Mathlib has it. The zero is simple (`θ′ z₀ ≠ 0`,
   C5 and H6). File `BLTAudit/ThetaZeros.lean`. (split into K2a, K2b, K2c, K2d, K2e, K2f)
   - Split 2026-12-02 by the hourly task (the item asks for a split when attempted). Route: the product of A.3 in the variable `z`, without Laurent series. `P (z) = A (z) A (−z)` with `A (z) = ∏_{k ≥ 0} (1 + ρ^{2k+1} e^{2πiz})`, `ρ = e^{−π}`, has the quasi-periodicity of `θ` (K1) and simple zeros exactly at `z₀ + ℤ + ℤ i`; so `θ / P` extends to an entire function periodic in `1` and `i`, constant by Liouville, and `θ = c P` with `c ≠ 0`. Nothing was attempted and no Lean file was written; `BLTAudit/ThetaZeros.lean` is now the file of K2f. A numerical check on 2026-12-02 gave `|θ (z) − c A (z) A (−z)| < 1e-13` with `c = ∏_{m ≥ 1} (1 − ρ^{2m})` (the Jacobi triple product), and the shift identities of K2b and K2c to within `1e-8`, at three points. The product tools are in Mathlib at the pinned version: `multipliable_one_add_of_summable` and `tprod_one_add_ne_zero_of_summable` (`Mathlib/Analysis/SpecialFunctions/Log/Summable.lean`), `tprod_of_exists_eq_zero`, `tprod_eq_zero_mul'`, `hasProdLocallyUniformlyOn_of_forall_compact`, `Summable.hasProdUniformlyOn_nat_one_add`, `HasProdLocallyUniformlyOn.differentiableOn`, with the worked pattern of `ModularForm.multipliableLocallyUniformlyOn_one_sub_pow`, `ModularForm.differentiableOn_tprod_one_sub_pow` and `ModularForm.eta_tprod_ne_zero` (`Mathlib/NumberTheory/ModularForms/DedekindEta.lean`); `Complex.differentiableOn_dslope` (removable singularities), `Differentiable.apply_eq_apply_of_bounded` (Liouville), `jacobiTheta_eq_jacobiTheta₂` and `norm_jacobiTheta_sub_one_le`.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (K2a, K2b, K2c, K2d, K2e, K2f) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] K2a. The half product converges and is entire: with `ρ = Real.exp (−π)`,
   `thetaHalfProd z = ∏' k : ℕ, (1 + ρ ^ (2 k + 1) * cexp (2π i z))` (a definition);
   `multipliable_thetaHalfProd` (for every `z`: `multipliable_one_add_of_summable`, the norms are
@@ -1037,12 +1047,13 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   redone: `phase_l2_of_pointwise` (H17) already turns the pointwise bound into [HW].
   File `BLTAudit/PointwiseFromApprox.lean`.
   - Done 2026-12-01 19:21 UTC at f78896e: `pointwisePhaseHyp_of_approx`, `transferHyp_of_approx`, `main_odd_of_approx`, `norm_ph_sub_mul_ph_le` (verified 580/580). Proved as stated: `PointwisePhaseHyp (2 C / c)` with `c` of `gaussZak_ge_linear` (H7), the threshold `D` of [HA] and `u₀ = ph c_d`; `ρ > 0` on the odd grid by `one_div_two_mul_le_norm_gridPt` (H17). `norm_ph_sub_mul_ph_le` is the pointwise step, a general helper (`‖ph z − ph c · ph b‖ ≤ 2ε/m` from `‖c⁻¹ (n z) − b‖ ≤ ε` and `0 < m ≤ ‖b‖`, via `norm_ph_sub_ph_le_of_approx` of H11). `main_odd_of_approx` is the conclusion of `main_odd_reduced` (H14) with `C = 698 K²`: along odd `d`, Theorem 1.1 for `f_d` follows from [HZ], [HA], [HV₂] and [HLζ], no longer from [HW] or [HWpt]. Drafted by a subagent of an interactive session. Not proved here: [HA] (L2–L6), [HZ] (K2, K3), [HV₂] (J3, J4) and [HLζ] (section M).
-- [-] L2. The corrected approximate ground state (A.2) (estimated difficulty: high): with
+- [x] L2. The corrected approximate ground state (A.2) (estimated difficulty: high): with
   `q (x) = π³x⁴/6 − π²x²/4 + π/32`, `ψ = q φ` and `A f = −f⁗/12 − (4π⁴/3) x⁴ f` (corrected 2026-12-02 from `π⁴/3`, see L2c), the continuum identities
   `(H₀ − 2π) ψ = −(A + π²/2) φ`, `∫ x² φ² = 1/(4π)`, `∫ x⁴ φ² = 3/(16π²)`, `⟨φ, ψ⟩ = 0`, and
   `q ≥ −π/16`, so `φ + h² ψ > 0` for `h ≤ 1` (`OscillatorGaussian` of D1 for `H₀ φ = 2π φ`).
   File `BLTAudit/OscillatorQuasimode.lean`. (split into L2a, L2b, L2c)
   - Split 2026-12-02 18:25 UTC by the formalize task: three independent parts (a polynomial bound, Gaussian moments, a fourth-order differential identity) are too much for one file checked without a compiler.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (L2a, L2b, L2c) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] L2a. Positivity of the corrected state (estimated difficulty: low): `quasiQ x = π³x⁴/6 − π²x²/4 + π/32`,
   `quasiQ_ge : −π/16 ≤ quasiQ x` (with `u = π x² ≥ 0`, `quasiQ = π (u²/6 − u/4 + 1/32) = π ((u − 3/4)²/6 − 1/16)`),
   and `gauss x + h² (quasiQ x * gauss x) > 0` for `|h| ≤ 1` (`1 + h² q ≥ 1 − π/16 > 0`, `Real.pi_lt_four`,
@@ -1060,12 +1071,13 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `−ψ″ + 4π²x²ψ − 2πψ = φ⁗/12 + (4π⁴/3) x⁴ φ − (π²/2) φ` (corrected from `π⁴/3`), i.e. `(H₀ − 2π) ψ = −(A + π²/2) φ`.
   File `BLTAudit/OscillatorQuasimode.lean`.
   - Done 2026-12-02 20:34 UTC at 60c91f7: `quasimode_identity`, `quasiA_oscPhi`, `quasiH0_psi`, `quasimode_identity_const_mul`, `hasDerivAt_oscPhiDD`, `hasDerivAt_oscPhiD3`, `hasDerivAt_quasiPsi`, `hasDerivAt_quasiPsiD`, `hasDerivAt_mul_oscPhi`, `hasDerivAt_poly6` (verified 711/711). The statement as first written was false: with `A f = −f⁗/12 − (π⁴/3) x⁴ f` the two sides differ by `π⁴x⁴φ`. The paper's (A5) has `−(4/3) π⁴ x⁴ f` (from `4h⁻² sin²(πhx) = 4π²x² − (4/3) π⁴ h² x⁴ + O(h⁴)`), and its displayed formulas `A φ = (−(8/3)π⁴x⁴ + 4π³x² − π²) φ` and `(H₀ − 2π) ψ = ((8/3)π⁴x⁴ − 4π³x² + π²/2) φ` hold with it; the identity is proved with `4/3`, and the item text above and L2 are corrected. Explicit polynomials: `φ‴ = (12π²x − 8π³x³) φ` (`oscPhiD3`), `φ⁗ = (12π² − 48π³x² + 16π⁴x⁴) φ` (`oscPhiD4`), `ψ′` (`quasiPsiD`) and `ψ″` (`quasiPsiDD`), all checked symbolically before the build. `quasimode_identity_const_mul` gives it for `c φ`, so for `gauss = 2^{1/4} φ`. The first build failed in `hasDerivAt_poly6` (`HasDerivAt.mul` states the product as `c * d` in the function ring, which `ring` cannot read), fixed with `Pi.mul_apply` at 60c91f7. The file imports `BLTAudit.OscillatorGaussian` and `BLTAudit.QuasimodePositive`. Not proved here: the expansion (A5) and the residual bound (A6) (L3), and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [-] L3. The residual bound (A5)–(A6) (estimated difficulty: high; split when attempted): for the
+- [x] L3. The residual bound (A5)–(A6) (estimated difficulty: high; split when attempted): for the
   periodized samples `v_d = S_d (φ + h² ψ)`, `S_d f (j) = ∑_k f (x_j + k d)`, and `Λ_d = 2π − π² h² / 2`,
   `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` (Taylor remainders for the centred second difference and for
   `sin² z = z² − z⁴/3 + O(z⁶)`, Schwartz tails of the periodization); `Q_d` related to `gStd` (A6).
   File `BLTAudit/OscillatorResidual.lean`. (split into L3a, L3b, L3c, L3d, L3e)
   - Split 2026-12-02 20:25 UTC by the formalize task: four independent ingredients (the operator `Q_d` and (A6), a Taylor bound for the centred second difference, the expansion of `sin²`, the tails of the periodization) and their assembly are too much for one file of about 150 lines. Nothing was attempted and no Lean file was written.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (L3a, L3b, L3c, L3d, L3e) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] L3a. The discrete operator (A6) (estimated difficulty: low): `oscQ d b = (d ^ 2 : ℂ) • gStd b` on
   `ZMod (d * d) → ℂ` (so `Q_d = h⁻² G_N`, `N = d²`), its pointwise form
   `oscQ d b j = d² (2 b j − b (j − 1) − b (j + 1)) + 4 d² sin² (π j.val / d²) b j` (`4 − 2 cos 2t = 2 + 4 sin² t`), i.e.
@@ -1089,10 +1101,11 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   series; Mathlib's `summable_exp_neg_mul_sq`-type bounds or `Real.exp` monotonicity). File
   `BLTAudit/PeriodizationTail.lean`.
   - Done 2026-12-02 23:31 UTC at 866ad77: `periodize_tail_le`, `tail_sum_le`, `summable_shift_terms`, `tailTerm_le`, `tailTerm_nonneg`, `abs_term_le`, `abs_le_exp_neg_sq`, `summable_exp_abs_int`, `tailConst_pos`, `sq_ge_of_far`, `sq_ge_all`, `sub_one_mul_le_abs`, `weight_le_exp`, `one_add_pow_four_le_exp`, `exp_abs_natCast_div`, `exp_abs_neg_natCast_div` (verified 745/745). Proved as stated, with explicit constants `c = 1/16` and `C = e^{1/4} tailConst`, `tailConst = ∑_{k ∈ ℤ} e^{−|k|/4} > 0`: for `A ≥ 0`, `d ≥ 1` and `|f y| ≤ A (1 + y⁴) e^{−πy²}`, the series of `periodize d f j` is summable and the terms with `|x_j + k d| > d/2` (in absolute value, `tailTerm`) add up to at most `A e^{1/4} e^{−d²/16} tailConst`. The general forms `summable_shift_terms`, `tail_sum_le` hold for any real `x ∈ [0, d)`. Route: `1 + y⁴ ≤ e^{2y²}` and `π > 3` give `|f y| ≤ A e^{−y²}` (`abs_le_exp_neg_sq`); `|x + k d| ≥ (|k| − 1) d` (`sub_one_mul_le_abs`) and `|x + k d| > d/2` give `(x + k d)² ≥ d²/16 + |k|/4 − 1/4` (`sq_ge_of_far`); `∑ e^{−|k|/4}` is summable by splitting ℤ into two geometric series. The first build (2606478) failed on two names absent from this Mathlib (`Real.exp_lt_one`, `le_or_lt`), fixed at 866ad77. The file imports only `BLTAudit.Basic`. Not proved here: the residual bound (L3e), bounds on derivatives of the periodization, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [-] L3e. The residual bound, the statement of L3 (estimated difficulty: high; split when attempted):
+- [x] L3e. The residual bound, the statement of L3 (estimated difficulty: high; split when attempted):
   `‖(Q_d − Λ_d) v_d‖_d ≤ C h⁴` for `v_d = periodize d (φ + h² ψ)` and `Λ_d = 2π − π² h²/2`, from the quasimode identity
   (L2c), L3a–L3d and the boundedness of `x^k φ⁽ⁿ⁾` and `x^k ψ⁽ⁿ⁾`. File `BLTAudit/OscillatorResidual.lean`. (split into L3e1, L3e2, L3e3, L3e4, L3e5, L3e6)
   - Split 2026-12-02 23:45 UTC (interactive run): the bound needs derivative chains of φ and ψ to order six, Gaussian bounds for them, the pointwise expansion, the passage of the periodization through `Q_d` and a sampled-norm sum, too much for one file of about 150 lines. Nothing was attempted and no Lean file was written; `BLTAudit/OscillatorResidual.lean` is now the file of L3e6. Notation below: `h = 1/d`, `x_j = j.val / d`, `u = oscPhi + h² quasiPsi` (`φ = oscPhi` of D1, `ψ = quasiPsi` of L2c; `gauss = 2^{1/4} φ` follows by linearity).
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (L3e1, L3e2, L3e3, L3e4, L3e5, L3e6) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] L3e1. Polynomial–Gaussian derivative chains (estimated difficulty: moderate): for `P : Polynomial ℝ`,
   `polyPhi P y = P.eval y * oscPhi y`, `phiStep P = Polynomial.derivative P − 2π X P`, `hasDerivAt_polyPhi`:
   `HasDerivAt (polyPhi P) (polyPhi (phiStep P) y) y` (`hasDerivAt_mul_oscPhi` of L2c with `Polynomial.hasDerivAt`), and for
@@ -1106,12 +1119,13 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   and `(1 + |y|)^n e^{−(π/2 − 1) y²}` bounded, e.g. from `Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero`). Uses `polyPhi` of L3e1.
   File `BLTAudit/PolyGaussBound.lean`.
   - Done 2026-12-03 01:35 UTC at efb90ae: `abs_pow_le_factorial_exp`, `abs_pow_mul_oscPhi_le`, `sq_le_two_mul_add_sq_add_two`, `polyPhi_gauss_bound`, `polyPhi_abs_le`, `polyChain_gauss_bound` (verified 767/767, first build). Proved as stated, with the explicit constant `C = ∑_{i ≤ natDegree P} |coeff i| (1 + i!) e²`, and by a different route than the hint: `|z|^n ≤ (1 + n!) e^{z²}` (`Real.pow_div_factorial_le_exp`), then `e^{z²} e^{−πz²} ≤ e^{−2z²}` (`π ≥ 3`) and `y² ≤ 2 (y + s)² + 2` for `|s| ≤ 1`. `polyChain_gauss_bound` gives one constant for `polyPhi (polyChain P k)`, `k ≤ 6` (the bound L3e3 needs for the chains of L3e1). The file imports `BLTAudit.PolyGaussChain`. Not proved here: L3e3–L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [-] L3e3. The pointwise residual (estimated difficulty: high; split when attempted): with
+- [x] L3e3. The pointwise residual (estimated difficulty: high; split when attempted): with
   `R h y = −h⁻² (u (y + h) + u (y − h) − 2 u y) + (4 h⁻² sin² (π h y) − (2π − π² h²/2)) u y`, there is `C` with `|R h y| ≤ C h⁴ e^{−y²}` for
   `0 < h ≤ 1` and all `y`: `centred_difference_of_hasDerivAt` (L3b) on the chains of L3e1 for `φ` and `ψ`, `potential_taylor` (L3c), the
   orders `h⁰` and `h²` cancel by `oscPhi_eigen` (D1) and `quasimode_identity` (L2c), and the `h⁴` terms and remainders are bounded by
   L3e2. File `BLTAudit/PointwiseResidual.lean`. (split into L3e3a, L3e3b, L3e3c)
   - Split 2026-12-03 02:10 UTC (hourly task): the residual needs Gaussian-weighted second-difference expansions for `φ` and `ψ`, a Gaussian-weighted potential expansion and the cancellation of orders `h⁰` and `h²`, too much for one file of about 150 lines. Nothing was attempted; `BLTAudit/PointwiseResidual.lean` is now the file of L3e3c.
+  - Done 2026-12-03 04:30 UTC (interactive session): every sub-item (L3e3a, L3e3b, L3e3c) is ticked, so this item is complete. Its statement is the conjunction of theirs, with the qualifications recorded in their Done notes. No new Lean file.
 - [x] L3e3a. Gaussian second differences (estimated difficulty: moderate): for every `P : Polynomial ℝ` there is `C ≥ 0` with
   `|h⁻² (F (y + h) + F (y − h) − 2 F y) − F₂ y − h² F₄ y / 12| ≤ C h⁴ e^{−y²}` for `0 < h ≤ 1` and all `y`, where `F = polyPhi P`,
   `F₂ = polyPhi (polyChain P 2)`, `F₄ = polyPhi (polyChain P 4)`: `polyPhi_centred_difference` (L3e1) with `M = C e^{−y²}` from
