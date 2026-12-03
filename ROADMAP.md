@@ -1267,6 +1267,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `u′ + 2πx u = oscPhi · w′` pointwise (`hasDerivAt_oscPhi` of D1), so by L4f1 `q₀ (u) − 2π ∫ u² = ∫ oscPhi² w′²`, and
   `∫ u · oscPhi = ∫ oscPhi² w`; conversely every `u` of the class is `oscPhi · (u / oscPhi)` with `u / oscPhi` of the class
   (`oscPhi > 0`). File `BLTAudit/GroundSubstitution.lean`.
+  - Being written by the formalize task since 2026-12-03 16:34 UTC (Codex, verification/l4f1-l4f2)
 - [ ] L4f3. The Gaussian Poincaré inequality (estimated difficulty: very high; split when attempted): for `w` real, `C¹` with compact support,
   with `γ = oscPhi²` and `m = ∫ γ w / ∫ γ`: `4π ∫ γ (w − m)² ≤ ∫ γ w′²`. Possible routes: the one-dimensional covariance or Muckenhoupt
   argument with `G (x) = γ (x)⁻¹ ∫_{−∞}^x γ (w − m)` (an explicit ODE solution, so no distribution theory), or the commutator identity
