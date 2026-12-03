@@ -131,4 +131,32 @@ theorem osc_grid_point_shift_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
       field_simp [hd'] <;> ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hkin (by positivity)
 
+/-- Within a grid cell the affine interpolant has a squared increment bounded by
+the physical separation times the uniform oscillator energy bound. -/
+theorem osc_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (j : ZMod (d*d)) {C s t : ℝ}
+    (hC : oscForm d b ≤ C) (hst : s ≤ t) (hlen : t - s ≤ 1 / (d : ℝ)) :
+    ‖cellI (1/d) (b j) (b (j+1)) t - cellI (1/d) (b j) (b (j+1)) s‖^2
+      ≤ (t-s) * C := by
+  have hd' : (0 : ℝ) < d := Nat.cast_pos.mpr hd
+  have hstep := osc_grid_point_shift_le hd b j 1 (Nat.mul_pos hd hd) hC
+  simp only [Nat.cast_one] at hstep
+  let w := (t-s) * (d : ℝ)
+  have hw : 0 ≤ w := mul_nonneg (sub_nonneg.mpr hst) hd'.le
+  have hw1 : w ≤ 1 := (le_div_iff₀ hd').mp hlen
+  have hid : cellI (1/d) (b j) (b (j+1)) t - cellI (1/d) (b j) (b (j+1)) s =
+      (w : ℂ) * (b (j+1) - b j) := by
+    unfold cellI w
+    push_cast
+    simp only [div_div_eq_mul_div, div_one]
+    ring
+  rw [hid, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hw, mul_pow,
+    norm_sub_rev (b (j+1))]
+  calc
+    _ ≤ w * ‖b j - b (j+1)‖^2 := by
+      apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
+      nlinarith [mul_nonneg hw (sub_nonneg.mpr hw1)]
+    _ ≤ w * (1/(d : ℝ) * C) := mul_le_mul_of_nonneg_left hstep hw
+    _ = _ := by dsimp [w]; field_simp [hd'.ne']
+
 end BLT
