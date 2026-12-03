@@ -33,7 +33,8 @@ theorem weighted_mean_minimizes_sq (g w : ℝ → ℝ)
     have hfun : (fun x => g x * (w x - a)^2) =
         fun x => (g x * w x^2 - (2*a)*(g x*w x)) + a^2*g x := by
       funext x; ring
-    rw [hfun, integral_add (hgw2.sub (hgw.const_mul (2*a))) (hg.const_mul (a^2)),
+    have hi : Integrable (fun x => g x * w x^2 - (2*a)*(g x*w x)) := hgw2.sub (hgw.const_mul _)
+    rw [hfun, integral_add hi (hg.const_mul (a^2)),
       integral_sub hgw2 (hgw.const_mul (2*a))]
     simp only [integral_const_mul]
   rw [expand, expand]
@@ -56,16 +57,19 @@ theorem sq_sub_le_interval_deriv_energy (w : ℝ → ℝ) (hw : ContDiff ℝ 1 w
     have hd := hw.continuous_deriv_one
     have hD := intervalIntegral.integral_deriv_eq_sub
       (fun x _ => hw.differentiable one_ne_zero x) (hd.intervalIntegrable a b)
-    have h := intervalIntegral.integral_nonneg (f := fun x => (deriv w x - c)^2)
+    have h := intervalIntegral.integral_nonneg (μ := volume) (f := fun x => (deriv w x - c)^2)
       hab.le (fun x _ => sq_nonneg _)
     have expand (x : ℝ) : (deriv w x - c)^2 =
         ((deriv w x)^2 - (2*c)*deriv w x) + c^2 := by ring
     simp_rw [expand] at h
-    rw [intervalIntegral.integral_add
-          (((hd.pow 2).sub (continuous_const.mul hd)).intervalIntegrable a b)
-          (continuous_const.intervalIntegrable a b),
-        intervalIntegral.integral_sub ((hd.pow 2).intervalIntegrable a b)
-          ((continuous_const.mul hd).intervalIntegrable a b),
+    have isq : IntervalIntegrable (fun x => deriv w x ^ 2) volume a b :=
+      (hd.pow 2).intervalIntegrable _ _
+    have imul : IntervalIntegrable (fun x => (2*c)*deriv w x) volume a b :=
+      (continuous_const.mul hd).intervalIntegrable _ _
+    have isub : IntervalIntegrable (fun x => deriv w x ^ 2 - (2*c)*deriv w x) volume a b :=
+      isq.sub imul
+    rw [intervalIntegral.integral_add isub (intervalIntegrable_const (c := c^2)),
+        intervalIntegral.integral_sub isq imul,
         intervalIntegral.integral_const_mul, hD, intervalIntegral.integral_const,
         smul_eq_mul, ← hc] at h
     rw [← hc]
@@ -108,7 +112,7 @@ theorem gauss_poincare (w : ℝ → ℝ) (hw : ContDiff ℝ 1 w) (hs : HasCompac
     change HasCompactSupport (fun x => v x * v x) at h'
     simpa only [pow_two] using h'
   have Ds : HasCompactSupport D := sqsupport _ hs.deriv
-  have Di := Dc.integrable_of_hasCompactSupport Ds
+  have Di : Integrable D := Dc.integrable_of_hasCompactSupport Ds
   have Fd (x : ℝ) : HasDerivAt F (D x) x :=
     intervalIntegral.integral_hasDerivAt_right (Dc.intervalIntegrable _ _)
       Dc.aestronglyMeasurable.stronglyMeasurableAtFilter Dc.continuousAt
