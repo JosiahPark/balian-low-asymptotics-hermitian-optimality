@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-03 18:09 UTC",
-  "commit": "8ec783d98c4efb7a3c7fac5573e1b6cafe4c7420",
+  "checked_at": "2026-12-03 18:23 UTC",
+  "commit": "9147a5e9370c9f563540e5fc011fdb8b5a0e31ae",
   "all_verified": false,
   "build_ok": false,
   "lean_exit_code": 1,
-  "theorems": 884,
+  "theorems": 885,
   "verified": 0,
   "problems": [
     "BLT.inv_continuousOn_of_pos",
@@ -242,6 +242,7 @@
     "BLT.gaussPhase_near_zero_neg_I",
     "BLT.weighted_mean_minimizes_sq",
     "BLT.sq_sub_le_interval_deriv_energy",
+    "BLT.gauss_poincare",
     "BLT.polyPhi_X_pow_mul",
     "BLT.pow_mul_polyPhi_bound",
     "BLT.gauss_potential",
@@ -893,6 +894,9 @@
     "BLT.jacobiTheta_zakZero"
   ],
   "skipped_private": [
+    "BLT.poincare_sq_support",
+    "BLT.poincare_primitive",
+    "BLT.poincare_combine",
     "BLT.ground_phi_pos",
     "BLT.ground_phi_cd",
     "BLT.factorization_square_support"
@@ -2307,6 +2311,12 @@
     {
       "file": "BLTAudit/GaussPoincare.lean",
       "theorem": "BLT.sq_sub_le_interval_deriv_energy",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/GaussPoincare.lean",
+      "theorem": "BLT.gauss_poincare",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

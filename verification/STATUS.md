@@ -1,9 +1,9 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-03 18:09 UTC at commit `8ec783d98c4e`.
+Checked 2026-12-03 18:23 UTC at commit `9147a5e9370c`.
 
 - Build: FAILED
-- Theorems verified with standard axioms only: 0 of 884
+- Theorems verified with standard axioms only: 0 of 885
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Problems
@@ -243,6 +243,7 @@ Checked 2026-12-03 18:09 UTC at commit `8ec783d98c4e`.
 - `BLT.gaussPhase_near_zero_neg_I`
 - `BLT.weighted_mean_minimizes_sq`
 - `BLT.sq_sub_le_interval_deriv_energy`
+- `BLT.gauss_poincare`
 - `BLT.polyPhi_X_pow_mul`
 - `BLT.pow_mul_polyPhi_bound`
 - `BLT.gauss_potential`
@@ -896,35 +897,12 @@ Checked 2026-12-03 18:09 UTC at commit `8ec783d98c4e`.
 ## Build errors
 
 ```
-error: BLTAudit/GaussPoincare.lean:29:14: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  ∫ (a_1 : ℝ), ((fun x => g x * w x ^ 2) - fun x => 2 * a * (g x * w x)) a_1 + a ^ 2 * g a_1
-in the target expression
-  ∫ (x : ℝ), g x * w x ^ 2 - 2 * a * (g x * w x) + a ^ 2 * g x =
-    ((∫ (x : ℝ), g x * w x ^ 2) - 2 * a * ∫ (x : ℝ), g x * w x) + a ^ 2 * ∫ (x : ℝ), g x
+error: BLTAudit/GaussPoincare.lean:126:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
 
-g w : ℝ → ℝ
-hg : Integrable g volume
-hgw : Integrable (fun x => g x * w x) volume
-hgw2 : Integrable (fun x => g x * w x ^ 2) volume
-hmass : 0 < ∫ (x : ℝ), g x
-c a : ℝ
-hfun : (fun x => g x * (w x - a) ^ 2) = fun x => g x * w x ^ 2 - 2 * a * (g x * w x) + a ^ 2 * g x
-⊢ ∫ (x : ℝ), g x * w x ^ 2 - 2 * a * (g x * w x) + a ^ 2 * g x =
-    ((∫ (x : ℝ), g x * w x ^ 2) - 2 * a * ∫ (x : ℝ), g x * w x) + a ^ 2 * ∫ (x : ℝ), g x
-error: BLTAudit/GaussPoincare.lean:52:14: don't know how to synthesize implicit argument `μ`
-  @intervalIntegral.integral_nonneg (fun x => (deriv w x - c) ^ 2) a b ?m.236 (LT.lt.le hab) fun x x_1 =>
-    sq_nonneg (deriv w x - c)
-context:
-w : ℝ → ℝ
-hw : ContDiff ℝ 1 w
-a✝ b✝ a b : ℝ
-hab : a < b
-c : ℝ := ⋯
-hc : c * (b - a) = w b - w a
-hd : Continuous (deriv w)
-hD : ∫ (y : ℝ) in a..b, deriv w y = w b - w a
-⊢ Measure ℝ
-error: BLTAudit/GaussPoincare.lean:52:9: failed to infer `have` declaration type
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: BLTAudit/GaussPoincare.lean:159:8: (kernel) unknown constant '_private.BLTAudit.GaussPoincare.0.BLT.poincare_combine'
 error: build failed
 /home/runner/work/balian-low-asymptotics-hermitian-optimality/balian-low-asymptotics-hermitian-optimality/AxiomAudit.lean:1:0: error: object file '/home/runner/work/balian-low-asymptotics-hermitian-optimality/balian-low-asymptotics-hermitian-optimality/.lake/build/lib/lean/BLTAudit/GaussPoincare.olean' of module BLTAudit.GaussPoincare does not exist
 ```
@@ -1168,6 +1146,7 @@ error: build failed
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussPhase_near_zero_neg_I` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/GaussPoincare.lean | `BLT.weighted_mean_minimizes_sq` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/GaussPoincare.lean | `BLT.sq_sub_le_interval_deriv_energy` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/GaussPoincare.lean | `BLT.gauss_poincare` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/GaussPotential.lean | `BLT.polyPhi_X_pow_mul` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/GaussPotential.lean | `BLT.pow_mul_polyPhi_bound` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/GaussPotential.lean | `BLT.gauss_potential` | NOT CHECKED (name not found by Lean) |
