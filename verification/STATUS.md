@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 06:51 UTC at commit `cc6f55b76223`.
+Checked 2026-12-03 07:00 UTC at commit `09a5897372e5`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 851 of 851
+- Theorems verified with standard axioms only: 856 of 856
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -114,6 +114,11 @@ Checked 2026-12-03 06:51 UTC at commit `cc6f55b76223`.
 | BLTAudit/EdgePeriodicity.lean | `BLT.aR_add_period_r` | verified (standard axioms only) |
 | BLTAudit/EdgePeriodicity.lean | `BLT.aQ_add_period_q` | verified (standard axioms only) |
 | BLTAudit/EdgePeriodicity.lean | `BLT.aQ_add_period_r` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.inner_eigvec_eigvec` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.norm_sq_sub_smul_eq_sum` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.norm_sq_sub_eigvec_eq_sum` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.off_sq_sum_le` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.eigvec_approx` | verified (standard axioms only) |
 | BLTAudit/EnergyFromTransfer.lean | `BLT.hermiteCand_scaledEnergy_eq` | verified (standard axioms only) |
 | BLTAudit/EnergyFromTransfer.lean | `BLT.zakEnergy_compare` | verified (standard axioms only) |
 | BLTAudit/EnergyFromTransfer.lean | `BLT.div_le_of_le_two_pi_log` | verified (standard axioms only) |

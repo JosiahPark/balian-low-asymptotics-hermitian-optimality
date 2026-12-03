@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 06:51 UTC",
-  "commit": "cc6f55b762236c2c40c819dcb0c0a3a27d8d88bc",
+  "checked_at": "2026-12-03 07:00 UTC",
+  "commit": "09a5897372e5a697d3d70e0c2a04ce83a35d2f11",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 851,
-  "verified": 851,
+  "theorems": 856,
+  "verified": 856,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -1044,6 +1044,56 @@
     {
       "file": "BLTAudit/EdgePeriodicity.lean",
       "theorem": "BLT.aQ_add_period_r",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/EigvecApprox.lean",
+      "theorem": "BLT.inner_eigvec_eigvec",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/EigvecApprox.lean",
+      "theorem": "BLT.norm_sq_sub_smul_eq_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/EigvecApprox.lean",
+      "theorem": "BLT.norm_sq_sub_eigvec_eq_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/EigvecApprox.lean",
+      "theorem": "BLT.off_sq_sum_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/EigvecApprox.lean",
+      "theorem": "BLT.eigvec_approx",
       "axioms": [
         "propext",
         "Classical.choice",
