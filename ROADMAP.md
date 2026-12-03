@@ -192,6 +192,10 @@ Near the zero, and integrals:
 - `block_sum_sq_ge` (`c ≤ |F|` on `d` consecutive nodes gives `c² ≤ h ∑_j F j²`), `oscPhi_bound`, `oscPsi_bound` (the L3d hypothesis with `A = 1`),
   `oscPhi_le_periodize`, `periodize_sub_center_le` (`|S_d f (j) − f (x_j)| ≤` the L3d tail near the origin), `sampled_norm_oscPhi_ge`, `psiThreshold`,
   `tail_small`, `oscPsi_node_ge`, `sampled_norm_oscPsi_ge` [L4d2, `SampledNormLower`].
+- `polyPhi_X`, `polyPhi_chain_X_one`, `polyPhi_chain_X_two` (`xφ = polyPhi X` and its derivatives as chains), `perOp_polyPhi_coarse`
+  (`perOp d F = −F″ + 4π² y² F + O(h² e^{−y²})` for `F = polyPhi P`), `abs_comb_le` (`|αX + βY| ≤ (M₁ + M₂)(|α| + |β|) E`), `oscCombo`, `comboResid`,
+  `combo_residual`, `sq_tsum_le_of_gauss`, `sampled_sq_le` (`h ∑_j (∑' k, g (x_j + k d))² ≤ sampledConst · B²`), `abs_mean_mul_le` (weighted
+  Cauchy–Schwarz `|w ∑ a r| ≤ M₁ M₂`), `sampled_form_bound` [L4d3, `SampledGram`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1213,11 +1217,11 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `h ∑_j (periodize d oscPsi j)² ≥ c₁ > 0` for `d ≥ D` (at the nodes `x_j ∈ [1/2, 1)`, `S_d (xφ) = xφ + (tail ≤ C e^{−d²/16})` by L3d,
   and `x φ (x) ≥ e^{−π}/2` there). File `BLTAudit/SampledNormLower.lean`.
   - Done 2026-12-03 06:20 UTC at ef84246: `block_sum_sq_ge`, `oscPhi_bound`, `oscPsi_bound`, `oscPhi_le_periodize`, `periodize_sub_center_le`, `sampled_norm_oscPhi_ge`, `psiK`, `psiThreshold`, `tail_small`, `oscPsi_node_ge`, `sampled_norm_oscPsi_ge` (verified 841/841, first build). Proved with explicit constants: `(e^{−π})² = e^{−2π} ≤ h ∑_j (S_d φ (j))²` for `d ≥ 1`, and `(e^{−4π}/2)² ≤ h ∑_j (S_d (xφ) (j))²` for `d ≥ psiThreshold = ⌈32 e^{1/4} e^{4π} tailConst⌉₊ + 4`. Route for `xφ` (not the item's): the `d` nodes `x_j ∈ [1, 2)` (`j = d + i`, `i < d`) instead of `[1/2, 1)`, where `xφ ≥ e^{−4π}`; `periodize_sub_center_le` bounds `|S_d f (j) − f (x_j)|` by the L3d tail for `d ≥ 4` and `0 ≤ x_j < 2`, and `tail_small` makes that tail at most `e^{−4π}/2`. `block_sum_sq_ge` turns a lower bound on `d` consecutive nodes into one for `h ∑_j`. The file imports `BLTAudit.OscillatorGaussian` and `BLTAudit.PeriodizationTail`. Not proved here: L4d3, anything about eigenvalues; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L4d3. The sampled form of `α φ + β xφ` (estimated difficulty: moderate): with `g = α φ + β xφ` and `v = (periodize d g ·)`,
+- [x] L4d3. The sampled form of `α φ + β xφ` (estimated difficulty: moderate): with `g = α φ + β xφ` and `v = (periodize d g ·)`,
   `|Re ⟨v, Q_d v⟩_d − (2π α ⟨v, S_d φ⟩_d + 6π β ⟨v, S_d (xφ)⟩_d)| ≤ C h² (α² + β²)` for `d ≥ 1`, with `‖·‖_d` the sampled norm:
   `oscQ_periodize` (L3e4), `perOp d g − H₀ g = O(h²)` with a Gaussian bound (L3e3a coarse form for `P = 1` and `P = X`, L3e3b coarse
   form, `oscPhi_eigen` and `oscPsi_eigen` of D1), `sampled_gauss_sum` (L3e5) and Cauchy–Schwarz. File `BLTAudit/SampledGram.lean`.
-  - Being written by the formalize task since 2026-12-03 06:12 UTC (hourly task)
+  - Done 2026-12-03 06:40 UTC at 45b147e: `oscCombo`, `comboResid`, `polyPhi_X`, `polyPhi_chain_X_one`, `polyPhi_chain_X_two`, `perOp_polyPhi_coarse`, `abs_comb_le`, `combo_residual`, `sq_tsum_le_of_gauss`, `sampled_sq_le`, `abs_mean_mul_le`, `sampled_form_bound` (verified 851/851, first build). Proved as stated for every `d ≥ 1` and all real `α, β`, with `g = oscCombo α β`, `v j = (periodize d g j : ℂ)`, `⟨a, b⟩_d = (1/d) ip a b` and real parts on all three inner products (the vectors are real); the constant is `C = 2 · sampledConst · (A₁ + A₂) · C_r`. Route as in the item: `perOp_polyPhi_coarse` (L3e3a and L3e3b, coarse forms, for `P = 1` and `P = X`) with `oscPhi_eigen`, `oscPsi_eigen` gives `combo_residual` (`|perOp d g − (2πα φ + 6πβ xφ)| ≤ C_r (|α| + |β|) h² e^{−y²}`); `oscQ_periodize` (L3e4) writes the difference as `h ∑_j v_j r_j`; `abs_mean_mul_le` (Cauchy–Schwarz) and `sampled_sq_le` (from `sampled_gauss_sum`, L3e5) bound it. The file has 257 lines (over the usual 150). It imports `BLTAudit.OscillatorOperator`, `BLTAudit.OscillatorGaussian`, `BLTAudit.PolyGaussChain`, `BLTAudit.PolyGaussBound`, `BLTAudit.GaussSecondDifference`, `BLTAudit.GaussPotential`, `BLTAudit.PeriodizationTail`, `BLTAudit.PeriodizedOperator`, `BLTAudit.SampledGaussSum` and `BLTAudit.OscillatorResidual`. Not proved here: the eigenvalue upper bounds (L4e), the gap (L4h); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4e. The upper bounds (estimated difficulty: moderate once L4c–L4d are done): for large `d`, `λ₀,d ≤ 2π + C h` and
   `λ₁,d ≤ 6π + C h`, where `λ₀,d ≤ λ₁,d` are the two lowest eigenvalues of `Q_d` (on real vectors, as in D4): L4c on the span of
   `S_d φ` and `S_d (xφ)`, which is two-dimensional for large `d` by L4d. File `BLTAudit/OscillatorUpper.lean`.
