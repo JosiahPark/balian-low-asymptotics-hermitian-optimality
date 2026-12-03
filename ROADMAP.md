@@ -196,6 +196,8 @@ Near the zero, and integrals:
   (`perOp d F = −F″ + 4π² y² F + O(h² e^{−y²})` for `F = polyPhi P`), `abs_comb_le` (`|αX + βY| ≤ (M₁ + M₂)(|α| + |β|) E`), `oscCombo`, `comboResid`,
   `combo_residual`, `sq_tsum_le_of_gauss`, `sampled_sq_le` (`h ∑_j (∑' k, g (x_j + k d))² ≤ sampledConst · B²`), `abs_mean_mul_le` (weighted
   Cauchy–Schwarz `|w ∑ a r| ≤ M₁ M₂`), `sampled_form_bound` [L4d3, `SampledGram`].
+- `inner_eigvec_eigvec`, `norm_sq_sub_smul_eq_sum` (`‖T x − Λ x‖² = ∑ (μ_i − Λ)² ⟪b_i, x⟫²`), `norm_sq_sub_eigvec_eq_sum`, `off_sq_sum_le`,
+  `eigvec_approx` (`‖w − b_{i₀}‖ ≤ 2ε/δ`) [L5a, `EigvecApprox`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1224,7 +1226,17 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   - Done 2026-12-03 06:40 UTC at 45b147e: `oscCombo`, `comboResid`, `polyPhi_X`, `polyPhi_chain_X_one`, `polyPhi_chain_X_two`, `perOp_polyPhi_coarse`, `abs_comb_le`, `combo_residual`, `sq_tsum_le_of_gauss`, `sampled_sq_le`, `abs_mean_mul_le`, `sampled_form_bound` (verified 851/851, first build). Proved as stated for every `d ≥ 1` and all real `α, β`, with `g = oscCombo α β`, `v j = (periodize d g j : ℂ)`, `⟨a, b⟩_d = (1/d) ip a b` and real parts on all three inner products (the vectors are real); the constant is `C = 2 · sampledConst · (A₁ + A₂) · C_r`. Route as in the item: `perOp_polyPhi_coarse` (L3e3a and L3e3b, coarse forms, for `P = 1` and `P = X`) with `oscPhi_eigen`, `oscPsi_eigen` gives `combo_residual` (`|perOp d g − (2πα φ + 6πβ xφ)| ≤ C_r (|α| + |β|) h² e^{−y²}`); `oscQ_periodize` (L3e4) writes the difference as `h ∑_j v_j r_j`; `abs_mean_mul_le` (Cauchy–Schwarz) and `sampled_sq_le` (from `sampled_gauss_sum`, L3e5) bound it. The file has 257 lines (over the usual 150). It imports `BLTAudit.OscillatorOperator`, `BLTAudit.OscillatorGaussian`, `BLTAudit.PolyGaussChain`, `BLTAudit.PolyGaussBound`, `BLTAudit.GaussSecondDifference`, `BLTAudit.GaussPotential`, `BLTAudit.PeriodizationTail`, `BLTAudit.PeriodizedOperator`, `BLTAudit.SampledGaussSum` and `BLTAudit.OscillatorResidual`. Not proved here: the eigenvalue upper bounds (L4e), the gap (L4h); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4e. The upper bounds (estimated difficulty: moderate once L4c–L4d are done): for large `d`, `λ₀,d ≤ 2π + C h` and
   `λ₁,d ≤ 6π + C h`, where `λ₀,d ≤ λ₁,d` are the two lowest eigenvalues of `Q_d` (on real vectors, as in D4): L4c on the span of
-  `S_d φ` and `S_d (xφ)`, which is two-dimensional for large `d` by L4d. File `BLTAudit/OscillatorUpper.lean`.
+  `S_d φ` and `S_d (xφ)`, which is two-dimensional for large `d` by L4d. File `BLTAudit/OscillatorUpper.lean`. (split into L4e1, L4e2)
+  - Split 2026-12-03 07:05 UTC (interactive session). The repository has `Q_d` only as a map on `ZMod (d * d) → ℂ` (`oscQ`, L3a) and its real form `gStdR` (D4a), not as a symmetric linear map on a real inner product space, which L4c needs for Mathlib's eigenvalues. So the operator comes first. With L4d3 the error is `C h²`, better than the `C h` asked. Nothing was attempted; `BLTAudit/OscillatorUpper.lean` is now the file of L4e2.
+- [ ] L4e1. `Q_d` as a symmetric real operator (estimated difficulty: moderate): `oscQR d`, the linear map on
+  `EuclideanSpace ℝ (ZMod (d * d))` given by `d² gStdR`; `oscQR_isSymmetric` (`∑_j x_j (gStdR y)_j = ∑_j (gStdR x)_j y_j`, by the shifts
+  `j ↦ j ± 1`); `inner_oscQR`: `⟪u, oscQR d u⟫ = Re ⟨u, Q_d u⟩` for the complex vector of `u` (`gStd_ofReal` of D4a, `ip_oscQ` of L3a),
+  and `‖u‖² = ∑_j u_j²`. File `BLTAudit/OscillatorReal.lean`.
+  - Being written by the formalize task since 2026-12-03 07:05 UTC (interactive session)
+- [ ] L4e2. The upper bounds (estimated difficulty: moderate): for large `d`, with `λ₀,d`, `λ₁,d` the two lowest eigenvalues of
+  `oscQR d` (L4e1), `λ₀,d ≤ 2π + C h²` (`lowest_mul_norm_sq_le` of L4c with `S_d φ`) and `λ₁,d ≤ 6π + C h²` (`second_le_of_two` of L4c
+  on the span of `S_d φ` and `S_d (xφ)`, linearly independent by L4d1–L4d2, and `sampled_form_bound` of L4d3; the cross term vanishes by
+  L4d1). File `BLTAudit/OscillatorUpper.lean`.
 - [ ] L4f. The first two eigenvalues of `H₀` (estimated difficulty: very high; split when attempted): in a stated class of
   functions (for example `u` with `u, u′, x u ∈ L²`, enough for the limits produced in L4g), `q₀ (u) = ∫ |u′|² + 4π² x² |u|² ≥ 2π ‖u‖²`
   (from `q₀ (u) = ‖u′ + 2πx u‖² + 2π ‖u‖²`), and `q₀ (u) ≥ 6π ‖u‖²` when `⟨u, φ⟩ = 0` (the paper's argument through
@@ -1245,12 +1257,12 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `‖w − h‖ ≤ C ε / δ`; then with L3, L4 and the positive ground vector of D4c,
   `‖h_d − w_d‖_d ≤ C h⁴`, `w_d = v_d / ‖v_d‖_d`. File `BLTAudit/OscillatorEigenvector.lean`. (split into L5a, L5b)
   - Split 2026-12-03 06:25 UTC (interactive session). The abstract step is pure linear algebra and needs none of L4, so it is separated from the application, which needs the gap L4h. (L4e waits for L4d3, which the hourly task is writing; L4f and L4g need tools Mathlib lacks.) Nothing was attempted; `BLTAudit/OscillatorEigenvector.lean` is now the file of L5b.
-- [ ] L5a. The abstract eigenvector step (estimated difficulty: moderate): for a symmetric linear map `T` on a finite-dimensional
+- [x] L5a. The abstract eigenvector step (estimated difficulty: moderate): for a symmetric linear map `T` on a finite-dimensional
   real inner product space with Mathlib's eigenvalues `μ_i` and orthonormal eigenvector basis `b_i` (as in L4c), an index `i₀` and
   `δ > 0` with `Λ + δ ≤ μ_i` for every `i ≠ i₀`, and a unit `w` with `‖T w − Λ w‖ ≤ ε` and `⟨b_{i₀}, w⟩ ≥ 0`: `‖w − b_{i₀}‖ ≤ 2 ε / δ`
   (expand `w` in the basis; the components off `i₀` have square sum `s ≤ ε²/δ²`, and `(1 − ⟨b_{i₀}, w⟩)² ≤ s`). File
   `BLTAudit/EigvecApprox.lean`.
-  - Being written by the formalize task since 2026-12-03 06:25 UTC (interactive session)
+  - Done 2026-12-03 07:05 UTC at 09a5897: `inner_eigvec_eigvec`, `norm_sq_sub_smul_eq_sum`, `norm_sq_sub_eigvec_eq_sum`, `off_sq_sum_le`, `eigvec_approx` (verified 856/856, first build). Proved as stated, for any index `i₀` (not only the lowest), with no assumption on `μ_{i₀}`: the gap hypothesis is `Λ + δ ≤ μ_i` for `i ≠ i₀`. Route as in the item: `‖w‖² = c² + s`, `‖w − b_{i₀}‖² = (c − 1)² + s` and `δ² s ≤ ‖T w − Λ w‖²` (`off_sq_sum_le`), with `c = ⟨b_{i₀}, w⟩ ∈ [0, 1]`, so `‖w − b_{i₀}‖² ≤ 2 s ≤ 2 ε²/δ²`. The file imports `BLTAudit.MinMaxSecond` (L4c). Not proved here: anything about `Q_d` (L5b); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L5b. The ground vector of `Q_d` (estimated difficulty: high): with L5a, L3 (`oscillator_residual`), the gap L4h and the
   positive ground vector of D4c, `‖h_d − w_d‖_d ≤ C h⁴`, `w_d = v_d / ‖v_d‖_d`. File `BLTAudit/OscillatorEigenvector.lean`.
 - [ ] L6. The uniform Zak approximation [HA] (A8)–(A9) (estimated difficulty: very high): the exact
