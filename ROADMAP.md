@@ -1289,6 +1289,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   families equal the `L²` inner products of their limits. Uses L4a and L4b. Mathlib has no Rellich–Kondrachov theorem: when this is
   attempted, record what is missing. File `BLTAudit/OscillatorCompactness.lean`.
   - Being written by the formalize task since 2026-12-03 19:24 UTC (Codex, verification/l4g)
+  - Verified partial result at e9fd2a7 ([run 374](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47187156612), 888/888): `osc_sampled_tail_mass_le` bounds the sampled tail by `C/(16 R²)` and `osc_interpolation_error_le` bounds the squared interpolation error by `C h²/3`. Extraction of a strongly convergent subsequence, identification of its weak derivative, the form liminf and convergence of inner products remain open.
 - [ ] L4h. The gap (A4), the statement of L4 (estimated difficulty: moderate once L4a–L4g are done): `λ₀,d → 2π` and `λ₁,d → 6π`
   along odd `d` (L4e for the upper bounds; L4f and L4g, applied to the first two eigenvectors and their orthogonal limits, for the
   lower bounds), hence for large odd `d` every eigenvalue of `Q_d` other than the lowest is at least `Λ_d + δ` for a fixed `δ > 0`.
