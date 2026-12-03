@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 19:50 UTC at commit `9ea91d98f375`.
+Checked 2026-12-03 20:26 UTC at commit `cdb2c89711cd`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 888 of 888
+- Theorems verified with standard axioms only: 892 of 892
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -398,6 +398,10 @@ Checked 2026-12-03 19:50 UTC at commit `9ea91d98f375`.
 | BLTAudit/NonvanishFromApprox.lean | `BLT.hermiteHyp_of_approx` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_sampled_tail_mass_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_interpolation_error_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.cyclic_shift_sq_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_grid_translate_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.cyclic_point_shift_sq_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_grid_point_shift_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | verified (standard axioms only) |

@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 19:50 UTC",
-  "commit": "9ea91d98f3757dc9f0743630b1942c392aaaea0c",
+  "checked_at": "2026-12-03 20:26 UTC",
+  "commit": "cdb2c89711cdc10b0416e44ddb6f4a9e59e47827",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 888,
-  "verified": 888,
+  "theorems": 892,
+  "verified": 892,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -3893,6 +3893,46 @@
     {
       "file": "BLTAudit/OscillatorCompactness.lean",
       "theorem": "BLT.osc_interpolation_error_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.cyclic_shift_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_grid_translate_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.cyclic_point_shift_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_grid_point_shift_le",
       "axioms": [
         "propext",
         "Classical.choice",
