@@ -139,7 +139,7 @@ theorem osc_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
     ‖cellI (1/d) (b j) (b (j+1)) t - cellI (1/d) (b j) (b (j+1)) s‖^2
       ≤ (t-s) * C := by
   have hd' : (0 : ℝ) < d := Nat.cast_pos.mpr hd
-  have hstep := osc_grid_point_shift_le hd b j 1 (by simpa using Nat.mul_pos hd hd) hC
+  have hstep := osc_grid_point_shift_le hd b j 1 (Nat.mul_pos hd hd) hC
   simp only [Nat.cast_one] at hstep
   let w := (t-s) * (d : ℝ)
   have hw : 0 ≤ w := mul_nonneg (sub_nonneg.mpr hst) hd'.le
@@ -157,6 +157,6 @@ theorem osc_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
       apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
       nlinarith [mul_nonneg hw (sub_nonneg.mpr hw1)]
     _ ≤ w * (1/(d : ℝ) * C) := mul_le_mul_of_nonneg_left hstep hw
-    _ = _ := by dsimp [w]; field_simp [hd'.ne'] <;> ring
+    _ = _ := by dsimp [w]; field_simp [hd'.ne']
 
 end BLT
