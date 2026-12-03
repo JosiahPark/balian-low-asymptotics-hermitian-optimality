@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 16:41 UTC at commit `4769af903283`.
+Checked 2026-12-03 16:53 UTC at commit `1d8531576fe1`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 876 of 876
+- Theorems verified with standard axioms only: 882 of 882
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -336,6 +336,10 @@ Checked 2026-12-03 16:41 UTC at commit `4769af903283`.
 | BLTAudit/GroundState.lean | `BLT.ne_zero_of_eig` | verified (standard axioms only) |
 | BLTAudit/GroundState.lean | `BLT.isGround_unique` | verified (standard axioms only) |
 | BLTAudit/GroundState.lean | `BLT.ground_state` | verified (standard axioms only) |
+| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_deriv` | verified (standard axioms only) |
+| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_energy` | verified (standard axioms only) |
+| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_mean` | verified (standard axioms only) |
+| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_converse` | verified (standard axioms only) |
 | BLTAudit/InterpolationIdentities.lean | `BLT.integral_quad` | verified (standard axioms only) |
 | BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellJ` | verified (standard axioms only) |
 | BLTAudit/InterpolationIdentities.lean | `BLT.hasDerivAt_cellI` | verified (standard axioms only) |
@@ -389,6 +393,8 @@ Checked 2026-12-03 16:41 UTC at commit `4769af903283`.
 | BLTAudit/MinMaxSecond.lean | `BLT.second_le_of_two` | verified (standard axioms only) |
 | BLTAudit/NonvanishFromApprox.lean | `BLT.nonvanish_of_approx` | verified (standard axioms only) |
 | BLTAudit/NonvanishFromApprox.lean | `BLT.hermiteHyp_of_approx` | verified (standard axioms only) |
+| BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | verified (standard axioms only) |
+| BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPhi` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPhiD` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPsi` | verified (standard axioms only) |
