@@ -1086,6 +1086,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `C ≥ 0` with `|polyPhi P (y + s)| ≤ C e^{−y²}` for all `y` and `|s| ≤ 1` (`(y + s)² ≥ y²/2 − 1`, `|P.eval z| ≤ (∑ |aᵢ|)(1 + |z|)^n`,
   and `(1 + |y|)^n e^{−(π/2 − 1) y²}` bounded, e.g. from `Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero`). Uses `polyPhi` of L3e1.
   File `BLTAudit/PolyGaussBound.lean`.
+  - Being written by the formalize task since 2026-12-03 01:12 UTC (hourly task)
 - [ ] L3e3. The pointwise residual (estimated difficulty: high; split when attempted): with
   `R h y = −h⁻² (u (y + h) + u (y − h) − 2 u y) + (4 h⁻² sin² (π h y) − (2π − π² h²/2)) u y`, there is `C` with `|R h y| ≤ C h⁴ e^{−y²}` for
   `0 < h ≤ 1` and all `y`: `centred_difference_of_hasDerivAt` (L3b) on the chains of L3e1 for `φ` and `ψ`, `potential_taylor` (L3c), the
