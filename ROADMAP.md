@@ -204,6 +204,8 @@ Near the zero, and integrals:
   `lowest_upper_abstract`, `second_upper_abstract` (min–max arithmetic), `sampled_eq_inner`, `lowest_upper` (`λ₀,d ≤ 2π + C h²`), `second_upper`
   (`λ₁,d ≤ 6π + C h²`) [L4e2, `OscillatorUpper`].
 
+- `oscContinuumForm`, `osc_continuum_factorization`, `osc_continuum_lower` (factorization and the `2π` lower bound for real compactly supported C¹ functions) [L4f1, `OscillatorFactorization`].
+
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
   `sum_edge_angle_sq_le` [G1, `EdgeAngleComparison`].
@@ -1257,16 +1259,17 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   of `4π` already gives a fixed `δ > 0`; the sharp `4π` is needed only for `λ₁,d → 6π`. Nothing was attempted;
   `BLTAudit/OscillatorContinuumGap.lean` is now the file of L4f4. Class used below: real `u : ℝ → ℝ`, `C¹` with compact support
   (`ContDiff ℝ 1 u`, `HasCompactSupport u`), integrals as Bochner integrals over `ℝ`.
-- [ ] L4f1. The ground-state factorization (estimated difficulty: moderate): for real `u`, `C¹` with compact support,
+- [x] L4f1. The ground-state factorization (estimated difficulty: moderate): for real `u`, `C¹` with compact support,
   `∫ u′² + 4π² x² u² = ∫ (u′ + 2πx u)² + 2π ∫ u²`, hence `q₀ (u) ≥ 2π ∫ u²`. Route: pointwise
   `(u′ + 2πx u)² = u′² + 4π² x² u² + 2π x (u²)′`, and `∫ x (u²)′ = −∫ u²` by integration by parts on an interval `[−R, R]` containing the
   support (`intervalIntegral.integral_mul_deriv_eq_deriv_mul`, then `intervalIntegral.integral_of_le` and the vanishing outside), with the
   integrability of continuous compactly supported functions (`Continuous.integrable_of_hasCompactSupport`). File `BLTAudit/OscillatorFactorization.lean`.
-  - Being written by the formalize task since 2026-12-03 16:14 UTC (Codex, verification/l4f1-l4f2)
+  - Done in [verification run 347](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47150451195) at 2718731: the build and axiom audit passed (878/878). The factorization and lower bound hold for real compactly supported C¹ functions.
 - [ ] L4f2. The ground-state substitution (estimated difficulty: moderate): for `w` real, `C¹` with compact support and `u = oscPhi · w`:
   `u′ + 2πx u = oscPhi · w′` pointwise (`hasDerivAt_oscPhi` of D1), so by L4f1 `q₀ (u) − 2π ∫ u² = ∫ oscPhi² w′²`, and
   `∫ u · oscPhi = ∫ oscPhi² w`; conversely every `u` of the class is `oscPhi · (u / oscPhi)` with `u / oscPhi` of the class
   (`oscPhi > 0`). File `BLTAudit/GroundSubstitution.lean`.
+  - Being written by the formalize task since 2026-12-03 16:34 UTC (Codex, verification/l4f1-l4f2)
 - [ ] L4f3. The Gaussian Poincaré inequality (estimated difficulty: very high; split when attempted): for `w` real, `C¹` with compact support,
   with `γ = oscPhi²` and `m = ∫ γ w / ∫ γ`: `4π ∫ γ (w − m)² ≤ ∫ γ w′²`. Possible routes: the one-dimensional covariance or Muckenhoupt
   argument with `G (x) = γ (x)⁻¹ ∫_{−∞}^x γ (w − m)` (an explicit ODE solution, so no distribution theory), or the commutator identity
