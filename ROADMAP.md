@@ -166,6 +166,18 @@ Near the zero, and integrals:
 - `abs_pow_le_factorial_exp` (`|z|^n ≤ (1 + n!) e^{z²}`), `sq_le_two_mul_add_sq_add_two` (`y² ≤ 2 (y + s)² + 2` for `|s| ≤ 1`),
   `polyPhi_gauss_bound` (`|polyPhi P (y + s)| ≤ C e^{−y²}`, `|s| ≤ 1`), `polyPhi_abs_le`, `polyChain_gauss_bound` (one `C` for all
   `polyPhi (polyChain P k)`, `k ≤ 6`) [L3e2, `PolyGaussBound`].
+- `abs_div_sq_sub_le` (divide the centred-difference bound by `h²`), `second_difference_of_chain_bound`, `gauss_second_difference`
+  (`|(F (y+h) + F (y−h) − 2F y)/h² − F₂ y − h² F₄ y/12| ≤ C h⁴ e^{−y²}` for `F = polyPhi P`), `gauss_second_difference_coarse` (`≤ C h² e^{−y²}`
+  without the `F₄` term) [L3e3a, `GaussSecondDifference`].
+- `polyPhi_X_pow_mul` (`polyPhi (Xⁿ P) y = yⁿ polyPhi P y`), `pow_mul_polyPhi_bound`, `gauss_potential` (`4 h⁻² sin² (π h y)` against
+  `polyPhi P`, to order `h⁴` and to order `h²`) [L3e3b, `GaussPotential`].
+- `quasiU` (`φ + h² ψ`), `residualR`, `residualR_eq`, `pointwise_residual` (`|R h y| ≤ C h⁴ e^{−y²}`) [L3e3c, `PointwiseResidual`].
+- `perOp` (`d² (2f − f(·−h) − f(·+h)) + 4d² sin²(π·/d) f`), `tsum_shift_int` (shift the index of `∑_k f (x + k D)` by `m`), `mod_div_eq`,
+  `sin_sq_shift` (`sin² (π y / D)` is `D`-periodic), `val_add_one_div`, `val_sub_one_div` (`x_{j±1} = x_j ± h + m d`), `periodize_add_one`,
+  `periodize_sub_one`, `tsum_perOp`, `periodize_perOp`, `oscQ_periodize` (`Q_d` of a periodization) [L3e4, `PeriodizedOperator`].
+- `sampleWeight`, `exp_neg_sq_le_exp_neg` (`e^{−t²} ≤ e^{1/4} e^{−t}`), `exp_shift_le`, `abs_shift_tsum_le` (`∑_k |g (x + k d)| ≤ B e^{1/4} W(x) tailConst`),
+  `tele_sum_up`, `tele_sum_down` (telescoping bounds for `(1/d) ∑_i e^{∓…}`), `sampleWeight_sum_le`, `sampledConst`, `sampled_gauss_sum` [L3e5,
+  `SampledGaussSum`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1096,34 +1108,34 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   orders `h⁰` and `h²` cancel by `oscPhi_eigen` (D1) and `quasimode_identity` (L2c), and the `h⁴` terms and remainders are bounded by
   L3e2. File `BLTAudit/PointwiseResidual.lean`. (split into L3e3a, L3e3b, L3e3c)
   - Split 2026-12-03 02:10 UTC (hourly task): the residual needs Gaussian-weighted second-difference expansions for `φ` and `ψ`, a Gaussian-weighted potential expansion and the cancellation of orders `h⁰` and `h²`, too much for one file of about 150 lines. Nothing was attempted; `BLTAudit/PointwiseResidual.lean` is now the file of L3e3c.
-- [ ] L3e3a. Gaussian second differences (estimated difficulty: moderate): for every `P : Polynomial ℝ` there is `C ≥ 0` with
+- [x] L3e3a. Gaussian second differences (estimated difficulty: moderate): for every `P : Polynomial ℝ` there is `C ≥ 0` with
   `|h⁻² (F (y + h) + F (y − h) − 2 F y) − F₂ y − h² F₄ y / 12| ≤ C h⁴ e^{−y²}` for `0 < h ≤ 1` and all `y`, where `F = polyPhi P`,
   `F₂ = polyPhi (polyChain P 2)`, `F₄ = polyPhi (polyChain P 4)`: `polyPhi_centred_difference` (L3e1) with `M = C e^{−y²}` from
   `polyChain_gauss_bound` (L3e2, `k = 6`, `s ∈ [−h, h]`), then divide by `h²`. Also the coarser `|h⁻² (…) − F₂ y| ≤ C′ h² e^{−y²}` (the
   `F₄` term bounded by `polyChain_gauss_bound` at `s = 0`). File `BLTAudit/GaussSecondDifference.lean`.
-  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
-- [ ] L3e3b. Gaussian-weighted potential (estimated difficulty: moderate): with `V h y = 4 h⁻² sin² (π h y)` and `F = polyPhi P`, there is
+  - Done 2026-12-03 03:00 UTC at f0ebb28 (file added at c8a2cd7): `gauss_second_difference`, `gauss_second_difference_coarse`, `second_difference_of_chain_bound`, `abs_div_sq_sub_le` (verified 795/795; this file compiled on its first build). Proved as stated, with `(…) / h²` for `h⁻² (…)`: the fine form with constant `C/360` and the coarse form with `C/360 + C/12`, `C` from `polyChain_gauss_bound` (L3e2). Route as in the item: `polyPhi_centred_difference` (L3e1) with `M = C e^{−y²}` on `[y − h, y + h]`, then `abs_div_sq_sub_le` divides by `h²`. The file imports `BLTAudit.PolyGaussChain` and `BLTAudit.PolyGaussBound`. Not proved here: L3e3b, L3e3c, L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
+- [x] L3e3b. Gaussian-weighted potential (estimated difficulty: moderate): with `V h y = 4 h⁻² sin² (π h y)` and `F = polyPhi P`, there is
   `C ≥ 0` with `|(V h y − (4π² y² − (4π⁴/3) h² y⁴)) F y| ≤ C h⁴ e^{−y²}` and `|(V h y − 4π² y²) F y| ≤ C h² e^{−y²}` for `0 < h ≤ 1`:
   `potential_taylor` (L3c), `y⁶ F y = polyPhi (X⁶ * P) y` and `y⁴ F y = polyPhi (X⁴ * P) y` bounded by `polyPhi_gauss_bound` (L3e2, `s = 0`).
   File `BLTAudit/GaussPotential.lean`.
-  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
-- [ ] L3e3c. The pointwise residual, the statement of L3e3 (estimated difficulty: moderate once L3e3a–L3e3b are done): with `R h y` as in L3e3
+  - Done 2026-12-03 03:00 UTC at f0ebb28 (file added at c8a2cd7): `gauss_potential`, `pow_mul_polyPhi_bound`, `polyPhi_X_pow_mul` (verified 795/795; this file compiled on its first build). Proved as stated, both bounds with the one constant `C = (8π⁶/45) C₆ + (4π⁴/3) C₄`, where `C₆`, `C₄` bound `|y⁶ F y|`, `|y⁴ F y|` (`polyPhi_X_pow_mul`: `y^n polyPhi P y = polyPhi (Xⁿ P) y`, then `polyPhi_abs_le` of L3e2). The file imports `BLTAudit.PolyGaussChain`, `BLTAudit.PolyGaussBound` and `BLTAudit.SinSquareTaylor`. Not proved here: L3e3c, L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
+- [x] L3e3c. The pointwise residual, the statement of L3e3 (estimated difficulty: moderate once L3e3a–L3e3b are done): with `R h y` as in L3e3
   and `u = oscPhi + h² quasiPsi`, `|R h y| ≤ C h⁴ e^{−y²}` for `0 < h ≤ 1`: L3e3a for `P = 1` (fine form) and `P = qPoly` (coarse form,
   identified through `polyPhi_one`, `polyPhi_chain_one_two`, `polyPhi_chain_one_four`, `polyPhi_qPoly`, `polyPhi_chain_qPoly_two` of L3e1),
   L3e3b, and the cancellation of orders `h⁰` and `h²` by `oscPhi_eigen` (D1) and `quasimode_identity` (L2c), with
   `Λ = 2π − π² h²/2`. File `BLTAudit/PointwiseResidual.lean`.
-  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
-- [ ] L3e4. The periodization through `Q_d` (estimated difficulty: moderate): for `f : ℝ → ℝ` with
+  - Done 2026-12-03 03:00 UTC at f0ebb28: `pointwise_residual`, `residualR_eq` (verified 795/795, first build). Proved as stated, with `u = quasiU h = oscPhi + h² quasiPsi` and `R = residualR h y = −(u (y + h) + u (y − h) − 2 u y) / h² + (4 / h² · sin² (π h y) − (2π − π² h²/2)) u y`. `residualR_eq` writes `R` exactly as `−a − h² b + c + h² e + h⁴ (π²/2) ψ` (the errors of L3e3a for `P = 1` fine and `P = qPoly` coarse, and of L3e3b for `P = 1` and `P = qPoly`); orders `h⁰` and `h²` cancel by `linear_combination oscPhi_eigen y + h² · quasimode_identity y`. With L3e3a–L3e3c done, the statement of L3e3 is proved (`pointwise_residual`). The file imports `BLTAudit.OscillatorGaussian`, `BLTAudit.OscillatorQuasimode`, `BLTAudit.PolyGaussChain`, `BLTAudit.PolyGaussBound`, `BLTAudit.GaussSecondDifference` and `BLTAudit.GaussPotential`. Not proved here: the sampled residual bound L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
+- [x] L3e4. The periodization through `Q_d` (estimated difficulty: moderate): for `f : ℝ → ℝ` with
   `∀ x, Summable (fun k : ℤ => f (x + k d))` and `1 ≤ d`, `oscQ d (fun j => (periodize d f j : ℂ)) j = ∑' k : ℤ, (D f) (x_j + k d)` with
   `(D f) y = d² (2 f y − f (y − h) − f (y + h)) + 4 d² sin² (π y / d) f y`: the neighbours `j ± 1` in `ZMod (d * d)` sit at `x_j ± h` up to a
   shift of `k` (at the wraparound `x_{j±1} = x_j ± h ∓ d`), `sin² (π y / d)` is `d`-periodic, the potential of `oscQ_apply` (L3a) is
   `4 d² sin² (π x_j / d)`, and `tsum` is linear on summable families. Uses `periodize` of L3d. File `BLTAudit/PeriodizedOperator.lean`.
-  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
-- [ ] L3e5. Sampled sums of Gaussian-dominated periodizations (estimated difficulty: moderate): for `|g y| ≤ B e^{−y²}` (all `y`) and
+  - Done 2026-12-03 03:00 UTC at f0ebb28: `oscQ_periodize`, `periodize_perOp`, `tsum_perOp`, `periodize_add_one`, `periodize_sub_one`, `val_add_one_div`, `val_sub_one_div`, `tsum_shift_int`, `sin_sq_shift`, `mod_div_eq` (verified 795/795). Proved as stated, with `D f = perOp d f`. `val_add_one_div` and `val_sub_one_div` give `x_{j±1} = x_j ± h + m d` for some `m : ℤ` (also across the wraparound of `ZMod (d * d)`); `tsum_shift_int` removes the shift by `m d` (via `Equiv.addRight`). The first build (c8a2cd7) failed in `val_add_one_div` and `val_sub_one_div`: `push_cast` turned the cast to `ℤ` of a natural quotient into an integer division, so the two sides no longer matched. Fixed at f0ebb28 by generalizing the quotient before casting. The file imports `BLTAudit.OscillatorOperator` and `BLTAudit.PeriodizationTail`. Not proved here: any bound on `perOp d f`, L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
+- [x] L3e5. Sampled sums of Gaussian-dominated periodizations (estimated difficulty: moderate): for `|g y| ≤ B e^{−y²}` (all `y`) and
   `1 ≤ d`, `∀ x, Summable (fun k : ℤ => g (x + k d))`, and with an absolute constant `K`,
   `h ∑_{j : ZMod (d * d)} (∑' k : ℤ, |g (x_j + k d)|)² ≤ K B²` (`∑_k e^{−(x + k d)²} ≤ c e^{−dist(x, dℤ)²}`, then a Riemann-type bound
   `h ∑_{m ∈ ℤ} e^{−2 (m h)²} ≤ c′`; `summable_exp_abs_int` of L3d may help). File `BLTAudit/SampledGaussSum.lean`.
-  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
+  - Done 2026-12-03 03:00 UTC at f0ebb28 (file added at c8a2cd7): `sampled_gauss_sum`, `sampleWeight_sum_le`, `abs_shift_tsum_le`, `exp_shift_le`, `exp_neg_sq_le_exp_neg`, `tele_term_up`, `tele_term_down`, `tele_sum_up`, `tele_sum_down` (verified 795/795; this file compiled on its first build). Proved in a stronger form: the summability hypothesis is not needed (the series of `|g (x + k d)|` converges by comparison), and `K = sampledConst = 2 (e^{1/4} tailConst)² e^{1/4} (e + 1)`. Route (not the item's): `e^{−(x + k d)²} ≤ e^{1/4} W(x) e^{−|k|/4}` with `W(x) = e^{−x²} + e^{−(d − x)²}` for `0 ≤ x ≤ d` (`int_le_sq` of I5), so `(∑_k |g|)² ≤ 2 (B e^{1/4} tailConst)² W(x)`; then `e^{−t²} ≤ e^{1/4} e^{−t}` and two telescoping sums give `(1/d) ∑_j W(x_j) ≤ e^{1/4} (e + 1)`. The file imports `BLTAudit.PeriodizationTail`, `BLTAudit.ZakEnergyIdentity` and `BLTAudit.LowerBoundBookkeeping`. Not proved here: L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L3e6. The residual bound, the statement of L3 (estimated difficulty: moderate once L3e3–L3e5 are done): with
   `sampledNorm d b = √(h ∑_j ‖b j‖²)`, `v_d j = (periodize d u j : ℂ)` and `Λ_d = 2π − π² h²/2`, there are `C, D` with
   `sampledNorm d (oscQ d v_d − (Λ_d : ℂ) • v_d) ≤ C h⁴` for `d ≥ D`: by L3e4 the `j`-th entry is `∑' k, R h (x_j + k d)` (the summands are
