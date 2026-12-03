@@ -1090,11 +1090,26 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   and `(1 + |y|)^n e^{−(π/2 − 1) y²}` bounded, e.g. from `Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero`). Uses `polyPhi` of L3e1.
   File `BLTAudit/PolyGaussBound.lean`.
   - Done 2026-12-03 01:35 UTC at efb90ae: `abs_pow_le_factorial_exp`, `abs_pow_mul_oscPhi_le`, `sq_le_two_mul_add_sq_add_two`, `polyPhi_gauss_bound`, `polyPhi_abs_le`, `polyChain_gauss_bound` (verified 767/767, first build). Proved as stated, with the explicit constant `C = ∑_{i ≤ natDegree P} |coeff i| (1 + i!) e²`, and by a different route than the hint: `|z|^n ≤ (1 + n!) e^{z²}` (`Real.pow_div_factorial_le_exp`), then `e^{z²} e^{−πz²} ≤ e^{−2z²}` (`π ≥ 3`) and `y² ≤ 2 (y + s)² + 2` for `|s| ≤ 1`. `polyChain_gauss_bound` gives one constant for `polyPhi (polyChain P k)`, `k ≤ 6` (the bound L3e3 needs for the chains of L3e1). The file imports `BLTAudit.PolyGaussChain`. Not proved here: L3e3–L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L3e3. The pointwise residual (estimated difficulty: high; split when attempted): with
+- [-] L3e3. The pointwise residual (estimated difficulty: high; split when attempted): with
   `R h y = −h⁻² (u (y + h) + u (y − h) − 2 u y) + (4 h⁻² sin² (π h y) − (2π − π² h²/2)) u y`, there is `C` with `|R h y| ≤ C h⁴ e^{−y²}` for
   `0 < h ≤ 1` and all `y`: `centred_difference_of_hasDerivAt` (L3b) on the chains of L3e1 for `φ` and `ψ`, `potential_taylor` (L3c), the
   orders `h⁰` and `h²` cancel by `oscPhi_eigen` (D1) and `quasimode_identity` (L2c), and the `h⁴` terms and remainders are bounded by
-  L3e2. File `BLTAudit/PointwiseResidual.lean`.
+  L3e2. File `BLTAudit/PointwiseResidual.lean`. (split into L3e3a, L3e3b, L3e3c)
+  - Split 2026-12-03 02:10 UTC (hourly task): the residual needs Gaussian-weighted second-difference expansions for `φ` and `ψ`, a Gaussian-weighted potential expansion and the cancellation of orders `h⁰` and `h²`, too much for one file of about 150 lines. Nothing was attempted; `BLTAudit/PointwiseResidual.lean` is now the file of L3e3c.
+- [ ] L3e3a. Gaussian second differences (estimated difficulty: moderate): for every `P : Polynomial ℝ` there is `C ≥ 0` with
+  `|h⁻² (F (y + h) + F (y − h) − 2 F y) − F₂ y − h² F₄ y / 12| ≤ C h⁴ e^{−y²}` for `0 < h ≤ 1` and all `y`, where `F = polyPhi P`,
+  `F₂ = polyPhi (polyChain P 2)`, `F₄ = polyPhi (polyChain P 4)`: `polyPhi_centred_difference` (L3e1) with `M = C e^{−y²}` from
+  `polyChain_gauss_bound` (L3e2, `k = 6`, `s ∈ [−h, h]`), then divide by `h²`. Also the coarser `|h⁻² (…) − F₂ y| ≤ C′ h² e^{−y²}` (the
+  `F₄` term bounded by `polyChain_gauss_bound` at `s = 0`). File `BLTAudit/GaussSecondDifference.lean`.
+- [ ] L3e3b. Gaussian-weighted potential (estimated difficulty: moderate): with `V h y = 4 h⁻² sin² (π h y)` and `F = polyPhi P`, there is
+  `C ≥ 0` with `|(V h y − (4π² y² − (4π⁴/3) h² y⁴)) F y| ≤ C h⁴ e^{−y²}` and `|(V h y − 4π² y²) F y| ≤ C h² e^{−y²}` for `0 < h ≤ 1`:
+  `potential_taylor` (L3c), `y⁶ F y = polyPhi (X⁶ * P) y` and `y⁴ F y = polyPhi (X⁴ * P) y` bounded by `polyPhi_gauss_bound` (L3e2, `s = 0`).
+  File `BLTAudit/GaussPotential.lean`.
+- [ ] L3e3c. The pointwise residual, the statement of L3e3 (estimated difficulty: moderate once L3e3a–L3e3b are done): with `R h y` as in L3e3
+  and `u = oscPhi + h² quasiPsi`, `|R h y| ≤ C h⁴ e^{−y²}` for `0 < h ≤ 1`: L3e3a for `P = 1` (fine form) and `P = qPoly` (coarse form,
+  identified through `polyPhi_one`, `polyPhi_chain_one_two`, `polyPhi_chain_one_four`, `polyPhi_qPoly`, `polyPhi_chain_qPoly_two` of L3e1),
+  L3e3b, and the cancellation of orders `h⁰` and `h²` by `oscPhi_eigen` (D1) and `quasimode_identity` (L2c), with
+  `Λ = 2π − π² h²/2`. File `BLTAudit/PointwiseResidual.lean`.
 - [ ] L3e4. The periodization through `Q_d` (estimated difficulty: moderate): for `f : ℝ → ℝ` with
   `∀ x, Summable (fun k : ℤ => f (x + k d))` and `1 ≤ d`, `oscQ d (fun j => (periodize d f j : ℂ)) j = ∑' k : ℤ, (D f) (x_j + k d)` with
   `(D f) y = d² (2 f y − f (y − h) − f (y + h)) + 4 d² sin² (π y / d) f y`: the neighbours `j ± 1` in `ZMod (d * d)` sit at `x_j ± h` up to a
