@@ -159,4 +159,39 @@ theorem osc_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
     _ ≤ w * (1/(d : ℝ) * C) := mul_le_mul_of_nonneg_left hstep hw
     _ = _ := by dsimp [w]; field_simp [hd'.ne']
 
+/-- Across cells, the two partial cells and the intervening grid path give a
+uniform modulus in terms of physical distance. The path may cross the cyclic seam. -/
+theorem osc_cross_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (j : ZMod (d*d)) (k : ℕ) (hk : k ≤ d*d)
+    {C s t : ℝ} (hC : oscForm d b ≤ C)
+    (hs : s ∈ Set.Icc 0 (1/(d:ℝ))) (ht : t ∈ Set.Icc 0 (1/(d:ℝ))) :
+    let h := 1/(d:ℝ)
+    let i := j + 1 + (k : ZMod (d*d))
+    ‖cellI h (b j) (b (j+1)) s - cellI h (b i) (b (i+1)) t‖^2 ≤
+      3 * ((h-s) + (k:ℝ)/d + t) * C := by
+  dsimp only
+  let h := 1/(d:ℝ)
+  let i := j + 1 + (k : ZMod (d*d))
+  let x := cellI h (b j) (b (j+1)) s
+  let y := cellI h (b i) (b (i+1)) t
+  have hh : h ≠ 0 := (one_div_pos.mpr (Nat.cast_pos.mpr hd)).ne'
+  have ha := osc_cell_increment_le hd b j hC hs.2 (sub_le_self h hs.1)
+  change ‖cellI h (b j) (b (j+1)) h - x‖^2 ≤ (h-s)*C at ha
+  have hend : cellI h (b j) (b (j+1)) h = b (j+1) := by simp [cellI, hh]
+  rw [hend, norm_sub_rev] at ha
+  have hb := osc_grid_point_shift_le hd b (j+1) k hk hC
+  have hc := osc_cell_increment_le hd b i hC ht.1 (by simpa using ht.2)
+  change ‖y - cellI h (b i) (b (i+1)) 0‖^2 ≤ (t-0)*C at hc
+  simp only [cellI, zero_div, sub_zero, Complex.ofReal_one, one_mul,
+    Complex.ofReal_zero, zero_mul, add_zero] at hc
+  rw [norm_sub_rev] at hc
+  have htri : ‖x-y‖ ≤ ‖x-b (j+1)‖ + ‖b (j+1)-b i‖ + ‖b i-y‖ := by
+    simpa only [← dist_eq_norm] using
+      (dist_triangle x (b i) y).trans (add_le_add (dist_triangle x (b (j+1)) (b i)) (le_refl (dist (b i) y)))
+  have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
+  change ‖b (j+1)-b i‖^2 ≤ _ at hb
+  change ‖x-y‖^2 ≤ _
+  nlinarith [sq_nonneg (‖x-b (j+1)‖ - ‖b (j+1)-b i‖),
+    sq_nonneg (‖b (j+1)-b i‖ - ‖b i-y‖), sq_nonneg (‖x-b (j+1)‖ - ‖b i-y‖)]
+
 end BLT
