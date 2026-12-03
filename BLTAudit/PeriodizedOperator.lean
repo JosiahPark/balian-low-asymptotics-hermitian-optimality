@@ -97,6 +97,7 @@ theorem val_add_one_div (hd : 0 < d) (j : ZMod (d * d)) :
     rw [h1, ZMod.val_natCast]
   refine ⟨-(((j.val + 1) / (d * d) : ℕ) : ℤ), ?_⟩
   rw [h2, mod_div_eq d _ hd]
+  generalize (j.val + 1) / (d * d) = q
   push_cast
   ring
 
@@ -110,7 +111,9 @@ theorem val_sub_one_div (hd : 0 < d) (j : ZMod (d * d)) :
   have h2 : (j - 1).val = (j.val + (d * d - 1)) % (d * d) := by
     rw [h1, ZMod.val_natCast]
   refine ⟨1 - (((j.val + (d * d - 1)) / (d * d) : ℕ) : ℤ), ?_⟩
-  rw [h2, mod_div_eq d _ hd, Nat.cast_add, Nat.cast_sub hdd]
+  rw [h2, mod_div_eq d _ hd]
+  generalize (j.val + (d * d - 1)) / (d * d) = q
+  rw [Nat.cast_add, Nat.cast_sub hdd]
   push_cast
   first
     | (field_simp; ring)
