@@ -1101,24 +1101,29 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `F₂ = polyPhi (polyChain P 2)`, `F₄ = polyPhi (polyChain P 4)`: `polyPhi_centred_difference` (L3e1) with `M = C e^{−y²}` from
   `polyChain_gauss_bound` (L3e2, `k = 6`, `s ∈ [−h, h]`), then divide by `h²`. Also the coarser `|h⁻² (…) − F₂ y| ≤ C′ h² e^{−y²}` (the
   `F₄` term bounded by `polyChain_gauss_bound` at `s = 0`). File `BLTAudit/GaussSecondDifference.lean`.
+  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
 - [ ] L3e3b. Gaussian-weighted potential (estimated difficulty: moderate): with `V h y = 4 h⁻² sin² (π h y)` and `F = polyPhi P`, there is
   `C ≥ 0` with `|(V h y − (4π² y² − (4π⁴/3) h² y⁴)) F y| ≤ C h⁴ e^{−y²}` and `|(V h y − 4π² y²) F y| ≤ C h² e^{−y²}` for `0 < h ≤ 1`:
   `potential_taylor` (L3c), `y⁶ F y = polyPhi (X⁶ * P) y` and `y⁴ F y = polyPhi (X⁴ * P) y` bounded by `polyPhi_gauss_bound` (L3e2, `s = 0`).
   File `BLTAudit/GaussPotential.lean`.
+  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
 - [ ] L3e3c. The pointwise residual, the statement of L3e3 (estimated difficulty: moderate once L3e3a–L3e3b are done): with `R h y` as in L3e3
   and `u = oscPhi + h² quasiPsi`, `|R h y| ≤ C h⁴ e^{−y²}` for `0 < h ≤ 1`: L3e3a for `P = 1` (fine form) and `P = qPoly` (coarse form,
   identified through `polyPhi_one`, `polyPhi_chain_one_two`, `polyPhi_chain_one_four`, `polyPhi_qPoly`, `polyPhi_chain_qPoly_two` of L3e1),
   L3e3b, and the cancellation of orders `h⁰` and `h²` by `oscPhi_eigen` (D1) and `quasimode_identity` (L2c), with
   `Λ = 2π − π² h²/2`. File `BLTAudit/PointwiseResidual.lean`.
+  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
 - [ ] L3e4. The periodization through `Q_d` (estimated difficulty: moderate): for `f : ℝ → ℝ` with
   `∀ x, Summable (fun k : ℤ => f (x + k d))` and `1 ≤ d`, `oscQ d (fun j => (periodize d f j : ℂ)) j = ∑' k : ℤ, (D f) (x_j + k d)` with
   `(D f) y = d² (2 f y − f (y − h) − f (y + h)) + 4 d² sin² (π y / d) f y`: the neighbours `j ± 1` in `ZMod (d * d)` sit at `x_j ± h` up to a
   shift of `k` (at the wraparound `x_{j±1} = x_j ± h ∓ d`), `sin² (π y / d)` is `d`-periodic, the potential of `oscQ_apply` (L3a) is
   `4 d² sin² (π x_j / d)`, and `tsum` is linear on summable families. Uses `periodize` of L3d. File `BLTAudit/PeriodizedOperator.lean`.
+  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
 - [ ] L3e5. Sampled sums of Gaussian-dominated periodizations (estimated difficulty: moderate): for `|g y| ≤ B e^{−y²}` (all `y`) and
   `1 ≤ d`, `∀ x, Summable (fun k : ℤ => g (x + k d))`, and with an absolute constant `K`,
   `h ∑_{j : ZMod (d * d)} (∑' k : ℤ, |g (x_j + k d)|)² ≤ K B²` (`∑_k e^{−(x + k d)²} ≤ c e^{−dist(x, dℤ)²}`, then a Riemann-type bound
   `h ∑_{m ∈ ℤ} e^{−2 (m h)²} ≤ c′`; `summable_exp_abs_int` of L3d may help). File `BLTAudit/SampledGaussSum.lean`.
+  - Being written by the formalize task since 2026-12-03 02:40 UTC (interactive session)
 - [ ] L3e6. The residual bound, the statement of L3 (estimated difficulty: moderate once L3e3–L3e5 are done): with
   `sampledNorm d b = √(h ∑_j ‖b j‖²)`, `v_d j = (periodize d u j : ℂ)` and `Λ_d = 2π − π² h²/2`, there are `C, D` with
   `sampledNorm d (oscQ d v_d − (Λ_d : ℂ) • v_d) ≤ C h⁴` for `d ≥ D`: by L3e4 the `j`-th entry is `∑' k, R h (x_j + k d)` (the summands are
