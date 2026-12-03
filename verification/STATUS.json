@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 03:23 UTC",
-  "commit": "de2fbc708620a4f941cc01898994e0d7fd9f22a1",
+  "checked_at": "2026-12-03 03:33 UTC",
+  "commit": "56c25b9161053c89a66cc37a885bbec51ad9725f",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 795,
-  "verified": 795,
+  "theorems": 800,
+  "verified": 800,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3804,6 +3804,56 @@
     {
       "file": "BLTAudit/OscillatorQuasimode.lean",
       "theorem": "BLT.quasimode_identity_const_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorResidual.lean",
+      "theorem": "BLT.summable_shift_of_gauss",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorResidual.lean",
+      "theorem": "BLT.quasiU_gauss_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorResidual.lean",
+      "theorem": "BLT.perOp_quasiU",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorResidual.lean",
+      "theorem": "BLT.residual_entry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorResidual.lean",
+      "theorem": "BLT.oscillator_residual",
       "axioms": [
         "propext",
         "Classical.choice",

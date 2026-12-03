@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 03:23 UTC at commit `de2fbc708620`.
+Checked 2026-12-03 03:33 UTC at commit `56c25b916105`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 795 of 795
+- Theorems verified with standard axioms only: 800 of 800
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -390,6 +390,11 @@ Checked 2026-12-03 03:23 UTC at commit `de2fbc708620`.
 | BLTAudit/OscillatorQuasimode.lean | `BLT.quasiA_oscPhi` | verified (standard axioms only) |
 | BLTAudit/OscillatorQuasimode.lean | `BLT.quasiH0_psi` | verified (standard axioms only) |
 | BLTAudit/OscillatorQuasimode.lean | `BLT.quasimode_identity_const_mul` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.summable_shift_of_gauss` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.quasiU_gauss_bound` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.perOp_quasiU` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.residual_entry` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.oscillator_residual` | verified (standard axioms only) |
 | BLTAudit/PeriodizationTail.lean | `BLT.exp_abs_natCast_div` | verified (standard axioms only) |
 | BLTAudit/PeriodizationTail.lean | `BLT.exp_abs_neg_natCast_div` | verified (standard axioms only) |
 | BLTAudit/PeriodizationTail.lean | `BLT.summable_exp_abs_int` | verified (standard axioms only) |
