@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 05:41 UTC",
-  "commit": "51abd0739de98c85c5fb59da680439e2217ee145",
+  "checked_at": "2026-12-03 05:58 UTC",
+  "commit": "92d8edb2247523353920058f62d69792410178b3",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 826,
-  "verified": 826,
+  "theorems": 832,
+  "verified": 832,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -4274,6 +4274,66 @@
     {
       "file": "BLTAudit/PeriodizationTail.lean",
       "theorem": "BLT.periodize_tail_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PeriodizeParity.lean",
+      "theorem": "BLT.val_neg_div",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PeriodizeParity.lean",
+      "theorem": "BLT.periodize_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PeriodizeParity.lean",
+      "theorem": "BLT.sum_periodize_even_odd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PeriodizeParity.lean",
+      "theorem": "BLT.oscPhi_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PeriodizeParity.lean",
+      "theorem": "BLT.oscPsi_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PeriodizeParity.lean",
+      "theorem": "BLT.sum_periodize_oscPhi_oscPsi",
       "axioms": [
         "propext",
         "Classical.choice",

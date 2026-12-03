@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 05:41 UTC at commit `51abd0739de9`.
+Checked 2026-12-03 05:58 UTC at commit `92d8edb22475`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 826 of 826
+- Theorems verified with standard axioms only: 832 of 832
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -437,6 +437,12 @@ Checked 2026-12-03 05:41 UTC at commit `51abd0739de9`.
 | BLTAudit/PeriodizationTail.lean | `BLT.tailTerm_le` | verified (standard axioms only) |
 | BLTAudit/PeriodizationTail.lean | `BLT.tail_sum_le` | verified (standard axioms only) |
 | BLTAudit/PeriodizationTail.lean | `BLT.periodize_tail_le` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.val_neg_div` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.periodize_neg` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.sum_periodize_even_odd` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.oscPhi_neg` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.oscPsi_neg` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.sum_periodize_oscPhi_oscPsi` | verified (standard axioms only) |
 | BLTAudit/PeriodizedOperator.lean | `BLT.tsum_shift_int` | verified (standard axioms only) |
 | BLTAudit/PeriodizedOperator.lean | `BLT.mod_div_eq` | verified (standard axioms only) |
 | BLTAudit/PeriodizedOperator.lean | `BLT.sin_sq_shift` | verified (standard axioms only) |
