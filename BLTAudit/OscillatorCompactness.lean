@@ -241,4 +241,30 @@ theorem osc_node_norm_sq_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   have sq := pow_le_pow_left₀ (norm_nonneg _) tri 2
   nlinarith [sq_nonneg (‖b j - b (j+k)‖ - ‖b (j+k)‖)]
 
+/-- All values of the affine interpolant obey the same grid-independent
+bound as its nodes when sampled mass is at most one. -/
+theorem osc_cell_norm_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (j : ZMod (d*d)) {C s : ℝ}
+    (hm : (1/(d:ℝ)) * ∑ i, ‖b i‖^2 ≤ 1) (hC : oscForm d b ≤ C)
+    (hs : s ∈ Set.Icc 0 (1/(d:ℝ))) :
+    ‖cellI (1/d) (b j) (b (j+1)) s‖ ≤ Real.sqrt (2*(1+C)) := by
+  let w := s / (1/(d:ℝ))
+  have hh : 0 < 1/(d:ℝ) := one_div_pos.mpr (Nat.cast_pos.mpr hd)
+  have hw : 0 ≤ w := div_nonneg hs.1 hh.le
+  have hw' : w ≤ 1 := (div_le_one hh).mpr hs.2
+  have node (i : ZMod (d*d)) : ‖b i‖ ≤ Real.sqrt (2*(1+C)) := by
+    have h := osc_node_norm_sq_le hd b i hm hC
+    exact (Real.sqrt_sq (norm_nonneg _)) ▸ Real.sqrt_le_sqrt h
+  unfold cellI
+  calc
+    _ ≤ _ := norm_add_le _ _
+    _ = (1-w)*‖b j‖ + w*‖b (j+1)‖ := by
+      simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+      change |1-w| * _ + |w| * _ = _
+      rw [abs_of_nonneg (sub_nonneg.mpr hw'), abs_of_nonneg hw]
+    _ ≤ (1-w)*Real.sqrt (2*(1+C)) + w*Real.sqrt (2*(1+C)) :=
+      add_le_add (mul_le_mul_of_nonneg_left (node j) (sub_nonneg.mpr hw'))
+        (mul_le_mul_of_nonneg_left (node (j+1)) hw)
+    _ = _ := by ring
+
 end BLT
