@@ -1275,6 +1275,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   argument with `G (x) = γ (x)⁻¹ ∫_{−∞}^x γ (w − m)` (an explicit ODE solution, so no distribution theory), or the commutator identity
   `(L w)′ = L (w′) + 4π w′` for `L w = −w″ + 4πx w′`. A proof with some explicit `c > 0` in place of `4π` is worth recording as a weaker
   version (it suffices for the gap of L4h, not for `λ₁,d → 6π`). File `BLTAudit/GaussPoincare.lean`.
+  - Being written by the formalize task since 2026-12-03 17:08 UTC (Codex, verification/l4f3)
 - [ ] L4f4. The statement of L4f in the class (estimated difficulty: moderate once L4f1–L4f3 are done): for real `u`, `C¹` with compact
   support, `q₀ (u) ≥ 2π ∫ u²`, and `q₀ (u) ≥ 6π ∫ u²` when `∫ u · oscPhi = 0` (L4f2 with `w = u / oscPhi`, then L4f3 with `m = 0`). The
   docstring must record that the limits produced in L4g are not known to lie in this class: extending the bounds to `u ∈ L²` with
