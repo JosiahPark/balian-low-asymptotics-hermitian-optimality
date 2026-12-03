@@ -194,4 +194,51 @@ theorem osc_cross_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   nlinarith [sq_nonneg (‖x-b (j+1)‖ - ‖b (j+1)-b i‖),
     sq_nonneg (‖b (j+1)-b i‖ - ‖b i-y‖), sq_nonneg (‖x-b (j+1)‖ - ‖b i-y‖)]
 
+/-- Unit sampled mass supplies a node of modulus at most one in every block
+of d consecutive nodes (one unit of physical length). -/
+theorem osc_exists_small_node {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (j : ZMod (d*d))
+    (hm : (1/(d:ℝ)) * ∑ i, ‖b i‖^2 ≤ 1) :
+    ∃ k ∈ range d, ‖b (j+k)‖^2 ≤ 1 := by
+  have hdd : d ≤ d*d := by nlinarith [Nat.mul_le_mul_left d (show 1 ≤ d from hd)]
+  have inj : Set.InjOn (fun t : ℕ => j + (t : ZMod (d*d))) (range d) := by
+    intro a ha c hc hac
+    have eq := congrArg ZMod.val (add_left_cancel hac)
+    simpa only [ZMod.val_natCast_of_lt ((mem_range.mp ha).trans_le hdd),
+      ZMod.val_natCast_of_lt ((mem_range.mp hc).trans_le hdd)] using eq
+  have total : ∑ i, ‖b i‖^2 ≤ (d:ℝ) := by
+    have hd' : (0:ℝ) < d := Nat.cast_pos.mpr hd
+    calc
+      _ = (d:ℝ) * ((1/(d:ℝ)) * ∑ i, ‖b i‖^2) := by field_simp
+      _ ≤ (d:ℝ) * 1 := mul_le_mul_of_nonneg_left hm hd'.le
+      _ = _ := mul_one _
+  by_contra! hall
+  have strict := sum_lt_sum_of_nonempty (nonempty_range_iff.mpr hd.ne')
+    (fun k hk => hall k hk)
+  have bound : ∑ k ∈ range d, ‖b (j+k)‖^2 ≤ ∑ i, ‖b i‖^2 := by
+    rw [← sum_image inj (f := fun i => ‖b i‖^2)]
+    exact sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun i _ _ => sq_nonneg _)
+  have hlt : (d:ℝ) < ∑ k ∈ range d, ‖b (j+k)‖^2 := by simpa using strict
+  exact (not_lt_of_ge (bound.trans total)) hlt
+
+/-- Uniform pointwise boundedness at every grid node, independent of d. -/
+theorem osc_node_norm_sq_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (j : ZMod (d*d)) {C : ℝ}
+    (hm : (1/(d:ℝ)) * ∑ i, ‖b i‖^2 ≤ 1) (hC : oscForm d b ≤ C) :
+    ‖b j‖^2 ≤ 2 * (1+C) := by
+  obtain ⟨k,hk,hsmall⟩ := osc_exists_small_node hd b j hm
+  have hkd := (mem_range.mp hk).le
+  have hdd : d ≤ d*d := by nlinarith [Nat.mul_le_mul_left d (show 1 ≤ d from hd)]
+  have hdiff := osc_grid_point_shift_le hd b j k (hkd.trans hdd) hC
+  have hC0 : 0 ≤ C := by
+    have hkin := (kinetic_le_oscForm b).trans hC
+    exact le_trans (by positivity) hkin
+  have ratio : (k:ℝ)/d ≤ 1 := (div_le_one (Nat.cast_pos.mpr hd)).mpr (by exact_mod_cast hkd)
+  have hdiff' := hdiff.trans (mul_le_mul_of_nonneg_right ratio hC0)
+  rw [one_mul] at hdiff'
+  have tri : ‖b j‖ ≤ ‖b j - b (j+k)‖ + ‖b (j+k)‖ := by
+    simpa only [sub_add_cancel] using norm_add_le (b j - b (j+k)) (b (j+k))
+  have sq := pow_le_pow_left₀ (norm_nonneg _) tri 2
+  nlinarith [sq_nonneg (‖b j - b (j+k)‖ - ‖b (j+k)‖)]
+
 end BLT
