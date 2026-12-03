@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 06:29 UTC at commit `94af38f397d5`.
+Checked 2026-12-03 06:37 UTC at commit `45b147e603a5`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 841 of 841
+- Theorems verified with standard axioms only: 851 of 851
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -539,6 +539,16 @@ Checked 2026-12-03 06:29 UTC at commit `94af38f397d5`.
 | BLTAudit/SampledGaussSum.lean | `BLT.tele_sum_down` | verified (standard axioms only) |
 | BLTAudit/SampledGaussSum.lean | `BLT.sampleWeight_sum_le` | verified (standard axioms only) |
 | BLTAudit/SampledGaussSum.lean | `BLT.sampled_gauss_sum` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.polyPhi_X` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.polyPhi_chain_X_one` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.polyPhi_chain_X_two` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.perOp_polyPhi_coarse` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.abs_comb_le` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.combo_residual` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.sq_tsum_le_of_gauss` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.sampled_sq_le` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.abs_mean_mul_le` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.sampled_form_bound` | verified (standard axioms only) |
 | BLTAudit/SampledNormLower.lean | `BLT.block_sum_sq_ge` | verified (standard axioms only) |
 | BLTAudit/SampledNormLower.lean | `BLT.oscPhi_bound` | verified (standard axioms only) |
 | BLTAudit/SampledNormLower.lean | `BLT.oscPsi_bound` | verified (standard axioms only) |

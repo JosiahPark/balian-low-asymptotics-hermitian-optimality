@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 06:29 UTC",
-  "commit": "94af38f397d536caf06bb8109fee6d37d49b3c4c",
+  "checked_at": "2026-12-03 06:37 UTC",
+  "commit": "45b147e603a5320638a8321776579143f8dac884",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 841,
-  "verified": 841,
+  "theorems": 851,
+  "verified": 851,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -5294,6 +5294,106 @@
     {
       "file": "BLTAudit/SampledGaussSum.lean",
       "theorem": "BLT.sampled_gauss_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.polyPhi_X",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.polyPhi_chain_X_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.polyPhi_chain_X_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.perOp_polyPhi_coarse",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.abs_comb_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.combo_residual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.sq_tsum_le_of_gauss",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.sampled_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.abs_mean_mul_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledGram.lean",
+      "theorem": "BLT.sampled_form_bound",
       "axioms": [
         "propext",
         "Classical.choice",
