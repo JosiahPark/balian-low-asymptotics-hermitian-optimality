@@ -1143,11 +1143,53 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `sampledNorm d (oscQ d v_d − (Λ_d : ℂ) • v_d) ≤ C h⁴` for `d ≥ D`: by L3e4 the `j`-th entry is `∑' k, R h (x_j + k d)` (the summands are
   `d² (…) + V u − Λ_d u = R h`), then L3e3 and L3e5. File `BLTAudit/OscillatorResidual.lean`.
   - Done 2026-12-03 03:33 UTC at 56c25b9: `oscillator_residual`, `residual_entry`, `perOp_quasiU`, `quasiU_gauss_bound`, `summable_shift_of_gauss` (verified 800/800, first build). Proved in a slightly stronger form: `D = 1` (every `d ≥ 1`), with `C = √sampledConst · C₀`, `C₀` from `pointwise_residual`; `Λ_d` is written `2π − π² (1/d)²/2` and `v_d = quasiV d`. `perOp_quasiU` gives `perOp d u = R h + Λ_d u` exactly for `h = 1/d`, so the `j`-th entry is `∑' k, R h (x_j + k d)` (`residual_entry`, through `oscQ_periodize`); then `sampled_gauss_sum` (L3e5) with the bound of L3e3. The summability of `u` and `R h` along every coset `x + dℤ` (needed by `oscQ_periodize`) comes from `abs_shift_tsum_le` after moving `x` into `[0, d)` (`summable_shift_of_gauss`). With L3e1–L3e6 done, the statement of L3 is proved. The file imports `BLTAudit.OscillatorOperator`, `BLTAudit.OscillatorGaussian`, `BLTAudit.OscillatorQuasimode`, `BLTAudit.PolyGaussChain`, `BLTAudit.PolyGaussBound`, `BLTAudit.PointwiseResidual`, `BLTAudit.PeriodizationTail`, `BLTAudit.PeriodizedOperator` and `BLTAudit.SampledGaussSum`. Not proved here: the spectral gap L4, L5–L7, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L4. Uniform spectral separation (A4) (estimated difficulty: very high; split when attempted): for
+- [-] L4. Uniform spectral separation (A4) (estimated difficulty: very high; split when attempted): for
   large odd `d` every eigenvalue of `Q_d` other than the lowest stays at distance at least a fixed
   `δ > 0` from `Λ_d`, from `λ₀,d → 2π` and `λ₁,d → 6π`: the interpolation identities (A1), the tail bound
   (A2), lower semicontinuity (A3), the upper bounds from sampled `φ` and `x φ`, and the first two
-  eigenvalues of `H₀` (`a = ∂ + 2πx`, `H₀ = a* a + 2π`). File `BLTAudit/OscillatorGap.lean`.
+  eigenvalues of `H₀` (`a = ∂ + 2πx`, `H₀ = a* a + 2π`). File `BLTAudit/OscillatorGap.lean`. (split into L4a, L4b, L4c, L4d, L4e, L4f, L4g, L4h)
+  - Split 2026-12-03 03:50 UTC (interactive session; Josiah chose the paper's route, with the finite parts first): (A4) needs the finite form bounds and interpolation identities (A1)–(A2), the easy half of min–max for the second eigenvalue, sampled Gram and form limits for `φ` and `xφ`, the first two eigenvalues of `H₀`, and the compactness and lower-semicontinuity step (A3). That is far too much for one file. The finite parts come first (L4a–L4e). L4f and L4g need tools this Mathlib lacks: `H¹` and distributional ODE theory for `H₀`, and a Rellich-type compactness theorem. Nothing was attempted; `BLTAudit/OscillatorGap.lean` is now the file of L4h. Notation: `h = 1/d`, `x_j = j.val / d` for `j : ZMod (d * d)`, `ρ (x) = min x (d − x)` (the distance of `x ∈ [0, d)` to `dℤ`), `‖b‖_d² = h ∑_j ‖b j‖²` (`sampledNorm` of L3e6), `φ = oscPhi`, `S_d = periodize`.
+- [ ] L4a. The form and its tail bound (estimated difficulty: moderate): `oscForm d b = h ∑_j (d² ‖b j − b (j + 1)‖² + 4 d² sin² (π j.val / d²) ‖b j‖²)`
+  (`= h · Re ⟨b, Q_d b⟩` by `re_ip_oscQ_eq_sum` of L3a); `potential_ge_sq`: `16 ρ (x)² ≤ 4 d² sin² (π x / d)` for `0 ≤ x < d`
+  (`sin t ≥ 2t/π` on `[0, π/2]`, e.g. `Real.mul_le_sin`, and `sin² (π x / d) = sin² (π (d − x) / d)`); hence `kinetic_le_oscForm`
+  (`h ∑_j d² ‖b j − b (j + 1)‖² ≤ oscForm d b`) and `moment_le_oscForm` (`h ∑_j ρ (x_j)² ‖b j‖² ≤ oscForm d b / 16`), the finite part of (A2).
+  File `BLTAudit/OscillatorTail.lean`.
+  - Being written by the formalize task since 2026-12-03 03:50 UTC (interactive session)
+- [ ] L4b. The interpolation identities (A1) (estimated difficulty: moderate): on the cell `[x_j, x_j + h]` let
+  `I b (x_j + s) = (1 − s/h) b j + (s/h) b (j + 1)` and `J b = b j`. Per cell, as interval integrals over `s ∈ [0, h]`:
+  `∫ ‖J b‖² = h ‖b j‖²`, `∫ ‖(I b)′‖² = h⁻¹ ‖b (j + 1) − b j‖²`, `∫ ‖I b‖² = h (‖b j‖² + ‖b (j + 1)‖² + Re (b j · conj (b (j + 1))))/3` and
+  `∫ ‖I b − J b‖² = (h/3) ‖b (j + 1) − b j‖²`. Summed over `j : ZMod (d * d)` (the last cell joins across the seam), these give
+  the paper's `‖J_d b‖² = ‖b‖_d²`, `∫ |(I_d b)′|² = K_d`, `‖I_d b‖² = ‖b‖_d² − (h²/6) K_d` and `‖I_d b − J_d b‖² = (h²/3) K_d`,
+  with `K_d = h ∑_j h⁻² ‖b (j + 1) − b j‖²`. (The paper writes `h²/12` in the last identity, which is the value for the centred
+  Voronoi cells it uses for `J_d`. With `J b = b j` on `[x_j, x_j + h)` the constant is `h²/3`. Prove the version that holds, and
+  record which convention it uses.) File `BLTAudit/InterpolationIdentities.lean`.
+- [ ] L4c. The second eigenvalue, the easy half of min–max (estimated difficulty: moderate): for a symmetric linear map `T` on a
+  finite-dimensional real inner product space, with `LinearMap.IsSymmetric.eigenvalues` and `eigenvectorBasis` (Mathlib), sorted
+  `λ₀ ≤ λ₁ ≤ …`: `⟪x, T x⟫ ≥ λ₀ ‖x‖²`; `⟪x, T x⟫ ≥ λ₁ ‖x‖²` when `x` is orthogonal to a `λ₀`-eigenvector; and for every
+  two-dimensional subspace `V`, `λ₁ ≤ sup {⟪x, T x⟫ : x ∈ V, ‖x‖ = 1}` (if the dimension is at least 2). Pure linear algebra,
+  with no oscillator. File `BLTAudit/MinMaxSecond.lean`.
+- [ ] L4d. The sampled Gram matrix and form of `φ` and `xφ` (estimated difficulty: high; split when attempted): for
+  `f, g ∈ {φ, xφ}`, `⟨S_d f, S_d g⟩_d → ⟨f, g⟩_{L²}` and `⟨S_d f, Q_d S_d g⟩_d → ⟨f, H₀ g⟩` (`= 2π ⟨f, g⟩` and `6π ⟨f, g⟩` on `φ` and `xφ`;
+  `⟨φ, xφ⟩ = 0`), with an explicit rate `O(h)`. Route: a Riemann-sum bound `|h ∑_{m ∈ ℤ} F (m h) − ∫ F| ≤ C h` for `F` with `F`,
+  `F′` Gaussian-dominated (mean value on each cell), the products of periodizations (cross terms `k ≠ k′` are `O(e^{−c d²})` by
+  L3d), `oscQ_periodize` (L3e4) with the expansions of L3e3a–L3e3b, and the Gaussian moments of L2b. File `BLTAudit/SampledGram.lean`.
+- [ ] L4e. The upper bounds (estimated difficulty: moderate once L4c–L4d are done): for large `d`, `λ₀,d ≤ 2π + C h` and
+  `λ₁,d ≤ 6π + C h`, where `λ₀,d ≤ λ₁,d` are the two lowest eigenvalues of `Q_d` (on real vectors, as in D4): L4c on the span of
+  `S_d φ` and `S_d (xφ)`, which is two-dimensional for large `d` by L4d. File `BLTAudit/OscillatorUpper.lean`.
+- [ ] L4f. The first two eigenvalues of `H₀` (estimated difficulty: very high; split when attempted): in a stated class of
+  functions (for example `u` with `u, u′, x u ∈ L²`, enough for the limits produced in L4g), `q₀ (u) = ∫ |u′|² + 4π² x² |u|² ≥ 2π ‖u‖²`
+  (from `q₀ (u) = ‖u′ + 2πx u‖² + 2π ‖u‖²`), and `q₀ (u) ≥ 6π ‖u‖²` when `⟨u, φ⟩ = 0` (the paper's argument through
+  `H₀ a = a (H₀ − 4π)` and the cutoff estimate). Mathlib has no `H¹` or distributional ODE theory: when this is attempted, either
+  prove it in the class where the argument goes through, or record exactly what is missing. File `BLTAudit/OscillatorContinuumGap.lean`.
+- [ ] L4g. Compactness and lower semicontinuity (A2)–(A3) (estimated difficulty: very high; split when attempted): for real
+  `‖·‖_d`-unit vectors `b_d` with `oscForm d (b_d) ≤ C`, the step functions `J_d b_d` (extended by zero off the circle) have a
+  subsequence converging in `L² (ℝ)` to some `u`, with `q₀ (u) ≤ liminf oscForm d (b_d)`, and limits of inner products of two such
+  families equal the `L²` inner products of their limits. Uses L4a and L4b. Mathlib has no Rellich–Kondrachov theorem: when this is
+  attempted, record what is missing. File `BLTAudit/OscillatorCompactness.lean`.
+- [ ] L4h. The gap (A4), the statement of L4 (estimated difficulty: moderate once L4a–L4g are done): `λ₀,d → 2π` and `λ₁,d → 6π`
+  along odd `d` (L4e for the upper bounds; L4f and L4g, applied to the first two eigenvectors and their orthogonal limits, for the
+  lower bounds), hence for large odd `d` every eigenvalue of `Q_d` other than the lowest is at least `Λ_d + δ` for a fixed `δ > 0`.
+  File `BLTAudit/OscillatorGap.lean`.
 - [ ] L5. Quantitative eigenvector approximation (A7) (estimated difficulty: high): an abstract step for a
   real symmetric operator with a simple lowest eigenvalue, unit ground vector `h`, the rest of the
   spectrum at distance `≥ δ` from `Λ`, and a unit `w` with `‖(Q − Λ) w‖ ≤ ε` and `⟨w, h⟩ ≥ 0`:
