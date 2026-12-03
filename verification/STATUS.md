@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 19:37 UTC at commit `0f8b1f6bd684`.
+Checked 2026-12-03 19:44 UTC at commit `e9fd2a71070d`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 886 of 886
+- Theorems verified with standard axioms only: 888 of 888
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -396,6 +396,8 @@ Checked 2026-12-03 19:37 UTC at commit `0f8b1f6bd684`.
 | BLTAudit/MinMaxSecond.lean | `BLT.second_le_of_two` | verified (standard axioms only) |
 | BLTAudit/NonvanishFromApprox.lean | `BLT.nonvanish_of_approx` | verified (standard axioms only) |
 | BLTAudit/NonvanishFromApprox.lean | `BLT.hermiteHyp_of_approx` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_sampled_tail_mass_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_interpolation_error_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | verified (standard axioms only) |

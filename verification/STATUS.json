@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 19:37 UTC",
-  "commit": "0f8b1f6bd6843cab51060b1cbd83bbca738e07d9",
+  "checked_at": "2026-12-03 19:44 UTC",
+  "commit": "e9fd2a71070d517b8a14d3d15fd6f91c183e6608",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 886,
-  "verified": 886,
+  "theorems": 888,
+  "verified": 888,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -3873,6 +3873,26 @@
     {
       "file": "BLTAudit/NonvanishFromApprox.lean",
       "theorem": "BLT.hermiteHyp_of_approx",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_sampled_tail_mass_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_interpolation_error_le",
       "axioms": [
         "propext",
         "Classical.choice",
