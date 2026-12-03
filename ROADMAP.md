@@ -205,6 +205,7 @@ Near the zero, and integrals:
   (`λ₁,d ≤ 6π + C h²`) [L4e2, `OscillatorUpper`].
 - `oscContinuumForm`, `osc_continuum_factorization`, `osc_continuum_lower` (factorization and the `2π` lower bound for real compactly supported C¹ functions) [L4f1, `OscillatorFactorization`].
 - `ground_substitution_deriv`, `ground_substitution_energy`, `ground_substitution_mean`, `ground_substitution_converse` (the substitution `u = oscPhi · w` on the test class) [L4f2, `GroundSubstitution`].
+- `weighted_mean_minimizes_sq`, `sq_sub_le_interval_deriv_energy`, `gauss_poincare` (sharp Gaussian Poincaré inequality on the test class) [L4f3, `GaussPoincare`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1270,12 +1271,12 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `∫ u · oscPhi = ∫ oscPhi² w`; conversely every `u` of the class is `oscPhi · (u / oscPhi)` with `u / oscPhi` of the class
   (`oscPhi > 0`). File `BLTAudit/GroundSubstitution.lean`.
   - Done in [verification run 349](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47153201618) at ad1c64c: build and axiom audit passed (882/882). Division by the positive Gaussian gives the converse on the same real compactly supported C¹ class.
-- [ ] L4f3. The Gaussian Poincaré inequality (estimated difficulty: very high; split when attempted): for `w` real, `C¹` with compact support,
+- [x] L4f3. The Gaussian Poincaré inequality (estimated difficulty: very high; split when attempted): for `w` real, `C¹` with compact support,
   with `γ = oscPhi²` and `m = ∫ γ w / ∫ γ`: `4π ∫ γ (w − m)² ≤ ∫ γ w′²`. Possible routes: the one-dimensional covariance or Muckenhoupt
   argument with `G (x) = γ (x)⁻¹ ∫_{−∞}^x γ (w − m)` (an explicit ODE solution, so no distribution theory), or the commutator identity
   `(L w)′ = L (w′) + 4π w′` for `L w = −w″ + 4πx w′`. A proof with some explicit `c > 0` in place of `4π` is worth recording as a weaker
   version (it suffices for the gap of L4h, not for `λ₁,d → 6π`). File `BLTAudit/GaussPoincare.lean`.
-  - Being written by the formalize task since 2026-12-03 17:08 UTC (Codex, verification/l4f3)
+  - Done at fecc11d: `gauss_poincare` proves the sharp 4π inequality for real compactly supported C¹ functions. Build and axiom audit passed (885/885) in [run 361](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47173085452).
 - [ ] L4f4. The statement of L4f in the class (estimated difficulty: moderate once L4f1–L4f3 are done): for real `u`, `C¹` with compact
   support, `q₀ (u) ≥ 2π ∫ u²`, and `q₀ (u) ≥ 6π ∫ u²` when `∫ u · oscPhi = 0` (L4f2 with `w = u / oscPhi`, then L4f3 with `m = 0`). The
   docstring must record that the limits produced in L4g are not known to lie in this class: extending the bounds to `u ∈ L²` with

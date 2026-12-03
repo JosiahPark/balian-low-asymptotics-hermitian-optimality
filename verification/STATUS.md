@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 16:53 UTC at commit `1d8531576fe1`.
+Checked 2026-12-03 18:37 UTC at commit `db55174bd7ab`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 882 of 882
+- Theorems verified with standard axioms only: 885 of 885
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -243,6 +243,9 @@ Checked 2026-12-03 16:53 UTC at commit `1d8531576fe1`.
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_zakA0` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussKappa_eq_neg_I` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussPhase_near_zero_neg_I` | verified (standard axioms only) |
+| BLTAudit/GaussPoincare.lean | `BLT.weighted_mean_minimizes_sq` | verified (standard axioms only) |
+| BLTAudit/GaussPoincare.lean | `BLT.sq_sub_le_interval_deriv_energy` | verified (standard axioms only) |
+| BLTAudit/GaussPoincare.lean | `BLT.gauss_poincare` | verified (standard axioms only) |
 | BLTAudit/GaussPotential.lean | `BLT.polyPhi_X_pow_mul` | verified (standard axioms only) |
 | BLTAudit/GaussPotential.lean | `BLT.pow_mul_polyPhi_bound` | verified (standard axioms only) |
 | BLTAudit/GaussPotential.lean | `BLT.gauss_potential` | verified (standard axioms only) |

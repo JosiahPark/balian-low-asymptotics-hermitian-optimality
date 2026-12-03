@@ -1,13 +1,18 @@
 {
-  "checked_at": "2026-12-03 16:53 UTC",
-  "commit": "1d8531576fe1303ee22df5bfbf7464f7d05c0c86",
+  "checked_at": "2026-12-03 18:37 UTC",
+  "commit": "db55174bd7ab315d06aca39a67d0d557c577e04e",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 882,
-  "verified": 882,
+  "theorems": 885,
+  "verified": 885,
   "problems": [],
   "skipped_private": [
+    "BLT.poincare_sq_support",
+    "BLT.poincare_primitive",
+    "BLT.poincare_anchored",
+    "BLT.poincare_weighted_integrable",
+    "BLT.poincare_combine",
     "BLT.ground_phi_pos",
     "BLT.ground_phi_cd",
     "BLT.factorization_square_support"
@@ -2338,6 +2343,36 @@
     {
       "file": "BLTAudit/GaussPhaseNearZero.lean",
       "theorem": "BLT.gaussPhase_near_zero_neg_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPoincare.lean",
+      "theorem": "BLT.weighted_mean_minimizes_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPoincare.lean",
+      "theorem": "BLT.sq_sub_le_interval_deriv_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPoincare.lean",
+      "theorem": "BLT.gauss_poincare",
       "axioms": [
         "propext",
         "Classical.choice",
