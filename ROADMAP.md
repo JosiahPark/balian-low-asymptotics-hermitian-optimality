@@ -185,6 +185,8 @@ Near the zero, and integrals:
 - `integral_quad` (`∫₀^h (α + β s + γ s²) = α h + β h²/2 + γ h³/3`), `cellI` (`(1 − s/h) a + (s/h) b` on one cell), `hasDerivAt_cellI`,
   `integral_cellI` (`∫₀^h ‖cellI‖² = h (‖a‖² + ‖b‖² + Re (a conj b))/3`), `integral_cellI_sub`, and the sums over `ZMod N`: `sum_integral_cellJ`,
   `sum_integral_cellI_deriv`, `sum_integral_cellI`, `sum_integral_cellI_sub` (the identities (A1), left-endpoint `J`) [L4b, `InterpolationIdentities`].
+- `inner_self_apply_eq_sum` (`⟪x, T x⟫ = ∑ μ_i ⟪b_i, x⟫²` for symmetric `T`), `norm_sq_eq_sum`, `mul_norm_sq_le_inner`, `mul_norm_sq_le_inner_of_orth`,
+  `lowest_mul_norm_sq_le` (`λ₀ ‖x‖² ≤ ⟪x, T x⟫`), `second_mul_norm_sq_le_of_orth`, `exists_comb_orth`, `second_le_of_two` (min–max for `λ₁`) [L4c, `MinMaxSecond`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1183,12 +1185,12 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   Voronoi cells it uses for `J_d`. With `J b = b j` on `[x_j, x_j + h)` the constant is `h²/3`. Prove the version that holds, and
   record which convention it uses.) File `BLTAudit/InterpolationIdentities.lean`.
   - Done 2026-12-03 04:45 UTC at b56b226: `integral_quad`, `integral_cellJ`, `hasDerivAt_cellI`, `integral_cellI_deriv`, `integral_cellI`, `integral_cellI'`, `integral_cellI_sub`, `sum_integral_cellJ`, `sum_integral_cellI_deriv`, `sum_integral_cellI`, `sum_integral_cellI_sub` (verified 816/816, first build). Proved for every `h > 0` and every `ZMod N` with `[NeZero N]` (so for `h = 1/d`, `N = d²`), as per-cell interval integrals in the local variable `s ∈ [0, h]`, with `cellI h a b s = (1 − s/h) a + (s/h) b` and `K = h ∑_j h⁻² ‖b (j + 1) − b j‖²`. Convention: the left-endpoint step function `J b = b j` on `[x_j, x_j + h)`, so `‖I b − J b‖² = (h²/3) K`; the paper's `h²/12` is the value for its centred cells. The file imports `BLTAudit.GStandardForm` (A6, for `sum_zmod_add_one`). Not proved here: the step functions as functions on `ℝ` or the circle, compactness and lower semicontinuity (L4g), anything about eigenvalues (L4c–L4h); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L4c. The second eigenvalue, the easy half of min–max (estimated difficulty: moderate): for a symmetric linear map `T` on a
+- [x] L4c. The second eigenvalue, the easy half of min–max (estimated difficulty: moderate): for a symmetric linear map `T` on a
   finite-dimensional real inner product space, with `LinearMap.IsSymmetric.eigenvalues` and `eigenvectorBasis` (Mathlib), sorted
   `λ₀ ≤ λ₁ ≤ …`: `⟪x, T x⟫ ≥ λ₀ ‖x‖²`; `⟪x, T x⟫ ≥ λ₁ ‖x‖²` when `x` is orthogonal to a `λ₀`-eigenvector; and for every
   two-dimensional subspace `V`, `λ₁ ≤ sup {⟪x, T x⟫ : x ∈ V, ‖x‖ = 1}` (if the dimension is at least 2). Pure linear algebra,
   with no oscillator. File `BLTAudit/MinMaxSecond.lean`.
-  - Being written by the formalize task since 2026-12-03 05:11 UTC (interactive session)
+  - Done 2026-12-03 05:23 UTC at e58133b: `second_le_of_two`, `second_mul_norm_sq_le_of_orth`, `lowest_mul_norm_sq_le`, `second_le_eigenvalues`, `mul_norm_sq_le_inner`, `mul_norm_sq_le_inner_of_orth`, `exists_comb_orth`, `inner_self_apply_eq_sum`, `norm_sq_eq_sum`, `inner_eigvec_apply` (verified 826/826, first build). Proved as stated, with Mathlib's eigenvalues, which are sorted in DECREASING order: `λ₀ = eigenvalues ⟨n − 1, _⟩` and `λ₁ = eigenvalues ⟨n − 2, _⟩`. The two-dimensional subspace is the span of two linearly independent vectors `u, v`, and the supremum appears as one `x = α u + β v ≠ 0` with `λ₁ ‖x‖² ≤ ⟪x, T x⟫`. The proof expands `x` in the eigenvector basis and picks `x` orthogonal to the lowest eigenvector. The file imports only `BLTAudit.Basic`. Not proved here: anything about `Q_d` (L4e, L4h); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4d. The sampled Gram matrix and form of `φ` and `xφ` (estimated difficulty: high; split when attempted): for
   `f, g ∈ {φ, xφ}`, `⟨S_d f, S_d g⟩_d → ⟨f, g⟩_{L²}` and `⟨S_d f, Q_d S_d g⟩_d → ⟨f, H₀ g⟩` (`= 2π ⟨f, g⟩` and `6π ⟨f, g⟩` on `φ` and `xφ`;
   `⟨φ, xφ⟩ = 0`), with an explicit rate `O(h)`. Route: a Riemann-sum bound `|h ∑_{m ∈ ℤ} F (m h) − ∫ F| ≤ C h` for `F` with `F`,
