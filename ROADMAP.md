@@ -1188,6 +1188,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `λ₀ ≤ λ₁ ≤ …`: `⟪x, T x⟫ ≥ λ₀ ‖x‖²`; `⟪x, T x⟫ ≥ λ₁ ‖x‖²` when `x` is orthogonal to a `λ₀`-eigenvector; and for every
   two-dimensional subspace `V`, `λ₁ ≤ sup {⟪x, T x⟫ : x ∈ V, ‖x‖ = 1}` (if the dimension is at least 2). Pure linear algebra,
   with no oscillator. File `BLTAudit/MinMaxSecond.lean`.
+  - Being written by the formalize task since 2026-12-03 05:11 UTC (interactive session)
 - [ ] L4d. The sampled Gram matrix and form of `φ` and `xφ` (estimated difficulty: high; split when attempted): for
   `f, g ∈ {φ, xφ}`, `⟨S_d f, S_d g⟩_d → ⟨f, g⟩_{L²}` and `⟨S_d f, Q_d S_d g⟩_d → ⟨f, H₀ g⟩` (`= 2π ⟨f, g⟩` and `6π ⟨f, g⟩` on `φ` and `xφ`;
   `⟨φ, xφ⟩ = 0`), with an explicit rate `O(h)`. Route: a Riemann-sum bound `|h ∑_{m ∈ ℤ} F (m h) − ∫ F| ≤ C h` for `F` with `F`,
