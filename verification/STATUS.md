@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 06:08 UTC at commit `a27fda25233b`.
+Checked 2026-12-03 06:17 UTC at commit `ef84246e5a1f`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 832 of 832
+- Theorems verified with standard axioms only: 841 of 841
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -539,6 +539,15 @@ Checked 2026-12-03 06:08 UTC at commit `a27fda25233b`.
 | BLTAudit/SampledGaussSum.lean | `BLT.tele_sum_down` | verified (standard axioms only) |
 | BLTAudit/SampledGaussSum.lean | `BLT.sampleWeight_sum_le` | verified (standard axioms only) |
 | BLTAudit/SampledGaussSum.lean | `BLT.sampled_gauss_sum` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.block_sum_sq_ge` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.oscPhi_bound` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.oscPsi_bound` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.oscPhi_le_periodize` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.periodize_sub_center_le` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.sampled_norm_oscPhi_ge` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.tail_small` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.oscPsi_node_ge` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.sampled_norm_oscPsi_ge` | verified (standard axioms only) |
 | BLTAudit/SinSquareTaylor.lean | `BLT.abs_sin_le_self_of_nonneg` | verified (standard axioms only) |
 | BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT0` | verified (standard axioms only) |
 | BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT1` | verified (standard axioms only) |

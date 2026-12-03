@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 06:08 UTC",
-  "commit": "a27fda25233b68bc26e619ebf89d7f5f2cba53a3",
+  "checked_at": "2026-12-03 06:17 UTC",
+  "commit": "ef84246e5a1fe1577a4393114da1ec021bbac88d",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 832,
-  "verified": 832,
+  "theorems": 841,
+  "verified": 841,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -5294,6 +5294,96 @@
     {
       "file": "BLTAudit/SampledGaussSum.lean",
       "theorem": "BLT.sampled_gauss_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledNormLower.lean",
+      "theorem": "BLT.block_sum_sq_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledNormLower.lean",
+      "theorem": "BLT.oscPhi_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledNormLower.lean",
+      "theorem": "BLT.oscPsi_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledNormLower.lean",
+      "theorem": "BLT.oscPhi_le_periodize",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledNormLower.lean",
+      "theorem": "BLT.periodize_sub_center_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledNormLower.lean",
+      "theorem": "BLT.sampled_norm_oscPhi_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledNormLower.lean",
+      "theorem": "BLT.tail_small",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledNormLower.lean",
+      "theorem": "BLT.oscPsi_node_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SampledNormLower.lean",
+      "theorem": "BLT.sampled_norm_oscPsi_ge",
       "axioms": [
         "propext",
         "Classical.choice",
