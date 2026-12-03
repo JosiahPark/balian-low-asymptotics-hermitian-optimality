@@ -1140,6 +1140,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `sampledNorm d b = √(h ∑_j ‖b j‖²)`, `v_d j = (periodize d u j : ℂ)` and `Λ_d = 2π − π² h²/2`, there are `C, D` with
   `sampledNorm d (oscQ d v_d − (Λ_d : ℂ) • v_d) ≤ C h⁴` for `d ≥ D`: by L3e4 the `j`-th entry is `∑' k, R h (x_j + k d)` (the summands are
   `d² (…) + V u − Λ_d u = R h`), then L3e3 and L3e5. File `BLTAudit/OscillatorResidual.lean`.
+  - Being written by the formalize task since 2026-12-03 03:17 UTC (hourly task)
 - [ ] L4. Uniform spectral separation (A4) (estimated difficulty: very high; split when attempted): for
   large odd `d` every eigenvalue of `Q_d` other than the lowest stays at distance at least a fixed
   `δ > 0` from `Λ_d`, from `λ₀,d → 2π` and `λ₁,d → 6π`: the interpolation identities (A1), the tail bound
