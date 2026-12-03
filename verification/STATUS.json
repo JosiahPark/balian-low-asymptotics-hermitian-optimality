@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 04:35 UTC",
-  "commit": "6664b2019ae1588d4544442d11121ff84e3c17e5",
+  "checked_at": "2026-12-03 04:41 UTC",
+  "commit": "b56b226bb2cb2a10c6ddcde11169f8f75beed3a8",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 805,
-  "verified": 805,
+  "theorems": 816,
+  "verified": 816,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -3214,6 +3214,116 @@
     {
       "file": "BLTAudit/GroundState.lean",
       "theorem": "BLT.ground_state",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.integral_quad",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.integral_cellJ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.hasDerivAt_cellI",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.integral_cellI_deriv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.integral_cellI",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.integral_cellI'",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.integral_cellI_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.sum_integral_cellJ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.sum_integral_cellI_deriv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.sum_integral_cellI",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/InterpolationIdentities.lean",
+      "theorem": "BLT.sum_integral_cellI_sub",
       "axioms": [
         "propext",
         "Classical.choice",

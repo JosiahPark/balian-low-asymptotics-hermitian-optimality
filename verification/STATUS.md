@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 04:35 UTC at commit `6664b2019ae1`.
+Checked 2026-12-03 04:41 UTC at commit `b56b226bb2cb`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 805 of 805
+- Theorems verified with standard axioms only: 816 of 816
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -331,6 +331,17 @@ Checked 2026-12-03 04:35 UTC at commit `6664b2019ae1`.
 | BLTAudit/GroundState.lean | `BLT.ne_zero_of_eig` | verified (standard axioms only) |
 | BLTAudit/GroundState.lean | `BLT.isGround_unique` | verified (standard axioms only) |
 | BLTAudit/GroundState.lean | `BLT.ground_state` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_quad` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellJ` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.hasDerivAt_cellI` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI_deriv` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI'` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI_sub` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellJ` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellI_deriv` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellI` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellI_sub` | verified (standard axioms only) |
 | BLTAudit/LimitConstant.lean | `BLT.limit_constant_of_bounds` | verified (standard axioms only) |
 | BLTAudit/LimitConstant.lean | `BLT.limit_constant` | verified (standard axioms only) |
 | BLTAudit/LowerBoundArithmetic.lean | `BLT.log_T_eq` | verified (standard axioms only) |
