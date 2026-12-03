@@ -123,6 +123,27 @@ private theorem poincare_primitive (D : ℝ → ℝ) (Dc : Continuous D) (Ds : H
     simpa only [mul_assoc, integral_const_mul, neg_mul, integral_neg, neg_neg] using byparts
   exact ⟨J, hid⟩
 
+private theorem poincare_anchored (g w : ℝ → ℝ) (hw : ContDiff ℝ 1 w)
+    (gpos : ∀ x, 0 ≤ g x) (F : ℝ → ℝ)
+    (hf : ∀ x, F x = ∫ y in 0..x, (deriv w y)^2)
+    (J : Integrable (fun x => (x*g x)*F x)) :
+    (∫ x, g x * (w x - w 0)^2) ≤ ∫ x, (x*g x)*F x := by
+  have point (x : ℝ) : g x * (w x - w 0)^2 ≤ (x*g x)*F x := by
+    have h : (w x - w 0)^2 ≤ x * F x := by
+      rw [hf]
+      simpa only [sub_zero] using sq_sub_le_interval_deriv_energy w hw 0 x
+    calc
+      _ ≤ g x * (x * F x) := mul_le_mul_of_nonneg_left h (gpos x)
+      _ = _ := by ring
+  exact integral_mono_of_nonneg (f := fun x => g x * (w x - w 0)^2)
+    (Filter.Eventually.of_forall fun x => mul_nonneg (gpos x) (sq_nonneg _)) J
+    (Filter.Eventually.of_forall point)
+
+private theorem poincare_weighted_integrable (g v : ℝ → ℝ) (hg : Continuous g)
+    (hv : Continuous v) (hs : HasCompactSupport v) : Integrable (fun x => g x * v x) := by
+  change Integrable (g * v)
+  exact (hg.mul hv).integrable_of_hasCompactSupport hs.mul_left
+
 private theorem poincare_combine (g w : ℝ → ℝ) (hw : ContDiff ℝ 1 w) (hs : HasCompactSupport w)
     (hg : Integrable g) (hmass : 0 < ∫ x, g x) (gc : Continuous g) (gpos : ∀ x, 0 ≤ g x)
     (hp : let D := fun x => deriv w x ^ 2
@@ -136,23 +157,15 @@ private theorem poincare_combine (g w : ℝ → ℝ) (hw : ContDiff ℝ 1 w) (hs
   rcases hp with ⟨J, hid⟩
   change Integrable (fun x => (x*g x)*F x) at J
   change (∫ x, g x * D x) = (4*Real.pi) * ∫ x, (x*g x)*F x at hid
-  have hcmp : (∫ x, g x * (w x - w 0)^2) ≤ ∫ x, (x*g x)*F x := by
-    apply integral_mono_of_nonneg (Filter.Eventually.of_forall fun x => mul_nonneg (gpos x) (sq_nonneg _)) J
-    exact Filter.Eventually.of_forall fun x => by
-      change g x * (w x - w 0)^2 ≤ (x*g x)*F x
-      have h : (w x - w 0)^2 ≤ x * F x := by
-        simpa only [sub_zero] using sq_sub_le_interval_deriv_energy w hw 0 x
-      calc
-        _ ≤ g x * (x * F x) := mul_le_mul_of_nonneg_left h (gpos x)
-        _ = _ := by ring
-  have hiw : Integrable (fun x => g x * w x) :=
-    (gc.mul hw.continuous).integrable_of_hasCompactSupport
-      (show HasCompactSupport (g * w) from hs.mul_left)
-  have hiw2 : Integrable (fun x => g x * w x^2) :=
-    (gc.mul (hw.continuous.pow 2)).integrable_of_hasCompactSupport
-      (show HasCompactSupport (g * (fun x => w x ^ 2)) from (poincare_sq_support w hs).mul_left)
+  have hcmp := poincare_anchored g w hw gpos F (fun _ => rfl) J
+  have hiw := poincare_weighted_integrable g w gc hw.continuous hs
+  have hiw2 := poincare_weighted_integrable g (fun x => w x^2) gc (hw.continuous.pow 2)
+    (poincare_sq_support w hs)
   have hcenter := weighted_mean_minimizes_sq g w hg hiw hiw2 hmass (w 0)
-  exact (mul_le_mul_of_nonneg_left (hcenter.trans hcmp) (by positivity : 0 ≤ 4*Real.pi)).trans_eq hid.symm
+  change 4*Real.pi*(∫ x, g x * (w x - (∫ y, g y*w y)/(∫ y, g y))^2) ≤ ∫ x, g x * D x
+  rw [hid]
+  exact mul_le_mul_of_nonneg_left (le_trans hcenter hcmp)
+    (mul_nonneg (by norm_num) Real.pi_pos.le)
 
 /-- Sharp one-dimensional Gaussian Poincaré inequality on the real compactly
 supported C¹ test class, in the oscillator normalization. -/
