@@ -189,6 +189,9 @@ Near the zero, and integrals:
   `lowest_mul_norm_sq_le` (`λ₀ ‖x‖² ≤ ⟪x, T x⟫`), `second_mul_norm_sq_le_of_orth`, `exists_comb_orth`, `second_le_of_two` (min–max for `λ₁`) [L4c, `MinMaxSecond`].
 - `val_neg_div` (`x_{−j} = −x_j + m d`), `periodize_neg` (`S_d f (−j) = S_d (f ∘ neg) (j)`, no summability needed), `sum_periodize_even_odd`
   (`∑_j S_d f (j) S_d g (j) = 0` for even `f`, odd `g`), `oscPhi_neg`, `oscPsi_neg`, `sum_periodize_oscPhi_oscPsi` [L4d1, `PeriodizeParity`].
+- `block_sum_sq_ge` (`c ≤ |F|` on `d` consecutive nodes gives `c² ≤ h ∑_j F j²`), `oscPhi_bound`, `oscPsi_bound` (the L3d hypothesis with `A = 1`),
+  `oscPhi_le_periodize`, `periodize_sub_center_le` (`|S_d f (j) − f (x_j)| ≤` the L3d tail near the origin), `sampled_norm_oscPhi_ge`, `psiThreshold`,
+  `tail_small`, `oscPsi_node_ge`, `sampled_norm_oscPsi_ge` [L4d2, `SampledNormLower`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1205,11 +1208,11 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `∑_j periodize d f j · periodize d g j = 0` (the sum is invariant under `j ↦ −j` and changes sign), in particular
   `⟨S_d φ, S_d (xφ)⟩_d = 0` for `φ = oscPhi`, `xφ = oscPsi` (D1). File `BLTAudit/PeriodizeParity.lean`.
   - Done 2026-12-03 06:00 UTC at 92d8edb: `val_neg_div`, `periodize_neg`, `sum_periodize_even_odd`, `oscPhi_neg`, `oscPsi_neg`, `sum_periodize_oscPhi_oscPsi` (verified 832/832, first build). Proved in a stronger form: `periodize_neg` needs no summability hypothesis (a shift of the summation index and `k ↦ −k` are bijections of `ℤ`, so `tsum` is unchanged even for non-summable series). `val_neg_div` gives `x_{−j} = −x_j + m d` for some `m : ℤ`, also at `j = 0`. The file imports `BLTAudit.OscillatorGaussian`, `BLTAudit.PeriodizationTail` and `BLTAudit.PeriodizedOperator`. Not proved here: L4d2, L4d3, anything about eigenvalues; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L4d2. Lower bounds for the sampled norms (estimated difficulty: moderate): `h ∑_j (periodize d oscPhi j)² ≥ e^{−2π}` for
+- [x] L4d2. Lower bounds for the sampled norms (estimated difficulty: moderate): `h ∑_j (periodize d oscPhi j)² ≥ e^{−2π}` for
   `d ≥ 1` (all terms of `S_d φ` are positive, so `S_d φ ≥ φ` at the nodes; the `d` nodes `x_j ∈ [0, 1)` have `φ (x_j)² ≥ e^{−2π}`), and
   `h ∑_j (periodize d oscPsi j)² ≥ c₁ > 0` for `d ≥ D` (at the nodes `x_j ∈ [1/2, 1)`, `S_d (xφ) = xφ + (tail ≤ C e^{−d²/16})` by L3d,
   and `x φ (x) ≥ e^{−π}/2` there). File `BLTAudit/SampledNormLower.lean`.
-  - Being written by the formalize task since 2026-12-03 06:00 UTC (interactive session)
+  - Done 2026-12-03 06:20 UTC at ef84246: `block_sum_sq_ge`, `oscPhi_bound`, `oscPsi_bound`, `oscPhi_le_periodize`, `periodize_sub_center_le`, `sampled_norm_oscPhi_ge`, `psiK`, `psiThreshold`, `tail_small`, `oscPsi_node_ge`, `sampled_norm_oscPsi_ge` (verified 841/841, first build). Proved with explicit constants: `(e^{−π})² = e^{−2π} ≤ h ∑_j (S_d φ (j))²` for `d ≥ 1`, and `(e^{−4π}/2)² ≤ h ∑_j (S_d (xφ) (j))²` for `d ≥ psiThreshold = ⌈32 e^{1/4} e^{4π} tailConst⌉₊ + 4`. Route for `xφ` (not the item's): the `d` nodes `x_j ∈ [1, 2)` (`j = d + i`, `i < d`) instead of `[1/2, 1)`, where `xφ ≥ e^{−4π}`; `periodize_sub_center_le` bounds `|S_d f (j) − f (x_j)|` by the L3d tail for `d ≥ 4` and `0 ≤ x_j < 2`, and `tail_small` makes that tail at most `e^{−4π}/2`. `block_sum_sq_ge` turns a lower bound on `d` consecutive nodes into one for `h ∑_j`. The file imports `BLTAudit.OscillatorGaussian` and `BLTAudit.PeriodizationTail`. Not proved here: L4d3, anything about eigenvalues; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4d3. The sampled form of `α φ + β xφ` (estimated difficulty: moderate): with `g = α φ + β xφ` and `v = (periodize d g ·)`,
   `|Re ⟨v, Q_d v⟩_d − (2π α ⟨v, S_d φ⟩_d + 6π β ⟨v, S_d (xφ)⟩_d)| ≤ C h² (α² + β²)` for `d ≥ 1`, with `‖·‖_d` the sampled norm:
   `oscQ_periodize` (L3e4), `perOp d g − H₀ g = O(h²)` with a Gaussian bound (L3e3a coarse form for `P = 1` and `P = X`, L3e3b coarse
@@ -1236,7 +1239,16 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   real symmetric operator with a simple lowest eigenvalue, unit ground vector `h`, the rest of the
   spectrum at distance `≥ δ` from `Λ`, and a unit `w` with `‖(Q − Λ) w‖ ≤ ε` and `⟨w, h⟩ ≥ 0`:
   `‖w − h‖ ≤ C ε / δ`; then with L3, L4 and the positive ground vector of D4c,
-  `‖h_d − w_d‖_d ≤ C h⁴`, `w_d = v_d / ‖v_d‖_d`. File `BLTAudit/OscillatorEigenvector.lean`.
+  `‖h_d − w_d‖_d ≤ C h⁴`, `w_d = v_d / ‖v_d‖_d`. File `BLTAudit/OscillatorEigenvector.lean`. (split into L5a, L5b)
+  - Split 2026-12-03 06:25 UTC (interactive session). The abstract step is pure linear algebra and needs none of L4, so it is separated from the application, which needs the gap L4h. (L4e waits for L4d3, which the hourly task is writing; L4f and L4g need tools Mathlib lacks.) Nothing was attempted; `BLTAudit/OscillatorEigenvector.lean` is now the file of L5b.
+- [ ] L5a. The abstract eigenvector step (estimated difficulty: moderate): for a symmetric linear map `T` on a finite-dimensional
+  real inner product space with Mathlib's eigenvalues `μ_i` and orthonormal eigenvector basis `b_i` (as in L4c), an index `i₀` and
+  `δ > 0` with `Λ + δ ≤ μ_i` for every `i ≠ i₀`, and a unit `w` with `‖T w − Λ w‖ ≤ ε` and `⟨b_{i₀}, w⟩ ≥ 0`: `‖w − b_{i₀}‖ ≤ 2 ε / δ`
+  (expand `w` in the basis; the components off `i₀` have square sum `s ≤ ε²/δ²`, and `(1 − ⟨b_{i₀}, w⟩)² ≤ s`). File
+  `BLTAudit/EigvecApprox.lean`.
+  - Being written by the formalize task since 2026-12-03 06:25 UTC (interactive session)
+- [ ] L5b. The ground vector of `Q_d` (estimated difficulty: high): with L5a, L3 (`oscillator_residual`), the gap L4h and the
+  positive ground vector of D4c, `‖h_d − w_d‖_d ≤ C h⁴`, `w_d = v_d / ‖v_d‖_d`. File `BLTAudit/OscillatorEigenvector.lean`.
 - [ ] L6. The uniform Zak approximation [HA] (A8)–(A9) (estimated difficulty: very high): the exact
   identity `Z_d S_d f (m, n) = Z f (m/d, n/d)` (A8), the bound `sup |Z_d e| ≤ d ‖e‖_d` (Cauchy–Schwarz),
   and with L5 and the boundedness of `Z ψ` on the unit square, `ZakApproxHyp C` for some `C` in the
