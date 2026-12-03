@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-03 01:25 UTC",
-  "commit": "435e3bd324f298e4fed5cd18403d767cc084ba83",
+  "checked_at": "2026-12-03 01:34 UTC",
+  "commit": "efb90ae5f821924a199bc0f98904dbe2e52d9e27",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 761,
-  "verified": 761,
+  "theorems": 767,
+  "verified": 767,
   "problems": [],
   "skipped_private": [],
   "escape_hatches": [],
@@ -4234,6 +4234,66 @@
     {
       "file": "BLTAudit/PointwiseFromApprox.lean",
       "theorem": "BLT.main_odd_of_approx",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussBound.lean",
+      "theorem": "BLT.abs_pow_le_factorial_exp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussBound.lean",
+      "theorem": "BLT.abs_pow_mul_oscPhi_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussBound.lean",
+      "theorem": "BLT.sq_le_two_mul_add_sq_add_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussBound.lean",
+      "theorem": "BLT.polyPhi_gauss_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussBound.lean",
+      "theorem": "BLT.polyPhi_abs_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/PolyGaussBound.lean",
+      "theorem": "BLT.polyChain_gauss_bound",
       "axioms": [
         "propext",
         "Classical.choice",

@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-03 01:25 UTC at commit `435e3bd324f2`.
+Checked 2026-12-03 01:34 UTC at commit `efb90ae5f821`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 761 of 761
+- Theorems verified with standard axioms only: 767 of 767
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -433,6 +433,12 @@ Checked 2026-12-03 01:25 UTC at commit `435e3bd324f2`.
 | BLTAudit/PointwiseFromApprox.lean | `BLT.pointwisePhaseHyp_of_approx` | verified (standard axioms only) |
 | BLTAudit/PointwiseFromApprox.lean | `BLT.transferHyp_of_approx` | verified (standard axioms only) |
 | BLTAudit/PointwiseFromApprox.lean | `BLT.main_odd_of_approx` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.abs_pow_le_factorial_exp` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.abs_pow_mul_oscPhi_le` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.sq_le_two_mul_add_sq_add_two` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.polyPhi_gauss_bound` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.polyPhi_abs_le` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.polyChain_gauss_bound` | verified (standard axioms only) |
 | BLTAudit/PolyGaussChain.lean | `BLT.polyChain_zero` | verified (standard axioms only) |
 | BLTAudit/PolyGaussChain.lean | `BLT.polyChain_succ` | verified (standard axioms only) |
 | BLTAudit/PolyGaussChain.lean | `BLT.hasDerivAt_polyPhi` | verified (standard axioms only) |
