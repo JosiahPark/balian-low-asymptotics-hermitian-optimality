@@ -198,6 +198,8 @@ Near the zero, and integrals:
   Cauchy–Schwarz `|w ∑ a r| ≤ M₁ M₂`), `sampled_form_bound` [L4d3, `SampledGram`].
 - `inner_eigvec_eigvec`, `norm_sq_sub_smul_eq_sum` (`‖T x − Λ x‖² = ∑ (μ_i − Λ)² ⟪b_i, x⟫²`), `norm_sq_sub_eigvec_eq_sum`, `off_sq_sum_le`,
   `eigvec_approx` (`‖w − b_{i₀}‖ ≤ 2ε/δ`) [L5a, `EigvecApprox`].
+- `sum_mul_gStdR_comm`, `gStdRL` (`G_N` on `EuclideanSpace ℝ (ZMod N)`), `gStdRL_isSymmetric`, `oscQR` (`Q_d` as a real operator), `oscQR_apply`,
+  `oscQR_isSymmetric`, `re_ip_oscQ_eq_inner` (`Re ⟨u, Q_d v⟩ = ⟪u, oscQR d v⟫`), `re_ip_ofReal_eq_inner`, `norm_sq_eq_sum_sq` [L4e1, `OscillatorReal`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1228,15 +1230,16 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `λ₁,d ≤ 6π + C h`, where `λ₀,d ≤ λ₁,d` are the two lowest eigenvalues of `Q_d` (on real vectors, as in D4): L4c on the span of
   `S_d φ` and `S_d (xφ)`, which is two-dimensional for large `d` by L4d. File `BLTAudit/OscillatorUpper.lean`. (split into L4e1, L4e2)
   - Split 2026-12-03 07:05 UTC (interactive session). The repository has `Q_d` only as a map on `ZMod (d * d) → ℂ` (`oscQ`, L3a) and its real form `gStdR` (D4a), not as a symmetric linear map on a real inner product space, which L4c needs for Mathlib's eigenvalues. So the operator comes first. With L4d3 the error is `C h²`, better than the `C h` asked. Nothing was attempted; `BLTAudit/OscillatorUpper.lean` is now the file of L4e2.
-- [ ] L4e1. `Q_d` as a symmetric real operator (estimated difficulty: moderate): `oscQR d`, the linear map on
+- [x] L4e1. `Q_d` as a symmetric real operator (estimated difficulty: moderate): `oscQR d`, the linear map on
   `EuclideanSpace ℝ (ZMod (d * d))` given by `d² gStdR`; `oscQR_isSymmetric` (`∑_j x_j (gStdR y)_j = ∑_j (gStdR x)_j y_j`, by the shifts
   `j ↦ j ± 1`); `inner_oscQR`: `⟪u, oscQR d u⟫ = Re ⟨u, Q_d u⟩` for the complex vector of `u` (`gStd_ofReal` of D4a, `ip_oscQ` of L3a),
   and `‖u‖² = ∑_j u_j²`. File `BLTAudit/OscillatorReal.lean`.
-  - Being written by the formalize task since 2026-12-03 07:05 UTC (interactive session)
+  - Done 2026-12-03 07:22 UTC at 544b3f3: `sum_mul_gStdR_comm`, `gStdRL`, `gStdRL_apply`, `gStdRL_isSymmetric`, `oscQR`, `oscQR_apply`, `oscQR_isSymmetric`, `re_ip_oscQ_eq_inner`, `re_ip_ofReal_eq_inner`, `norm_sq_eq_sum_sq` (verified 864/864, first build). Proved as stated, for real `u, v` in both slots: `Re ⟨u, Q_d v⟩ = ⟪u, oscQR d v⟫`; `gStdRL N` is `G_N` on `EuclideanSpace ℝ (ZMod N)` for every `N` with `[NeZero N]`, and `oscQR d = d² • gStdRL (d * d)`. Symmetry comes from `sum_mul_gStdR_comm` (reindex by `Equiv.subRight 1` and `Equiv.addRight 1`), then `IsSymmetric.smul`. The file imports `BLTAudit.RealQuadForm` (D4a) and `BLTAudit.OscillatorOperator` (L3a). Not proved here: anything about the eigenvalues of `oscQR d` (L4e2, L4h); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4e2. The upper bounds (estimated difficulty: moderate): for large `d`, with `λ₀,d`, `λ₁,d` the two lowest eigenvalues of
   `oscQR d` (L4e1), `λ₀,d ≤ 2π + C h²` (`lowest_mul_norm_sq_le` of L4c with `S_d φ`) and `λ₁,d ≤ 6π + C h²` (`second_le_of_two` of L4c
   on the span of `S_d φ` and `S_d (xφ)`, linearly independent by L4d1–L4d2, and `sampled_form_bound` of L4d3; the cross term vanishes by
   L4d1). File `BLTAudit/OscillatorUpper.lean`.
+  - Being written by the formalize task since 2026-12-03 07:22 UTC (interactive session)
 - [-] L4f. The first two eigenvalues of `H₀` (estimated difficulty: very high; split when attempted): in a stated class of
   functions (for example `u` with `u, u′, x u ∈ L²`, enough for the limits produced in L4g), `q₀ (u) = ∫ |u′|² + 4π² x² |u|² ≥ 2π ‖u‖²`
   (from `q₀ (u) = ‖u′ + 2πx u‖² + 2π ‖u‖²`), and `q₀ (u) ≥ 6π ‖u‖²` when `⟨u, φ⟩ = 0` (the paper's argument through
