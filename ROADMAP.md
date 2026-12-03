@@ -178,6 +178,8 @@ Near the zero, and integrals:
 - `sampleWeight`, `exp_neg_sq_le_exp_neg` (`e^{−t²} ≤ e^{1/4} e^{−t}`), `exp_shift_le`, `abs_shift_tsum_le` (`∑_k |g (x + k d)| ≤ B e^{1/4} W(x) tailConst`),
   `tele_sum_up`, `tele_sum_down` (telescoping bounds for `(1/d) ∑_i e^{∓…}`), `sampleWeight_sum_le`, `sampledConst`, `sampled_gauss_sum` [L3e5,
   `SampledGaussSum`].
+- `sampledNorm` (`√(h ∑_j ‖b j‖²)`), `quasiV` (`v_d`), `residualVec`, `summable_shift_of_gauss` (`|g| ≤ B e^{−y²}` gives summability along every
+  `x + Dℤ`, `D ≥ 1`), `quasiU_gauss_bound`, `perOp_quasiU`, `residual_entry`, `oscillator_residual` (L3) [L3e6, `OscillatorResidual`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1136,11 +1138,11 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `h ∑_{j : ZMod (d * d)} (∑' k : ℤ, |g (x_j + k d)|)² ≤ K B²` (`∑_k e^{−(x + k d)²} ≤ c e^{−dist(x, dℤ)²}`, then a Riemann-type bound
   `h ∑_{m ∈ ℤ} e^{−2 (m h)²} ≤ c′`; `summable_exp_abs_int` of L3d may help). File `BLTAudit/SampledGaussSum.lean`.
   - Done 2026-12-03 03:00 UTC at f0ebb28 (file added at c8a2cd7): `sampled_gauss_sum`, `sampleWeight_sum_le`, `abs_shift_tsum_le`, `exp_shift_le`, `exp_neg_sq_le_exp_neg`, `tele_term_up`, `tele_term_down`, `tele_sum_up`, `tele_sum_down` (verified 795/795; this file compiled on its first build). Proved in a stronger form: the summability hypothesis is not needed (the series of `|g (x + k d)|` converges by comparison), and `K = sampledConst = 2 (e^{1/4} tailConst)² e^{1/4} (e + 1)`. Route (not the item's): `e^{−(x + k d)²} ≤ e^{1/4} W(x) e^{−|k|/4}` with `W(x) = e^{−x²} + e^{−(d − x)²}` for `0 ≤ x ≤ d` (`int_le_sq` of I5), so `(∑_k |g|)² ≤ 2 (B e^{1/4} tailConst)² W(x)`; then `e^{−t²} ≤ e^{1/4} e^{−t}` and two telescoping sums give `(1/d) ∑_j W(x_j) ≤ e^{1/4} (e + 1)`. The file imports `BLTAudit.PeriodizationTail`, `BLTAudit.ZakEnergyIdentity` and `BLTAudit.LowerBoundBookkeeping`. Not proved here: L3e6, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L3e6. The residual bound, the statement of L3 (estimated difficulty: moderate once L3e3–L3e5 are done): with
+- [x] L3e6. The residual bound, the statement of L3 (estimated difficulty: moderate once L3e3–L3e5 are done): with
   `sampledNorm d b = √(h ∑_j ‖b j‖²)`, `v_d j = (periodize d u j : ℂ)` and `Λ_d = 2π − π² h²/2`, there are `C, D` with
   `sampledNorm d (oscQ d v_d − (Λ_d : ℂ) • v_d) ≤ C h⁴` for `d ≥ D`: by L3e4 the `j`-th entry is `∑' k, R h (x_j + k d)` (the summands are
   `d² (…) + V u − Λ_d u = R h`), then L3e3 and L3e5. File `BLTAudit/OscillatorResidual.lean`.
-  - Being written by the formalize task since 2026-12-03 03:17 UTC (hourly task)
+  - Done 2026-12-03 03:33 UTC at 56c25b9: `oscillator_residual`, `residual_entry`, `perOp_quasiU`, `quasiU_gauss_bound`, `summable_shift_of_gauss` (verified 800/800, first build). Proved in a slightly stronger form: `D = 1` (every `d ≥ 1`), with `C = √sampledConst · C₀`, `C₀` from `pointwise_residual`; `Λ_d` is written `2π − π² (1/d)²/2` and `v_d = quasiV d`. `perOp_quasiU` gives `perOp d u = R h + Λ_d u` exactly for `h = 1/d`, so the `j`-th entry is `∑' k, R h (x_j + k d)` (`residual_entry`, through `oscQ_periodize`); then `sampled_gauss_sum` (L3e5) with the bound of L3e3. The summability of `u` and `R h` along every coset `x + dℤ` (needed by `oscQ_periodize`) comes from `abs_shift_tsum_le` after moving `x` into `[0, d)` (`summable_shift_of_gauss`). With L3e1–L3e6 done, the statement of L3 is proved. The file imports `BLTAudit.OscillatorOperator`, `BLTAudit.OscillatorGaussian`, `BLTAudit.OscillatorQuasimode`, `BLTAudit.PolyGaussChain`, `BLTAudit.PolyGaussBound`, `BLTAudit.PointwiseResidual`, `BLTAudit.PeriodizationTail`, `BLTAudit.PeriodizedOperator` and `BLTAudit.SampledGaussSum`. Not proved here: the spectral gap L4, L5–L7, and nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4. Uniform spectral separation (A4) (estimated difficulty: very high; split when attempted): for
   large odd `d` every eigenvalue of `Q_d` other than the lowest stays at distance at least a fixed
   `δ > 0` from `Λ_d`, from `λ₀,d → 2π` and `λ₁,d → 6π`: the interpolation identities (A1), the tail bound
