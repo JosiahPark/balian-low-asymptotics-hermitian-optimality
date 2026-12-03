@@ -1191,11 +1191,26 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   two-dimensional subspace `V`, `λ₁ ≤ sup {⟪x, T x⟫ : x ∈ V, ‖x‖ = 1}` (if the dimension is at least 2). Pure linear algebra,
   with no oscillator. File `BLTAudit/MinMaxSecond.lean`.
   - Done 2026-12-03 05:23 UTC at e58133b: `second_le_of_two`, `second_mul_norm_sq_le_of_orth`, `lowest_mul_norm_sq_le`, `second_le_eigenvalues`, `mul_norm_sq_le_inner`, `mul_norm_sq_le_inner_of_orth`, `exists_comb_orth`, `inner_self_apply_eq_sum`, `norm_sq_eq_sum`, `inner_eigvec_apply` (verified 826/826, first build). Proved as stated, with Mathlib's eigenvalues, which are sorted in DECREASING order: `λ₀ = eigenvalues ⟨n − 1, _⟩` and `λ₁ = eigenvalues ⟨n − 2, _⟩`. The two-dimensional subspace is the span of two linearly independent vectors `u, v`, and the supremum appears as one `x = α u + β v ≠ 0` with `λ₁ ‖x‖² ≤ ⟪x, T x⟫`. The proof expands `x` in the eigenvector basis and picks `x` orthogonal to the lowest eigenvector. The file imports only `BLTAudit.Basic`. Not proved here: anything about `Q_d` (L4e, L4h); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L4d. The sampled Gram matrix and form of `φ` and `xφ` (estimated difficulty: high; split when attempted): for
+- [-] L4d. The sampled Gram matrix and form of `φ` and `xφ` (estimated difficulty: high; split when attempted): for
   `f, g ∈ {φ, xφ}`, `⟨S_d f, S_d g⟩_d → ⟨f, g⟩_{L²}` and `⟨S_d f, Q_d S_d g⟩_d → ⟨f, H₀ g⟩` (`= 2π ⟨f, g⟩` and `6π ⟨f, g⟩` on `φ` and `xφ`;
   `⟨φ, xφ⟩ = 0`), with an explicit rate `O(h)`. Route: a Riemann-sum bound `|h ∑_{m ∈ ℤ} F (m h) − ∫ F| ≤ C h` for `F` with `F`,
   `F′` Gaussian-dominated (mean value on each cell), the products of periodizations (cross terms `k ≠ k′` are `O(e^{−c d²})` by
-  L3d), `oscQ_periodize` (L3e4) with the expansions of L3e3a–L3e3b, and the Gaussian moments of L2b. File `BLTAudit/SampledGram.lean`.
+  L3d), `oscQ_periodize` (L3e4) with the expansions of L3e3a–L3e3b, and the Gaussian moments of L2b. File `BLTAudit/SampledGram.lean`. (split into L4d1, L4d2, L4d3)
+  - Split 2026-12-03 05:35 UTC (interactive session). L4e needs less than the limits stated here, and that weaker need avoids Riemann sums and integrals over `ℝ` altogether. For `g = α φ + β xφ`: the parity `j ↦ −j` makes `⟨S_d φ, S_d (xφ)⟩_d = 0` exactly; `‖S_d φ‖_d²` and `‖S_d (xφ)‖_d²` have explicit positive lower bounds; and `H₀ g = 2πα φ + 6πβ xφ` (D1) together with `Q_d S_d g = S_d (perOp d g)` (L3e4) and `perOp d g − H₀ g = O(h²)` (L3e3a–L3e3b) give `⟨S_d g, Q_d S_d g⟩_d ≤ (6π + C h²) ‖S_d g‖_d²`. So L4d is replaced by the three items below. The convergence `⟨S_d f, S_d g⟩_d → ⟨f, g⟩_{L²}` is not needed and is not stated. Nothing was attempted; `BLTAudit/SampledGram.lean` is now the file of L4d3.
+- [ ] L4d1. Parity of periodizations (estimated difficulty: moderate): `periodize_neg`: for `j : ZMod (d * d)` and `f` with
+  `∀ x, Summable (fun k : ℤ => f (x + k d))`, `periodize d f (−j) = periodize d (fun y => f (−y)) j` (`x_{−j} = −x_j + m d` for some
+  `m : ℤ`, as in `val_sub_one_div` of L3e4, then `tsum_shift_int` and the reindexing `k ↦ −k`). Hence, for even `f` and odd `g`,
+  `∑_j periodize d f j · periodize d g j = 0` (the sum is invariant under `j ↦ −j` and changes sign), in particular
+  `⟨S_d φ, S_d (xφ)⟩_d = 0` for `φ = oscPhi`, `xφ = oscPsi` (D1). File `BLTAudit/PeriodizeParity.lean`.
+  - Being written by the formalize task since 2026-12-03 05:35 UTC (interactive session)
+- [ ] L4d2. Lower bounds for the sampled norms (estimated difficulty: moderate): `h ∑_j (periodize d oscPhi j)² ≥ e^{−2π}` for
+  `d ≥ 1` (all terms of `S_d φ` are positive, so `S_d φ ≥ φ` at the nodes; the `d` nodes `x_j ∈ [0, 1)` have `φ (x_j)² ≥ e^{−2π}`), and
+  `h ∑_j (periodize d oscPsi j)² ≥ c₁ > 0` for `d ≥ D` (at the nodes `x_j ∈ [1/2, 1)`, `S_d (xφ) = xφ + (tail ≤ C e^{−d²/16})` by L3d,
+  and `x φ (x) ≥ e^{−π}/2` there). File `BLTAudit/SampledNormLower.lean`.
+- [ ] L4d3. The sampled form of `α φ + β xφ` (estimated difficulty: moderate): with `g = α φ + β xφ` and `v = (periodize d g ·)`,
+  `|Re ⟨v, Q_d v⟩_d − (2π α ⟨v, S_d φ⟩_d + 6π β ⟨v, S_d (xφ)⟩_d)| ≤ C h² (α² + β²)` for `d ≥ 1`, with `‖·‖_d` the sampled norm:
+  `oscQ_periodize` (L3e4), `perOp d g − H₀ g = O(h²)` with a Gaussian bound (L3e3a coarse form for `P = 1` and `P = X`, L3e3b coarse
+  form, `oscPhi_eigen` and `oscPsi_eigen` of D1), `sampled_gauss_sum` (L3e5) and Cauchy–Schwarz. File `BLTAudit/SampledGram.lean`.
 - [ ] L4e. The upper bounds (estimated difficulty: moderate once L4c–L4d are done): for large `d`, `λ₀,d ≤ 2π + C h` and
   `λ₁,d ≤ 6π + C h`, where `λ₀,d ≤ λ₁,d` are the two lowest eigenvalues of `Q_d` (on real vectors, as in D4): L4c on the span of
   `S_d φ` and `S_d (xφ)`, which is two-dimensional for large `d` by L4d. File `BLTAudit/OscillatorUpper.lean`.
