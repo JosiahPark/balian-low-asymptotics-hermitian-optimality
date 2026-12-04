@@ -299,4 +299,20 @@ theorem osc_compact_subseq_of_increment_bound {K : Type*} [MetricSpace K] [Compa
   obtain ⟨u, _, φ, hφ, hu⟩ := hc.tendsto_subseq (fun n => subset_closure (Set.mem_range_self n))
   exact ⟨u, φ, hφ, hu⟩
 
+/-- Physical-coordinate affine interpolation of a cyclic grid. Integer indices
+wrap through ZMod, including for negative physical coordinates. -/
+noncomputable def oscPhysicalInterp {d : ℕ} (b : ZMod (d*d) → ℂ) (x : ℝ) : ℂ :=
+  let j : ZMod (d*d) := (⌊x * (d:ℝ)⌋ : ℤ)
+  cellI (1/(d:ℝ)) (b j) (b (j+1)) (Int.fract (x * (d:ℝ)) / d)
+
+/-- The physical-coordinate interpolant satisfies the cell bound on the whole line. -/
+theorem osc_physical_interp_norm_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (x : ℝ) {C : ℝ}
+    (hm : (1/(d:ℝ)) * ∑ i, ‖b i‖^2 ≤ 1) (hC : oscForm d b ≤ C) :
+    ‖oscPhysicalInterp b x‖ ≤ Real.sqrt (2*(1+C)) := by
+  unfold oscPhysicalInterp
+  apply osc_cell_norm_le hd b _ hm hC
+  exact ⟨div_nonneg (Int.fract_nonneg _) (Nat.cast_nonneg d),
+    div_le_div_of_nonneg_right (Int.fract_lt_one _).le (Nat.cast_nonneg d)⟩
+
 end BLT
