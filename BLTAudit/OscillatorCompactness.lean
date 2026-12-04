@@ -1,3 +1,4 @@
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import BLTAudit.OscillatorTail
 import BLTAudit.InterpolationIdentities
 
@@ -266,5 +267,36 @@ theorem osc_cell_norm_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
       add_le_add (mul_le_mul_of_nonneg_left (node j) (sub_nonneg.mpr hw'))
         (mul_le_mul_of_nonneg_left (node (j+1)) hw)
     _ = _ := by ring
+
+
+open Filter Topology BoundedContinuousFunction
+
+/-- Local compactness criterion for the L4g interpolants. On a fixed compact
+metric domain, the uniform value bound and squared increment estimate give
+a subsequence convergent in the supremum metric. -/
+theorem osc_compact_subseq_of_increment_bound {K : Type*} [MetricSpace K] [CompactSpace K]
+    (F : ℕ → K →ᵇ ℂ) {M A : ℝ} (hA : 0 ≤ A)
+    (hval : ∀ n x, ‖F n x‖ ≤ M)
+    (hinc : ∀ n x y, dist (F n x) (F n y)^2 ≤ A * dist x y) :
+    ∃ u : K →ᵇ ℂ, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (F ∘ φ) atTop (𝓝 u) := by
+  have heq : Equicontinuous ((↑) : Set.range F → K → ℂ) := by
+    intro x
+    apply Metric.equicontinuousAt_iff.mpr
+    intro ε hε
+    refine ⟨ε^2/(A+1), by positivity, ?_⟩
+    intro y hy f
+    obtain ⟨n, hn⟩ := f.property
+    change dist (f.val x) (f.val y) < ε
+    rw [← hn]
+    have h := hinc n x y
+    rw [dist_comm x y] at h
+    have small := (lt_div_iff₀ (by linarith : 0 < A+1)).mp hy
+    nlinarith [dist_nonneg y x]
+  have hc := BoundedContinuousFunction.arzela_ascoli (Metric.closedBall (0 : ℂ) M)
+    (isCompact_closedBall _ _) (Set.range F) (by
+      rintro f x ⟨n, rfl⟩
+      simpa only [Metric.mem_closedBall, dist_zero_right] using hval n x) heq
+  obtain ⟨u, _, φ, hφ, hu⟩ := hc.tendsto_subseq (fun n => subset_closure (Set.mem_range_self n))
+  exact ⟨u, φ, hφ, hu⟩
 
 end BLT
