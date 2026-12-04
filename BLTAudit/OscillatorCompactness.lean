@@ -332,4 +332,31 @@ theorem osc_physical_same_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d
   rw [← delta]
   apply osc_cell_increment_le hd b _ hC <;> linarith
 
+/-- Across distinct cells, express the forward path length in physical
+coordinates. The intervening k edges may traverse the cyclic seam. -/
+theorem osc_physical_cross_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) {C x y : ℝ} (hC : oscForm d b ≤ C)
+    (k : ℕ) (hk : k ≤ d*d)
+    (hcell : ⌊y*(d:ℝ)⌋ = ⌊x*(d:ℝ)⌋ + 1 + (k:ℤ)) :
+    ‖oscPhysicalInterp b x - oscPhysicalInterp b y‖^2 ≤ 3*(y-x)*C := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have mem (z : ℝ) : Int.fract (z*d)/d ∈ Set.Icc (0:ℝ) (1/d) :=
+    ⟨div_nonneg (Int.fract_nonneg _) hp.le,
+      div_le_div_of_nonneg_right (Int.fract_lt_one _).le hp.le⟩
+  have h := osc_cross_cell_increment_le hd b
+    ((⌊x*(d:ℝ)⌋ : ℤ) : ZMod (d*d)) k hk hC (mem x) (mem y)
+  dsimp only at h
+  have idx : ((⌊y*(d:ℝ)⌋ : ℤ) : ZMod (d*d)) =
+      ((⌊x*(d:ℝ)⌋ : ℤ) : ZMod (d*d)) + 1 + (k : ZMod (d*d)) := by
+    rw [hcell]
+    push_cast <;> rfl
+  have len : (1/(d:ℝ) - Int.fract (x*d)/d) + (k:ℝ)/d + Int.fract (y*d)/d = y-x := by
+    unfold Int.fract
+    rw [hcell]
+    push_cast
+    field_simp [hp.ne'] <;> ring
+  unfold oscPhysicalInterp
+  rw [idx]
+  rwa [len] at h
+
 end BLT
