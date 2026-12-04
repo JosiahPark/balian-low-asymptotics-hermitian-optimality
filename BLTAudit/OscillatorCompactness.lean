@@ -254,7 +254,7 @@ theorem osc_cell_norm_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   have hw' : w ≤ 1 := (div_le_one hh).mpr hs.2
   have node (i : ZMod (d*d)) : ‖b i‖ ≤ Real.sqrt (2*(1+C)) := by
     have h := osc_node_norm_sq_le hd b i hm hC
-    exact (Real.sqrt_sq (norm_nonneg _)) ▸ Real.sqrt_le_sqrt h
+    simpa only [Real.sqrt_sq (norm_nonneg (b i))] using Real.sqrt_le_sqrt h
   unfold cellI
   calc
     _ ≤ _ := norm_add_le _ _
