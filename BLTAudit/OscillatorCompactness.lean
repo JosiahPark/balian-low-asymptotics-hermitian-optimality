@@ -291,7 +291,7 @@ theorem osc_compact_subseq_of_increment_bound {K : Type*} [MetricSpace K] [Compa
     have h := hinc n x y
     rw [dist_comm x y] at h
     have small := (lt_div_iff₀ (by linarith : 0 < A+1)).mp hy
-    nlinarith [dist_nonneg y x]
+    nlinarith [show 0 ≤ dist y x from dist_nonneg]
   have hc := BoundedContinuousFunction.arzela_ascoli (Metric.closedBall (0 : ℂ) M)
     (isCompact_closedBall _ _) (Set.range F) (by
       rintro f x ⟨n, rfl⟩
