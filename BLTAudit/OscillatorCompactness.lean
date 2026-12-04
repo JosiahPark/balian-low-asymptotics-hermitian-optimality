@@ -359,4 +359,27 @@ theorem osc_physical_cross_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < 
   rw [idx]
   rwa [len] at h
 
+/-- A mesh-independent local modulus for physical points at distance at most one. -/
+theorem osc_physical_unit_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) {C x y : ℝ} (hC : oscForm d b ≤ C)
+    (hxy : x ≤ y) (hlen : y-x ≤ 1) :
+    ‖oscPhysicalInterp b x - oscPhysicalInterp b y‖^2 ≤ 3*(y-x)*C := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have hfloor := Int.floor_mono (mul_le_mul_of_nonneg_right hxy hp.le)
+  by_cases he : ⌊x*(d:ℝ)⌋ = ⌊y*(d:ℝ)⌋
+  · have h := osc_physical_same_cell_increment_le hd b hC hxy he
+    rw [norm_sub_rev] at h
+    have hn : 0 ≤ (y-x)*C := (sq_nonneg _).trans h
+    linarith
+  · have hdist : y*(d:ℝ) ≤ x*d + d := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hlen) hp.le]
+    have upper := Int.floor_mono hdist
+    rw [Int.floor_add_natCast] at upper
+    let k := (⌊y*(d:ℝ)⌋ - ⌊x*(d:ℝ)⌋ - 1).toNat
+    have hk : (k:ℤ) = ⌊y*(d:ℝ)⌋ - ⌊x*(d:ℝ)⌋ - 1 := Int.toNat_of_nonneg (by omega)
+    have hkd : k ≤ d := by omega
+    apply osc_physical_cross_cell_increment_le hd b hC k
+    · exact hkd.trans (by nlinarith [Nat.mul_le_mul_left d (show 1 ≤ d from hd)])
+    · omega
+
 end BLT
