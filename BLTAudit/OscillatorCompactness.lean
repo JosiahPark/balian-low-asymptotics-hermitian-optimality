@@ -315,4 +315,21 @@ theorem osc_physical_interp_norm_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   exact ⟨div_nonneg (Int.fract_nonneg _) (Nat.cast_nonneg d),
     div_le_div_of_nonneg_right (Int.fract_lt_one _).le (Nat.cast_nonneg d)⟩
 
+/-- Physical-coordinate increments for points in the same grid cell. -/
+theorem osc_physical_same_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) {C x y : ℝ} (hC : oscForm d b ≤ C) (hxy : x ≤ y)
+    (hcell : ⌊x*(d:ℝ)⌋ = ⌊y*(d:ℝ)⌋) :
+    ‖oscPhysicalInterp b y - oscPhysicalInterp b x‖^2 ≤ (y-x)*C := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have delta : Int.fract (y*d)/d - Int.fract (x*d)/d = y-x := by
+    unfold Int.fract
+    rw [hcell]
+    field_simp [hp.ne'] <;> ring
+  have hx := div_nonneg (Int.fract_nonneg (x*(d:ℝ))) hp.le
+  have hy := div_le_div_of_nonneg_right (Int.fract_lt_one (y*(d:ℝ))).le hp.le
+  unfold oscPhysicalInterp
+  rw [hcell]
+  rw [← delta]
+  apply osc_cell_increment_le hd b _ hC <;> linarith
+
 end BLT
