@@ -559,4 +559,38 @@ theorem osc_centered_step_eventually_eq (d : ℕ → ℕ) (hd : Tendsto d atTop 
     ⟨by linarith [hx.1], by linarith [hx.2]⟩
   simp [oscCenteredStep, hmem]
 
+/-- Both the centered step functions and the affine interpolants approach
+the same global limit locally uniformly as the grid periods diverge. -/
+theorem osc_centered_step_local_limit (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
+    (hd : ∀ n, 0 < d n) (hg : Tendsto d atTop atTop)
+    (b : ∀ n, ZMod (d n * d n) → ℂ) {C : ℝ}
+    (hC : ∀ n, oscForm (d n) (b n) ≤ C)
+    (hm : ∀ n, (1/(d n:ℝ)) * ∑ j, ‖b n j‖^2 ≤ 1) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ u : ℝ → ℂ, ∀ m : ℕ,
+      ∀ ε > (0:ℝ), ∀ᶠ n in atTop, ∀ x ∈ Set.Icc (-(m:ℝ)) (m:ℝ),
+        dist (oscPhysicalInterp (b (φ n)) x) (u x) < ε ∧
+        dist (oscCenteredStep (b (φ n)) x) (u x) < ε := by
+  obtain ⟨φ,hφ,u,hu⟩ := osc_physical_global_limit d hd b hC hm
+  refine ⟨φ,hφ,u,?_⟩
+  intro m ε hε
+  have he : 0 < (ε/2)^2 := by positivity
+  obtain ⟨N,hN⟩ := exists_nat_gt (C / (ε/2)^2)
+  have hlarge := (tendsto_atTop.1 (hg.comp hφ.tendsto_atTop)) N
+  have hc := hφ.tendsto_atTop.eventually (osc_centered_step_eventually_eq d hg b m)
+  filter_upwards [hlarge,hc,hu m (ε/2) (by positivity)] with n hn hcen hloc
+  intro x hx
+  have ha := hloc x hx
+  refine ⟨ha.trans (by linarith), ?_⟩
+  rw [hcen x hx]
+  have hp : (0:ℝ) < d (φ n) := Nat.cast_pos.mpr (hd _)
+  have hN' : (N:ℝ) ≤ d (φ n) := by exact_mod_cast hn
+  have hs := (div_lt_iff₀ he).mp (hN.trans_le hN')
+  have hsmall : C / d (φ n) < (ε/2)^2 := (div_lt_iff₀ hp).mpr (by linarith)
+  have herr := osc_physical_step_error_sq_le (hd _) (b (φ n)) (hC _) x
+  rw [one_div_mul_eq_div] at herr
+  have hdist : dist (oscPhysicalStep (b (φ n)) x) (oscPhysicalInterp (b (φ n)) x) < ε/2 := by
+    rw [dist_comm,dist_eq_norm]
+    nlinarith
+  exact (dist_triangle _ (oscPhysicalInterp (b (φ n)) x) _).trans_lt (by linarith)
+
 end BLT
