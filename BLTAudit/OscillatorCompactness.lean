@@ -382,4 +382,30 @@ theorem osc_physical_unit_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
     · exact hkd.trans (by nlinarith [Nat.mul_le_mul_left d (show 1 ≤ d from hd)])
     · omega
 
+/-- A common form bound gives equicontinuity on the real line even when the
+periodic grid changes with the sequence index. -/
+theorem osc_physical_equicontinuous (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
+    (hd : ∀ n, 0 < d n) (b : ∀ n, ZMod (d n * d n) → ℂ) {C : ℝ}
+    (hC : ∀ n, oscForm (d n) (b n) ≤ C) :
+    Equicontinuous (fun n => oscPhysicalInterp (b n)) := by
+  have hC0 : 0 ≤ C := by
+    have h := (kinetic_le_oscForm (b 0)).trans (hC 0)
+    exact le_trans (by positivity) h
+  intro x
+  apply Metric.equicontinuousAt_iff.mpr
+  intro ε hε
+  refine ⟨min 1 (ε^2/(3*C+1)), lt_min (by norm_num) (by positivity), ?_⟩
+  intro y hy n
+  have h1 := (lt_min_iff.mp hy).1
+  have h2 := (lt_div_iff₀ (by positivity : 0 < 3*C+1)).mp (lt_min_iff.mp hy).2
+  have hbound : dist (oscPhysicalInterp (b n) x) (oscPhysicalInterp (b n) y)^2 ≤
+      3 * dist y x * C := by
+    rcases le_total x y with h | h
+    · rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr h)] at h1 ⊢
+      exact osc_physical_unit_increment_le (hd n) (b n) (hC n) h h1.le
+    · rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr h), neg_sub] at h1 ⊢
+      rw [dist_comm]
+      exact osc_physical_unit_increment_le (hd n) (b n) (hC n) h h1.le
+  nlinarith [show 0 ≤ dist y x from dist_nonneg]
+
 end BLT
