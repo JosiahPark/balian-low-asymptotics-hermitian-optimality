@@ -658,4 +658,49 @@ theorem osc_physical_step_cells_mass {d : ℕ} (hd : 0 < d) (b : ZMod (d*d) → 
     · intro x hx
       simp only [oscPhysicalStep, idx k x hx]
 
+/-- Clipping a physical cell by a measurable tail region and the centered
+period costs at most the full sampled mass of that cell. -/
+theorem osc_centered_partial_cell_mass_le {d : ℕ} (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (k : ℤ) {S : Set ℝ} (hS : MeasurableSet S)
+    (hcell : S ⊆ Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d))
+    (hperiod : S ⊆ Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2)) :
+    (∫ x in S, ‖oscCenteredStep b x‖^2) ≤ (1/(d:ℝ))*‖b (k : ZMod (d*d))‖^2 := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have hlen : (k:ℝ)/d ≤ ((k:ℝ)+1)/d := div_le_div_of_nonneg_right (by linarith) hp.le
+  have heq : (∫ x in S, ‖oscCenteredStep b x‖^2) =
+      ∫ _ in S, ‖b (k : ZMod (d*d))‖^2 := by
+    apply setIntegral_congr_fun hS
+    intro x hx
+    have h := hcell hx
+    have hf : ⌊x*(d:ℝ)⌋ = k := Int.floor_eq_iff.mpr
+      ⟨(div_le_iff₀ hp).mp h.1, (lt_div_iff₀ hp).mp h.2⟩
+    simp [oscCenteredStep, hperiod hx, oscPhysicalStep, hf]
+  rw [heq, setIntegral_const, smul_eq_mul]
+  apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
+  calc
+    volume.real S ≤ volume.real (Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d)) :=
+      measureReal_mono hcell (by simp [Real.volume_Ico])
+    _ = _ := by rw [Real.volume_real_Ico_of_le hlen]; ring
+
+/-- Sum the clipped-cell bounds on a finite selection. Each measurable piece
+may be cut both by the centered period and by the integration boundary. -/
+theorem osc_centered_partial_cells_mass_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (t : Finset ℤ) (S : ℤ → Set ℝ)
+    (hm : ∀ k ∈ t, MeasurableSet (S k))
+    (hc : ∀ k ∈ t, S k ⊆ Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d))
+    (hp : ∀ k ∈ t, S k ⊆ Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2)) :
+    (∫ x in ⋃ k ∈ t, S k, ‖oscCenteredStep b x‖^2) ≤
+      (1/(d:ℝ))*∑ k ∈ t, ‖b (k : ZMod (d*d))‖^2 := by
+  have hd' : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have idx (k : ℤ) (hk : k ∈ t) (x : ℝ) (hx : x ∈ S k) : ⌊x*(d:ℝ)⌋ = k :=
+    Int.floor_eq_iff.mpr ⟨(div_le_iff₀ hd').mp (hc k hk hx).1,
+      (lt_div_iff₀ hd').mp (hc k hk hx).2⟩
+  have hint : Integrable (fun x => ‖oscCenteredStep b x‖^2) volume :=
+    (osc_centered_step_memLp b).integrable_norm_pow (p := 2) (by decide)
+  rw [integral_biUnion_finset t hm (fun i hi j hj hij => Set.disjoint_left.mpr
+    fun x hx hy => hij ((idx i hi x hx).symm.trans (idx j hj x hy)))
+    (fun _ _ => hint.integrableOn), Finset.mul_sum]
+  exact Finset.sum_le_sum fun k hk =>
+    osc_centered_partial_cell_mass_le hd b k (hm k hk) (hc k hk) (hp k hk)
+
 end BLT

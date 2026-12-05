@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-05 18:46 UTC at commit `9c3ffefbae73`.
+Checked 2026-12-05 19:24 UTC at commit `5e13ea40257c`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 912 of 912
+- Theorems verified with standard axioms only: 914 of 914
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -422,6 +422,8 @@ Checked 2026-12-05 18:46 UTC at commit `9c3ffefbae73`.
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_step_memLp` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_step_cell_mass` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_step_cells_mass` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_partial_cell_mass_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_partial_cells_mass_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | verified (standard axioms only) |
