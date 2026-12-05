@@ -639,4 +639,24 @@ theorem osc_physical_step_cell_mass {d : ℕ} (hd : 0 < d) (b : ZMod (d*d) → �
       rw [setIntegral_const, Real.volume_real_Ico_of_le hlen, smul_eq_mul]
       ring
 
+/-- The exact integrated mass over a finite selection of physical cells. -/
+theorem osc_physical_step_cells_mass {d : ℕ} (hd : 0 < d) (b : ZMod (d*d) → ℂ)
+    (t : Finset ℤ) :
+    (∫ x in ⋃ k ∈ t, Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d), ‖oscPhysicalStep b x‖^2) =
+      (1/(d:ℝ)) * ∑ k ∈ t, ‖b (k : ZMod (d*d))‖^2 := by
+  let cell (k : ℤ) := Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d)
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have idx (k : ℤ) (x : ℝ) (hx : x ∈ cell k) : ⌊x*(d:ℝ)⌋ = k :=
+    Int.floor_eq_iff.mpr ⟨(div_le_iff₀ hp).mp hx.1, (lt_div_iff₀ hp).mp hx.2⟩
+  change (∫ x in ⋃ k ∈ t, cell k, ‖oscPhysicalStep b x‖^2) = _
+  rw [integral_biUnion_finset t (fun _ _ => measurableSet_Ico) (fun i _ j _ hij =>
+    Set.disjoint_left.mpr fun x hi hj => hij ((idx i x hi).symm.trans (idx j x hj)))]
+  · simp only [cell, osc_physical_step_cell_mass hd, Finset.mul_sum]
+  · intro k _
+    apply (integrableOn_congr_fun (g := fun _ => ‖b (k : ZMod (d*d))‖^2) ?_ measurableSet_Ico).mpr
+    · apply integrableOn_const
+      simp [cell, Real.volume_Ico]
+    · intro x hx
+      simp only [oscPhysicalStep, idx k x hx]
+
 end BLT
