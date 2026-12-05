@@ -621,4 +621,22 @@ theorem osc_centered_step_memLp {d : ℕ} [NeZero (d*d)] (b : ZMod (d*d) → ℂ
       (Finset.mem_univ ((⌊x*(d:ℝ)⌋ : ℤ) : ZMod (d*d)))
   · simp [Set.indicator_of_notMem hx]
 
+/-- On any integer-indexed physical grid cell, including negative indices,
+the integral of squared step modulus equals the sampled mass of that cell. -/
+theorem osc_physical_step_cell_mass {d : ℕ} (hd : 0 < d) (b : ZMod (d*d) → ℂ) (k : ℤ) :
+    (∫ x in Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d), ‖oscPhysicalStep b x‖^2) =
+      (1/(d:ℝ)) * ‖b (k : ZMod (d*d))‖^2 := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have hlen : (k:ℝ)/d ≤ ((k:ℝ)+1)/d := div_le_div_of_nonneg_right (by linarith) hp.le
+  calc
+    _ = ∫ _ in Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d), ‖b (k : ZMod (d*d))‖^2 := by
+      apply setIntegral_congr_fun measurableSet_Ico
+      intro x hx
+      have hf : ⌊x*(d:ℝ)⌋ = k := Int.floor_eq_iff.mpr
+        ⟨(div_le_iff₀ hp).mp hx.1, (lt_div_iff₀ hp).mp hx.2⟩
+      simp only [oscPhysicalStep, hf]
+    _ = _ := by
+      rw [setIntegral_const, Real.volume_real_Ico_of_le hlen, smul_eq_mul]
+      ring
+
 end BLT
