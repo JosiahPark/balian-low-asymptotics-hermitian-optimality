@@ -605,10 +605,13 @@ theorem osc_centered_step_memLp {d : ℕ} [NeZero (d*d)] (b : ZMod (d*d) → ℂ
   have hstep : Measurable (oscPhysicalStep b) :=
     (measurable_of_countable (fun j : ℤ => b (j : ZMod (d*d)))).comp
       (Int.measurable_floor.comp (measurable_id.mul_const (d:ℝ)))
-  change MemLp (S.indicator (oscPhysicalStep b)) 2 volume
+  have hrepr : oscCenteredStep b = S.indicator (oscPhysicalStep b) := by
+    funext x
+    by_cases hx : x ∈ S <;> simp [oscCenteredStep, Set.indicator, S] at hx ⊢ <;> simp_all
+  rw [hrepr]
   have major : MemLp (S.indicator (fun _ => M)) 2 volume :=
     memLp_indicator_const _ hS.nullMeasurableSet _ (Or.inr (by
-      simp only [S, Real.volume_Ico, ENNReal.ofReal_ne_top, ne_eq, not_false_eq_true]))
+      simp [S, Real.volume_Ico]))
   apply major.mono' (hstep.indicator hS).aestronglyMeasurable
   apply Filter.Eventually.of_forall
   intro x
