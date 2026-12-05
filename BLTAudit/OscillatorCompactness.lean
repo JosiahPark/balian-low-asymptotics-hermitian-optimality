@@ -1,3 +1,5 @@
+import Mathlib.MeasureTheory.Function.Floor
+import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import BLTAudit.OscillatorTail
 import BLTAudit.InterpolationIdentities
@@ -592,5 +594,28 @@ theorem osc_centered_step_local_limit (d : ℕ → ℕ) [∀ n, NeZero (d n * d 
     rw [dist_comm,dist_eq_norm]
     nlinarith
   exact (dist_triangle _ (oscPhysicalInterp (b (φ n)) x) _).trans_lt (by linarith)
+
+/-- Every centered zero-extended step is square integrable on the line,
+independently of the mass and energy estimates. -/
+theorem osc_centered_step_memLp {d : ℕ} [NeZero (d*d)] (b : ZMod (d*d) → ℂ) :
+    MemLp (oscCenteredStep b) 2 volume := by
+  let S := Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2)
+  let M : ℝ := ∑ j, ‖b j‖
+  have hS : MeasurableSet S := measurableSet_Ico
+  have hstep : Measurable (oscPhysicalStep b) :=
+    (measurable_of_countable (fun j : ℤ => b (j : ZMod (d*d)))).comp
+      (Int.measurable_floor.comp (measurable_id.mul_const (d:ℝ)))
+  change MemLp (S.indicator (oscPhysicalStep b)) 2 volume
+  have major : MemLp (S.indicator (fun _ => M)) 2 volume :=
+    memLp_indicator_const _ hS.nullMeasurableSet _ (Or.inr (by
+      simp only [S, Real.volume_Ico, ENNReal.ofReal_ne_top, ne_eq, not_false_eq_true]))
+  apply major.mono' (hstep.indicator hS).aestronglyMeasurable
+  apply Filter.Eventually.of_forall
+  intro x
+  by_cases hx : x ∈ S
+  · simp only [Set.indicator_of_mem hx]
+    exact Finset.single_le_sum (fun i _ => norm_nonneg (b i))
+      (Finset.mem_univ ((⌊x*(d:ℝ)⌋ : ℤ) : ZMod (d*d)))
+  · simp [Set.indicator_of_notMem hx]
 
 end BLT
