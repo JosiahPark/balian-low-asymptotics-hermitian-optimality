@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-05 03:36 UTC",
-  "commit": "2a0481de1f40f6d7311a9dbc52d341dbff8ff0c6",
+  "checked_at": "2026-12-05 03:55 UTC",
+  "commit": "8587bc920bdb502c8e8f7bbd6aed608f7d56e878",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 906,
-  "verified": 906,
+  "theorems": 907,
+  "verified": 907,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4073,6 +4073,16 @@
     {
       "file": "BLTAudit/OscillatorCompactness.lean",
       "theorem": "BLT.osc_physical_global_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_physical_step_error_sq_le",
       "axioms": [
         "propext",
         "Classical.choice",
