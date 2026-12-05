@@ -679,7 +679,7 @@ theorem osc_centered_partial_cell_mass_le {d : ℕ} (hd : 0 < d)
   apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
   calc
     volume.real S ≤ volume.real (Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d)) :=
-      measureReal_mono hcell
+      measureReal_mono hcell (by simp [Real.volume_Ico])
     _ = _ := by rw [Real.volume_real_Ico_of_le hlen]; ring
 
 end BLT
