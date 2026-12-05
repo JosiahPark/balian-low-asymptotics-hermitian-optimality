@@ -1,1876 +1,925 @@
-# Lean verification status: FAIL
+# Lean verification status: PASS
 
-Checked 2026-12-05 18:53 UTC at commit `654c742561e3`.
+Checked 2026-12-05 18:59 UTC at commit `e8a7bb718912`.
 
-- Build: FAILED
-- Theorems verified with standard axioms only: 0 of 913
+- Build: ok
+- Theorems verified with standard axioms only: 913 of 913
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
-
-## Problems
-
-- `BLT.inv_continuousOn_of_pos`
-- `BLT.integral_const_mul_inv`
-- `BLT.annulus_log_lower`
-- `BLT.annulus_energy`
-- `BLT.measurableSet_annulus`
-- `BLT.annulusBox_subset_target`
-- `BLT.polar_annulus_integrand`
-- `BLT.integral_inv_sq_annulus`
-- `BLT.integrableOn_inv_sq_annulus`
-- `BLT.norm_mergeCenter_sub_left`
-- `BLT.norm_mergeCenter_sub_right`
-- `BLT.norm_sub_le_of_left`
-- `BLT.merge_margin_left`
-- `BLT.merge_margin_right`
-- `BLT.ball_union_subset_merge`
-- `BLT.ball_merge`
-- `BLT.transl_apply`
-- `BLT.diffOp_apply`
-- `BLT.modul_apply`
-- `BLT.energy_nonneg`
-- `BLT.zakEnergy_nonneg`
-- `BLT.bilinInterp_corners`
-- `BLT.hasDerivAt_bilinInterp_x`
-- `BLT.hasDerivAt_bilinInterp_y`
-- `BLT.sq_convex_comb_le`
-- `BLT.bilinInterp_grad_le`
-- `BLT.integral_zero_one_affine`
-- `BLT.integral_bilinW`
-- `BLT.bilinInterp_energy`
-- `BLT.hermiteFam_eq`
-- `BLT.groundR_sq_sum`
-- `BLT.groundR_pos`
-- `BLT.groundR_min`
-- `BLT.hermiteCand_admissible`
-- `BLT.val_div_lt_one`
-- `BLT.val_div_ne_half`
-- `BLT.gaussZak_grid_ne_zero`
-- `BLT.gaussCand_admissible`
-- `BLT.cellInd_of_mem`
-- `BLT.cellInd_of_notMem`
-- `BLT.cellInd_sub_eq_zero_of_iff`
-- `BLT.sum_mul_cellInd_comp`
-- `BLT.stokes_cells`
-- `BLT.stokes_cells_gauge`
-- `BLT.stokes_cells_zak`
-- `BLT.abs_le_of_hasDerivAt_pow_bound`
-- `BLT.centred_difference_of_hasDerivAt`
-- `BLT.centred_difference`
-- `BLT.integral_sq_sub_const`
-- `BLT.interval_energy_lower`
-- `BLT.circle_energy`
-- `BLT.four_mul_sq_le_pi_sq_mul`
-- `BLT.four_div_pi_sq_mul_sq_le`
-- `BLT.card_biUnion_le_two_mul`
-- `BLT.half_le_log_two`
-- `BLT.half_le_log_of_two_le`
-- `BLT.four_mul_le_pi_sq_mul_log_cube`
-- `BLT.defect_count`
-- `BLT.four_mul_card_large_edges_le`
-- `BLT.gaussCand_admissible_odd`
-- `BLT.vortex2_uncond`
-- `BLT.gaussianTrialHyp_uncond`
-- `BLT.aMin_le_odd_uncond`
-- `BLT.milestone_odd_of_lowerBound`
-- `BLT.milestone_odd_of_zak`
-- `BLT.nonvanish_of_approx_uncond`
-- `BLT.pointwisePhaseHyp_of_approx_uncond`
-- `BLT.transferHyp_of_pointwise_uncond`
-- `BLT.main_odd_reduced_uncond`
-- `BLT.main_odd_of_approx_uncond`
-- `BLT.sum_range_sub_succ_shift`
-- `BLT.sum_range_succ_sub_shift`
-- `BLT.stokes_rect`
-- `BLT.stokes_rect_edges`
-- `BLT.gaugeQ_succ_sub`
-- `BLT.gauge_boundary_rect`
-- `BLT.plaquette_gauge_sum`
-- `BLT.sum_plaquette_gauge`
-- `BLT.stokes_rect_gauge`
-- `BLT.stokes_rect_gauge_eq_zero`
-- `BLT.stokes_rect_zak`
-- `BLT.stokes_rect_zak_eq_zero_of_small`
-- `BLT.cos_le_quartic`
-- `BLT.sq_sub_quartic_le_four_sin_half_sq`
-- `BLT.edge_angle_sq_le`
-- `BLT.edge_angle_sq_le_self`
-- `BLT.sum_edge_angle_sq_le`
-- `BLT.weighted_edge_angle_sq_le`
-- `BLT.norm_sub_one_sq_of_norm_eq_one`
-- `BLT.norm_sub_sq_eq_four_sin_sq`
-- `BLT.norm_mag`
-- `BLT.norm_sq_edgeR`
-- `BLT.norm_sq_edgeQ`
-- `BLT.zakEnergy_eq_sum_sin_sq`
-- `BLT.zakEnergy_eq_sum_sin_sq_of_isTwisted`
-- `BLT.mul_conj_of_norm_eq_one`
-- `BLT.unit_mul_mul_conj`
-- `BLT.mag_twist_cancel`
-- `BLT.norm_twist_factor`
-- `BLT.mag_add_period_mul_twist`
-- `BLT.aR_add_period_q`
-- `BLT.aR_add_period_r`
-- `BLT.aQ_add_period_q`
-- `BLT.aQ_add_period_r`
-- `BLT.inner_eigvec_eigvec`
-- `BLT.norm_sq_sub_smul_eq_sum`
-- `BLT.norm_sq_sub_eigvec_eq_sum`
-- `BLT.off_sq_sum_le`
-- `BLT.eigvec_approx`
-- `BLT.hermiteCand_scaledEnergy_eq`
-- `BLT.zakEnergy_compare`
-- `BLT.div_le_of_le_two_pi_log`
-- `BLT.energy_close_arith`
-- `BLT.energy_asymp_of_transfer`
-- `BLT.gaussianTrialHyp_of_transfer`
-- `BLT.hermiteHyp_of_transfer`
-- `BLT.main_odd_reduced`
-- `BLT.zak_sub`
-- `BLT.sum_norm_sq_diffOp_eq_zak`
-- `BLT.sum_norm_sq_diffOp_dftU_eq_zak`
-- `BLT.energy_eq_sum_zak`
-- `BLT.stdAddChar_natCast`
-- `BLT.zak_modul`
-- `BLT.zak_transl_of_lt`
-- `BLT.zak_transl_seam`
-- `BLT.zakIndex_lt`
-- `BLT.zakIndex_injective`
-- `BLT.zakIndex_bijective`
-- `BLT.zak_eq_dftU`
-- `BLT.parseval_zak`
-- `BLT.sum_stdAddChar_inversion`
-- `BLT.sum_sum_stdAddChar_inversion`
-- `BLT.sum_sum_ite_zero`
-- `BLT.fourier_uniqueness_two`
-- `BLT.sum_zmod_add_one`
-- `BLT.complex_norm_sub_sq`
-- `BLT.stdAddChar_eq_exp_ofReal`
-- `BLT.norm_sq_one_sub_stdAddChar`
-- `BLT.sum_norm_sq_diffOp_dftU`
-- `BLT.sum_norm_sq_diffOp`
-- `BLT.sum_re_conj_mul_sub_one`
-- `BLT.sum_im_conj_mul_sub_one`
-- `BLT.re_ip_gStd`
-- `BLT.im_ip_gStd`
-- `BLT.energy_eq_re_ip_gStd`
-- `BLT.gStd_eigvec_zero_succ`
-- `BLT.gStd_eigvec_eq_zero_of_zero`
-- `BLT.gStd_eigvec_pos`
-- `BLT.gStd_eigvec_pos'`
-- `BLT.ip_zero_right`
-- `BLT.ip_sum_smul_right`
-- `BLT.linearIndependent_of_ip_orthonormal`
-- `BLT.linearIndependent_gabor`
-- `BLT.span_gabor_eq_top`
-- `BLT.transl_iterate_apply`
-- `BLT.modul_iterate_apply`
-- `BLT.gabor_apply`
-- `BLT.zakIndex_add_natCast_mul`
-- `BLT.stdAddChar_natCast_mul_self`
-- `BLT.stdAddChar_mul_zakIndex`
-- `BLT.gabor_zakIndex`
-- `BLT.ip_gabor_eq_sum_zak`
-- `BLT.ip_gabor_val_zero`
-- `BLT.abs_sq_norm_mul_factor_sub_le`
-- `BLT.vortexPhase_edge_r_le`
-- `BLT.gauss_site_error`
-- `BLT.gauss_annulus_sum`
-- `BLT.odd_grid_abs_sub_half`
-- `BLT.odd_grid_norm_sub_zakZeroPt`
-- `BLT.gaussZak_grid_lower`
-- `BLT.gaussZak_ne_zero_of_lt`
-- `BLT.gaussZak_one_left`
-- `BLT.gaussZak_one_right`
-- `BLT.gaussZak_ne_zero_of_closed`
-- `BLT.continuous_gauss`
-- `BLT.continuous_thetaI`
-- `BLT.continuous_gaussZak_pair`
-- `BLT.norm_sub_zakZeroPt_le_two`
-- `BLT.gaussZak_ge_linear`
-- `BLT.gaussZak_eq_gauss_mul_thetaI`
-- `BLT.thetaI_zakZeroPt`
-- `BLT.thetaI'_zakZeroPt_ne_zero`
-- `BLT.hasDerivAt_thetaI`
-- `BLT.thetaI_ge_linear_near_zero`
-- `BLT.gauss_ge_of_abs_le`
-- `BLT.gaussZak_ge_linear_near_zero`
-- `BLT.norm_sub_zakZeroPt_sq`
-- `BLT.integrable_of_integral_ne_zero`
-- `BLT.ioi_moment_step`
-- `BLT.ioi_moment_two`
-- `BLT.ioi_moment_four`
-- `BLT.abs_rpow_four`
-- `BLT.integral_sq_mul_exp_neg_mul_sq`
-- `BLT.integral_four_mul_exp_neg_mul_sq`
-- `BLT.gauss_sq`
-- `BLT.sqrt_two_mul_sqrt_pi_div`
-- `BLT.integral_gauss_sq`
-- `BLT.integral_sq_mul_gauss_sq`
-- `BLT.integral_four_mul_gauss_sq`
-- `BLT.integral_quasi_mul_gauss_sq`
-- `BLT.gauss_le_two`
-- `BLT.thetaI_lipschitz_ball`
-- `BLT.norm_ph_thetaI_sub_le`
-- `BLT.gaussPhase_eq_ph_thetaI`
-- `BLT.norm_gridPt_sub_zakZeroPt_le_two`
-- `BLT.norm_thetaI_gridPt_ge`
-- `BLT.zakExt_site_succ`
-- `BLT.outer_site_le`
-- `BLT.gauss_outer_sum_le_of_sites`
-- `BLT.mem_outerSites`
-- `BLT.gauss_outer_sum_le`
-- `BLT.gaussPhase_eq_vortexPhase_mul`
-- `BLT.ph_dslope_factor_near_zero`
-- `BLT.ph_dslope_lipschitz`
-- `BLT.norm_sub_le_of_hasDerivAt`
-- `BLT.differentiable_thetaI`
-- `BLT.thetaI_eq_sub_mul_dslope`
-- `BLT.dslope_thetaI_zakZeroPt`
-- `BLT.differentiableAt_dslope_thetaI`
-- `BLT.thetaI_taylor_near_zero`
-- `BLT.norm_ph_sub_ph_linear_le`
-- `BLT.ph_ofReal_of_pos`
-- `BLT.ph_gaussZak`
-- `BLT.norm_gaussKappa`
-- `BLT.ph_thetaI_near_zero`
-- `BLT.gaussPhase_near_zero`
-- `BLT.zakA0_im`
-- `BLT.zakA0_eq_ofReal`
-- `BLT.ph_ofReal_of_neg`
-- `BLT.ph_neg_I`
-- `BLT.ph_zakA0`
-- `BLT.gaussKappa_eq_neg_I`
-- `BLT.gaussPhase_near_zero_neg_I`
-- `BLT.weighted_mean_minimizes_sq`
-- `BLT.sq_sub_le_interval_deriv_energy`
-- `BLT.gauss_poincare`
-- `BLT.polyPhi_X_pow_mul`
-- `BLT.pow_mul_polyPhi_bound`
-- `BLT.gauss_potential`
-- `BLT.neg_one_val_div`
-- `BLT.gridPt_zero_sub`
-- `BLT.gaussPhase_one_eq`
-- `BLT.norm_sub_zakZeroPt_le_two_of_abs`
-- `BLT.qseam_site_le`
-- `BLT.gauss_qseam_sum_le`
-- `BLT.ph_of_norm_eq_one`
-- `BLT.gaussPhase_zero_right`
-- `BLT.twistFactor_one_eq_exp`
-- `BLT.gridPt_rseam_sub`
-- `BLT.zakExt_gaussPhase_rseam`
-- `BLT.zakExt_site_base`
-- `BLT.zakExt_succ_fst`
-- `BLT.rseam_site_le`
-- `BLT.gauss_rseam_sum_le`
-- `BLT.abs_div_sq_sub_le`
-- `BLT.second_difference_of_chain_bound`
-- `BLT.gauss_second_difference`
-- `BLT.gauss_second_difference_coarse`
-- `BLT.norm_zakExt_gaussPhase`
-- `BLT.zakEnergy_gauss_two_sided_of_parts`
-- `BLT.vortex2_of_zeroUnique`
-- `BLT.transferHyp_of_zeroUnique`
-- `BLT.gaussianTrialHyp_of_zeroUnique`
-- `BLT.scaledEnergy_zakInv`
-- `BLT.gaussCand_scaledEnergy_eq`
-- `BLT.vortex_iff_zakEnergy`
-- `BLT.zakEnergy_eq_sum_range`
-- `BLT.gaussZak_eq_zero_iff`
-- `BLT.gaussZeroUnique_iff_theta`
-- `BLT.jacobiTheta₂_zakZeroPt`
-- `BLT.zakZeroPt_re_half`
-- `BLT.zakZeroPt_im_half`
-- `BLT.exists_int_of_gaussZak_eq_zero`
-- `BLT.gaussZeroUnique`
-- `BLT.gaussZak_eq_zero_iff_half`
-- `BLT.jacobiTheta₂_ne_zero_of_mem_square`
-- `BLT.abs_aR_le_pi`
-- `BLT.abs_aQ_le_pi`
-- `BLT.int_eq_zero_of_four_small`
-- `BLT.plaquette_int_eq_zero_of_small`
-- `BLT.plaquetteCharge_eq_zero_of_small`
-- `BLT.four_sin_half_sq`
-- `BLT.four_sin_half_sq_le_of_le_abs`
-- `BLT.card_filter_mul_le_sum`
-- `BLT.zakEnergy_eq_sum_product`
-- `BLT.card_largeEdgesR_mul_le`
-- `BLT.card_largeEdgesQ_mul_le`
-- `BLT.card_large_edges_mul_le_zakEnergy`
-- `BLT.card_large_edges_le_div`
-- `BLT.zakZeroPt_re`
-- `BLT.zakZeroPt_im`
-- `BLT.exists_nat_div_near`
-- `BLT.mem_annulusSites`
-- `BLT.gridPt_sub_zakZeroPt_re`
-- `BLT.gridPt_sub_zakZeroPt_im`
-- `BLT.exists_gridSquare_mem`
-- `BLT.annulus_subset_biUnion_gridSquare`
-- `BLT.biUnion_gridSquare_subset_annulus`
-- `BLT.mem_reImBox`
-- `BLT.volume_reImBox`
-- `BLT.volume_reImBox_re_eq_zero`
-- `BLT.volume_reImBox_im_eq_zero`
-- `BLT.volume_gridSquare_inter_eq_zero`
-- `BLT.one_le_abs_natCast_sub`
-- `BLT.setIntegral_biUnion_of_null_inter`
-- `BLT.gridPt_re`
-- `BLT.gridPt_im`
-- `BLT.gridPt_sep`
-- `BLT.volume_gridCell_inter_eq_zero`
-- `BLT.setIntegral_biUnion_gridSquare`
-- `BLT.setIntegral_biUnion_gridSquare_inv_sq`
-- `BLT.quadR_lower`
-- `BLT.eq_zero_of_forall_quad_nonneg`
-- `BLT.cross_eq`
-- `BLT.gStdR_eq_of_min`
-- `BLT.ground_eigen`
-- `BLT.continuous_quadR`
-- `BLT.isCompact_unitSphereR`
-- `BLT.unitSphereR_nonempty`
-- `BLT.exists_minimizer_quadR`
-- `BLT.exists_minimizer`
-- `BLT.quadR_abs_le`
-- `BLT.isGround_abs`
-- `BLT.isGround_ne_zero`
-- `BLT.quadR_eq_sum_mul_gStdR`
-- `BLT.gStdR_comb`
-- `BLT.ne_zero_of_eig`
-- `BLT.isGround_unique`
-- `BLT.ground_state`
-- `BLT.ground_substitution_deriv`
-- `BLT.ground_substitution_energy`
-- `BLT.ground_substitution_mean`
-- `BLT.ground_substitution_converse`
-- `BLT.integral_quad`
-- `BLT.integral_cellJ`
-- `BLT.hasDerivAt_cellI`
-- `BLT.integral_cellI_deriv`
-- `BLT.integral_cellI`
-- `BLT.integral_cellI'`
-- `BLT.integral_cellI_sub`
-- `BLT.sum_integral_cellJ`
-- `BLT.sum_integral_cellI_deriv`
-- `BLT.sum_integral_cellI`
-- `BLT.sum_integral_cellI_sub`
-- `BLT.limit_constant_of_bounds`
-- `BLT.limit_constant`
-- `BLT.log_T_eq`
-- `BLT.pos_of_le_mul_pow`
-- `BLT.log_S₀_le`
-- `BLT.div_mul_le_of_le_mul`
-- `BLT.lower_bound_arithmetic`
-- `BLT.int_le_sq`
-- `BLT.one_le_sum_sq_of_sum_eq_one`
-- `BLT.gauge_link_le`
-- `BLT.gauge_error_le`
-- `BLT.norm_twistFactor`
-- `BLT.twistFactor_shift_q`
-- `BLT.twistFactor_shift_k`
-- `BLT.zakExt_shift_q`
-- `BLT.zakExt_shift_r`
-- `BLT.norm_zakExt`
-- `BLT.isTwisted_zakExt`
-- `BLT.zakExt_of_lt`
-- `BLT.scaledEnergy_eq_zakEnergy`
-- `BLT.lowerBound_of_zak`
-- `BLT.aSeq_eq`
-- `BLT.ASeq_eq`
-- `BLT.main_bounds`
-- `BLT.main_conditional`
-- `BLT.exists_le_log`
-- `BLT.tendsto_odd_of_bounds`
-- `BLT.milestone_odd_bounds`
-- `BLT.milestone_odd`
-- `BLT.main_odd_conditional`
-- `BLT.inner_eigvec_apply`
-- `BLT.inner_self_apply_eq_sum`
-- `BLT.norm_sq_eq_sum`
-- `BLT.mul_norm_sq_le_inner`
-- `BLT.mul_norm_sq_le_inner_of_orth`
-- `BLT.exists_comb_orth`
-- `BLT.lowest_mul_norm_sq_le`
-- `BLT.second_le_eigenvalues`
-- `BLT.second_mul_norm_sq_le_of_orth`
-- `BLT.second_le_of_two`
-- `BLT.nonvanish_of_approx`
-- `BLT.hermiteHyp_of_approx`
-- `BLT.osc_sampled_tail_mass_le`
-- `BLT.osc_interpolation_error_le`
-- `BLT.cyclic_shift_sq_le`
-- `BLT.osc_grid_translate_le`
-- `BLT.cyclic_point_shift_sq_le`
-- `BLT.osc_grid_point_shift_le`
-- `BLT.osc_cell_increment_le`
-- `BLT.osc_cross_cell_increment_le`
-- `BLT.osc_exists_small_node`
-- `BLT.osc_node_norm_sq_le`
-- `BLT.osc_cell_norm_le`
-- `BLT.osc_compact_subseq_of_increment_bound`
-- `BLT.osc_physical_interp_norm_le`
-- `BLT.osc_physical_same_cell_increment_le`
-- `BLT.osc_physical_cross_cell_increment_le`
-- `BLT.osc_physical_unit_increment_le`
-- `BLT.osc_physical_equicontinuous`
-- `BLT.osc_physical_interval_subseq`
-- `BLT.osc_physical_exhaustion_subseq`
-- `BLT.osc_physical_global_limit`
-- `BLT.osc_physical_step_error_sq_le`
-- `BLT.osc_centered_step_eventually_eq`
-- `BLT.osc_centered_step_local_limit`
-- `BLT.osc_centered_step_memLp`
-- `BLT.osc_physical_step_cell_mass`
-- `BLT.osc_physical_step_cells_mass`
-- `BLT.osc_centered_partial_cell_mass_le`
-- `BLT.osc_continuum_test_bounds`
-- `BLT.osc_continuum_factorization`
-- `BLT.osc_continuum_lower`
-- `BLT.hasDerivAt_oscPhi`
-- `BLT.hasDerivAt_oscPhiD`
-- `BLT.hasDerivAt_oscPsi`
-- `BLT.hasDerivAt_oscPsiD`
-- `BLT.oscPhi_eigen`
-- `BLT.oscPsi_eigen`
-- `BLT.oscPhi_eigenfunction`
-- `BLT.oscPsi_eigenfunction`
-- `BLT.gauss_eq_mul_oscPhi`
-- `BLT.const_mul_oscPhi_eigenfunction`
-- `BLT.const_mul_oscPsi_eigenfunction`
-- `BLT.cos_two_pi_val_div_sq`
-- `BLT.oscQ_apply`
-- `BLT.ip_oscQ`
-- `BLT.re_ip_oscQ`
-- `BLT.im_ip_oscQ`
-- `BLT.re_ip_oscQ_eq_sum`
-- `BLT.hasDerivAt_mul_oscPhi`
-- `BLT.hasDerivAt_poly6`
-- `BLT.hasDerivAt_oscPhiDD`
-- `BLT.hasDerivAt_oscPhiD3`
-- `BLT.hasDerivAt_quasiPsi`
-- `BLT.hasDerivAt_quasiPsiD`
-- `BLT.quasimode_identity`
-- `BLT.quasiA_oscPhi`
-- `BLT.quasiH0_psi`
-- `BLT.quasimode_identity_const_mul`
-- `BLT.sum_mul_gStdR_comm`
-- `BLT.gStdRL_apply`
-- `BLT.gStdRL_isSymmetric`
-- `BLT.oscQR_apply`
-- `BLT.oscQR_isSymmetric`
-- `BLT.re_ip_oscQ_eq_inner`
-- `BLT.re_ip_ofReal_eq_inner`
-- `BLT.norm_sq_eq_sum_sq`
-- `BLT.summable_shift_of_gauss`
-- `BLT.quasiU_gauss_bound`
-- `BLT.perOp_quasiU`
-- `BLT.residual_entry`
-- `BLT.oscillator_residual`
-- `BLT.potential_ge_sq`
-- `BLT.oscForm_eq_re_ip`
-- `BLT.node_potential_ge`
-- `BLT.kinetic_le_oscForm`
-- `BLT.moment_le_oscForm`
-- `BLT.perVec_apply`
-- `BLT.finrank_oscR`
-- `BLT.periodize_oscCombo`
-- `BLT.perVec_combo`
-- `BLT.inner_perVec`
-- `BLT.form_bound_inner`
-- `BLT.le_add_div_of_mul_le`
-- `BLT.lowest_upper_abstract`
-- `BLT.second_upper_abstract`
-- `BLT.sampled_eq_inner`
-- `BLT.lowest_upper`
-- `BLT.second_upper`
-- `BLT.exp_abs_natCast_div`
-- `BLT.exp_abs_neg_natCast_div`
-- `BLT.summable_exp_abs_int`
-- `BLT.tailConst_pos`
-- `BLT.one_add_pow_four_le_exp`
-- `BLT.weight_le_exp`
-- `BLT.abs_le_exp_neg_sq`
-- `BLT.sub_one_mul_le_abs`
-- `BLT.sq_ge_all`
-- `BLT.sq_ge_of_far`
-- `BLT.abs_term_le`
-- `BLT.summable_shift_terms`
-- `BLT.tailTerm_nonneg`
-- `BLT.tailTerm_le`
-- `BLT.tail_sum_le`
-- `BLT.periodize_tail_le`
-- `BLT.val_neg_div`
-- `BLT.periodize_neg`
-- `BLT.sum_periodize_even_odd`
-- `BLT.oscPhi_neg`
-- `BLT.oscPsi_neg`
-- `BLT.sum_periodize_oscPhi_oscPsi`
-- `BLT.tsum_shift_int`
-- `BLT.mod_div_eq`
-- `BLT.sin_sq_shift`
-- `BLT.tsum_perOp`
-- `BLT.val_add_one_div`
-- `BLT.val_sub_one_div`
-- `BLT.periodize_add_one`
-- `BLT.periodize_sub_one`
-- `BLT.periodize_perOp`
-- `BLT.oscQ_periodize`
-- `BLT.re_conj_mul_le_norm_mul`
-- `BLT.re_ofReal_mul_conj_mul`
-- `BLT.re_conj_mul_self`
-- `BLT.perron_step`
-- `BLT.quadFormRe_norm`
-- `BLT.quadFormRe_norm_le`
-- `BLT.energy_le_of_norm`
-- `BLT.energy_norm_le`
-- `BLT.norm_gridPt_sub_lt_one`
-- `BLT.one_div_two_mul_le_norm_gridPt`
-- `BLT.inv_sq_gridPt_le_four`
-- `BLT.sum_gridPt_inv_sq_le`
-- `BLT.natLog_mul_log_two_le`
-- `BLT.sum_gridPt_inv_sq_le_log`
-- `BLT.phase_l2_of_pointwise`
-- `BLT.transferHyp_of_pointwise`
-- `BLT.ph_zero`
-- `BLT.norm_ph_le_one`
-- `BLT.ph_mul`
-- `BLT.ph_natCast_mul`
-- `BLT.norm_ph_sub_ph_le`
-- `BLT.norm_ph_sub_ph_le_of_approx`
-- `BLT.exp_arg_mul_I_of_norm_eq_one`
-- `BLT.exists_int_of_exp_mul_I_eq`
-- `BLT.arg_add_arg_sub_of_mul_eq`
-- `BLT.mag_succ`
-- `BLT.plaquette_phase_algebra`
-- `BLT.norm_mul_conj_eq_one`
-- `BLT.plaquette_identity`
-- `BLT.plaquette_identity_of_isTwisted`
-- `BLT.norm_ph_sub_mul_ph_le`
-- `BLT.pointwisePhaseHyp_of_approx`
-- `BLT.transferHyp_of_approx`
-- `BLT.main_odd_of_approx`
-- `BLT.residualR_eq`
-- `BLT.pointwise_residual`
-- `BLT.abs_pow_le_factorial_exp`
-- `BLT.abs_pow_mul_oscPhi_le`
-- `BLT.sq_le_two_mul_add_sq_add_two`
-- `BLT.polyPhi_gauss_bound`
-- `BLT.polyPhi_abs_le`
-- `BLT.polyChain_gauss_bound`
-- `BLT.polyChain_zero`
-- `BLT.polyChain_succ`
-- `BLT.hasDerivAt_polyPhi`
-- `BLT.hasDerivAt_polyChain`
-- `BLT.polyChain_chain`
-- `BLT.polyPhi_centred_difference`
-- `BLT.polyPhi_chain_succ_eq`
-- `BLT.polyPhi_one`
-- `BLT.polyPhi_chain_one_one`
-- `BLT.polyPhi_chain_one_two`
-- `BLT.polyPhi_chain_one_three`
-- `BLT.polyPhi_chain_one_four`
-- `BLT.eval_qPoly`
-- `BLT.polyPhi_qPoly`
-- `BLT.polyPhi_chain_qPoly_one`
-- `BLT.polyPhi_chain_qPoly_two`
-- `BLT.quasiQ_eq_sq`
-- `BLT.quasiQ_ge`
-- `BLT.quasiQ_eq_min`
-- `BLT.one_add_sq_mul_quasiQ_pos`
-- `BLT.corrected_state_pos`
-- `BLT.corrected_state_pos_inv`
-- `BLT.energy_ofReal`
-- `BLT.gStd_ofReal`
-- `BLT.sum_quad`
-- `BLT.sum_sq_smul`
-- `BLT.quadR_smul`
-- `BLT.quadR_expand`
-- `BLT.sum_sq_expand`
-- `BLT.tendsto_log_nat`
-- `BLT.tendsto_inv_log_nat`
-- `BLT.tendsto_log_div_self`
-- `BLT.tendsto_loglog_div_log`
-- `BLT.tendsto_div_log_of_bounds`
-- `BLT.relative_optimality`
-- `BLT.exp_neg_sq_le_exp_neg`
-- `BLT.exp_shift_le`
-- `BLT.abs_shift_tsum_le`
-- `BLT.tele_term_up`
-- `BLT.tele_term_down`
-- `BLT.tele_sum_up`
-- `BLT.tele_sum_down`
-- `BLT.sampleWeight_sum_le`
-- `BLT.sampled_gauss_sum`
-- `BLT.polyPhi_X`
-- `BLT.polyPhi_chain_X_one`
-- `BLT.polyPhi_chain_X_two`
-- `BLT.perOp_polyPhi_coarse`
-- `BLT.abs_comb_le`
-- `BLT.combo_residual`
-- `BLT.sq_tsum_le_of_gauss`
-- `BLT.sampled_sq_le`
-- `BLT.abs_mean_mul_le`
-- `BLT.sampled_form_bound`
-- `BLT.block_sum_sq_ge`
-- `BLT.oscPhi_bound`
-- `BLT.oscPsi_bound`
-- `BLT.oscPhi_le_periodize`
-- `BLT.periodize_sub_center_le`
-- `BLT.sampled_norm_oscPhi_ge`
-- `BLT.tail_small`
-- `BLT.oscPsi_node_ge`
-- `BLT.sampled_norm_oscPsi_ge`
-- `BLT.abs_sin_le_self_of_nonneg`
-- `BLT.hasDerivAt_sinT0`
-- `BLT.hasDerivAt_sinT1`
-- `BLT.hasDerivAt_sinT2`
-- `BLT.hasDerivAt_sinT3`
-- `BLT.abs_sinT4_le`
-- `BLT.sin_sq_taylor_nonneg`
-- `BLT.sin_sq_taylor`
-- `BLT.potential_taylor`
-- `BLT.abs_inv_sq_sub_inv_sq_le`
-- `BLT.norm_mem_Icc_of_cell`
-- `BLT.inv_sq_cell`
-- `BLT.integrableOn_inv_sq_cell`
-- `BLT.setIntegral_inv_sq_cell`
-- `BLT.setIntegral_inv_sq_cell_of_subset`
-- `BLT.mem_gridSquare`
-- `BLT.measurableSet_gridSquare`
-- `BLT.gridSquare_subset_closedBall`
-- `BLT.volume_gridSquare`
-- `BLT.setIntegral_inv_sq_gridSquare`
-- `BLT.natCast_le_two_pow`
-- `BLT.setIntegral_inv_sq_mono`
-- `BLT.abs_sum_sub_le_of_cells`
-- `BLT.annulusSites_dyadic`
-- `BLT.annulus_log_bounds`
-- `BLT.sum_setIntegral_annulusSites_bounds`
-- `BLT.sum_annulusSites_inv_sq`
-- `BLT.scaledEnergy_nonneg`
-- `BLT.bddBelow_scaledEnergy`
-- `BLT.aMin_nonneg`
-- `BLT.aMin_le`
-- `BLT.thetaRho_pos`
-- `BLT.thetaRho_lt_one`
-- `BLT.summable_rho_pow`
-- `BLT.norm_thetaHalfTerm`
-- `BLT.summable_norm_thetaHalfTerm`
-- `BLT.multipliable_thetaHalfProd`
-- `BLT.hasProd_thetaHalfProd`
-- `BLT.differentiable_thetaHalfTerm`
-- `BLT.hasProdLocallyUniformlyOn_thetaHalfProd`
-- `BLT.differentiable_thetaHalfProd`
-- `BLT.continuous_thetaHalfProd`
-- `BLT.differentiable_thetaProd`
-- `BLT.thetaHalfTerm_add_int`
-- `BLT.thetaHalfProd_add_int`
-- `BLT.thetaProd_add_int`
-- `BLT.thetaProd_add_one`
-- `BLT.thetaRho_cast`
-- `BLT.thetaProd_factor`
-- `BLT.thetaProd_add_I`
-- `BLT.two_mul_zakZeroPt`
-- `BLT.thetaProd_eq_zero_iff`
-- `BLT.hasDerivAt_entire_add_const`
-- `BLT.thetaHalfTerm_zero`
-- `BLT.thetaRho_mul_exp_zakZeroPt`
-- `BLT.deriv_thetaHalfProd_zakZeroPt`
-- `BLT.one_add_nat_mul_I_ne_int`
-- `BLT.thetaHalfProd_zakZeroPt`
-- `BLT.thetaHalfProd_zakZeroPt_add_I_ne_zero`
-- `BLT.thetaHalfProd_neg_zakZeroPt_ne_zero`
-- `BLT.hasDerivAt_thetaProd`
-- `BLT.deriv_thetaProd_zakZeroPt_ne_zero`
-- `BLT.deriv_thetaProd_add_int`
-- `BLT.deriv_thetaProd_add_I_of_zero`
-- `BLT.deriv_thetaProd_add_I_ne_zero_iff`
-- `BLT.deriv_thetaProd_zakZeroPt_add_int_mul_I_ne_zero`
-- `BLT.deriv_thetaProd_ne_zero`
-- `BLT.thetaHalfTerm_eq_exp`
-- `BLT.thetaHalfTerm_succ`
-- `BLT.thetaHalfProd_shift`
-- `BLT.one_add_thetaHalfTerm_eq_zero_iff`
-- `BLT.one_add_thetaHalfTerm_zero_zakZeroPt`
-- `BLT.thetaHalfProd_eq_zero_iff`
-- `BLT.thetaI_add_one`
-- `BLT.thetaI_add_I`
-- `BLT.hasDerivAt_thetaI_add_const`
-- `BLT.deriv_thetaI_add_one`
-- `BLT.deriv_thetaI_add_I`
-- `BLT.logDeriv_thetaI_apply`
-- `BLT.logDeriv_thetaI_add_one`
-- `BLT.logDeriv_thetaI_add_I`
-- `BLT.thetaI_add_I_eq_zero_iff`
-- `BLT.thetaI_add_nat`
-- `BLT.thetaI_add_int`
-- `BLT.thetaI_add_nat_mul_I_eq_zero_iff`
-- `BLT.thetaI_add_int_mul_I_eq_zero_iff`
-- `BLT.thetaI_add_int_eq_zero_iff`
-- `BLT.slopeQuot_of_ne`
-- `BLT.slopeQuot_of_eq`
-- `BLT.differentiableAt_slopeQuot_of_ne`
-- `BLT.differentiableAt_dslope_of_entire`
-- `BLT.eq_sub_mul_dslope_of_eq_zero`
-- `BLT.differentiableAt_slopeQuot_of_simple_zero`
-- `BLT.thetaQuot_of_ne`
-- `BLT.thetaQuot_of_eq`
-- `BLT.thetaI_eq_zero_of_thetaProd_eq_zero`
-- `BLT.differentiable_thetaQuot`
-- `BLT.continuous_thetaQuot`
-- `BLT.thetaQuot_add_one`
-- `BLT.thetaQuot_add_I`
-- `BLT.add_int_mul_eq_of_add_eq`
-- `BLT.thetaQuot_add_int`
-- `BLT.thetaQuot_add_int_mul_I`
-- `BLT.thetaQuot_add_int_add_int_mul_I`
-- `BLT.thetaI_eq_thetaQuot_mul_thetaProd`
-- `BLT.exists_reduce`
-- `BLT.exists_bound_thetaQuot`
-- `BLT.isBounded_range_thetaQuot`
-- `BLT.thetaQuot_eq_thetaConst`
-- `BLT.thetaI_eq_mul_thetaProd`
-- `BLT.thetaConst_ne_zero`
-- `BLT.thetaI_eq_zero_iff`
-- `BLT.jacobiTheta₂_I_eq_zero_iff`
-- `BLT.transl_modul`
-- `BLT.transl_dftU`
-- `BLT.dftU_sub`
-- `BLT.diffOp_dftU`
-- `BLT.plaquetteCharge_eq_of_identity`
-- `BLT.plaquetteCharge_spec`
-- `BLT.sum_range_int_telescope`
-- `BLT.sum_range_aQ_r_edge`
-- `BLT.sum_range_aR_q_edge`
-- `BLT.sum_plaquette_edges_eq_zero`
-- `BLT.sum_range_const_add_mul`
-- `BLT.sum_sum_range_const_add_mul`
-- `BLT.sum_plaquette_int_eq_one`
-- `BLT.total_charge_one`
-- `BLT.abs_sq_sub_sq_le`
-- `BLT.mul_add_mul_le_sqrt_mul_sqrt`
-- `BLT.abs_norm_add_sq_sub_le`
-- `BLT.transferEnergy_nonneg`
-- `BLT.map_add_sub_add`
-- `BLT.norm_map_sub_sq_le`
-- `BLT.transferEnergy_le`
-- `BLT.abs_transferEnergy_add_sub_le`
-- `BLT.transfer_estimate`
-- `BLT.transferEnergy_add_le`
-- `BLT.sum_stdAddChar_mul`
-- `BLT.conj_stdAddChar`
-- `BLT.dft_norm_sq`
-- `BLT.sum_conj_stdAddChar_mul`
-- `BLT.ip_dftU`
-- `BLT.parseval_dftU`
-- `BLT.sq_norm_sub_le_four`
-- `BLT.site_terms_le_eight`
-- `BLT.mem_coreSites`
-- `BLT.sum_site_terms_le_of_core`
-- `BLT.core_sites_sum_le`
-- `BLT.sum_le_sum_range_of_dyadic`
-- `BLT.one_le_two_pow_real`
-- `BLT.le_two_pow_mul_self`
-- `BLT.sum_range_div_two_pow`
-- `BLT.sum_range_div_two_pow_le`
-- `BLT.shell_cell_const_eq`
-- `BLT.sum_gridPt_annulus_cell_error_le`
-- `BLT.sum_gridPt_annulus_inv_sq_le`
-- `BLT.ph_mul_norm`
-- `BLT.norm_ph_sub_one_mul`
-- `BLT.sq_norm_sub_ofReal_norm`
-- `BLT.norm_ph_mul_one_add_sub`
-- `BLT.abs_sub_le_of_mul_eq`
-- `BLT.abs_sub_sq_le_of_ph`
-- `BLT.sq_norm_ph_one_add_sub_one`
-- `BLT.vortex_edge_pair`
-- `BLT.card_Icc_ceil_floor_le`
-- `BLT.card_le_of_int_box`
-- `BLT.abs_val_sub_le_of_gridPt`
-- `BLT.card_gridPt_closedBall_le`
-- `BLT.card_gridPt_core_le`
-- `BLT.card_gridPt_shell_le`
-- `BLT.sum_gridPt_shell_le`
-- `BLT.sum_gridPt_shell_inv_sq_le`
-- `BLT.sum_gridPt_shell_cell_error_le`
-- `BLT.abs_sum_sub_le_of_magnetic`
-- `BLT.abs_sq_norm_mul_sub_le`
-- `BLT.card_annulusSites_le`
-- `BLT.zakExt_site`
-- `BLT.norm_mag_sub_one_le`
-- `BLT.vortexPhase_edge_q_le`
-- `BLT.vortex_magnetic_site`
-- `BLT.vortex_grid_sum`
-- `BLT.abs_sum_sub_le_of_sites`
-- `BLT.val_add_val_neg`
-- `BLT.val_neg_add_one`
-- `BLT.gridPt_add_one_fst`
-- `BLT.gridPt_add_one_snd`
-- `BLT.annulus_site_interior`
-- `BLT.vortex_site_error`
-- `BLT.vortex_model_sum`
-- `BLT.shell_radius_mul_eq`
-- `BLT.shell_cube_const_eq`
-- `BLT.shell_inv_const_eq`
-- `BLT.sum_range_quarter_div_two_pow_le`
-- `BLT.sum_range_mul_two_pow`
-- `BLT.sum_gridPt_annulus_cube_le`
-- `BLT.sum_gridPt_inv_le`
-- `BLT.im_I_pos`
-- `BLT.exp_mul_gaussZak`
-- `BLT.exp_mul_gaussZak_holomorphic`
-- `BLT.hasDerivAt_gauss`
-- `BLT.hasDerivAt_gaussZak_snd`
-- `BLT.hasDerivAt_gaussZak_fst`
-- `BLT.hasDerivAt_gaussZak_fst_zero`
-- `BLT.hasDerivAt_gaussZak_snd_zero`
-- `BLT.deriv_gaussZak_snd_zero`
-- `BLT.dftU_shift`
-- `BLT.zak_correlation`
-- `BLT.zak_correlation_of_norm`
-- `BLT.natCast_zmod_eq_iff_of_lt`
-- `BLT.ip_eq_sum_zakIndex`
-- `BLT.ip_gabor_eq_sum`
-- `BLT.ip_gabor_of_zak_norm`
-- `BLT.zmod_val_eq_zero_iff`
-- `BLT.zak_norm_of_ip_gabor`
-- `BLT.ip_gabor_orthonormal_iff_zak_norm`
-- `BLT.norm_natCast_mul_zak_eq_one_iff`
-- `BLT.ip_gabor_orthonormal_iff_unit_modulus`
-- `BLT.exp_nat_mul_pi_I`
-- `BLT.exp_half_int`
-- `BLT.exp_half_succ`
-- `BLT.exp_half_neg`
-- `BLT.hasSum_zakA0Term`
-- `BLT.zakA0Term_fold`
-- `BLT.hasSum_zakA0_nat`
-- `BLT.zakA0_eq_tsum_nat`
-- `BLT.hasSum_zakA0_re`
-- `BLT.hasSum_pairs`
-- `BLT.le_hasSum_alternating`
-- `BLT.hasSum_alternating_zakA0Coeff`
-- `BLT.zakA0_re_le`
-- `BLT.zakA0_re_neg`
-- `BLT.zakA0_ne_zero`
-- `BLT.deriv_gaussZak_fst_zero_ne_zero`
-- `BLT.deriv_gaussZak_snd_zero_ne_zero`
-- `BLT.thetaDerivTerm_eq`
-- `BLT.hasSum_thetaDerivTerm`
-- `BLT.zakA0_term_eq`
-- `BLT.hasSum_zakA0`
-- `BLT.summable_zakA0_term`
-- `BLT.zakA0_eq_tsum`
-- `BLT.hasSum_deriv_gaussZak_fst_zero`
-- `BLT.gauss_add_one`
-- `BLT.exp_neg_two_pi_lt`
-- `BLT.zakA0Coeff_pos`
-- `BLT.zakA0Coeff_succ_lt`
-- `BLT.zakA0Coeff_succ_le`
-- `BLT.strictAnti_zakA0Coeff`
-- `BLT.hasSum_zakA0_re_coeff`
-- `BLT.zakExt_add`
-- `BLT.zakExt_const_mul`
-- `BLT.zakExt_neg`
-- `BLT.zakEnergy_const_mul`
-- `BLT.sq_norm_add_le_mul`
-- `BLT.zakEnergy_add_le`
-- `BLT.sq_norm_sub_le`
-- `BLT.norm_zakExt_eq`
-- `BLT.zakEnergy_zakExt_le`
-- `BLT.sum_zmod_eq_sum_range`
-- `BLT.sum_sum_zmod_eq_sum_range`
-- `BLT.zak_energy_identity`
-- `BLT.zak_energy_identity_of_isTwisted`
-- `BLT.siteTerms_nonneg`
-- `BLT.sum_le_add_of_cover`
-- `BLT.sum_union_le_add`
-- `BLT.zakEnergy_eq_sum_siteTerms`
-- `BLT.sum_siteTerms_le_zakEnergy`
-- `BLT.mem_qSeamSites`
-- `BLT.mem_rSeamSites`
-- `BLT.mem_cornerSites`
-- `BLT.card_cornerSites_le_one`
-- `BLT.site_cover`
-- `BLT.zakEnergy_le_cover`
-- `BLT.sum_cornerSites_siteTerms_le`
-- `BLT.exp_two_pi_int_mul_add_one`
-- `BLT.gaussZak_term_shift`
-- `BLT.gaussZak_add_one_left`
-- `BLT.gaussZak_add_one_right`
-- `BLT.zakInv_zakIndex`
-- `BLT.zak_zakInv`
-- `BLT.norm_ph`
-- `BLT.zakInv_admissible`
-- `BLT.le_aMin_of_forall`
-- `BLT.zmod_val_natCast_of_lt`
-- `BLT.norm_sq_natCast_mul`
-- `BLT.stdAddChar_neg_natCast`
-- `BLT.zeta_r_succ`
-- `BLT.mag_mul_zeta_q_succ`
-- `BLT.norm_sq_zeta_r_edge`
-- `BLT.norm_sq_zeta_q_edge`
-- `BLT.ofReal_mul_exp_mul_exp_eq`
-- `BLT.gaussZak_term_aux`
-- `BLT.gaussZak_term_eq`
-- `BLT.hasSum_gaussZak_term_theta`
-- `BLT.summable_gaussZak_term`
-- `BLT.gaussZak_eq_gauss_mul_theta`
-- `BLT.gaussZak_eq_theta`
-- `BLT.hasSum_gaussZak_term`
-- `BLT.gauss_neg`
-- `BLT.gauss_pos`
-- `BLT.exp_reflect_half`
-- `BLT.gaussZak_half_term_reflect`
-- `BLT.gaussZak_half_half`
-- `BLT.jacobiTheta_zakZero`
-
-## Build errors
-
-```
-error: BLTAudit/OscillatorCompactness.lean:682:6: could not synthesize default value for parameter 'h₂' using tactics
-error: BLTAudit/OscillatorCompactness.lean:682:6: Tactic `aesop` failed, failed to prove the goal. Some goals were not explored because the maximum rule application depth (30) was reached. Set option 'maxRuleApplicationDepth' to increase the limit.
-Initial goal:
-  d : ℕ
-  hd : 0 < d
-  b : ZMod (d * d) → ℂ
-  k : ℤ
-  S : Set ℝ
-  hS : MeasurableSet S
-  hcell : S ⊆ Set.Ico (↑k / ↑d) ((↑k + 1) / ↑d)
-  hperiod : S ⊆ Set.Ico (-↑d / 2) (↑d / 2)
-  hp : 0 < ↑d
-  hlen : ↑k / ↑d ≤ (↑k + 1) / ↑d
-  heq : ∫ (x : ℝ) in S, ‖oscCenteredStep b x‖ ^ 2 = ∫ (x : ℝ) in S, ‖b ↑k‖ ^ 2
-  ⊢ volume (Set.Ico (↑k / ↑d) ((↑k + 1) / ↑d)) ≠ ⊤
-Remaining goals after safe rules:
-  d : ℕ
-  hd : 0 < d
-  b : ZMod (d * d) → ℂ
-  k : ℤ
-  S : Set ℝ
-  hS : MeasurableSet S
-  hcell : S ⊆ Set.Ico (↑k / ↑d) ((↑k + 1) / ↑d)
-  hperiod : S ⊆ Set.Ico (-↑d / 2) (↑d / 2)
-  hp : 0 < ↑d
-  hlen : ↑k / ↑d ≤ (↑k + 1) / ↑d
-  heq : ∫ (x : ℝ) in S, ‖oscCenteredStep b x‖ ^ 2 = ∫ (x : ℝ) in S, ‖b ↑k‖ ^ 2
-  ⊢ volume (Set.Ico (↑k / ↑d) ((↑k + 1) / ↑d)) ≠ ⊤
-error: build failed
-/home/runner/work/balian-low-asymptotics-hermitian-optimality/balian-low-asymptotics-hermitian-optimality/AxiomAudit.lean:1:0: error: object file '/home/runner/work/balian-low-asymptotics-hermitian-optimality/balian-low-asymptotics-hermitian-optimality/.lake/build/lib/lean/BLTAudit/OscillatorCompactness.olean' of module BLTAudit.OscillatorCompactness does not exist
-```
 
 ## Theorems
 
 | file | theorem | status |
 |---|---|---|
-| BLTAudit/AnnulusEnergy.lean | `BLT.inv_continuousOn_of_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/AnnulusEnergy.lean | `BLT.integral_const_mul_inv` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/AnnulusEnergy.lean | `BLT.annulus_log_lower` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/AnnulusEnergy.lean | `BLT.annulus_energy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/AnnulusIntegral.lean | `BLT.measurableSet_annulus` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/AnnulusIntegral.lean | `BLT.annulusBox_subset_target` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/AnnulusIntegral.lean | `BLT.polar_annulus_integrand` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/AnnulusIntegral.lean | `BLT.integral_inv_sq_annulus` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/AnnulusIntegral.lean | `BLT.integrableOn_inv_sq_annulus` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BallMerge.lean | `BLT.norm_mergeCenter_sub_left` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BallMerge.lean | `BLT.norm_mergeCenter_sub_right` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BallMerge.lean | `BLT.norm_sub_le_of_left` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BallMerge.lean | `BLT.merge_margin_left` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BallMerge.lean | `BLT.merge_margin_right` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BallMerge.lean | `BLT.ball_union_subset_merge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BallMerge.lean | `BLT.ball_merge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Basic.lean | `BLT.transl_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Basic.lean | `BLT.diffOp_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Basic.lean | `BLT.modul_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Basic.lean | `BLT.energy_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Basic.lean | `BLT.zakEnergy_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BilinearInterp.lean | `BLT.bilinInterp_corners` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BilinearInterp.lean | `BLT.hasDerivAt_bilinInterp_x` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BilinearInterp.lean | `BLT.hasDerivAt_bilinInterp_y` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BilinearInterp.lean | `BLT.sq_convex_comb_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BilinearInterp.lean | `BLT.bilinInterp_grad_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BilinearInterp.lean | `BLT.integral_zero_one_affine` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BilinearInterp.lean | `BLT.integral_bilinW` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/BilinearInterp.lean | `BLT.bilinInterp_energy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Candidates.lean | `BLT.hermiteFam_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Candidates.lean | `BLT.groundR_sq_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Candidates.lean | `BLT.groundR_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Candidates.lean | `BLT.groundR_min` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Candidates.lean | `BLT.hermiteCand_admissible` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Candidates.lean | `BLT.val_div_lt_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Candidates.lean | `BLT.val_div_ne_half` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Candidates.lean | `BLT.gaussZak_grid_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Candidates.lean | `BLT.gaussCand_admissible` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CellularStokes.lean | `BLT.cellInd_of_mem` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CellularStokes.lean | `BLT.cellInd_of_notMem` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CellularStokes.lean | `BLT.cellInd_sub_eq_zero_of_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CellularStokes.lean | `BLT.sum_mul_cellInd_comp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CellularStokes.lean | `BLT.stokes_cells` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CellularStokes.lean | `BLT.stokes_cells_gauge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CellularStokes.lean | `BLT.stokes_cells_zak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CentredDifference.lean | `BLT.abs_le_of_hasDerivAt_pow_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CentredDifference.lean | `BLT.centred_difference_of_hasDerivAt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CentredDifference.lean | `BLT.centred_difference` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CircleEnergy.lean | `BLT.integral_sq_sub_const` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CircleEnergy.lean | `BLT.interval_energy_lower` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/CircleEnergy.lean | `BLT.circle_energy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DefectCount.lean | `BLT.four_mul_sq_le_pi_sq_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DefectCount.lean | `BLT.four_div_pi_sq_mul_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DefectCount.lean | `BLT.card_biUnion_le_two_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DefectCount.lean | `BLT.half_le_log_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DefectCount.lean | `BLT.half_le_log_of_two_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DefectCount.lean | `BLT.four_mul_le_pi_sq_mul_log_cube` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DefectCount.lean | `BLT.defect_count` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DefectCount.lean | `BLT.four_mul_card_large_edges_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.gaussCand_admissible_odd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.vortex2_uncond` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.gaussianTrialHyp_uncond` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.aMin_le_odd_uncond` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.milestone_odd_of_lowerBound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.milestone_odd_of_zak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.nonvanish_of_approx_uncond` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.pointwisePhaseHyp_of_approx_uncond` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.transferHyp_of_pointwise_uncond` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.main_odd_reduced_uncond` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DischargeHZ.lean | `BLT.main_odd_of_approx_uncond` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.sum_range_sub_succ_shift` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.sum_range_succ_sub_shift` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_edges` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.gaugeQ_succ_sub` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.gauge_boundary_rect` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.plaquette_gauge_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.sum_plaquette_gauge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_gauge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_gauge_eq_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_zak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_zak_eq_zero_of_small` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeAngleComparison.lean | `BLT.cos_le_quartic` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeAngleComparison.lean | `BLT.sq_sub_quartic_le_four_sin_half_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeAngleComparison.lean | `BLT.edge_angle_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeAngleComparison.lean | `BLT.edge_angle_sq_le_self` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeAngleComparison.lean | `BLT.sum_edge_angle_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeAngleComparison.lean | `BLT.weighted_edge_angle_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeEnergy.lean | `BLT.norm_sub_one_sq_of_norm_eq_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeEnergy.lean | `BLT.norm_sub_sq_eq_four_sin_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeEnergy.lean | `BLT.norm_mag` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeEnergy.lean | `BLT.norm_sq_edgeR` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeEnergy.lean | `BLT.norm_sq_edgeQ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeEnergy.lean | `BLT.zakEnergy_eq_sum_sin_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgeEnergy.lean | `BLT.zakEnergy_eq_sum_sin_sq_of_isTwisted` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgePeriodicity.lean | `BLT.mul_conj_of_norm_eq_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgePeriodicity.lean | `BLT.unit_mul_mul_conj` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgePeriodicity.lean | `BLT.mag_twist_cancel` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgePeriodicity.lean | `BLT.norm_twist_factor` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgePeriodicity.lean | `BLT.mag_add_period_mul_twist` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgePeriodicity.lean | `BLT.aR_add_period_q` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgePeriodicity.lean | `BLT.aR_add_period_r` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgePeriodicity.lean | `BLT.aQ_add_period_q` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EdgePeriodicity.lean | `BLT.aQ_add_period_r` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EigvecApprox.lean | `BLT.inner_eigvec_eigvec` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EigvecApprox.lean | `BLT.norm_sq_sub_smul_eq_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EigvecApprox.lean | `BLT.norm_sq_sub_eigvec_eq_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EigvecApprox.lean | `BLT.off_sq_sum_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EigvecApprox.lean | `BLT.eigvec_approx` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyFromTransfer.lean | `BLT.hermiteCand_scaledEnergy_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyFromTransfer.lean | `BLT.zakEnergy_compare` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyFromTransfer.lean | `BLT.div_le_of_le_two_pi_log` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyFromTransfer.lean | `BLT.energy_close_arith` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyFromTransfer.lean | `BLT.energy_asymp_of_transfer` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyFromTransfer.lean | `BLT.gaussianTrialHyp_of_transfer` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyFromTransfer.lean | `BLT.hermiteHyp_of_transfer` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyFromTransfer.lean | `BLT.main_odd_reduced` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyZakCoordinates.lean | `BLT.zak_sub` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyZakCoordinates.lean | `BLT.sum_norm_sq_diffOp_eq_zak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyZakCoordinates.lean | `BLT.sum_norm_sq_diffOp_dftU_eq_zak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/EnergyZakCoordinates.lean | `BLT.energy_eq_sum_zak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FiniteZakModulation.lean | `BLT.stdAddChar_natCast` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FiniteZakModulation.lean | `BLT.zak_modul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FiniteZakTranslation.lean | `BLT.zak_transl_of_lt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FiniteZakTranslation.lean | `BLT.zak_transl_seam` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FiniteZakUnitary.lean | `BLT.zakIndex_lt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FiniteZakUnitary.lean | `BLT.zakIndex_injective` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FiniteZakUnitary.lean | `BLT.zakIndex_bijective` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FiniteZakUnitary.lean | `BLT.zak_eq_dftU` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FiniteZakUnitary.lean | `BLT.parseval_zak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FourierUniqueness.lean | `BLT.sum_stdAddChar_inversion` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FourierUniqueness.lean | `BLT.sum_sum_stdAddChar_inversion` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FourierUniqueness.lean | `BLT.sum_sum_ite_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/FourierUniqueness.lean | `BLT.fourier_uniqueness_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.sum_zmod_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.complex_norm_sub_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.stdAddChar_eq_exp_ofReal` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.norm_sq_one_sub_stdAddChar` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.sum_norm_sq_diffOp_dftU` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.sum_norm_sq_diffOp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.sum_re_conj_mul_sub_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.sum_im_conj_mul_sub_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.re_ip_gStd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.im_ip_gStd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStandardForm.lean | `BLT.energy_eq_re_ip_gStd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStdPositive.lean | `BLT.gStd_eigvec_zero_succ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStdPositive.lean | `BLT.gStd_eigvec_eq_zero_of_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStdPositive.lean | `BLT.gStd_eigvec_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GStdPositive.lean | `BLT.gStd_eigvec_pos'` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborBasis.lean | `BLT.ip_zero_right` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborBasis.lean | `BLT.ip_sum_smul_right` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborBasis.lean | `BLT.linearIndependent_of_ip_orthonormal` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborBasis.lean | `BLT.linearIndependent_gabor` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborBasis.lean | `BLT.span_gabor_eq_top` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborFormula.lean | `BLT.transl_iterate_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborFormula.lean | `BLT.modul_iterate_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborFormula.lean | `BLT.gabor_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborZakCoordinates.lean | `BLT.zakIndex_add_natCast_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborZakCoordinates.lean | `BLT.stdAddChar_natCast_mul_self` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborZakCoordinates.lean | `BLT.stdAddChar_mul_zakIndex` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborZakCoordinates.lean | `BLT.gabor_zakIndex` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborZakModulus.lean | `BLT.ip_gabor_eq_sum_zak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaborZakModulus.lean | `BLT.ip_gabor_val_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussAnnulusSum.lean | `BLT.abs_sq_norm_mul_factor_sub_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussAnnulusSum.lean | `BLT.vortexPhase_edge_r_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussAnnulusSum.lean | `BLT.gauss_site_error` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussAnnulusSum.lean | `BLT.gauss_annulus_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussGridLower.lean | `BLT.odd_grid_abs_sub_half` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussGridLower.lean | `BLT.odd_grid_norm_sub_zakZeroPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussGridLower.lean | `BLT.gaussZak_grid_lower` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_ne_zero_of_lt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_one_left` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_one_right` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_ne_zero_of_closed` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearGlobal.lean | `BLT.continuous_gauss` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearGlobal.lean | `BLT.continuous_thetaI` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearGlobal.lean | `BLT.continuous_gaussZak_pair` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearGlobal.lean | `BLT.norm_sub_zakZeroPt_le_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_ge_linear` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearNearZero.lean | `BLT.gaussZak_eq_gauss_mul_thetaI` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearNearZero.lean | `BLT.thetaI_zakZeroPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearNearZero.lean | `BLT.thetaI'_zakZeroPt_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearNearZero.lean | `BLT.hasDerivAt_thetaI` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearNearZero.lean | `BLT.thetaI_ge_linear_near_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearNearZero.lean | `BLT.gauss_ge_of_abs_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearNearZero.lean | `BLT.gaussZak_ge_linear_near_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussLinearNearZero.lean | `BLT.norm_sub_zakZeroPt_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.integrable_of_integral_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.ioi_moment_step` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.ioi_moment_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.ioi_moment_four` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.abs_rpow_four` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.integral_sq_mul_exp_neg_mul_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.integral_four_mul_exp_neg_mul_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.gauss_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.sqrt_two_mul_sqrt_pi_div` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.integral_gauss_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.integral_sq_mul_gauss_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.integral_four_mul_gauss_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussMoments.lean | `BLT.integral_quasi_mul_gauss_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.gauss_le_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.thetaI_lipschitz_ball` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.norm_ph_thetaI_sub_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.gaussPhase_eq_ph_thetaI` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.norm_gridPt_sub_zakZeroPt_le_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.norm_thetaI_gridPt_ge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.zakExt_site_succ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.outer_site_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.gauss_outer_sum_le_of_sites` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.mem_outerSites` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussOuterSum.lean | `BLT.gauss_outer_sum_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseFactor.lean | `BLT.gaussPhase_eq_vortexPhase_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseFactor.lean | `BLT.ph_dslope_factor_near_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseFactor.lean | `BLT.ph_dslope_lipschitz` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_sub_le_of_hasDerivAt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.differentiable_thetaI` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.thetaI_eq_sub_mul_dslope` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.dslope_thetaI_zakZeroPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.differentiableAt_dslope_thetaI` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.thetaI_taylor_near_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_ph_sub_ph_linear_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_ofReal_of_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_gaussZak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_gaussKappa` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_thetaI_near_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussPhase_near_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.zakA0_im` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.zakA0_eq_ofReal` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_ofReal_of_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_neg_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_zakA0` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussKappa_eq_neg_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussPhase_near_zero_neg_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPoincare.lean | `BLT.weighted_mean_minimizes_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPoincare.lean | `BLT.sq_sub_le_interval_deriv_energy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPoincare.lean | `BLT.gauss_poincare` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPotential.lean | `BLT.polyPhi_X_pow_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPotential.lean | `BLT.pow_mul_polyPhi_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussPotential.lean | `BLT.gauss_potential` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamQ.lean | `BLT.neg_one_val_div` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamQ.lean | `BLT.gridPt_zero_sub` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamQ.lean | `BLT.gaussPhase_one_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamQ.lean | `BLT.norm_sub_zakZeroPt_le_two_of_abs` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamQ.lean | `BLT.qseam_site_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamQ.lean | `BLT.gauss_qseam_sum_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamR.lean | `BLT.ph_of_norm_eq_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamR.lean | `BLT.gaussPhase_zero_right` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamR.lean | `BLT.twistFactor_one_eq_exp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamR.lean | `BLT.gridPt_rseam_sub` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamR.lean | `BLT.zakExt_gaussPhase_rseam` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamR.lean | `BLT.zakExt_site_base` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamR.lean | `BLT.zakExt_succ_fst` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamR.lean | `BLT.rseam_site_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSeamR.lean | `BLT.gauss_rseam_sum_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSecondDifference.lean | `BLT.abs_div_sq_sub_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSecondDifference.lean | `BLT.second_difference_of_chain_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSecondDifference.lean | `BLT.gauss_second_difference` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussSecondDifference.lean | `BLT.gauss_second_difference_coarse` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussVortexTwoSided.lean | `BLT.norm_zakExt_gaussPhase` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussVortexTwoSided.lean | `BLT.zakEnergy_gauss_two_sided_of_parts` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussVortexTwoSided.lean | `BLT.vortex2_of_zeroUnique` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussVortexTwoSided.lean | `BLT.transferHyp_of_zeroUnique` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussVortexTwoSided.lean | `BLT.gaussianTrialHyp_of_zeroUnique` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussVortexZak.lean | `BLT.scaledEnergy_zakInv` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussVortexZak.lean | `BLT.gaussCand_scaledEnergy_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussVortexZak.lean | `BLT.vortex_iff_zakEnergy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussVortexZak.lean | `BLT.zakEnergy_eq_sum_range` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussZeroTheta.lean | `BLT.gaussZak_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussZeroTheta.lean | `BLT.gaussZeroUnique_iff_theta` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussZeroTheta.lean | `BLT.jacobiTheta₂_zakZeroPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussZeroUniqueProof.lean | `BLT.zakZeroPt_re_half` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussZeroUniqueProof.lean | `BLT.zakZeroPt_im_half` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussZeroUniqueProof.lean | `BLT.exists_int_of_gaussZak_eq_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussZeroUniqueProof.lean | `BLT.gaussZeroUnique` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussZeroUniqueProof.lean | `BLT.gaussZak_eq_zero_iff_half` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GaussZeroUniqueProof.lean | `BLT.jacobiTheta₂_ne_zero_of_mem_square` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.abs_aR_le_pi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.abs_aQ_le_pi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.int_eq_zero_of_four_small` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.plaquette_int_eq_zero_of_small` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.plaquetteCharge_eq_zero_of_small` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.four_sin_half_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.four_sin_half_sq_le_of_le_abs` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.card_filter_mul_le_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.zakEnergy_eq_sum_product` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.card_largeEdgesR_mul_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.card_largeEdgesQ_mul_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.card_large_edges_mul_le_zakEnergy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GoodPlaquette.lean | `BLT.card_large_edges_le_div` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareCover.lean | `BLT.zakZeroPt_re` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareCover.lean | `BLT.zakZeroPt_im` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareCover.lean | `BLT.exists_nat_div_near` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareCover.lean | `BLT.mem_annulusSites` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareCover.lean | `BLT.gridPt_sub_zakZeroPt_re` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareCover.lean | `BLT.gridPt_sub_zakZeroPt_im` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareCover.lean | `BLT.exists_gridSquare_mem` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareCover.lean | `BLT.annulus_subset_biUnion_gridSquare` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareCover.lean | `BLT.biUnion_gridSquare_subset_annulus` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.mem_reImBox` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox_re_eq_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox_im_eq_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.volume_gridSquare_inter_eq_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.one_le_abs_natCast_sub` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.setIntegral_biUnion_of_null_inter` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.gridPt_re` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.gridPt_im` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.gridPt_sep` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.volume_gridCell_inter_eq_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.setIntegral_biUnion_gridSquare` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GridSquareUnion.lean | `BLT.setIntegral_biUnion_gridSquare_inv_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundEigen.lean | `BLT.quadR_lower` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundEigen.lean | `BLT.eq_zero_of_forall_quad_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundEigen.lean | `BLT.cross_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundEigen.lean | `BLT.gStdR_eq_of_min` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundEigen.lean | `BLT.ground_eigen` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundExists.lean | `BLT.continuous_quadR` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundExists.lean | `BLT.isCompact_unitSphereR` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundExists.lean | `BLT.unitSphereR_nonempty` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundExists.lean | `BLT.exists_minimizer_quadR` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundExists.lean | `BLT.exists_minimizer` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundState.lean | `BLT.quadR_abs_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundState.lean | `BLT.isGround_abs` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundState.lean | `BLT.isGround_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundState.lean | `BLT.quadR_eq_sum_mul_gStdR` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundState.lean | `BLT.gStdR_comb` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundState.lean | `BLT.ne_zero_of_eig` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundState.lean | `BLT.isGround_unique` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundState.lean | `BLT.ground_state` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_deriv` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_energy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_mean` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_converse` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.integral_quad` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellJ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.hasDerivAt_cellI` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI_deriv` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI'` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI_sub` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellJ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellI_deriv` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellI` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellI_sub` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LimitConstant.lean | `BLT.limit_constant_of_bounds` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LimitConstant.lean | `BLT.limit_constant` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundArithmetic.lean | `BLT.log_T_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundArithmetic.lean | `BLT.pos_of_le_mul_pow` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundArithmetic.lean | `BLT.log_S₀_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundArithmetic.lean | `BLT.div_mul_le_of_le_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundArithmetic.lean | `BLT.lower_bound_arithmetic` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundBookkeeping.lean | `BLT.int_le_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundBookkeeping.lean | `BLT.one_le_sum_sq_of_sum_eq_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundBookkeeping.lean | `BLT.gauge_link_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundBookkeeping.lean | `BLT.gauge_error_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.norm_twistFactor` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.twistFactor_shift_q` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.twistFactor_shift_k` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.zakExt_shift_q` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.zakExt_shift_r` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.norm_zakExt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.isTwisted_zakExt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.zakExt_of_lt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.scaledEnergy_eq_zakEnergy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/LowerBoundZak.lean | `BLT.lowerBound_of_zak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MainConditional.lean | `BLT.aSeq_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MainConditional.lean | `BLT.ASeq_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MainConditional.lean | `BLT.main_bounds` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MainConditional.lean | `BLT.main_conditional` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MainOdd.lean | `BLT.exists_le_log` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MainOdd.lean | `BLT.tendsto_odd_of_bounds` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MainOdd.lean | `BLT.milestone_odd_bounds` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MainOdd.lean | `BLT.milestone_odd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MainOdd.lean | `BLT.main_odd_conditional` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.inner_eigvec_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.inner_self_apply_eq_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.norm_sq_eq_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.mul_norm_sq_le_inner` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.mul_norm_sq_le_inner_of_orth` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.exists_comb_orth` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.lowest_mul_norm_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.second_le_eigenvalues` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.second_mul_norm_sq_le_of_orth` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/MinMaxSecond.lean | `BLT.second_le_of_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/NonvanishFromApprox.lean | `BLT.nonvanish_of_approx` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/NonvanishFromApprox.lean | `BLT.hermiteHyp_of_approx` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_sampled_tail_mass_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_interpolation_error_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.cyclic_shift_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_grid_translate_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.cyclic_point_shift_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_grid_point_shift_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_cell_increment_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_cross_cell_increment_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_exists_small_node` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_node_norm_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_cell_norm_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_compact_subseq_of_increment_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_interp_norm_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_same_cell_increment_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_cross_cell_increment_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_unit_increment_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_equicontinuous` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_interval_subseq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_exhaustion_subseq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_global_limit` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_step_error_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_step_eventually_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_step_local_limit` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_step_memLp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_step_cell_mass` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_step_cells_mass` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_partial_cell_mass_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPhi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPhiD` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPsi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPsiD` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.oscPhi_eigen` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.oscPsi_eigen` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.oscPhi_eigenfunction` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.oscPsi_eigenfunction` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.gauss_eq_mul_oscPhi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPhi_eigenfunction` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPsi_eigenfunction` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorOperator.lean | `BLT.cos_two_pi_val_div_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorOperator.lean | `BLT.oscQ_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorOperator.lean | `BLT.ip_oscQ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorOperator.lean | `BLT.re_ip_oscQ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorOperator.lean | `BLT.im_ip_oscQ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorOperator.lean | `BLT.re_ip_oscQ_eq_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_mul_oscPhi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_poly6` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_oscPhiDD` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_oscPhiD3` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_quasiPsi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_quasiPsiD` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.quasimode_identity` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.quasiA_oscPhi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.quasiH0_psi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorQuasimode.lean | `BLT.quasimode_identity_const_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorReal.lean | `BLT.sum_mul_gStdR_comm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorReal.lean | `BLT.gStdRL_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorReal.lean | `BLT.gStdRL_isSymmetric` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorReal.lean | `BLT.oscQR_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorReal.lean | `BLT.oscQR_isSymmetric` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorReal.lean | `BLT.re_ip_oscQ_eq_inner` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorReal.lean | `BLT.re_ip_ofReal_eq_inner` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorReal.lean | `BLT.norm_sq_eq_sum_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorResidual.lean | `BLT.summable_shift_of_gauss` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorResidual.lean | `BLT.quasiU_gauss_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorResidual.lean | `BLT.perOp_quasiU` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorResidual.lean | `BLT.residual_entry` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorResidual.lean | `BLT.oscillator_residual` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorTail.lean | `BLT.potential_ge_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorTail.lean | `BLT.oscForm_eq_re_ip` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorTail.lean | `BLT.node_potential_ge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorTail.lean | `BLT.kinetic_le_oscForm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorTail.lean | `BLT.moment_le_oscForm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.perVec_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.finrank_oscR` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.periodize_oscCombo` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.perVec_combo` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.inner_perVec` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.form_bound_inner` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.le_add_div_of_mul_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.lowest_upper_abstract` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.second_upper_abstract` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.sampled_eq_inner` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.lowest_upper` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/OscillatorUpper.lean | `BLT.second_upper` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.exp_abs_natCast_div` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.exp_abs_neg_natCast_div` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.summable_exp_abs_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.tailConst_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.one_add_pow_four_le_exp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.weight_le_exp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.abs_le_exp_neg_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.sub_one_mul_le_abs` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.sq_ge_all` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.sq_ge_of_far` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.abs_term_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.summable_shift_terms` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.tailTerm_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.tailTerm_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.tail_sum_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizationTail.lean | `BLT.periodize_tail_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizeParity.lean | `BLT.val_neg_div` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizeParity.lean | `BLT.periodize_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizeParity.lean | `BLT.sum_periodize_even_odd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizeParity.lean | `BLT.oscPhi_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizeParity.lean | `BLT.oscPsi_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizeParity.lean | `BLT.sum_periodize_oscPhi_oscPsi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.tsum_shift_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.mod_div_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.sin_sq_shift` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.tsum_perOp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.val_add_one_div` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.val_sub_one_div` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.periodize_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.periodize_sub_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.periodize_perOp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PeriodizedOperator.lean | `BLT.oscQ_periodize` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PerronStep.lean | `BLT.re_conj_mul_le_norm_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PerronStep.lean | `BLT.re_ofReal_mul_conj_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PerronStep.lean | `BLT.re_conj_mul_self` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PerronStep.lean | `BLT.perron_step` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PerronStep.lean | `BLT.quadFormRe_norm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PerronStep.lean | `BLT.quadFormRe_norm_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PerronStep.lean | `BLT.energy_le_of_norm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PerronStep.lean | `BLT.energy_norm_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhaseL2FromPointwise.lean | `BLT.norm_gridPt_sub_lt_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhaseL2FromPointwise.lean | `BLT.one_div_two_mul_le_norm_gridPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhaseL2FromPointwise.lean | `BLT.inv_sq_gridPt_le_four` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhaseL2FromPointwise.lean | `BLT.sum_gridPt_inv_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhaseL2FromPointwise.lean | `BLT.natLog_mul_log_two_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhaseL2FromPointwise.lean | `BLT.sum_gridPt_inv_sq_le_log` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhaseL2FromPointwise.lean | `BLT.phase_l2_of_pointwise` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhaseL2FromPointwise.lean | `BLT.transferHyp_of_pointwise` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhasePerturbation.lean | `BLT.ph_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhasePerturbation.lean | `BLT.norm_ph_le_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhasePerturbation.lean | `BLT.ph_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhasePerturbation.lean | `BLT.ph_natCast_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhasePerturbation.lean | `BLT.norm_ph_sub_ph_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PhasePerturbation.lean | `BLT.norm_ph_sub_ph_le_of_approx` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PlaquetteCharge.lean | `BLT.exp_arg_mul_I_of_norm_eq_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PlaquetteCharge.lean | `BLT.exists_int_of_exp_mul_I_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PlaquetteCharge.lean | `BLT.arg_add_arg_sub_of_mul_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PlaquetteCharge.lean | `BLT.mag_succ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PlaquetteCharge.lean | `BLT.plaquette_phase_algebra` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PlaquetteCharge.lean | `BLT.norm_mul_conj_eq_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PlaquetteCharge.lean | `BLT.plaquette_identity` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PlaquetteCharge.lean | `BLT.plaquette_identity_of_isTwisted` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PointwiseFromApprox.lean | `BLT.norm_ph_sub_mul_ph_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PointwiseFromApprox.lean | `BLT.pointwisePhaseHyp_of_approx` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PointwiseFromApprox.lean | `BLT.transferHyp_of_approx` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PointwiseFromApprox.lean | `BLT.main_odd_of_approx` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PointwiseResidual.lean | `BLT.residualR_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PointwiseResidual.lean | `BLT.pointwise_residual` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussBound.lean | `BLT.abs_pow_le_factorial_exp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussBound.lean | `BLT.abs_pow_mul_oscPhi_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussBound.lean | `BLT.sq_le_two_mul_add_sq_add_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussBound.lean | `BLT.polyPhi_gauss_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussBound.lean | `BLT.polyPhi_abs_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussBound.lean | `BLT.polyChain_gauss_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyChain_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyChain_succ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.hasDerivAt_polyPhi` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.hasDerivAt_polyChain` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyChain_chain` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_centred_difference` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_succ_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_three` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_four` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.eval_qPoly` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_qPoly` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_qPoly_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_qPoly_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/QuasimodePositive.lean | `BLT.quasiQ_eq_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/QuasimodePositive.lean | `BLT.quasiQ_ge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/QuasimodePositive.lean | `BLT.quasiQ_eq_min` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/QuasimodePositive.lean | `BLT.one_add_sq_mul_quasiQ_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/QuasimodePositive.lean | `BLT.corrected_state_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/QuasimodePositive.lean | `BLT.corrected_state_pos_inv` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RealQuadForm.lean | `BLT.energy_ofReal` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RealQuadForm.lean | `BLT.gStd_ofReal` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RealQuadForm.lean | `BLT.sum_quad` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RealQuadForm.lean | `BLT.sum_sq_smul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RealQuadForm.lean | `BLT.quadR_smul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RealQuadForm.lean | `BLT.quadR_expand` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RealQuadForm.lean | `BLT.sum_sq_expand` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_log_nat` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_inv_log_nat` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_log_div_self` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_loglog_div_log` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_div_log_of_bounds` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/RelativeOptimality.lean | `BLT.relative_optimality` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGaussSum.lean | `BLT.exp_neg_sq_le_exp_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGaussSum.lean | `BLT.exp_shift_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGaussSum.lean | `BLT.abs_shift_tsum_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGaussSum.lean | `BLT.tele_term_up` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGaussSum.lean | `BLT.tele_term_down` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGaussSum.lean | `BLT.tele_sum_up` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGaussSum.lean | `BLT.tele_sum_down` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGaussSum.lean | `BLT.sampleWeight_sum_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGaussSum.lean | `BLT.sampled_gauss_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.polyPhi_X` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.polyPhi_chain_X_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.polyPhi_chain_X_two` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.perOp_polyPhi_coarse` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.abs_comb_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.combo_residual` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.sq_tsum_le_of_gauss` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.sampled_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.abs_mean_mul_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledGram.lean | `BLT.sampled_form_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledNormLower.lean | `BLT.block_sum_sq_ge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledNormLower.lean | `BLT.oscPhi_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledNormLower.lean | `BLT.oscPsi_bound` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledNormLower.lean | `BLT.oscPhi_le_periodize` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledNormLower.lean | `BLT.periodize_sub_center_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledNormLower.lean | `BLT.sampled_norm_oscPhi_ge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledNormLower.lean | `BLT.tail_small` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledNormLower.lean | `BLT.oscPsi_node_ge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SampledNormLower.lean | `BLT.sampled_norm_oscPsi_ge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SinSquareTaylor.lean | `BLT.abs_sin_le_self_of_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT0` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT1` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT2` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT3` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SinSquareTaylor.lean | `BLT.abs_sinT4_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SinSquareTaylor.lean | `BLT.sin_sq_taylor_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SinSquareTaylor.lean | `BLT.sin_sq_taylor` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SinSquareTaylor.lean | `BLT.potential_taylor` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.abs_inv_sq_sub_inv_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.norm_mem_Icc_of_cell` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.inv_sq_cell` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.integrableOn_inv_sq_cell` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_cell` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_cell_of_subset` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.mem_gridSquare` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.measurableSet_gridSquare` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.gridSquare_subset_closedBall` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.volume_gridSquare` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_gridSquare` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularRiemannSum.lean | `BLT.natCast_le_two_pow` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularRiemannSum.lean | `BLT.setIntegral_inv_sq_mono` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularRiemannSum.lean | `BLT.abs_sum_sub_le_of_cells` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularRiemannSum.lean | `BLT.annulusSites_dyadic` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularRiemannSum.lean | `BLT.annulus_log_bounds` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularRiemannSum.lean | `BLT.sum_setIntegral_annulusSites_bounds` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/SingularRiemannSum.lean | `BLT.sum_annulusSites_inv_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Statements.lean | `BLT.scaledEnergy_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Statements.lean | `BLT.bddBelow_scaledEnergy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Statements.lean | `BLT.aMin_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/Statements.lean | `BLT.aMin_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.thetaRho_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.thetaRho_lt_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.summable_rho_pow` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.norm_thetaHalfTerm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.summable_norm_thetaHalfTerm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.multipliable_thetaHalfProd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.hasProd_thetaHalfProd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.differentiable_thetaHalfTerm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.hasProdLocallyUniformlyOn_thetaHalfProd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.differentiable_thetaHalfProd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProduct.lean | `BLT.continuous_thetaHalfProd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.differentiable_thetaProd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaHalfTerm_add_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaHalfProd_add_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaRho_cast` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_factor` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.two_mul_zakZeroPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.hasDerivAt_entire_add_const` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfTerm_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaRho_mul_exp_zakZeroPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaHalfProd_zakZeroPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.one_add_nat_mul_I_ne_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfProd_zakZeroPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfProd_zakZeroPt_add_I_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfProd_neg_zakZeroPt_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.hasDerivAt_thetaProd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_zakZeroPt_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_add_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_add_I_of_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_add_I_ne_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_zakZeroPt_add_int_mul_I_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_eq_exp` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_succ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfProd_shift` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductZeros.lean | `BLT.one_add_thetaHalfTerm_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductZeros.lean | `BLT.one_add_thetaHalfTerm_zero_zakZeroPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfProd_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.hasDerivAt_thetaI_add_const` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.deriv_thetaI_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.deriv_thetaI_add_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.logDeriv_thetaI_apply` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.logDeriv_thetaI_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.logDeriv_thetaI_add_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_I_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_nat` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_nat_mul_I_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int_mul_I_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.slopeQuot_of_ne` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.slopeQuot_of_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.differentiableAt_slopeQuot_of_ne` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.differentiableAt_dslope_of_entire` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.eq_sub_mul_dslope_of_eq_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.differentiableAt_slopeQuot_of_simple_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_of_ne` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_of_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.thetaI_eq_zero_of_thetaProd_eq_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.differentiable_thetaQuot` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.continuous_thetaQuot` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.add_int_mul_eq_of_add_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int_mul_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int_add_int_mul_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaQuotient.lean | `BLT.thetaI_eq_thetaQuot_mul_thetaProd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaZeros.lean | `BLT.exists_reduce` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaZeros.lean | `BLT.exists_bound_thetaQuot` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaZeros.lean | `BLT.isBounded_range_thetaQuot` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaZeros.lean | `BLT.thetaQuot_eq_thetaConst` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaZeros.lean | `BLT.thetaI_eq_mul_thetaProd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaZeros.lean | `BLT.thetaConst_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaZeros.lean | `BLT.thetaI_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ThetaZeros.lean | `BLT.jacobiTheta₂_I_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TimeFrequency.lean | `BLT.transl_modul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TimeFrequency.lean | `BLT.transl_dftU` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TimeFrequency.lean | `BLT.dftU_sub` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TimeFrequency.lean | `BLT.diffOp_dftU` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.plaquetteCharge_eq_of_identity` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.plaquetteCharge_spec` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.sum_range_int_telescope` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.sum_range_aQ_r_edge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.sum_range_aR_q_edge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.sum_plaquette_edges_eq_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.sum_range_const_add_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.sum_sum_range_const_add_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.sum_plaquette_int_eq_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TotalCharge.lean | `BLT.total_charge_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.abs_sq_sub_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.mul_add_mul_le_sqrt_mul_sqrt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.abs_norm_add_sq_sub_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.transferEnergy_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.map_add_sub_add` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.norm_map_sub_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.transferEnergy_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.abs_transferEnergy_add_sub_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.transfer_estimate` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/TransferEstimate.lean | `BLT.transferEnergy_add_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/UnitaryDFT.lean | `BLT.sum_stdAddChar_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/UnitaryDFT.lean | `BLT.conj_stdAddChar` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/UnitaryDFT.lean | `BLT.dft_norm_sq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/UnitaryDFT.lean | `BLT.sum_conj_stdAddChar_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/UnitaryDFT.lean | `BLT.ip_dftU` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/UnitaryDFT.lean | `BLT.parseval_dftU` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexCoreSites.lean | `BLT.sq_norm_sub_le_four` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexCoreSites.lean | `BLT.site_terms_le_eight` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexCoreSites.lean | `BLT.mem_coreSites` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexCoreSites.lean | `BLT.sum_site_terms_le_of_core` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexCoreSites.lean | `BLT.core_sites_sum_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexDyadicSum.lean | `BLT.sum_le_sum_range_of_dyadic` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexDyadicSum.lean | `BLT.one_le_two_pow_real` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexDyadicSum.lean | `BLT.le_two_pow_mul_self` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexDyadicSum.lean | `BLT.sum_range_div_two_pow` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexDyadicSum.lean | `BLT.sum_range_div_two_pow_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexDyadicSum.lean | `BLT.shell_cell_const_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexDyadicSum.lean | `BLT.sum_gridPt_annulus_cell_error_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexDyadicSum.lean | `BLT.sum_gridPt_annulus_inv_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexEdgeTaylor.lean | `BLT.ph_mul_norm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexEdgeTaylor.lean | `BLT.norm_ph_sub_one_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexEdgeTaylor.lean | `BLT.sq_norm_sub_ofReal_norm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexEdgeTaylor.lean | `BLT.norm_ph_mul_one_add_sub` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexEdgeTaylor.lean | `BLT.abs_sub_le_of_mul_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexEdgeTaylor.lean | `BLT.abs_sub_sq_le_of_ph` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexEdgeTaylor.lean | `BLT.sq_norm_ph_one_add_sub_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexEdgeTaylor.lean | `BLT.vortex_edge_pair` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexGridSum.lean | `BLT.card_Icc_ceil_floor_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexGridSum.lean | `BLT.card_le_of_int_box` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexGridSum.lean | `BLT.abs_val_sub_le_of_gridPt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexGridSum.lean | `BLT.card_gridPt_closedBall_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexGridSum.lean | `BLT.card_gridPt_core_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexGridSum.lean | `BLT.card_gridPt_shell_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_inv_sq_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_cell_error_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexLatticeSum.lean | `BLT.abs_sum_sub_le_of_magnetic` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexLatticeSum.lean | `BLT.abs_sq_norm_mul_sub_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexLatticeSum.lean | `BLT.card_annulusSites_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexLatticeSum.lean | `BLT.zakExt_site` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexLatticeSum.lean | `BLT.norm_mag_sub_one_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexLatticeSum.lean | `BLT.vortexPhase_edge_q_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexLatticeSum.lean | `BLT.vortex_magnetic_site` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexLatticeSum.lean | `BLT.vortex_grid_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexModelSum.lean | `BLT.abs_sum_sub_le_of_sites` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexModelSum.lean | `BLT.val_add_val_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexModelSum.lean | `BLT.val_neg_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexModelSum.lean | `BLT.gridPt_add_one_fst` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexModelSum.lean | `BLT.gridPt_add_one_snd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexModelSum.lean | `BLT.annulus_site_interior` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexModelSum.lean | `BLT.vortex_site_error` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexModelSum.lean | `BLT.vortex_model_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexShellSums.lean | `BLT.shell_radius_mul_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexShellSums.lean | `BLT.shell_cube_const_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexShellSums.lean | `BLT.shell_inv_const_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexShellSums.lean | `BLT.sum_range_quarter_div_two_pow_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexShellSums.lean | `BLT.sum_range_mul_two_pow` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexShellSums.lean | `BLT.sum_gridPt_annulus_cube_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/VortexShellSums.lean | `BLT.sum_gridPt_inv_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakConformal.lean | `BLT.im_I_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakConformal.lean | `BLT.exp_mul_gaussZak` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakConformal.lean | `BLT.exp_mul_gaussZak_holomorphic` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gauss` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gaussZak_snd` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gaussZak_fst` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gaussZak_fst_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gaussZak_snd_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakConformal.lean | `BLT.deriv_gaussZak_snd_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCorrelation.lean | `BLT.dftU_shift` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCorrelation.lean | `BLT.zak_correlation` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCorrelation.lean | `BLT.zak_correlation_of_norm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCriterion.lean | `BLT.natCast_zmod_eq_iff_of_lt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCriterion.lean | `BLT.ip_eq_sum_zakIndex` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCriterion.lean | `BLT.ip_gabor_eq_sum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCriterion.lean | `BLT.ip_gabor_of_zak_norm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCriterionConverse.lean | `BLT.zmod_val_eq_zero_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCriterionConverse.lean | `BLT.zak_norm_of_ip_gabor` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCriterionConverse.lean | `BLT.ip_gabor_orthonormal_iff_zak_norm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCriterionConverse.lean | `BLT.norm_natCast_mul_zak_eq_one_iff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakCriterionConverse.lean | `BLT.ip_gabor_orthonormal_iff_unit_modulus` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivFold.lean | `BLT.exp_nat_mul_pi_I` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivFold.lean | `BLT.exp_half_int` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivFold.lean | `BLT.exp_half_succ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivFold.lean | `BLT.exp_half_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivFold.lean | `BLT.hasSum_zakA0Term` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivFold.lean | `BLT.zakA0Term_fold` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivFold.lean | `BLT.hasSum_zakA0_nat` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivFold.lean | `BLT.zakA0_eq_tsum_nat` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivFold.lean | `BLT.hasSum_zakA0_re` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivNonzero.lean | `BLT.hasSum_pairs` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivNonzero.lean | `BLT.le_hasSum_alternating` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivNonzero.lean | `BLT.hasSum_alternating_zakA0Coeff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivNonzero.lean | `BLT.zakA0_re_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivNonzero.lean | `BLT.zakA0_re_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivNonzero.lean | `BLT.zakA0_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivNonzero.lean | `BLT.deriv_gaussZak_fst_zero_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivNonzero.lean | `BLT.deriv_gaussZak_snd_zero_ne_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivSeries.lean | `BLT.thetaDerivTerm_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivSeries.lean | `BLT.hasSum_thetaDerivTerm` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivSeries.lean | `BLT.zakA0_term_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivSeries.lean | `BLT.hasSum_zakA0` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivSeries.lean | `BLT.summable_zakA0_term` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivSeries.lean | `BLT.zakA0_eq_tsum` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivSeries.lean | `BLT.hasSum_deriv_gaussZak_fst_zero` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivTerms.lean | `BLT.gauss_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivTerms.lean | `BLT.exp_neg_two_pi_lt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivTerms.lean | `BLT.zakA0Coeff_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivTerms.lean | `BLT.zakA0Coeff_succ_lt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivTerms.lean | `BLT.zakA0Coeff_succ_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivTerms.lean | `BLT.strictAnti_zakA0Coeff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakDerivTerms.lean | `BLT.hasSum_zakA0_re_coeff` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyCompare.lean | `BLT.zakExt_add` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyCompare.lean | `BLT.zakExt_const_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyCompare.lean | `BLT.zakExt_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyCompare.lean | `BLT.zakEnergy_const_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyCompare.lean | `BLT.sq_norm_add_le_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyCompare.lean | `BLT.zakEnergy_add_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyCompare.lean | `BLT.sq_norm_sub_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyCompare.lean | `BLT.norm_zakExt_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyCompare.lean | `BLT.zakEnergy_zakExt_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyIdentity.lean | `BLT.sum_zmod_eq_sum_range` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyIdentity.lean | `BLT.sum_sum_zmod_eq_sum_range` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyIdentity.lean | `BLT.zak_energy_identity` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergyIdentity.lean | `BLT.zak_energy_identity_of_isTwisted` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.siteTerms_nonneg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.sum_le_add_of_cover` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.sum_union_le_add` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.zakEnergy_eq_sum_siteTerms` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.sum_siteTerms_le_zakEnergy` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.mem_qSeamSites` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.mem_rSeamSites` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.mem_cornerSites` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.card_cornerSites_le_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.site_cover` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.zakEnergy_le_cover` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakEnergySites.lean | `BLT.sum_cornerSites_siteTerms_le` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakGluing.lean | `BLT.exp_two_pi_int_mul_add_one` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakGluing.lean | `BLT.gaussZak_term_shift` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakGluing.lean | `BLT.gaussZak_add_one_left` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakGluing.lean | `BLT.gaussZak_add_one_right` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakInverse.lean | `BLT.zakInv_zakIndex` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakInverse.lean | `BLT.zak_zakInv` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakInverse.lean | `BLT.norm_ph` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakInverse.lean | `BLT.zakInv_admissible` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakInverse.lean | `BLT.le_aMin_of_forall` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakSeams.lean | `BLT.zmod_val_natCast_of_lt` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakSeams.lean | `BLT.norm_sq_natCast_mul` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakSeams.lean | `BLT.stdAddChar_neg_natCast` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakSeams.lean | `BLT.zeta_r_succ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakSeams.lean | `BLT.mag_mul_zeta_q_succ` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakSeams.lean | `BLT.norm_sq_zeta_r_edge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakSeams.lean | `BLT.norm_sq_zeta_q_edge` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakTheta.lean | `BLT.ofReal_mul_exp_mul_exp_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakTheta.lean | `BLT.gaussZak_term_aux` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakTheta.lean | `BLT.gaussZak_term_eq` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakTheta.lean | `BLT.hasSum_gaussZak_term_theta` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakTheta.lean | `BLT.summable_gaussZak_term` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakTheta.lean | `BLT.gaussZak_eq_gauss_mul_theta` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakTheta.lean | `BLT.gaussZak_eq_theta` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakTheta.lean | `BLT.hasSum_gaussZak_term` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakZero.lean | `BLT.gauss_neg` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakZero.lean | `BLT.gauss_pos` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakZero.lean | `BLT.exp_reflect_half` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakZero.lean | `BLT.gaussZak_half_term_reflect` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakZero.lean | `BLT.gaussZak_half_half` | NOT CHECKED (name not found by Lean) |
-| BLTAudit/ZakZero.lean | `BLT.jacobiTheta_zakZero` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/AnnulusEnergy.lean | `BLT.inv_continuousOn_of_pos` | verified (standard axioms only) |
+| BLTAudit/AnnulusEnergy.lean | `BLT.integral_const_mul_inv` | verified (standard axioms only) |
+| BLTAudit/AnnulusEnergy.lean | `BLT.annulus_log_lower` | verified (standard axioms only) |
+| BLTAudit/AnnulusEnergy.lean | `BLT.annulus_energy` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.measurableSet_annulus` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.annulusBox_subset_target` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.polar_annulus_integrand` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.integral_inv_sq_annulus` | verified (standard axioms only) |
+| BLTAudit/AnnulusIntegral.lean | `BLT.integrableOn_inv_sq_annulus` | verified (standard axioms only) |
+| BLTAudit/BallMerge.lean | `BLT.norm_mergeCenter_sub_left` | verified (standard axioms only) |
+| BLTAudit/BallMerge.lean | `BLT.norm_mergeCenter_sub_right` | verified (standard axioms only) |
+| BLTAudit/BallMerge.lean | `BLT.norm_sub_le_of_left` | verified (standard axioms only) |
+| BLTAudit/BallMerge.lean | `BLT.merge_margin_left` | verified (standard axioms only) |
+| BLTAudit/BallMerge.lean | `BLT.merge_margin_right` | verified (standard axioms only) |
+| BLTAudit/BallMerge.lean | `BLT.ball_union_subset_merge` | verified (standard axioms only) |
+| BLTAudit/BallMerge.lean | `BLT.ball_merge` | verified (standard axioms only) |
+| BLTAudit/Basic.lean | `BLT.transl_apply` | verified (standard axioms only) |
+| BLTAudit/Basic.lean | `BLT.diffOp_apply` | verified (standard axioms only) |
+| BLTAudit/Basic.lean | `BLT.modul_apply` | verified (standard axioms only) |
+| BLTAudit/Basic.lean | `BLT.energy_nonneg` | verified (standard axioms only) |
+| BLTAudit/Basic.lean | `BLT.zakEnergy_nonneg` | verified (standard axioms only) |
+| BLTAudit/BilinearInterp.lean | `BLT.bilinInterp_corners` | verified (standard axioms only) |
+| BLTAudit/BilinearInterp.lean | `BLT.hasDerivAt_bilinInterp_x` | verified (standard axioms only) |
+| BLTAudit/BilinearInterp.lean | `BLT.hasDerivAt_bilinInterp_y` | verified (standard axioms only) |
+| BLTAudit/BilinearInterp.lean | `BLT.sq_convex_comb_le` | verified (standard axioms only) |
+| BLTAudit/BilinearInterp.lean | `BLT.bilinInterp_grad_le` | verified (standard axioms only) |
+| BLTAudit/BilinearInterp.lean | `BLT.integral_zero_one_affine` | verified (standard axioms only) |
+| BLTAudit/BilinearInterp.lean | `BLT.integral_bilinW` | verified (standard axioms only) |
+| BLTAudit/BilinearInterp.lean | `BLT.bilinInterp_energy` | verified (standard axioms only) |
+| BLTAudit/Candidates.lean | `BLT.hermiteFam_eq` | verified (standard axioms only) |
+| BLTAudit/Candidates.lean | `BLT.groundR_sq_sum` | verified (standard axioms only) |
+| BLTAudit/Candidates.lean | `BLT.groundR_pos` | verified (standard axioms only) |
+| BLTAudit/Candidates.lean | `BLT.groundR_min` | verified (standard axioms only) |
+| BLTAudit/Candidates.lean | `BLT.hermiteCand_admissible` | verified (standard axioms only) |
+| BLTAudit/Candidates.lean | `BLT.val_div_lt_one` | verified (standard axioms only) |
+| BLTAudit/Candidates.lean | `BLT.val_div_ne_half` | verified (standard axioms only) |
+| BLTAudit/Candidates.lean | `BLT.gaussZak_grid_ne_zero` | verified (standard axioms only) |
+| BLTAudit/Candidates.lean | `BLT.gaussCand_admissible` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.cellInd_of_mem` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.cellInd_of_notMem` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.cellInd_sub_eq_zero_of_iff` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.sum_mul_cellInd_comp` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.stokes_cells` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.stokes_cells_gauge` | verified (standard axioms only) |
+| BLTAudit/CellularStokes.lean | `BLT.stokes_cells_zak` | verified (standard axioms only) |
+| BLTAudit/CentredDifference.lean | `BLT.abs_le_of_hasDerivAt_pow_bound` | verified (standard axioms only) |
+| BLTAudit/CentredDifference.lean | `BLT.centred_difference_of_hasDerivAt` | verified (standard axioms only) |
+| BLTAudit/CentredDifference.lean | `BLT.centred_difference` | verified (standard axioms only) |
+| BLTAudit/CircleEnergy.lean | `BLT.integral_sq_sub_const` | verified (standard axioms only) |
+| BLTAudit/CircleEnergy.lean | `BLT.interval_energy_lower` | verified (standard axioms only) |
+| BLTAudit/CircleEnergy.lean | `BLT.circle_energy` | verified (standard axioms only) |
+| BLTAudit/DefectCount.lean | `BLT.four_mul_sq_le_pi_sq_mul` | verified (standard axioms only) |
+| BLTAudit/DefectCount.lean | `BLT.four_div_pi_sq_mul_sq_le` | verified (standard axioms only) |
+| BLTAudit/DefectCount.lean | `BLT.card_biUnion_le_two_mul` | verified (standard axioms only) |
+| BLTAudit/DefectCount.lean | `BLT.half_le_log_two` | verified (standard axioms only) |
+| BLTAudit/DefectCount.lean | `BLT.half_le_log_of_two_le` | verified (standard axioms only) |
+| BLTAudit/DefectCount.lean | `BLT.four_mul_le_pi_sq_mul_log_cube` | verified (standard axioms only) |
+| BLTAudit/DefectCount.lean | `BLT.defect_count` | verified (standard axioms only) |
+| BLTAudit/DefectCount.lean | `BLT.four_mul_card_large_edges_le` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.gaussCand_admissible_odd` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.vortex2_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.gaussianTrialHyp_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.aMin_le_odd_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.milestone_odd_of_lowerBound` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.milestone_odd_of_zak` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.nonvanish_of_approx_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.pointwisePhaseHyp_of_approx_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.transferHyp_of_pointwise_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.main_odd_reduced_uncond` | verified (standard axioms only) |
+| BLTAudit/DischargeHZ.lean | `BLT.main_odd_of_approx_uncond` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.sum_range_sub_succ_shift` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.sum_range_succ_sub_shift` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_edges` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.gaugeQ_succ_sub` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.gauge_boundary_rect` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.plaquette_gauge_sum` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.sum_plaquette_gauge` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_gauge` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_gauge_eq_zero` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_zak` | verified (standard axioms only) |
+| BLTAudit/DiscreteStokes.lean | `BLT.stokes_rect_zak_eq_zero_of_small` | verified (standard axioms only) |
+| BLTAudit/EdgeAngleComparison.lean | `BLT.cos_le_quartic` | verified (standard axioms only) |
+| BLTAudit/EdgeAngleComparison.lean | `BLT.sq_sub_quartic_le_four_sin_half_sq` | verified (standard axioms only) |
+| BLTAudit/EdgeAngleComparison.lean | `BLT.edge_angle_sq_le` | verified (standard axioms only) |
+| BLTAudit/EdgeAngleComparison.lean | `BLT.edge_angle_sq_le_self` | verified (standard axioms only) |
+| BLTAudit/EdgeAngleComparison.lean | `BLT.sum_edge_angle_sq_le` | verified (standard axioms only) |
+| BLTAudit/EdgeAngleComparison.lean | `BLT.weighted_edge_angle_sq_le` | verified (standard axioms only) |
+| BLTAudit/EdgeEnergy.lean | `BLT.norm_sub_one_sq_of_norm_eq_one` | verified (standard axioms only) |
+| BLTAudit/EdgeEnergy.lean | `BLT.norm_sub_sq_eq_four_sin_sq` | verified (standard axioms only) |
+| BLTAudit/EdgeEnergy.lean | `BLT.norm_mag` | verified (standard axioms only) |
+| BLTAudit/EdgeEnergy.lean | `BLT.norm_sq_edgeR` | verified (standard axioms only) |
+| BLTAudit/EdgeEnergy.lean | `BLT.norm_sq_edgeQ` | verified (standard axioms only) |
+| BLTAudit/EdgeEnergy.lean | `BLT.zakEnergy_eq_sum_sin_sq` | verified (standard axioms only) |
+| BLTAudit/EdgeEnergy.lean | `BLT.zakEnergy_eq_sum_sin_sq_of_isTwisted` | verified (standard axioms only) |
+| BLTAudit/EdgePeriodicity.lean | `BLT.mul_conj_of_norm_eq_one` | verified (standard axioms only) |
+| BLTAudit/EdgePeriodicity.lean | `BLT.unit_mul_mul_conj` | verified (standard axioms only) |
+| BLTAudit/EdgePeriodicity.lean | `BLT.mag_twist_cancel` | verified (standard axioms only) |
+| BLTAudit/EdgePeriodicity.lean | `BLT.norm_twist_factor` | verified (standard axioms only) |
+| BLTAudit/EdgePeriodicity.lean | `BLT.mag_add_period_mul_twist` | verified (standard axioms only) |
+| BLTAudit/EdgePeriodicity.lean | `BLT.aR_add_period_q` | verified (standard axioms only) |
+| BLTAudit/EdgePeriodicity.lean | `BLT.aR_add_period_r` | verified (standard axioms only) |
+| BLTAudit/EdgePeriodicity.lean | `BLT.aQ_add_period_q` | verified (standard axioms only) |
+| BLTAudit/EdgePeriodicity.lean | `BLT.aQ_add_period_r` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.inner_eigvec_eigvec` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.norm_sq_sub_smul_eq_sum` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.norm_sq_sub_eigvec_eq_sum` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.off_sq_sum_le` | verified (standard axioms only) |
+| BLTAudit/EigvecApprox.lean | `BLT.eigvec_approx` | verified (standard axioms only) |
+| BLTAudit/EnergyFromTransfer.lean | `BLT.hermiteCand_scaledEnergy_eq` | verified (standard axioms only) |
+| BLTAudit/EnergyFromTransfer.lean | `BLT.zakEnergy_compare` | verified (standard axioms only) |
+| BLTAudit/EnergyFromTransfer.lean | `BLT.div_le_of_le_two_pi_log` | verified (standard axioms only) |
+| BLTAudit/EnergyFromTransfer.lean | `BLT.energy_close_arith` | verified (standard axioms only) |
+| BLTAudit/EnergyFromTransfer.lean | `BLT.energy_asymp_of_transfer` | verified (standard axioms only) |
+| BLTAudit/EnergyFromTransfer.lean | `BLT.gaussianTrialHyp_of_transfer` | verified (standard axioms only) |
+| BLTAudit/EnergyFromTransfer.lean | `BLT.hermiteHyp_of_transfer` | verified (standard axioms only) |
+| BLTAudit/EnergyFromTransfer.lean | `BLT.main_odd_reduced` | verified (standard axioms only) |
+| BLTAudit/EnergyZakCoordinates.lean | `BLT.zak_sub` | verified (standard axioms only) |
+| BLTAudit/EnergyZakCoordinates.lean | `BLT.sum_norm_sq_diffOp_eq_zak` | verified (standard axioms only) |
+| BLTAudit/EnergyZakCoordinates.lean | `BLT.sum_norm_sq_diffOp_dftU_eq_zak` | verified (standard axioms only) |
+| BLTAudit/EnergyZakCoordinates.lean | `BLT.energy_eq_sum_zak` | verified (standard axioms only) |
+| BLTAudit/FiniteZakModulation.lean | `BLT.stdAddChar_natCast` | verified (standard axioms only) |
+| BLTAudit/FiniteZakModulation.lean | `BLT.zak_modul` | verified (standard axioms only) |
+| BLTAudit/FiniteZakTranslation.lean | `BLT.zak_transl_of_lt` | verified (standard axioms only) |
+| BLTAudit/FiniteZakTranslation.lean | `BLT.zak_transl_seam` | verified (standard axioms only) |
+| BLTAudit/FiniteZakUnitary.lean | `BLT.zakIndex_lt` | verified (standard axioms only) |
+| BLTAudit/FiniteZakUnitary.lean | `BLT.zakIndex_injective` | verified (standard axioms only) |
+| BLTAudit/FiniteZakUnitary.lean | `BLT.zakIndex_bijective` | verified (standard axioms only) |
+| BLTAudit/FiniteZakUnitary.lean | `BLT.zak_eq_dftU` | verified (standard axioms only) |
+| BLTAudit/FiniteZakUnitary.lean | `BLT.parseval_zak` | verified (standard axioms only) |
+| BLTAudit/FourierUniqueness.lean | `BLT.sum_stdAddChar_inversion` | verified (standard axioms only) |
+| BLTAudit/FourierUniqueness.lean | `BLT.sum_sum_stdAddChar_inversion` | verified (standard axioms only) |
+| BLTAudit/FourierUniqueness.lean | `BLT.sum_sum_ite_zero` | verified (standard axioms only) |
+| BLTAudit/FourierUniqueness.lean | `BLT.fourier_uniqueness_two` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.sum_zmod_add_one` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.complex_norm_sub_sq` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.stdAddChar_eq_exp_ofReal` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.norm_sq_one_sub_stdAddChar` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.sum_norm_sq_diffOp_dftU` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.sum_norm_sq_diffOp` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.sum_re_conj_mul_sub_one` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.sum_im_conj_mul_sub_one` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.re_ip_gStd` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.im_ip_gStd` | verified (standard axioms only) |
+| BLTAudit/GStandardForm.lean | `BLT.energy_eq_re_ip_gStd` | verified (standard axioms only) |
+| BLTAudit/GStdPositive.lean | `BLT.gStd_eigvec_zero_succ` | verified (standard axioms only) |
+| BLTAudit/GStdPositive.lean | `BLT.gStd_eigvec_eq_zero_of_zero` | verified (standard axioms only) |
+| BLTAudit/GStdPositive.lean | `BLT.gStd_eigvec_pos` | verified (standard axioms only) |
+| BLTAudit/GStdPositive.lean | `BLT.gStd_eigvec_pos'` | verified (standard axioms only) |
+| BLTAudit/GaborBasis.lean | `BLT.ip_zero_right` | verified (standard axioms only) |
+| BLTAudit/GaborBasis.lean | `BLT.ip_sum_smul_right` | verified (standard axioms only) |
+| BLTAudit/GaborBasis.lean | `BLT.linearIndependent_of_ip_orthonormal` | verified (standard axioms only) |
+| BLTAudit/GaborBasis.lean | `BLT.linearIndependent_gabor` | verified (standard axioms only) |
+| BLTAudit/GaborBasis.lean | `BLT.span_gabor_eq_top` | verified (standard axioms only) |
+| BLTAudit/GaborFormula.lean | `BLT.transl_iterate_apply` | verified (standard axioms only) |
+| BLTAudit/GaborFormula.lean | `BLT.modul_iterate_apply` | verified (standard axioms only) |
+| BLTAudit/GaborFormula.lean | `BLT.gabor_apply` | verified (standard axioms only) |
+| BLTAudit/GaborZakCoordinates.lean | `BLT.zakIndex_add_natCast_mul` | verified (standard axioms only) |
+| BLTAudit/GaborZakCoordinates.lean | `BLT.stdAddChar_natCast_mul_self` | verified (standard axioms only) |
+| BLTAudit/GaborZakCoordinates.lean | `BLT.stdAddChar_mul_zakIndex` | verified (standard axioms only) |
+| BLTAudit/GaborZakCoordinates.lean | `BLT.gabor_zakIndex` | verified (standard axioms only) |
+| BLTAudit/GaborZakModulus.lean | `BLT.ip_gabor_eq_sum_zak` | verified (standard axioms only) |
+| BLTAudit/GaborZakModulus.lean | `BLT.ip_gabor_val_zero` | verified (standard axioms only) |
+| BLTAudit/GaussAnnulusSum.lean | `BLT.abs_sq_norm_mul_factor_sub_le` | verified (standard axioms only) |
+| BLTAudit/GaussAnnulusSum.lean | `BLT.vortexPhase_edge_r_le` | verified (standard axioms only) |
+| BLTAudit/GaussAnnulusSum.lean | `BLT.gauss_site_error` | verified (standard axioms only) |
+| BLTAudit/GaussAnnulusSum.lean | `BLT.gauss_annulus_sum` | verified (standard axioms only) |
+| BLTAudit/GaussGridLower.lean | `BLT.odd_grid_abs_sub_half` | verified (standard axioms only) |
+| BLTAudit/GaussGridLower.lean | `BLT.odd_grid_norm_sub_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/GaussGridLower.lean | `BLT.gaussZak_grid_lower` | verified (standard axioms only) |
+| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_ne_zero_of_lt` | verified (standard axioms only) |
+| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_one_left` | verified (standard axioms only) |
+| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_one_right` | verified (standard axioms only) |
+| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_ne_zero_of_closed` | verified (standard axioms only) |
+| BLTAudit/GaussLinearGlobal.lean | `BLT.continuous_gauss` | verified (standard axioms only) |
+| BLTAudit/GaussLinearGlobal.lean | `BLT.continuous_thetaI` | verified (standard axioms only) |
+| BLTAudit/GaussLinearGlobal.lean | `BLT.continuous_gaussZak_pair` | verified (standard axioms only) |
+| BLTAudit/GaussLinearGlobal.lean | `BLT.norm_sub_zakZeroPt_le_two` | verified (standard axioms only) |
+| BLTAudit/GaussLinearGlobal.lean | `BLT.gaussZak_ge_linear` | verified (standard axioms only) |
+| BLTAudit/GaussLinearNearZero.lean | `BLT.gaussZak_eq_gauss_mul_thetaI` | verified (standard axioms only) |
+| BLTAudit/GaussLinearNearZero.lean | `BLT.thetaI_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/GaussLinearNearZero.lean | `BLT.thetaI'_zakZeroPt_ne_zero` | verified (standard axioms only) |
+| BLTAudit/GaussLinearNearZero.lean | `BLT.hasDerivAt_thetaI` | verified (standard axioms only) |
+| BLTAudit/GaussLinearNearZero.lean | `BLT.thetaI_ge_linear_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussLinearNearZero.lean | `BLT.gauss_ge_of_abs_le` | verified (standard axioms only) |
+| BLTAudit/GaussLinearNearZero.lean | `BLT.gaussZak_ge_linear_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussLinearNearZero.lean | `BLT.norm_sub_zakZeroPt_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integrable_of_integral_ne_zero` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.ioi_moment_step` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.ioi_moment_two` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.ioi_moment_four` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.abs_rpow_four` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_sq_mul_exp_neg_mul_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_four_mul_exp_neg_mul_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.gauss_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.sqrt_two_mul_sqrt_pi_div` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_gauss_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_sq_mul_gauss_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_four_mul_gauss_sq` | verified (standard axioms only) |
+| BLTAudit/GaussMoments.lean | `BLT.integral_quasi_mul_gauss_sq` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.gauss_le_two` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.thetaI_lipschitz_ball` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.norm_ph_thetaI_sub_le` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.gaussPhase_eq_ph_thetaI` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.norm_gridPt_sub_zakZeroPt_le_two` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.norm_thetaI_gridPt_ge` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.zakExt_site_succ` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.outer_site_le` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.gauss_outer_sum_le_of_sites` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.mem_outerSites` | verified (standard axioms only) |
+| BLTAudit/GaussOuterSum.lean | `BLT.gauss_outer_sum_le` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseFactor.lean | `BLT.gaussPhase_eq_vortexPhase_mul` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseFactor.lean | `BLT.ph_dslope_factor_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseFactor.lean | `BLT.ph_dslope_lipschitz` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_sub_le_of_hasDerivAt` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.differentiable_thetaI` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.thetaI_eq_sub_mul_dslope` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.dslope_thetaI_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.differentiableAt_dslope_thetaI` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.thetaI_taylor_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_ph_sub_ph_linear_le` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_ofReal_of_pos` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_gaussZak` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.norm_gaussKappa` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_thetaI_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussPhase_near_zero` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.zakA0_im` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.zakA0_eq_ofReal` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_ofReal_of_neg` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_neg_I` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_zakA0` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussKappa_eq_neg_I` | verified (standard axioms only) |
+| BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussPhase_near_zero_neg_I` | verified (standard axioms only) |
+| BLTAudit/GaussPoincare.lean | `BLT.weighted_mean_minimizes_sq` | verified (standard axioms only) |
+| BLTAudit/GaussPoincare.lean | `BLT.sq_sub_le_interval_deriv_energy` | verified (standard axioms only) |
+| BLTAudit/GaussPoincare.lean | `BLT.gauss_poincare` | verified (standard axioms only) |
+| BLTAudit/GaussPotential.lean | `BLT.polyPhi_X_pow_mul` | verified (standard axioms only) |
+| BLTAudit/GaussPotential.lean | `BLT.pow_mul_polyPhi_bound` | verified (standard axioms only) |
+| BLTAudit/GaussPotential.lean | `BLT.gauss_potential` | verified (standard axioms only) |
+| BLTAudit/GaussSeamQ.lean | `BLT.neg_one_val_div` | verified (standard axioms only) |
+| BLTAudit/GaussSeamQ.lean | `BLT.gridPt_zero_sub` | verified (standard axioms only) |
+| BLTAudit/GaussSeamQ.lean | `BLT.gaussPhase_one_eq` | verified (standard axioms only) |
+| BLTAudit/GaussSeamQ.lean | `BLT.norm_sub_zakZeroPt_le_two_of_abs` | verified (standard axioms only) |
+| BLTAudit/GaussSeamQ.lean | `BLT.qseam_site_le` | verified (standard axioms only) |
+| BLTAudit/GaussSeamQ.lean | `BLT.gauss_qseam_sum_le` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.ph_of_norm_eq_one` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.gaussPhase_zero_right` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.twistFactor_one_eq_exp` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.gridPt_rseam_sub` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.zakExt_gaussPhase_rseam` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.zakExt_site_base` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.zakExt_succ_fst` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.rseam_site_le` | verified (standard axioms only) |
+| BLTAudit/GaussSeamR.lean | `BLT.gauss_rseam_sum_le` | verified (standard axioms only) |
+| BLTAudit/GaussSecondDifference.lean | `BLT.abs_div_sq_sub_le` | verified (standard axioms only) |
+| BLTAudit/GaussSecondDifference.lean | `BLT.second_difference_of_chain_bound` | verified (standard axioms only) |
+| BLTAudit/GaussSecondDifference.lean | `BLT.gauss_second_difference` | verified (standard axioms only) |
+| BLTAudit/GaussSecondDifference.lean | `BLT.gauss_second_difference_coarse` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.norm_zakExt_gaussPhase` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.zakEnergy_gauss_two_sided_of_parts` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.vortex2_of_zeroUnique` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.transferHyp_of_zeroUnique` | verified (standard axioms only) |
+| BLTAudit/GaussVortexTwoSided.lean | `BLT.gaussianTrialHyp_of_zeroUnique` | verified (standard axioms only) |
+| BLTAudit/GaussVortexZak.lean | `BLT.scaledEnergy_zakInv` | verified (standard axioms only) |
+| BLTAudit/GaussVortexZak.lean | `BLT.gaussCand_scaledEnergy_eq` | verified (standard axioms only) |
+| BLTAudit/GaussVortexZak.lean | `BLT.vortex_iff_zakEnergy` | verified (standard axioms only) |
+| BLTAudit/GaussVortexZak.lean | `BLT.zakEnergy_eq_sum_range` | verified (standard axioms only) |
+| BLTAudit/GaussZeroTheta.lean | `BLT.gaussZak_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/GaussZeroTheta.lean | `BLT.gaussZeroUnique_iff_theta` | verified (standard axioms only) |
+| BLTAudit/GaussZeroTheta.lean | `BLT.jacobiTheta₂_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.zakZeroPt_re_half` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.zakZeroPt_im_half` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.exists_int_of_gaussZak_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.gaussZeroUnique` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.gaussZak_eq_zero_iff_half` | verified (standard axioms only) |
+| BLTAudit/GaussZeroUniqueProof.lean | `BLT.jacobiTheta₂_ne_zero_of_mem_square` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.abs_aR_le_pi` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.abs_aQ_le_pi` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.int_eq_zero_of_four_small` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.plaquette_int_eq_zero_of_small` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.plaquetteCharge_eq_zero_of_small` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.four_sin_half_sq` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.four_sin_half_sq_le_of_le_abs` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.card_filter_mul_le_sum` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.zakEnergy_eq_sum_product` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.card_largeEdgesR_mul_le` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.card_largeEdgesQ_mul_le` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.card_large_edges_mul_le_zakEnergy` | verified (standard axioms only) |
+| BLTAudit/GoodPlaquette.lean | `BLT.card_large_edges_le_div` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.zakZeroPt_re` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.zakZeroPt_im` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.exists_nat_div_near` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.mem_annulusSites` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.gridPt_sub_zakZeroPt_re` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.gridPt_sub_zakZeroPt_im` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.exists_gridSquare_mem` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.annulus_subset_biUnion_gridSquare` | verified (standard axioms only) |
+| BLTAudit/GridSquareCover.lean | `BLT.biUnion_gridSquare_subset_annulus` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.mem_reImBox` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox_re_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_reImBox_im_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_gridSquare_inter_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.one_le_abs_natCast_sub` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.setIntegral_biUnion_of_null_inter` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.gridPt_re` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.gridPt_im` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.gridPt_sep` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.volume_gridCell_inter_eq_zero` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.setIntegral_biUnion_gridSquare` | verified (standard axioms only) |
+| BLTAudit/GridSquareUnion.lean | `BLT.setIntegral_biUnion_gridSquare_inv_sq` | verified (standard axioms only) |
+| BLTAudit/GroundEigen.lean | `BLT.quadR_lower` | verified (standard axioms only) |
+| BLTAudit/GroundEigen.lean | `BLT.eq_zero_of_forall_quad_nonneg` | verified (standard axioms only) |
+| BLTAudit/GroundEigen.lean | `BLT.cross_eq` | verified (standard axioms only) |
+| BLTAudit/GroundEigen.lean | `BLT.gStdR_eq_of_min` | verified (standard axioms only) |
+| BLTAudit/GroundEigen.lean | `BLT.ground_eigen` | verified (standard axioms only) |
+| BLTAudit/GroundExists.lean | `BLT.continuous_quadR` | verified (standard axioms only) |
+| BLTAudit/GroundExists.lean | `BLT.isCompact_unitSphereR` | verified (standard axioms only) |
+| BLTAudit/GroundExists.lean | `BLT.unitSphereR_nonempty` | verified (standard axioms only) |
+| BLTAudit/GroundExists.lean | `BLT.exists_minimizer_quadR` | verified (standard axioms only) |
+| BLTAudit/GroundExists.lean | `BLT.exists_minimizer` | verified (standard axioms only) |
+| BLTAudit/GroundState.lean | `BLT.quadR_abs_le` | verified (standard axioms only) |
+| BLTAudit/GroundState.lean | `BLT.isGround_abs` | verified (standard axioms only) |
+| BLTAudit/GroundState.lean | `BLT.isGround_ne_zero` | verified (standard axioms only) |
+| BLTAudit/GroundState.lean | `BLT.quadR_eq_sum_mul_gStdR` | verified (standard axioms only) |
+| BLTAudit/GroundState.lean | `BLT.gStdR_comb` | verified (standard axioms only) |
+| BLTAudit/GroundState.lean | `BLT.ne_zero_of_eig` | verified (standard axioms only) |
+| BLTAudit/GroundState.lean | `BLT.isGround_unique` | verified (standard axioms only) |
+| BLTAudit/GroundState.lean | `BLT.ground_state` | verified (standard axioms only) |
+| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_deriv` | verified (standard axioms only) |
+| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_energy` | verified (standard axioms only) |
+| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_mean` | verified (standard axioms only) |
+| BLTAudit/GroundSubstitution.lean | `BLT.ground_substitution_converse` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_quad` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellJ` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.hasDerivAt_cellI` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI_deriv` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI'` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.integral_cellI_sub` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellJ` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellI_deriv` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellI` | verified (standard axioms only) |
+| BLTAudit/InterpolationIdentities.lean | `BLT.sum_integral_cellI_sub` | verified (standard axioms only) |
+| BLTAudit/LimitConstant.lean | `BLT.limit_constant_of_bounds` | verified (standard axioms only) |
+| BLTAudit/LimitConstant.lean | `BLT.limit_constant` | verified (standard axioms only) |
+| BLTAudit/LowerBoundArithmetic.lean | `BLT.log_T_eq` | verified (standard axioms only) |
+| BLTAudit/LowerBoundArithmetic.lean | `BLT.pos_of_le_mul_pow` | verified (standard axioms only) |
+| BLTAudit/LowerBoundArithmetic.lean | `BLT.log_S₀_le` | verified (standard axioms only) |
+| BLTAudit/LowerBoundArithmetic.lean | `BLT.div_mul_le_of_le_mul` | verified (standard axioms only) |
+| BLTAudit/LowerBoundArithmetic.lean | `BLT.lower_bound_arithmetic` | verified (standard axioms only) |
+| BLTAudit/LowerBoundBookkeeping.lean | `BLT.int_le_sq` | verified (standard axioms only) |
+| BLTAudit/LowerBoundBookkeeping.lean | `BLT.one_le_sum_sq_of_sum_eq_one` | verified (standard axioms only) |
+| BLTAudit/LowerBoundBookkeeping.lean | `BLT.gauge_link_le` | verified (standard axioms only) |
+| BLTAudit/LowerBoundBookkeeping.lean | `BLT.gauge_error_le` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.norm_twistFactor` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.twistFactor_shift_q` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.twistFactor_shift_k` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.zakExt_shift_q` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.zakExt_shift_r` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.norm_zakExt` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.isTwisted_zakExt` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.zakExt_of_lt` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.scaledEnergy_eq_zakEnergy` | verified (standard axioms only) |
+| BLTAudit/LowerBoundZak.lean | `BLT.lowerBound_of_zak` | verified (standard axioms only) |
+| BLTAudit/MainConditional.lean | `BLT.aSeq_eq` | verified (standard axioms only) |
+| BLTAudit/MainConditional.lean | `BLT.ASeq_eq` | verified (standard axioms only) |
+| BLTAudit/MainConditional.lean | `BLT.main_bounds` | verified (standard axioms only) |
+| BLTAudit/MainConditional.lean | `BLT.main_conditional` | verified (standard axioms only) |
+| BLTAudit/MainOdd.lean | `BLT.exists_le_log` | verified (standard axioms only) |
+| BLTAudit/MainOdd.lean | `BLT.tendsto_odd_of_bounds` | verified (standard axioms only) |
+| BLTAudit/MainOdd.lean | `BLT.milestone_odd_bounds` | verified (standard axioms only) |
+| BLTAudit/MainOdd.lean | `BLT.milestone_odd` | verified (standard axioms only) |
+| BLTAudit/MainOdd.lean | `BLT.main_odd_conditional` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.inner_eigvec_apply` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.inner_self_apply_eq_sum` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.norm_sq_eq_sum` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.mul_norm_sq_le_inner` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.mul_norm_sq_le_inner_of_orth` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.exists_comb_orth` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.lowest_mul_norm_sq_le` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.second_le_eigenvalues` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.second_mul_norm_sq_le_of_orth` | verified (standard axioms only) |
+| BLTAudit/MinMaxSecond.lean | `BLT.second_le_of_two` | verified (standard axioms only) |
+| BLTAudit/NonvanishFromApprox.lean | `BLT.nonvanish_of_approx` | verified (standard axioms only) |
+| BLTAudit/NonvanishFromApprox.lean | `BLT.hermiteHyp_of_approx` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_sampled_tail_mass_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_interpolation_error_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.cyclic_shift_sq_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_grid_translate_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.cyclic_point_shift_sq_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_grid_point_shift_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_cell_increment_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_cross_cell_increment_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_exists_small_node` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_node_norm_sq_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_cell_norm_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_compact_subseq_of_increment_bound` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_interp_norm_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_same_cell_increment_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_cross_cell_increment_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_unit_increment_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_equicontinuous` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_interval_subseq` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_exhaustion_subseq` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_global_limit` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_step_error_sq_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_step_eventually_eq` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_step_local_limit` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_step_memLp` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_step_cell_mass` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_step_cells_mass` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_partial_cell_mass_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | verified (standard axioms only) |
+| BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | verified (standard axioms only) |
+| BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPhi` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPhiD` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPsi` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPsiD` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.oscPhi_eigen` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.oscPsi_eigen` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.oscPhi_eigenfunction` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.oscPsi_eigenfunction` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.gauss_eq_mul_oscPhi` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPhi_eigenfunction` | verified (standard axioms only) |
+| BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPsi_eigenfunction` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.cos_two_pi_val_div_sq` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.oscQ_apply` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.ip_oscQ` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.re_ip_oscQ` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.im_ip_oscQ` | verified (standard axioms only) |
+| BLTAudit/OscillatorOperator.lean | `BLT.re_ip_oscQ_eq_sum` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_mul_oscPhi` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_poly6` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_oscPhiDD` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_oscPhiD3` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_quasiPsi` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.hasDerivAt_quasiPsiD` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.quasimode_identity` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.quasiA_oscPhi` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.quasiH0_psi` | verified (standard axioms only) |
+| BLTAudit/OscillatorQuasimode.lean | `BLT.quasimode_identity_const_mul` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.sum_mul_gStdR_comm` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.gStdRL_apply` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.gStdRL_isSymmetric` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.oscQR_apply` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.oscQR_isSymmetric` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.re_ip_oscQ_eq_inner` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.re_ip_ofReal_eq_inner` | verified (standard axioms only) |
+| BLTAudit/OscillatorReal.lean | `BLT.norm_sq_eq_sum_sq` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.summable_shift_of_gauss` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.quasiU_gauss_bound` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.perOp_quasiU` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.residual_entry` | verified (standard axioms only) |
+| BLTAudit/OscillatorResidual.lean | `BLT.oscillator_residual` | verified (standard axioms only) |
+| BLTAudit/OscillatorTail.lean | `BLT.potential_ge_sq` | verified (standard axioms only) |
+| BLTAudit/OscillatorTail.lean | `BLT.oscForm_eq_re_ip` | verified (standard axioms only) |
+| BLTAudit/OscillatorTail.lean | `BLT.node_potential_ge` | verified (standard axioms only) |
+| BLTAudit/OscillatorTail.lean | `BLT.kinetic_le_oscForm` | verified (standard axioms only) |
+| BLTAudit/OscillatorTail.lean | `BLT.moment_le_oscForm` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.perVec_apply` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.finrank_oscR` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.periodize_oscCombo` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.perVec_combo` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.inner_perVec` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.form_bound_inner` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.le_add_div_of_mul_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.lowest_upper_abstract` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.second_upper_abstract` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.sampled_eq_inner` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.lowest_upper` | verified (standard axioms only) |
+| BLTAudit/OscillatorUpper.lean | `BLT.second_upper` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.exp_abs_natCast_div` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.exp_abs_neg_natCast_div` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.summable_exp_abs_int` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.tailConst_pos` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.one_add_pow_four_le_exp` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.weight_le_exp` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.abs_le_exp_neg_sq` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.sub_one_mul_le_abs` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.sq_ge_all` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.sq_ge_of_far` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.abs_term_le` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.summable_shift_terms` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.tailTerm_nonneg` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.tailTerm_le` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.tail_sum_le` | verified (standard axioms only) |
+| BLTAudit/PeriodizationTail.lean | `BLT.periodize_tail_le` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.val_neg_div` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.periodize_neg` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.sum_periodize_even_odd` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.oscPhi_neg` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.oscPsi_neg` | verified (standard axioms only) |
+| BLTAudit/PeriodizeParity.lean | `BLT.sum_periodize_oscPhi_oscPsi` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.tsum_shift_int` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.mod_div_eq` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.sin_sq_shift` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.tsum_perOp` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.val_add_one_div` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.val_sub_one_div` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.periodize_add_one` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.periodize_sub_one` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.periodize_perOp` | verified (standard axioms only) |
+| BLTAudit/PeriodizedOperator.lean | `BLT.oscQ_periodize` | verified (standard axioms only) |
+| BLTAudit/PerronStep.lean | `BLT.re_conj_mul_le_norm_mul` | verified (standard axioms only) |
+| BLTAudit/PerronStep.lean | `BLT.re_ofReal_mul_conj_mul` | verified (standard axioms only) |
+| BLTAudit/PerronStep.lean | `BLT.re_conj_mul_self` | verified (standard axioms only) |
+| BLTAudit/PerronStep.lean | `BLT.perron_step` | verified (standard axioms only) |
+| BLTAudit/PerronStep.lean | `BLT.quadFormRe_norm` | verified (standard axioms only) |
+| BLTAudit/PerronStep.lean | `BLT.quadFormRe_norm_le` | verified (standard axioms only) |
+| BLTAudit/PerronStep.lean | `BLT.energy_le_of_norm` | verified (standard axioms only) |
+| BLTAudit/PerronStep.lean | `BLT.energy_norm_le` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.norm_gridPt_sub_lt_one` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.one_div_two_mul_le_norm_gridPt` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.inv_sq_gridPt_le_four` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.sum_gridPt_inv_sq_le` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.natLog_mul_log_two_le` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.sum_gridPt_inv_sq_le_log` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.phase_l2_of_pointwise` | verified (standard axioms only) |
+| BLTAudit/PhaseL2FromPointwise.lean | `BLT.transferHyp_of_pointwise` | verified (standard axioms only) |
+| BLTAudit/PhasePerturbation.lean | `BLT.ph_zero` | verified (standard axioms only) |
+| BLTAudit/PhasePerturbation.lean | `BLT.norm_ph_le_one` | verified (standard axioms only) |
+| BLTAudit/PhasePerturbation.lean | `BLT.ph_mul` | verified (standard axioms only) |
+| BLTAudit/PhasePerturbation.lean | `BLT.ph_natCast_mul` | verified (standard axioms only) |
+| BLTAudit/PhasePerturbation.lean | `BLT.norm_ph_sub_ph_le` | verified (standard axioms only) |
+| BLTAudit/PhasePerturbation.lean | `BLT.norm_ph_sub_ph_le_of_approx` | verified (standard axioms only) |
+| BLTAudit/PlaquetteCharge.lean | `BLT.exp_arg_mul_I_of_norm_eq_one` | verified (standard axioms only) |
+| BLTAudit/PlaquetteCharge.lean | `BLT.exists_int_of_exp_mul_I_eq` | verified (standard axioms only) |
+| BLTAudit/PlaquetteCharge.lean | `BLT.arg_add_arg_sub_of_mul_eq` | verified (standard axioms only) |
+| BLTAudit/PlaquetteCharge.lean | `BLT.mag_succ` | verified (standard axioms only) |
+| BLTAudit/PlaquetteCharge.lean | `BLT.plaquette_phase_algebra` | verified (standard axioms only) |
+| BLTAudit/PlaquetteCharge.lean | `BLT.norm_mul_conj_eq_one` | verified (standard axioms only) |
+| BLTAudit/PlaquetteCharge.lean | `BLT.plaquette_identity` | verified (standard axioms only) |
+| BLTAudit/PlaquetteCharge.lean | `BLT.plaquette_identity_of_isTwisted` | verified (standard axioms only) |
+| BLTAudit/PointwiseFromApprox.lean | `BLT.norm_ph_sub_mul_ph_le` | verified (standard axioms only) |
+| BLTAudit/PointwiseFromApprox.lean | `BLT.pointwisePhaseHyp_of_approx` | verified (standard axioms only) |
+| BLTAudit/PointwiseFromApprox.lean | `BLT.transferHyp_of_approx` | verified (standard axioms only) |
+| BLTAudit/PointwiseFromApprox.lean | `BLT.main_odd_of_approx` | verified (standard axioms only) |
+| BLTAudit/PointwiseResidual.lean | `BLT.residualR_eq` | verified (standard axioms only) |
+| BLTAudit/PointwiseResidual.lean | `BLT.pointwise_residual` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.abs_pow_le_factorial_exp` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.abs_pow_mul_oscPhi_le` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.sq_le_two_mul_add_sq_add_two` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.polyPhi_gauss_bound` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.polyPhi_abs_le` | verified (standard axioms only) |
+| BLTAudit/PolyGaussBound.lean | `BLT.polyChain_gauss_bound` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyChain_zero` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyChain_succ` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.hasDerivAt_polyPhi` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.hasDerivAt_polyChain` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyChain_chain` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_centred_difference` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_succ_eq` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_one` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_one` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_two` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_three` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_one_four` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.eval_qPoly` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_qPoly` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_qPoly_one` | verified (standard axioms only) |
+| BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_qPoly_two` | verified (standard axioms only) |
+| BLTAudit/QuasimodePositive.lean | `BLT.quasiQ_eq_sq` | verified (standard axioms only) |
+| BLTAudit/QuasimodePositive.lean | `BLT.quasiQ_ge` | verified (standard axioms only) |
+| BLTAudit/QuasimodePositive.lean | `BLT.quasiQ_eq_min` | verified (standard axioms only) |
+| BLTAudit/QuasimodePositive.lean | `BLT.one_add_sq_mul_quasiQ_pos` | verified (standard axioms only) |
+| BLTAudit/QuasimodePositive.lean | `BLT.corrected_state_pos` | verified (standard axioms only) |
+| BLTAudit/QuasimodePositive.lean | `BLT.corrected_state_pos_inv` | verified (standard axioms only) |
+| BLTAudit/RealQuadForm.lean | `BLT.energy_ofReal` | verified (standard axioms only) |
+| BLTAudit/RealQuadForm.lean | `BLT.gStd_ofReal` | verified (standard axioms only) |
+| BLTAudit/RealQuadForm.lean | `BLT.sum_quad` | verified (standard axioms only) |
+| BLTAudit/RealQuadForm.lean | `BLT.sum_sq_smul` | verified (standard axioms only) |
+| BLTAudit/RealQuadForm.lean | `BLT.quadR_smul` | verified (standard axioms only) |
+| BLTAudit/RealQuadForm.lean | `BLT.quadR_expand` | verified (standard axioms only) |
+| BLTAudit/RealQuadForm.lean | `BLT.sum_sq_expand` | verified (standard axioms only) |
+| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_log_nat` | verified (standard axioms only) |
+| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_inv_log_nat` | verified (standard axioms only) |
+| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_log_div_self` | verified (standard axioms only) |
+| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_loglog_div_log` | verified (standard axioms only) |
+| BLTAudit/RelativeOptimality.lean | `BLT.tendsto_div_log_of_bounds` | verified (standard axioms only) |
+| BLTAudit/RelativeOptimality.lean | `BLT.relative_optimality` | verified (standard axioms only) |
+| BLTAudit/SampledGaussSum.lean | `BLT.exp_neg_sq_le_exp_neg` | verified (standard axioms only) |
+| BLTAudit/SampledGaussSum.lean | `BLT.exp_shift_le` | verified (standard axioms only) |
+| BLTAudit/SampledGaussSum.lean | `BLT.abs_shift_tsum_le` | verified (standard axioms only) |
+| BLTAudit/SampledGaussSum.lean | `BLT.tele_term_up` | verified (standard axioms only) |
+| BLTAudit/SampledGaussSum.lean | `BLT.tele_term_down` | verified (standard axioms only) |
+| BLTAudit/SampledGaussSum.lean | `BLT.tele_sum_up` | verified (standard axioms only) |
+| BLTAudit/SampledGaussSum.lean | `BLT.tele_sum_down` | verified (standard axioms only) |
+| BLTAudit/SampledGaussSum.lean | `BLT.sampleWeight_sum_le` | verified (standard axioms only) |
+| BLTAudit/SampledGaussSum.lean | `BLT.sampled_gauss_sum` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.polyPhi_X` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.polyPhi_chain_X_one` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.polyPhi_chain_X_two` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.perOp_polyPhi_coarse` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.abs_comb_le` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.combo_residual` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.sq_tsum_le_of_gauss` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.sampled_sq_le` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.abs_mean_mul_le` | verified (standard axioms only) |
+| BLTAudit/SampledGram.lean | `BLT.sampled_form_bound` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.block_sum_sq_ge` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.oscPhi_bound` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.oscPsi_bound` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.oscPhi_le_periodize` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.periodize_sub_center_le` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.sampled_norm_oscPhi_ge` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.tail_small` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.oscPsi_node_ge` | verified (standard axioms only) |
+| BLTAudit/SampledNormLower.lean | `BLT.sampled_norm_oscPsi_ge` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.abs_sin_le_self_of_nonneg` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT0` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT1` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT2` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.hasDerivAt_sinT3` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.abs_sinT4_le` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.sin_sq_taylor_nonneg` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.sin_sq_taylor` | verified (standard axioms only) |
+| BLTAudit/SinSquareTaylor.lean | `BLT.potential_taylor` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.abs_inv_sq_sub_inv_sq_le` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.norm_mem_Icc_of_cell` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.inv_sq_cell` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.integrableOn_inv_sq_cell` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_cell` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_cell_of_subset` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.mem_gridSquare` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.measurableSet_gridSquare` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.gridSquare_subset_closedBall` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.volume_gridSquare` | verified (standard axioms only) |
+| BLTAudit/SingularCell.lean | `BLT.setIntegral_inv_sq_gridSquare` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.natCast_le_two_pow` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.setIntegral_inv_sq_mono` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.abs_sum_sub_le_of_cells` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.annulusSites_dyadic` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.annulus_log_bounds` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.sum_setIntegral_annulusSites_bounds` | verified (standard axioms only) |
+| BLTAudit/SingularRiemannSum.lean | `BLT.sum_annulusSites_inv_sq` | verified (standard axioms only) |
+| BLTAudit/Statements.lean | `BLT.scaledEnergy_nonneg` | verified (standard axioms only) |
+| BLTAudit/Statements.lean | `BLT.bddBelow_scaledEnergy` | verified (standard axioms only) |
+| BLTAudit/Statements.lean | `BLT.aMin_nonneg` | verified (standard axioms only) |
+| BLTAudit/Statements.lean | `BLT.aMin_le` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.thetaRho_pos` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.thetaRho_lt_one` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.summable_rho_pow` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.norm_thetaHalfTerm` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.summable_norm_thetaHalfTerm` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.multipliable_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.hasProd_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.differentiable_thetaHalfTerm` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.hasProdLocallyUniformlyOn_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.differentiable_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProduct.lean | `BLT.continuous_thetaHalfProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.differentiable_thetaProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaHalfTerm_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaHalfProd_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaRho_cast` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_factor` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.two_mul_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductPeriodic.lean | `BLT.thetaProd_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.hasDerivAt_entire_add_const` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfTerm_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaRho_mul_exp_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaHalfProd_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.one_add_nat_mul_I_ne_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfProd_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfProd_zakZeroPt_add_I_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.thetaHalfProd_neg_zakZeroPt_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.hasDerivAt_thetaProd` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_zakZeroPt_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_add_I_of_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_add_I_ne_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_zakZeroPt_add_int_mul_I_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductSimpleZero.lean | `BLT.deriv_thetaProd_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_eq_exp` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfTerm_succ` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfProd_shift` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.one_add_thetaHalfTerm_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.one_add_thetaHalfTerm_zero_zakZeroPt` | verified (standard axioms only) |
+| BLTAudit/ThetaProductZeros.lean | `BLT.thetaHalfProd_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.hasDerivAt_thetaI_add_const` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.deriv_thetaI_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.deriv_thetaI_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.logDeriv_thetaI_apply` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.logDeriv_thetaI_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.logDeriv_thetaI_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_I_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_nat` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_nat_mul_I_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int_mul_I_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaQuasiPeriod.lean | `BLT.thetaI_add_int_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.slopeQuot_of_ne` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.slopeQuot_of_eq` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.differentiableAt_slopeQuot_of_ne` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.differentiableAt_dslope_of_entire` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.eq_sub_mul_dslope_of_eq_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.differentiableAt_slopeQuot_of_simple_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_of_ne` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_of_eq` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaI_eq_zero_of_thetaProd_eq_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.differentiable_thetaQuot` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.continuous_thetaQuot` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_one` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.add_int_mul_eq_of_add_eq` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int_mul_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaQuot_add_int_add_int_mul_I` | verified (standard axioms only) |
+| BLTAudit/ThetaQuotient.lean | `BLT.thetaI_eq_thetaQuot_mul_thetaProd` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.exists_reduce` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.exists_bound_thetaQuot` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.isBounded_range_thetaQuot` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.thetaQuot_eq_thetaConst` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.thetaI_eq_mul_thetaProd` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.thetaConst_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.thetaI_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ThetaZeros.lean | `BLT.jacobiTheta₂_I_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/TimeFrequency.lean | `BLT.transl_modul` | verified (standard axioms only) |
+| BLTAudit/TimeFrequency.lean | `BLT.transl_dftU` | verified (standard axioms only) |
+| BLTAudit/TimeFrequency.lean | `BLT.dftU_sub` | verified (standard axioms only) |
+| BLTAudit/TimeFrequency.lean | `BLT.diffOp_dftU` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.plaquetteCharge_eq_of_identity` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.plaquetteCharge_spec` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.sum_range_int_telescope` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.sum_range_aQ_r_edge` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.sum_range_aR_q_edge` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.sum_plaquette_edges_eq_zero` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.sum_range_const_add_mul` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.sum_sum_range_const_add_mul` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.sum_plaquette_int_eq_one` | verified (standard axioms only) |
+| BLTAudit/TotalCharge.lean | `BLT.total_charge_one` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.abs_sq_sub_sq_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.mul_add_mul_le_sqrt_mul_sqrt` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.abs_norm_add_sq_sub_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.transferEnergy_nonneg` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.map_add_sub_add` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.norm_map_sub_sq_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.transferEnergy_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.abs_transferEnergy_add_sub_le` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.transfer_estimate` | verified (standard axioms only) |
+| BLTAudit/TransferEstimate.lean | `BLT.transferEnergy_add_le` | verified (standard axioms only) |
+| BLTAudit/UnitaryDFT.lean | `BLT.sum_stdAddChar_mul` | verified (standard axioms only) |
+| BLTAudit/UnitaryDFT.lean | `BLT.conj_stdAddChar` | verified (standard axioms only) |
+| BLTAudit/UnitaryDFT.lean | `BLT.dft_norm_sq` | verified (standard axioms only) |
+| BLTAudit/UnitaryDFT.lean | `BLT.sum_conj_stdAddChar_mul` | verified (standard axioms only) |
+| BLTAudit/UnitaryDFT.lean | `BLT.ip_dftU` | verified (standard axioms only) |
+| BLTAudit/UnitaryDFT.lean | `BLT.parseval_dftU` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.sq_norm_sub_le_four` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.site_terms_le_eight` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.mem_coreSites` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.sum_site_terms_le_of_core` | verified (standard axioms only) |
+| BLTAudit/VortexCoreSites.lean | `BLT.core_sites_sum_le` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_le_sum_range_of_dyadic` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.one_le_two_pow_real` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.le_two_pow_mul_self` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_range_div_two_pow` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_range_div_two_pow_le` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.shell_cell_const_eq` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_gridPt_annulus_cell_error_le` | verified (standard axioms only) |
+| BLTAudit/VortexDyadicSum.lean | `BLT.sum_gridPt_annulus_inv_sq_le` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.ph_mul_norm` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.norm_ph_sub_one_mul` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.sq_norm_sub_ofReal_norm` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.norm_ph_mul_one_add_sub` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.abs_sub_le_of_mul_eq` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.abs_sub_sq_le_of_ph` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.sq_norm_ph_one_add_sub_one` | verified (standard axioms only) |
+| BLTAudit/VortexEdgeTaylor.lean | `BLT.vortex_edge_pair` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_Icc_ceil_floor_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_le_of_int_box` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.abs_val_sub_le_of_gridPt` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_gridPt_closedBall_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_gridPt_core_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.card_gridPt_shell_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_inv_sq_le` | verified (standard axioms only) |
+| BLTAudit/VortexGridSum.lean | `BLT.sum_gridPt_shell_cell_error_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.abs_sum_sub_le_of_magnetic` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.abs_sq_norm_mul_sub_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.card_annulusSites_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.zakExt_site` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.norm_mag_sub_one_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.vortexPhase_edge_q_le` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.vortex_magnetic_site` | verified (standard axioms only) |
+| BLTAudit/VortexLatticeSum.lean | `BLT.vortex_grid_sum` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.abs_sum_sub_le_of_sites` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.val_add_val_neg` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.val_neg_add_one` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.gridPt_add_one_fst` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.gridPt_add_one_snd` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.annulus_site_interior` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.vortex_site_error` | verified (standard axioms only) |
+| BLTAudit/VortexModelSum.lean | `BLT.vortex_model_sum` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.shell_radius_mul_eq` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.shell_cube_const_eq` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.shell_inv_const_eq` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.sum_range_quarter_div_two_pow_le` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.sum_range_mul_two_pow` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.sum_gridPt_annulus_cube_le` | verified (standard axioms only) |
+| BLTAudit/VortexShellSums.lean | `BLT.sum_gridPt_inv_le` | verified (standard axioms only) |
+| BLTAudit/ZakConformal.lean | `BLT.im_I_pos` | verified (standard axioms only) |
+| BLTAudit/ZakConformal.lean | `BLT.exp_mul_gaussZak` | verified (standard axioms only) |
+| BLTAudit/ZakConformal.lean | `BLT.exp_mul_gaussZak_holomorphic` | verified (standard axioms only) |
+| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gauss` | verified (standard axioms only) |
+| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gaussZak_snd` | verified (standard axioms only) |
+| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gaussZak_fst` | verified (standard axioms only) |
+| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gaussZak_fst_zero` | verified (standard axioms only) |
+| BLTAudit/ZakConformal.lean | `BLT.hasDerivAt_gaussZak_snd_zero` | verified (standard axioms only) |
+| BLTAudit/ZakConformal.lean | `BLT.deriv_gaussZak_snd_zero` | verified (standard axioms only) |
+| BLTAudit/ZakCorrelation.lean | `BLT.dftU_shift` | verified (standard axioms only) |
+| BLTAudit/ZakCorrelation.lean | `BLT.zak_correlation` | verified (standard axioms only) |
+| BLTAudit/ZakCorrelation.lean | `BLT.zak_correlation_of_norm` | verified (standard axioms only) |
+| BLTAudit/ZakCriterion.lean | `BLT.natCast_zmod_eq_iff_of_lt` | verified (standard axioms only) |
+| BLTAudit/ZakCriterion.lean | `BLT.ip_eq_sum_zakIndex` | verified (standard axioms only) |
+| BLTAudit/ZakCriterion.lean | `BLT.ip_gabor_eq_sum` | verified (standard axioms only) |
+| BLTAudit/ZakCriterion.lean | `BLT.ip_gabor_of_zak_norm` | verified (standard axioms only) |
+| BLTAudit/ZakCriterionConverse.lean | `BLT.zmod_val_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/ZakCriterionConverse.lean | `BLT.zak_norm_of_ip_gabor` | verified (standard axioms only) |
+| BLTAudit/ZakCriterionConverse.lean | `BLT.ip_gabor_orthonormal_iff_zak_norm` | verified (standard axioms only) |
+| BLTAudit/ZakCriterionConverse.lean | `BLT.norm_natCast_mul_zak_eq_one_iff` | verified (standard axioms only) |
+| BLTAudit/ZakCriterionConverse.lean | `BLT.ip_gabor_orthonormal_iff_unit_modulus` | verified (standard axioms only) |
+| BLTAudit/ZakDerivFold.lean | `BLT.exp_nat_mul_pi_I` | verified (standard axioms only) |
+| BLTAudit/ZakDerivFold.lean | `BLT.exp_half_int` | verified (standard axioms only) |
+| BLTAudit/ZakDerivFold.lean | `BLT.exp_half_succ` | verified (standard axioms only) |
+| BLTAudit/ZakDerivFold.lean | `BLT.exp_half_neg` | verified (standard axioms only) |
+| BLTAudit/ZakDerivFold.lean | `BLT.hasSum_zakA0Term` | verified (standard axioms only) |
+| BLTAudit/ZakDerivFold.lean | `BLT.zakA0Term_fold` | verified (standard axioms only) |
+| BLTAudit/ZakDerivFold.lean | `BLT.hasSum_zakA0_nat` | verified (standard axioms only) |
+| BLTAudit/ZakDerivFold.lean | `BLT.zakA0_eq_tsum_nat` | verified (standard axioms only) |
+| BLTAudit/ZakDerivFold.lean | `BLT.hasSum_zakA0_re` | verified (standard axioms only) |
+| BLTAudit/ZakDerivNonzero.lean | `BLT.hasSum_pairs` | verified (standard axioms only) |
+| BLTAudit/ZakDerivNonzero.lean | `BLT.le_hasSum_alternating` | verified (standard axioms only) |
+| BLTAudit/ZakDerivNonzero.lean | `BLT.hasSum_alternating_zakA0Coeff` | verified (standard axioms only) |
+| BLTAudit/ZakDerivNonzero.lean | `BLT.zakA0_re_le` | verified (standard axioms only) |
+| BLTAudit/ZakDerivNonzero.lean | `BLT.zakA0_re_neg` | verified (standard axioms only) |
+| BLTAudit/ZakDerivNonzero.lean | `BLT.zakA0_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ZakDerivNonzero.lean | `BLT.deriv_gaussZak_fst_zero_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ZakDerivNonzero.lean | `BLT.deriv_gaussZak_snd_zero_ne_zero` | verified (standard axioms only) |
+| BLTAudit/ZakDerivSeries.lean | `BLT.thetaDerivTerm_eq` | verified (standard axioms only) |
+| BLTAudit/ZakDerivSeries.lean | `BLT.hasSum_thetaDerivTerm` | verified (standard axioms only) |
+| BLTAudit/ZakDerivSeries.lean | `BLT.zakA0_term_eq` | verified (standard axioms only) |
+| BLTAudit/ZakDerivSeries.lean | `BLT.hasSum_zakA0` | verified (standard axioms only) |
+| BLTAudit/ZakDerivSeries.lean | `BLT.summable_zakA0_term` | verified (standard axioms only) |
+| BLTAudit/ZakDerivSeries.lean | `BLT.zakA0_eq_tsum` | verified (standard axioms only) |
+| BLTAudit/ZakDerivSeries.lean | `BLT.hasSum_deriv_gaussZak_fst_zero` | verified (standard axioms only) |
+| BLTAudit/ZakDerivTerms.lean | `BLT.gauss_add_one` | verified (standard axioms only) |
+| BLTAudit/ZakDerivTerms.lean | `BLT.exp_neg_two_pi_lt` | verified (standard axioms only) |
+| BLTAudit/ZakDerivTerms.lean | `BLT.zakA0Coeff_pos` | verified (standard axioms only) |
+| BLTAudit/ZakDerivTerms.lean | `BLT.zakA0Coeff_succ_lt` | verified (standard axioms only) |
+| BLTAudit/ZakDerivTerms.lean | `BLT.zakA0Coeff_succ_le` | verified (standard axioms only) |
+| BLTAudit/ZakDerivTerms.lean | `BLT.strictAnti_zakA0Coeff` | verified (standard axioms only) |
+| BLTAudit/ZakDerivTerms.lean | `BLT.hasSum_zakA0_re_coeff` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyCompare.lean | `BLT.zakExt_add` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyCompare.lean | `BLT.zakExt_const_mul` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyCompare.lean | `BLT.zakExt_neg` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyCompare.lean | `BLT.zakEnergy_const_mul` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyCompare.lean | `BLT.sq_norm_add_le_mul` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyCompare.lean | `BLT.zakEnergy_add_le` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyCompare.lean | `BLT.sq_norm_sub_le` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyCompare.lean | `BLT.norm_zakExt_eq` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyCompare.lean | `BLT.zakEnergy_zakExt_le` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyIdentity.lean | `BLT.sum_zmod_eq_sum_range` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyIdentity.lean | `BLT.sum_sum_zmod_eq_sum_range` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyIdentity.lean | `BLT.zak_energy_identity` | verified (standard axioms only) |
+| BLTAudit/ZakEnergyIdentity.lean | `BLT.zak_energy_identity_of_isTwisted` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.siteTerms_nonneg` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.sum_le_add_of_cover` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.sum_union_le_add` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.zakEnergy_eq_sum_siteTerms` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.sum_siteTerms_le_zakEnergy` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.mem_qSeamSites` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.mem_rSeamSites` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.mem_cornerSites` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.card_cornerSites_le_one` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.site_cover` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.zakEnergy_le_cover` | verified (standard axioms only) |
+| BLTAudit/ZakEnergySites.lean | `BLT.sum_cornerSites_siteTerms_le` | verified (standard axioms only) |
+| BLTAudit/ZakGluing.lean | `BLT.exp_two_pi_int_mul_add_one` | verified (standard axioms only) |
+| BLTAudit/ZakGluing.lean | `BLT.gaussZak_term_shift` | verified (standard axioms only) |
+| BLTAudit/ZakGluing.lean | `BLT.gaussZak_add_one_left` | verified (standard axioms only) |
+| BLTAudit/ZakGluing.lean | `BLT.gaussZak_add_one_right` | verified (standard axioms only) |
+| BLTAudit/ZakInverse.lean | `BLT.zakInv_zakIndex` | verified (standard axioms only) |
+| BLTAudit/ZakInverse.lean | `BLT.zak_zakInv` | verified (standard axioms only) |
+| BLTAudit/ZakInverse.lean | `BLT.norm_ph` | verified (standard axioms only) |
+| BLTAudit/ZakInverse.lean | `BLT.zakInv_admissible` | verified (standard axioms only) |
+| BLTAudit/ZakInverse.lean | `BLT.le_aMin_of_forall` | verified (standard axioms only) |
+| BLTAudit/ZakSeams.lean | `BLT.zmod_val_natCast_of_lt` | verified (standard axioms only) |
+| BLTAudit/ZakSeams.lean | `BLT.norm_sq_natCast_mul` | verified (standard axioms only) |
+| BLTAudit/ZakSeams.lean | `BLT.stdAddChar_neg_natCast` | verified (standard axioms only) |
+| BLTAudit/ZakSeams.lean | `BLT.zeta_r_succ` | verified (standard axioms only) |
+| BLTAudit/ZakSeams.lean | `BLT.mag_mul_zeta_q_succ` | verified (standard axioms only) |
+| BLTAudit/ZakSeams.lean | `BLT.norm_sq_zeta_r_edge` | verified (standard axioms only) |
+| BLTAudit/ZakSeams.lean | `BLT.norm_sq_zeta_q_edge` | verified (standard axioms only) |
+| BLTAudit/ZakTheta.lean | `BLT.ofReal_mul_exp_mul_exp_eq` | verified (standard axioms only) |
+| BLTAudit/ZakTheta.lean | `BLT.gaussZak_term_aux` | verified (standard axioms only) |
+| BLTAudit/ZakTheta.lean | `BLT.gaussZak_term_eq` | verified (standard axioms only) |
+| BLTAudit/ZakTheta.lean | `BLT.hasSum_gaussZak_term_theta` | verified (standard axioms only) |
+| BLTAudit/ZakTheta.lean | `BLT.summable_gaussZak_term` | verified (standard axioms only) |
+| BLTAudit/ZakTheta.lean | `BLT.gaussZak_eq_gauss_mul_theta` | verified (standard axioms only) |
+| BLTAudit/ZakTheta.lean | `BLT.gaussZak_eq_theta` | verified (standard axioms only) |
+| BLTAudit/ZakTheta.lean | `BLT.hasSum_gaussZak_term` | verified (standard axioms only) |
+| BLTAudit/ZakZero.lean | `BLT.gauss_neg` | verified (standard axioms only) |
+| BLTAudit/ZakZero.lean | `BLT.gauss_pos` | verified (standard axioms only) |
+| BLTAudit/ZakZero.lean | `BLT.exp_reflect_half` | verified (standard axioms only) |
+| BLTAudit/ZakZero.lean | `BLT.gaussZak_half_term_reflect` | verified (standard axioms only) |
+| BLTAudit/ZakZero.lean | `BLT.gaussZak_half_half` | verified (standard axioms only) |
+| BLTAudit/ZakZero.lean | `BLT.jacobiTheta_zakZero` | verified (standard axioms only) |
