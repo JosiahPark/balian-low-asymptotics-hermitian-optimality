@@ -491,4 +491,34 @@ theorem osc_physical_exhaustion_subseq (d : ℕ → ℕ) [∀ n, NeZero (d n * d
   change dist ((G (φ n) m) x) (u m x) < ε
   exact (BoundedContinuousFunction.dist_coe_le_dist x).trans_lt hn
 
+/-- The exhaustion limits agree on overlaps, giving a single global function
+to which the physical interpolants converge uniformly on every exhaustion interval. -/
+theorem osc_physical_global_limit (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
+    (hd : ∀ n, 0 < d n) (b : ∀ n, ZMod (d n * d n) → ℂ) {C : ℝ}
+    (hC : ∀ n, oscForm (d n) (b n) ≤ C)
+    (hm : ∀ n, (1/(d n:ℝ)) * ∑ j, ‖b n j‖^2 ≤ 1) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ u : ℝ → ℂ, ∀ m : ℕ,
+      ∀ ε > (0:ℝ), ∀ᶠ n in atTop, ∀ x ∈ Set.Icc (-(m:ℝ)) (m:ℝ),
+        dist (oscPhysicalInterp (b (φ n)) x) (u x) < ε := by
+  obtain ⟨φ,hφ,h⟩ := osc_physical_exhaustion_subseq d hd b hC hm
+  choose v hv using h
+  have pt (m : ℕ) (x : Set.Icc (-(m:ℝ)) (m:ℝ)) :
+      Tendsto (fun n => oscPhysicalInterp (b (φ n)) x) atTop (𝓝 (v m x)) := by
+    apply Metric.tendsto_nhds.mpr
+    intro ε hε
+    exact (hv m ε hε).mono fun n hn => hn x
+  have existsLimit (x : ℝ) : ∃ z : ℂ,
+      Tendsto (fun n => oscPhysicalInterp (b (φ n)) x) atTop (𝓝 z) := by
+    obtain ⟨m, hm'⟩ := exists_nat_gt |x|
+    have hx := abs_le.mp hm'.le
+    exact ⟨_, pt m ⟨x,hx⟩⟩
+  choose u hu using existsLimit
+  refine ⟨φ,hφ,u,?_⟩
+  intro m ε hε
+  filter_upwards [hv m ε hε] with n hn
+  intro x hx
+  have he := tendsto_nhds_unique (hu x) (pt m ⟨x,hx⟩)
+  rw [he]
+  exact hn ⟨x,hx⟩
+
 end BLT
