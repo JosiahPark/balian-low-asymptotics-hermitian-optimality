@@ -437,13 +437,15 @@ theorem osc_physical_interval_subseq (d : ℕ → ℕ) [∀ n, NeZero (d n * d n
     (Metric.closedBall (0:ℂ) (Real.sqrt (2*(1+C)))) (isCompact_closedBall _ _)
     (Set.range F) (by
       rintro f x ⟨n,rfl⟩
-      simpa only [Metric.mem_closedBall, dist_zero_right] using
-        osc_physical_interp_norm_le (hd n) (b n) x.val (hm n) (hC n)) he
+      rw [Metric.mem_closedBall, dist_zero_right]
+      change ‖oscPhysicalInterp (b n) x.val‖ ≤ _
+      exact osc_physical_interp_norm_le (hd n) (b n) x.val (hm n) (hC n)) he
   obtain ⟨u, _, φ, hφ, hu⟩ := hc.tendsto_subseq (fun n => subset_closure (Set.mem_range_self n))
   refine ⟨u, φ, hφ, ?_⟩
   intro ε hε
   filter_upwards [Metric.tendsto_nhds.mp hu ε hε] with n hn
   intro x
+  change dist ((F (φ n)) x) (u x) < ε
   exact (BoundedContinuousFunction.dist_coe_le_dist x).trans_lt hn
 
 end BLT
