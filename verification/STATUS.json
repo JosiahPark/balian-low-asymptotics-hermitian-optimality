@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-05 04:42 UTC",
-  "commit": "dff19e6e2e32539776d78c0ad5935854355cd736",
+  "checked_at": "2026-12-05 18:27 UTC",
+  "commit": "2b89eff557c6affd66f5964464ecbf409d618f98",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 908,
-  "verified": 908,
+  "theorems": 912,
+  "verified": 912,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4093,6 +4093,46 @@
     {
       "file": "BLTAudit/OscillatorCompactness.lean",
       "theorem": "BLT.osc_centered_step_eventually_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_centered_step_local_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_centered_step_memLp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_physical_step_cell_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_physical_step_cells_mass",
       "axioms": [
         "propext",
         "Classical.choice",

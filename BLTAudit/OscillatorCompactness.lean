@@ -1,3 +1,5 @@
+import Mathlib.MeasureTheory.Function.Floor
+import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import BLTAudit.OscillatorTail
 import BLTAudit.InterpolationIdentities
@@ -558,5 +560,102 @@ theorem osc_centered_step_eventually_eq (d : ℕ → ℕ) (hd : Tendsto d atTop 
   have hmem : x ∈ Set.Ico (-(d n:ℝ)/2) ((d n:ℝ)/2) :=
     ⟨by linarith [hx.1], by linarith [hx.2]⟩
   simp [oscCenteredStep, hmem]
+
+/-- Both the centered step functions and the affine interpolants approach
+the same global limit locally uniformly as the grid periods diverge. -/
+theorem osc_centered_step_local_limit (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
+    (hd : ∀ n, 0 < d n) (hg : Tendsto d atTop atTop)
+    (b : ∀ n, ZMod (d n * d n) → ℂ) {C : ℝ}
+    (hC : ∀ n, oscForm (d n) (b n) ≤ C)
+    (hm : ∀ n, (1/(d n:ℝ)) * ∑ j, ‖b n j‖^2 ≤ 1) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ u : ℝ → ℂ, ∀ m : ℕ,
+      ∀ ε > (0:ℝ), ∀ᶠ n in atTop, ∀ x ∈ Set.Icc (-(m:ℝ)) (m:ℝ),
+        dist (oscPhysicalInterp (b (φ n)) x) (u x) < ε ∧
+        dist (oscCenteredStep (b (φ n)) x) (u x) < ε := by
+  obtain ⟨φ,hφ,u,hu⟩ := osc_physical_global_limit d hd b hC hm
+  refine ⟨φ,hφ,u,?_⟩
+  intro m ε hε
+  have he : 0 < (ε/2)^2 := by positivity
+  obtain ⟨N,hN⟩ := exists_nat_gt (C / (ε/2)^2)
+  have hlarge := (tendsto_atTop.1 (hg.comp hφ.tendsto_atTop)) N
+  have hc := hφ.tendsto_atTop.eventually (osc_centered_step_eventually_eq d hg b m)
+  filter_upwards [hlarge,hc,hu m (ε/2) (by positivity)] with n hn hcen hloc
+  intro x hx
+  have ha := hloc x hx
+  refine ⟨ha.trans (by linarith), ?_⟩
+  rw [hcen x hx]
+  have hp : (0:ℝ) < d (φ n) := Nat.cast_pos.mpr (hd _)
+  have hN' : (N:ℝ) ≤ d (φ n) := by exact_mod_cast hn
+  have hs := (div_lt_iff₀ he).mp (hN.trans_le hN')
+  have hsmall : C / d (φ n) < (ε/2)^2 := (div_lt_iff₀ hp).mpr (by linarith)
+  have herr := osc_physical_step_error_sq_le (hd _) (b (φ n)) (hC _) x
+  rw [one_div_mul_eq_div] at herr
+  have hdist : dist (oscPhysicalStep (b (φ n)) x) (oscPhysicalInterp (b (φ n)) x) < ε/2 := by
+    rw [dist_comm,dist_eq_norm]
+    nlinarith
+  exact (dist_triangle _ (oscPhysicalInterp (b (φ n)) x) _).trans_lt (by linarith)
+
+/-- Every centered zero-extended step is square integrable on the line,
+independently of the mass and energy estimates. -/
+theorem osc_centered_step_memLp {d : ℕ} [NeZero (d*d)] (b : ZMod (d*d) → ℂ) :
+    MemLp (oscCenteredStep b) 2 volume := by
+  let S := Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2)
+  let M : ℝ := ∑ j, ‖b j‖
+  have hS : MeasurableSet S := measurableSet_Ico
+  have hstep : Measurable (oscPhysicalStep b) :=
+    (measurable_of_countable (fun j : ℤ => b (j : ZMod (d*d)))).comp
+      (Int.measurable_floor.comp (measurable_id.mul_const (d:ℝ)))
+  have hrepr : oscCenteredStep b = S.indicator (oscPhysicalStep b) := by
+    funext x
+    by_cases hx : x ∈ S <;> simp [oscCenteredStep, Set.indicator, S] at hx ⊢ <;> simp_all
+  rw [hrepr]
+  have major : MemLp (S.indicator (fun _ => M)) 2 volume :=
+    memLp_indicator_const _ hS.nullMeasurableSet _ (Or.inr (by
+      simp [S, Real.volume_Ico]))
+  apply major.mono' (hstep.indicator hS).aestronglyMeasurable
+  apply Filter.Eventually.of_forall
+  intro x
+  by_cases hx : x ∈ S
+  · simp only [Set.indicator_of_mem hx]
+    exact Finset.single_le_sum (fun i _ => norm_nonneg (b i))
+      (Finset.mem_univ ((⌊x*(d:ℝ)⌋ : ℤ) : ZMod (d*d)))
+  · simp [Set.indicator_of_notMem hx]
+
+/-- On any integer-indexed physical grid cell, including negative indices,
+the integral of squared step modulus equals the sampled mass of that cell. -/
+theorem osc_physical_step_cell_mass {d : ℕ} (hd : 0 < d) (b : ZMod (d*d) → ℂ) (k : ℤ) :
+    (∫ x in Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d), ‖oscPhysicalStep b x‖^2) =
+      (1/(d:ℝ)) * ‖b (k : ZMod (d*d))‖^2 := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have hlen : (k:ℝ)/d ≤ ((k:ℝ)+1)/d := div_le_div_of_nonneg_right (by linarith) hp.le
+  calc
+    _ = ∫ _ in Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d), ‖b (k : ZMod (d*d))‖^2 := by
+      apply setIntegral_congr_fun measurableSet_Ico
+      intro x hx
+      have hf : ⌊x*(d:ℝ)⌋ = k := Int.floor_eq_iff.mpr
+        ⟨(div_le_iff₀ hp).mp hx.1, (lt_div_iff₀ hp).mp hx.2⟩
+      simp only [oscPhysicalStep, hf]
+    _ = _ := by
+      rw [setIntegral_const, Real.volume_real_Ico_of_le hlen, smul_eq_mul]
+      ring
+
+/-- The exact integrated mass over a finite selection of physical cells. -/
+theorem osc_physical_step_cells_mass {d : ℕ} (hd : 0 < d) (b : ZMod (d*d) → ℂ)
+    (t : Finset ℤ) :
+    (∫ x in ⋃ k ∈ t, Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d), ‖oscPhysicalStep b x‖^2) =
+      (1/(d:ℝ)) * ∑ k ∈ t, ‖b (k : ZMod (d*d))‖^2 := by
+  let cell (k : ℤ) := Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d)
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have idx (k : ℤ) (x : ℝ) (hx : x ∈ cell k) : ⌊x*(d:ℝ)⌋ = k :=
+    Int.floor_eq_iff.mpr ⟨(div_le_iff₀ hp).mp hx.1, (lt_div_iff₀ hp).mp hx.2⟩
+  change (∫ x in ⋃ k ∈ t, cell k, ‖oscPhysicalStep b x‖^2) = _
+  rw [integral_biUnion_finset t (fun _ _ => measurableSet_Ico) (fun i _ j _ hij =>
+    Set.disjoint_left.mpr fun x hi hj => hij ((idx i x hi).symm.trans (idx j x hj)))]
+  · simp only [osc_physical_step_cell_mass hd, Finset.mul_sum]
+  · intro k _
+    apply (integrableOn_congr_fun (g := fun _ => ‖b (k : ZMod (d*d))‖^2) ?_ measurableSet_Ico).mpr
+    · exact integrableOn_const (by simp [Real.volume_Ico])
+    · intro x hx
+      simp only [oscPhysicalStep, idx k x hx]
 
 end BLT
