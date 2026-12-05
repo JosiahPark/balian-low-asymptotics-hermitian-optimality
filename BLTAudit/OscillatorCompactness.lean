@@ -541,4 +541,22 @@ theorem osc_physical_step_error_sq_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   rw [hz, sub_zero] at h
   exact h.trans (mul_le_mul_of_nonneg_right hlen hC0)
 
+/-- Restrict the left-endpoint step function to the centered half-open period
+[-d/2,d/2), extending it by zero to the rest of the line. -/
+noncomputable def oscCenteredStep {d : ℕ} (b : ZMod (d*d) → ℂ) (x : ℝ) : ℂ :=
+  if x ∈ Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2) then oscPhysicalStep b x else 0
+
+/-- On any fixed bounded interval the centered and periodic step functions
+eventually agree everywhere as the period tends to infinity. -/
+theorem osc_centered_step_eventually_eq (d : ℕ → ℕ) (hd : Tendsto d atTop atTop)
+    (b : ∀ n, ZMod (d n * d n) → ℂ) (m : ℕ) :
+    ∀ᶠ n in atTop, ∀ x ∈ Set.Icc (-(m:ℝ)) (m:ℝ),
+      oscCenteredStep (b n) x = oscPhysicalStep (b n) x := by
+  filter_upwards [(tendsto_atTop.1 hd) (2*m+1)] with n hn
+  intro x hx
+  have hreal : (2:ℝ)*m+1 ≤ d n := by exact_mod_cast hn
+  have hmem : x ∈ Set.Ico (-(d n:ℝ)/2) ((d n:ℝ)/2) :=
+    ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  simp [oscCenteredStep, hmem]
+
 end BLT
