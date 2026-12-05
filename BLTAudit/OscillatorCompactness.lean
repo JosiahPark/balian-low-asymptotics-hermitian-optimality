@@ -521,4 +521,24 @@ theorem osc_physical_global_limit (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
   rw [he]
   exact hn ⟨x,hx⟩
 
+/-- Left-endpoint step interpolant on the periodic grid in physical coordinates. -/
+noncomputable def oscPhysicalStep {d : ℕ} (b : ZMod (d*d) → ℂ) (x : ℝ) : ℂ :=
+  b ((⌊x*(d:ℝ)⌋ : ℤ) : ZMod (d*d))
+
+/-- Uniform squared error between step and affine interpolation at any real point. -/
+theorem osc_physical_step_error_sq_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) {C : ℝ} (hC : oscForm d b ≤ C) (x : ℝ) :
+    ‖oscPhysicalInterp b x - oscPhysicalStep b x‖^2 ≤ (1/(d:ℝ))*C := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  let j : ZMod (d*d) := (⌊x*(d:ℝ)⌋ : ℤ)
+  let t := Int.fract (x*d)/d
+  have ht : 0 ≤ t := div_nonneg (Int.fract_nonneg _) hp.le
+  have hlen : t ≤ 1/(d:ℝ) := div_le_div_of_nonneg_right (Int.fract_lt_one _).le hp.le
+  have h := osc_cell_increment_le hd b j hC ht (by simpa using hlen)
+  have hC0 : 0 ≤ C := le_trans (by positivity) ((kinetic_le_oscForm b).trans hC)
+  change ‖cellI (1/d) (b j) (b (j+1)) t - b j‖^2 ≤ _
+  have hz : cellI (1/(d:ℝ)) (b j) (b (j+1)) 0 = b j := by simp [cellI]
+  rw [hz, sub_zero] at h
+  exact h.trans (mul_le_mul_of_nonneg_right hlen hC0)
+
 end BLT
