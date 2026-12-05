@@ -402,9 +402,11 @@ theorem osc_physical_equicontinuous (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)
       3 * dist y x * C := by
     rcases le_total x y with h | h
     · rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr h)] at h1 ⊢
+      rw [dist_eq_norm]
       exact osc_physical_unit_increment_le (hd n) (b n) (hC n) h h1.le
     · rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr h), neg_sub] at h1 ⊢
       rw [dist_comm]
+      rw [dist_eq_norm]
       exact osc_physical_unit_increment_le (hd n) (b n) (hC n) h h1.le
   nlinarith [show 0 ≤ dist y x from dist_nonneg]
 
