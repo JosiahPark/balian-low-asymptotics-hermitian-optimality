@@ -658,4 +658,28 @@ theorem osc_physical_step_cells_mass {d : ℕ} (hd : 0 < d) (b : ZMod (d*d) → 
     · intro x hx
       simp only [oscPhysicalStep, idx k x hx]
 
+/-- Clipping a physical cell by a measurable tail region and the centered
+period costs at most the full sampled mass of that cell. -/
+theorem osc_centered_partial_cell_mass_le {d : ℕ} (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (k : ℤ) {S : Set ℝ} (hS : MeasurableSet S)
+    (hcell : S ⊆ Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d))
+    (hperiod : S ⊆ Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2)) :
+    (∫ x in S, ‖oscCenteredStep b x‖^2) ≤ (1/(d:ℝ))*‖b (k : ZMod (d*d))‖^2 := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have hlen : (k:ℝ)/d ≤ ((k:ℝ)+1)/d := div_le_div_of_nonneg_right (by linarith) hp.le
+  have heq : (∫ x in S, ‖oscCenteredStep b x‖^2) =
+      ∫ _ in S, ‖b (k : ZMod (d*d))‖^2 := by
+    apply setIntegral_congr_fun hS
+    intro x hx
+    have h := hcell hx
+    have hf : ⌊x*(d:ℝ)⌋ = k := Int.floor_eq_iff.mpr
+      ⟨(div_le_iff₀ hp).mp h.1, (lt_div_iff₀ hp).mp h.2⟩
+    simp [oscCenteredStep, hperiod hx, oscPhysicalStep, hf]
+  rw [heq, setIntegral_const, smul_eq_mul]
+  apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
+  calc
+    volume.real S ≤ volume.real (Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d)) :=
+      measureReal_mono hcell
+    _ = _ := by rw [Real.volume_real_Ico_of_le hlen]; ring
+
 end BLT
