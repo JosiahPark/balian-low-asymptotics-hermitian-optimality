@@ -720,7 +720,9 @@ theorem osc_centered_tail_selection_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   have sumBound : (∑ k ∈ t, ‖b (k : ZMod (d*d))‖^2) ≤ ∑ j, w j := by
     calc
       _ = ∑ k ∈ t, w (k : ZMod (d*d)) :=
-        Finset.sum_congr rfl fun k hk => by simp [w, hfar k hk]
+        Finset.sum_congr rfl fun k hk => by
+          unfold w
+          rw [if_pos (hfar k hk)]
       _ = ∑ j ∈ t.image (fun k : ℤ => (k : ZMod (d*d))), w j := (Finset.sum_image hinj).symm
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun j _ _ => by
         dsimp [w]; split <;> positivity)
