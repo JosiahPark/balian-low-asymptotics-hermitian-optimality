@@ -651,11 +651,10 @@ theorem osc_physical_step_cells_mass {d : ℕ} (hd : 0 < d) (b : ZMod (d*d) → 
   change (∫ x in ⋃ k ∈ t, cell k, ‖oscPhysicalStep b x‖^2) = _
   rw [integral_biUnion_finset t (fun _ _ => measurableSet_Ico) (fun i _ j _ hij =>
     Set.disjoint_left.mpr fun x hi hj => hij ((idx i x hi).symm.trans (idx j x hj)))]
-  · simp only [cell, osc_physical_step_cell_mass hd, Finset.mul_sum]
+  · simp only [osc_physical_step_cell_mass hd, Finset.mul_sum]
   · intro k _
     apply (integrableOn_congr_fun (g := fun _ => ‖b (k : ZMod (d*d))‖^2) ?_ measurableSet_Ico).mpr
-    · apply integrableOn_const
-      simp [cell, Real.volume_Ico]
+    · exact integrableOn_const (by simp [Real.volume_Ico])
     · intro x hx
       simp only [oscPhysicalStep, idx k x hx]
 
