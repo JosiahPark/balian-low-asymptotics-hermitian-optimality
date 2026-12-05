@@ -448,4 +448,47 @@ theorem osc_physical_interval_subseq (d : ℕ → ℕ) [∀ n, NeZero (d n * d n
   change dist ((F (φ n)) x) (u x) < ε
   exact (BoundedContinuousFunction.dist_coe_le_dist x).trans_lt hn
 
+/-- One subsequence works simultaneously on the exhaustion by [-m,m]. -/
+theorem osc_physical_exhaustion_subseq (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
+    (hd : ∀ n, 0 < d n) (b : ∀ n, ZMod (d n * d n) → ℂ) {C : ℝ}
+    (hC : ∀ n, oscForm (d n) (b n) ≤ C)
+    (hm : ∀ n, (1/(d n:ℝ)) * ∑ j, ‖b n j‖^2 ≤ 1) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ m : ℕ,
+      ∃ u : Set.Icc (-(m:ℝ)) (m:ℝ) →ᵇ ℂ, ∀ ε > (0:ℝ), ∀ᶠ n in atTop,
+        ∀ x : Set.Icc (-(m:ℝ)) (m:ℝ), dist (oscPhysicalInterp (b (φ n)) x) (u x) < ε := by
+  have eqc := osc_physical_equicontinuous d hd b hC
+  let F (a z : ℝ) (n : ℕ) : Set.Icc a z →ᵇ ℂ := BoundedContinuousFunction.mkOfCompact
+    ⟨fun x => oscPhysicalInterp (b n) x, (eqc.continuous n).comp continuous_subtype_val⟩
+  have compactRange (a z : ℝ) : IsCompact (closure (Set.range (F a z))) := by
+    have he : Equicontinuous ((↑) : Set.range (F a z) → Set.Icc a z → ℂ) := by
+      intro x
+      apply Metric.equicontinuousAt_iff.mpr
+      intro ε hε
+      obtain ⟨δ,hδ,h⟩ := Metric.equicontinuousAt_iff.mp (eqc x.val) ε hε
+      refine ⟨δ,hδ,?_⟩
+      intro y hy f
+      obtain ⟨n, hn⟩ := f.property
+      change dist (f.val x) (f.val y) < ε
+      rw [← hn]
+      exact h y.val hy n
+    exact BoundedContinuousFunction.arzela_ascoli
+      (Metric.closedBall (0:ℂ) (Real.sqrt (2*(1+C)))) (isCompact_closedBall _ _)
+      (Set.range (F a z)) (by
+        rintro f x ⟨n,rfl⟩
+        rw [Metric.mem_closedBall, dist_zero_right]
+        change ‖oscPhysicalInterp (b n) x.val‖ ≤ _
+        exact osc_physical_interp_norm_le (hd n) (b n) x.val (hm n) (hC n)) he
+  let S (m : ℕ) := closure (Set.range (F (-(m:ℝ)) m))
+  let G (n m : ℕ) : Set.Icc (-(m:ℝ)) (m:ℝ) →ᵇ ℂ := F _ _ n
+  have hc := isCompact_univ_pi (fun m : ℕ => compactRange (-(m:ℝ)) m)
+  have hg (n : ℕ) : G n ∈ Set.univ.pi S := fun m _ => subset_closure (Set.mem_range_self n)
+  obtain ⟨u, _, φ, hφ, hu⟩ := hc.tendsto_subseq hg
+  refine ⟨φ, hφ, fun m => ⟨u m, ?_⟩⟩
+  have hmconv := (tendsto_pi_nhds.mp hu) m
+  intro ε hε
+  filter_upwards [Metric.tendsto_nhds.mp hmconv ε hε] with n hn
+  intro x
+  change dist ((G (φ n) m) x) (u m x) < ε
+  exact (BoundedContinuousFunction.dist_coe_le_dist x).trans_lt hn
+
 end BLT
