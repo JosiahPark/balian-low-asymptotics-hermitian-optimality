@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-04 19:00 UTC",
-  "commit": "a5167854d687e4a7d8d0ff516a4b7e63b5fee2d9",
+  "checked_at": "2026-12-05 03:04 UTC",
+  "commit": "676d13f0234a06175ddfc80bef0d6242154ed299",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 899,
-  "verified": 899,
+  "theorems": 905,
+  "verified": 905,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4003,6 +4003,66 @@
     {
       "file": "BLTAudit/OscillatorCompactness.lean",
       "theorem": "BLT.osc_physical_interp_norm_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_physical_same_cell_increment_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_physical_cross_cell_increment_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_physical_unit_increment_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_physical_equicontinuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_physical_interval_subseq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_physical_exhaustion_subseq",
       "axioms": [
         "propext",
         "Classical.choice",

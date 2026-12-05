@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-04 19:00 UTC at commit `a5167854d687`.
+Checked 2026-12-05 03:04 UTC at commit `676d13f0234a`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 899 of 899
+- Theorems verified with standard axioms only: 905 of 905
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -409,6 +409,12 @@ Checked 2026-12-04 19:00 UTC at commit `a5167854d687`.
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_cell_norm_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_compact_subseq_of_increment_bound` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_interp_norm_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_same_cell_increment_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_cross_cell_increment_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_unit_increment_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_equicontinuous` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_interval_subseq` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactness.lean | `BLT.osc_physical_exhaustion_subseq` | verified (standard axioms only) |
 | BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | verified (standard axioms only) |

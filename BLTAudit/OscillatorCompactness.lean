@@ -315,4 +315,180 @@ theorem osc_physical_interp_norm_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   exact ⟨div_nonneg (Int.fract_nonneg _) (Nat.cast_nonneg d),
     div_le_div_of_nonneg_right (Int.fract_lt_one _).le (Nat.cast_nonneg d)⟩
 
+/-- Physical-coordinate increments for points in the same grid cell. -/
+theorem osc_physical_same_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) {C x y : ℝ} (hC : oscForm d b ≤ C) (hxy : x ≤ y)
+    (hcell : ⌊x*(d:ℝ)⌋ = ⌊y*(d:ℝ)⌋) :
+    ‖oscPhysicalInterp b y - oscPhysicalInterp b x‖^2 ≤ (y-x)*C := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have delta : Int.fract (y*d)/d - Int.fract (x*d)/d = y-x := by
+    unfold Int.fract
+    rw [hcell]
+    field_simp [hp.ne'] <;> ring
+  have hx := div_nonneg (Int.fract_nonneg (x*(d:ℝ))) hp.le
+  have hy := div_le_div_of_nonneg_right (Int.fract_lt_one (y*(d:ℝ))).le hp.le
+  unfold oscPhysicalInterp
+  rw [hcell]
+  rw [← delta]
+  apply osc_cell_increment_le hd b _ hC <;> linarith
+
+/-- Across distinct cells, express the forward path length in physical
+coordinates. The intervening k edges may traverse the cyclic seam. -/
+theorem osc_physical_cross_cell_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) {C x y : ℝ} (hC : oscForm d b ≤ C)
+    (k : ℕ) (hk : k ≤ d*d)
+    (hcell : ⌊y*(d:ℝ)⌋ = ⌊x*(d:ℝ)⌋ + 1 + (k:ℤ)) :
+    ‖oscPhysicalInterp b x - oscPhysicalInterp b y‖^2 ≤ 3*(y-x)*C := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have mem (z : ℝ) : Int.fract (z*d)/d ∈ Set.Icc (0:ℝ) (1/d) :=
+    ⟨div_nonneg (Int.fract_nonneg _) hp.le,
+      div_le_div_of_nonneg_right (Int.fract_lt_one _).le hp.le⟩
+  have h := osc_cross_cell_increment_le hd b
+    ((⌊x*(d:ℝ)⌋ : ℤ) : ZMod (d*d)) k hk hC (mem x) (mem y)
+  dsimp only at h
+  have idx : ((⌊y*(d:ℝ)⌋ : ℤ) : ZMod (d*d)) =
+      ((⌊x*(d:ℝ)⌋ : ℤ) : ZMod (d*d)) + 1 + (k : ZMod (d*d)) := by
+    rw [hcell]
+    push_cast <;> rfl
+  have len : (1/(d:ℝ) - Int.fract (x*d)/d) + (k:ℝ)/d + Int.fract (y*d)/d = y-x := by
+    unfold Int.fract
+    rw [hcell]
+    push_cast
+    field_simp [hp.ne'] <;> ring
+  unfold oscPhysicalInterp
+  rw [idx]
+  rwa [len] at h
+
+/-- A mesh-independent local modulus for physical points at distance at most one. -/
+theorem osc_physical_unit_increment_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) {C x y : ℝ} (hC : oscForm d b ≤ C)
+    (hxy : x ≤ y) (hlen : y-x ≤ 1) :
+    ‖oscPhysicalInterp b x - oscPhysicalInterp b y‖^2 ≤ 3*(y-x)*C := by
+  have hp : (0:ℝ) < d := Nat.cast_pos.mpr hd
+  have hfloor := Int.floor_mono (mul_le_mul_of_nonneg_right hxy hp.le)
+  by_cases he : ⌊x*(d:ℝ)⌋ = ⌊y*(d:ℝ)⌋
+  · have h := osc_physical_same_cell_increment_le hd b hC hxy he
+    rw [norm_sub_rev] at h
+    have hn : 0 ≤ (y-x)*C := (sq_nonneg _).trans h
+    linarith
+  · have hdist : y*(d:ℝ) ≤ x*d + d := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hlen) hp.le]
+    have upper := Int.floor_mono hdist
+    rw [Int.floor_add_natCast] at upper
+    let k := (⌊y*(d:ℝ)⌋ - ⌊x*(d:ℝ)⌋ - 1).toNat
+    have hk : (k:ℤ) = ⌊y*(d:ℝ)⌋ - ⌊x*(d:ℝ)⌋ - 1 := Int.toNat_of_nonneg (by omega)
+    have hkd : k ≤ d := by omega
+    apply osc_physical_cross_cell_increment_le hd b hC k
+    · exact hkd.trans (by nlinarith [Nat.mul_le_mul_left d (show 1 ≤ d from hd)])
+    · omega
+
+/-- A common form bound gives equicontinuity on the real line even when the
+periodic grid changes with the sequence index. -/
+theorem osc_physical_equicontinuous (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
+    (hd : ∀ n, 0 < d n) (b : ∀ n, ZMod (d n * d n) → ℂ) {C : ℝ}
+    (hC : ∀ n, oscForm (d n) (b n) ≤ C) :
+    Equicontinuous (fun n => oscPhysicalInterp (b n)) := by
+  have hC0 : 0 ≤ C := by
+    have h := (kinetic_le_oscForm (b 0)).trans (hC 0)
+    exact le_trans (by positivity) h
+  intro x
+  apply Metric.equicontinuousAt_iff.mpr
+  intro ε hε
+  refine ⟨min 1 (ε^2/(3*C+1)), lt_min (by norm_num) (by positivity), ?_⟩
+  intro y hy n
+  have h1 := (lt_min_iff.mp hy).1
+  have h2 := (lt_div_iff₀ (by positivity : 0 < 3*C+1)).mp (lt_min_iff.mp hy).2
+  have hbound : dist (oscPhysicalInterp (b n) x) (oscPhysicalInterp (b n) y)^2 ≤
+      3 * dist y x * C := by
+    rcases le_total x y with h | h
+    · rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr h)] at h1 ⊢
+      rw [dist_eq_norm]
+      exact osc_physical_unit_increment_le (hd n) (b n) (hC n) h h1.le
+    · rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr h), neg_sub] at h1 ⊢
+      rw [dist_comm]
+      rw [dist_eq_norm]
+      exact osc_physical_unit_increment_le (hd n) (b n) (hC n) h h1.le
+  nlinarith [show 0 ≤ dist y x from dist_nonneg]
+
+/-- Actual oscillator interpolants have a uniformly convergent subsequence
+on each fixed compact interval, with no mesh growth hypothesis. -/
+theorem osc_physical_interval_subseq (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
+    (hd : ∀ n, 0 < d n) (b : ∀ n, ZMod (d n * d n) → ℂ) {C : ℝ}
+    (hC : ∀ n, oscForm (d n) (b n) ≤ C)
+    (hm : ∀ n, (1/(d n:ℝ)) * ∑ j, ‖b n j‖^2 ≤ 1) (a z : ℝ) :
+    ∃ u : Set.Icc a z →ᵇ ℂ, ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      ∀ ε > (0:ℝ), ∀ᶠ n in atTop, ∀ x : Set.Icc a z,
+        dist (oscPhysicalInterp (b (φ n)) x) (u x) < ε := by
+  have eqc := osc_physical_equicontinuous d hd b hC
+  let F (n : ℕ) : Set.Icc a z →ᵇ ℂ := BoundedContinuousFunction.mkOfCompact
+    ⟨fun x => oscPhysicalInterp (b n) x, (eqc.continuous n).comp continuous_subtype_val⟩
+  have he : Equicontinuous ((↑) : Set.range F → Set.Icc a z → ℂ) := by
+    intro x
+    apply Metric.equicontinuousAt_iff.mpr
+    intro ε hε
+    obtain ⟨δ,hδ,h⟩ := Metric.equicontinuousAt_iff.mp (eqc x.val) ε hε
+    refine ⟨δ,hδ,?_⟩
+    intro y hy f
+    obtain ⟨n, hn⟩ := f.property
+    change dist (f.val x) (f.val y) < ε
+    rw [← hn]
+    exact h y.val hy n
+  have hc := BoundedContinuousFunction.arzela_ascoli
+    (Metric.closedBall (0:ℂ) (Real.sqrt (2*(1+C)))) (isCompact_closedBall _ _)
+    (Set.range F) (by
+      rintro f x ⟨n,rfl⟩
+      rw [Metric.mem_closedBall, dist_zero_right]
+      change ‖oscPhysicalInterp (b n) x.val‖ ≤ _
+      exact osc_physical_interp_norm_le (hd n) (b n) x.val (hm n) (hC n)) he
+  obtain ⟨u, _, φ, hφ, hu⟩ := hc.tendsto_subseq (fun n => subset_closure (Set.mem_range_self n))
+  refine ⟨u, φ, hφ, ?_⟩
+  intro ε hε
+  filter_upwards [Metric.tendsto_nhds.mp hu ε hε] with n hn
+  intro x
+  change dist ((F (φ n)) x) (u x) < ε
+  exact (BoundedContinuousFunction.dist_coe_le_dist x).trans_lt hn
+
+/-- One subsequence works simultaneously on the exhaustion by [-m,m]. -/
+theorem osc_physical_exhaustion_subseq (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
+    (hd : ∀ n, 0 < d n) (b : ∀ n, ZMod (d n * d n) → ℂ) {C : ℝ}
+    (hC : ∀ n, oscForm (d n) (b n) ≤ C)
+    (hm : ∀ n, (1/(d n:ℝ)) * ∑ j, ‖b n j‖^2 ≤ 1) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ m : ℕ,
+      ∃ u : Set.Icc (-(m:ℝ)) (m:ℝ) →ᵇ ℂ, ∀ ε > (0:ℝ), ∀ᶠ n in atTop,
+        ∀ x : Set.Icc (-(m:ℝ)) (m:ℝ), dist (oscPhysicalInterp (b (φ n)) x) (u x) < ε := by
+  have eqc := osc_physical_equicontinuous d hd b hC
+  let F (a z : ℝ) (n : ℕ) : Set.Icc a z →ᵇ ℂ := BoundedContinuousFunction.mkOfCompact
+    ⟨fun x => oscPhysicalInterp (b n) x, (eqc.continuous n).comp continuous_subtype_val⟩
+  have compactRange (a z : ℝ) : IsCompact (closure (Set.range (F a z))) := by
+    have he : Equicontinuous ((↑) : Set.range (F a z) → Set.Icc a z → ℂ) := by
+      intro x
+      apply Metric.equicontinuousAt_iff.mpr
+      intro ε hε
+      obtain ⟨δ,hδ,h⟩ := Metric.equicontinuousAt_iff.mp (eqc x.val) ε hε
+      refine ⟨δ,hδ,?_⟩
+      intro y hy f
+      obtain ⟨n, hn⟩ := f.property
+      change dist (f.val x) (f.val y) < ε
+      rw [← hn]
+      exact h y.val hy n
+    exact BoundedContinuousFunction.arzela_ascoli
+      (Metric.closedBall (0:ℂ) (Real.sqrt (2*(1+C)))) (isCompact_closedBall _ _)
+      (Set.range (F a z)) (by
+        rintro f x ⟨n,rfl⟩
+        rw [Metric.mem_closedBall, dist_zero_right]
+        change ‖oscPhysicalInterp (b n) x.val‖ ≤ _
+        exact osc_physical_interp_norm_le (hd n) (b n) x.val (hm n) (hC n)) he
+  let S (m : ℕ) := closure (Set.range (F (-(m:ℝ)) m))
+  let G (n m : ℕ) : Set.Icc (-(m:ℝ)) (m:ℝ) →ᵇ ℂ := F _ _ n
+  have hc := isCompact_univ_pi (fun m : ℕ => compactRange (-(m:ℝ)) m)
+  have hg (n : ℕ) : G n ∈ Set.univ.pi S := fun m _ => subset_closure (Set.mem_range_self n)
+  obtain ⟨u, _, φ, hφ, hu⟩ := hc.tendsto_subseq hg
+  refine ⟨φ, hφ, fun m => ⟨u m, ?_⟩⟩
+  have hmconv := (tendsto_pi_nhds.mp hu) m
+  intro ε hε
+  filter_upwards [Metric.tendsto_nhds.mp hmconv ε hε] with n hn
+  intro x
+  change dist ((G (φ n) m) x) (u m x) < ε
+  exact (BoundedContinuousFunction.dist_coe_le_dist x).trans_lt hn
+
 end BLT
