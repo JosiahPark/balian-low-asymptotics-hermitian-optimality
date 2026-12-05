@@ -410,4 +410,40 @@ theorem osc_physical_equicontinuous (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)
       exact osc_physical_unit_increment_le (hd n) (b n) (hC n) h h1.le
   nlinarith [show 0 ≤ dist y x from dist_nonneg]
 
+/-- Actual oscillator interpolants have a uniformly convergent subsequence
+on each fixed compact interval, with no mesh growth hypothesis. -/
+theorem osc_physical_interval_subseq (d : ℕ → ℕ) [∀ n, NeZero (d n * d n)]
+    (hd : ∀ n, 0 < d n) (b : ∀ n, ZMod (d n * d n) → ℂ) {C : ℝ}
+    (hC : ∀ n, oscForm (d n) (b n) ≤ C)
+    (hm : ∀ n, (1/(d n:ℝ)) * ∑ j, ‖b n j‖^2 ≤ 1) (a z : ℝ) :
+    ∃ u : Set.Icc a z →ᵇ ℂ, ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      ∀ ε > (0:ℝ), ∀ᶠ n in atTop, ∀ x : Set.Icc a z,
+        dist (oscPhysicalInterp (b (φ n)) x) (u x) < ε := by
+  have eqc := osc_physical_equicontinuous d hd b hC
+  let F (n : ℕ) : Set.Icc a z →ᵇ ℂ := BoundedContinuousFunction.mkOfCompact
+    ⟨fun x => oscPhysicalInterp (b n) x, (eqc.continuous n).comp continuous_subtype_val⟩
+  have he : Equicontinuous ((↑) : Set.range F → Set.Icc a z → ℂ) := by
+    intro x
+    apply Metric.equicontinuousAt_iff.mpr
+    intro ε hε
+    obtain ⟨δ,hδ,h⟩ := Metric.equicontinuousAt_iff.mp (eqc x.val) ε hε
+    refine ⟨δ,hδ,?_⟩
+    intro y hy f
+    obtain ⟨n, hn⟩ := f.property
+    change dist (f.val x) (f.val y) < ε
+    rw [← hn]
+    exact h y.val hy n
+  have hc := BoundedContinuousFunction.arzela_ascoli
+    (Metric.closedBall (0:ℂ) (Real.sqrt (2*(1+C)))) (isCompact_closedBall _ _)
+    (Set.range F) (by
+      rintro f x ⟨n,rfl⟩
+      simpa only [Metric.mem_closedBall, dist_zero_right] using
+        osc_physical_interp_norm_le (hd n) (b n) x.val (hm n) (hC n)) he
+  obtain ⟨u, _, φ, hφ, hu⟩ := hc.tendsto_subseq (fun n => subset_closure (Set.mem_range_self n))
+  refine ⟨u, φ, hφ, ?_⟩
+  intro ε hε
+  filter_upwards [Metric.tendsto_nhds.mp hu ε hε] with n hn
+  intro x
+  exact (BoundedContinuousFunction.dist_coe_le_dist x).trans_lt hn
+
 end BLT
