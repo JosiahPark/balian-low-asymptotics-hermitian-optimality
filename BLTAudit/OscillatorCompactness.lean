@@ -703,4 +703,29 @@ theorem osc_centered_partial_cells_mass_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   exact Finset.sum_le_sum fun k hk =>
     osc_centered_partial_cell_mass_le hd b k (hm k hk) (hc k hk) (hp k hk)
 
+/-- Integrated tail estimate for a selection of clipped cells whose residues
+are distinct and whose physical grid nodes all lie past the sampled cutoff. -/
+theorem osc_centered_tail_selection_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (t : Finset ℤ) (S : ℤ → Set ℝ) {R C : ℝ}
+    (hR : 0 < R) (hC : oscForm d b ≤ C)
+    (hm : ∀ k ∈ t, MeasurableSet (S k))
+    (hc : ∀ k ∈ t, S k ⊆ Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d))
+    (hp : ∀ k ∈ t, S k ⊆ Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2))
+    (hinj : Set.InjOn (fun k : ℤ => (k : ZMod (d*d))) (t : Set ℤ))
+    (hfar : ∀ k ∈ t, let j := (k : ZMod (d*d))
+      R ≤ min ((j.val:ℝ)/d) ((d:ℝ) - j.val/d)) :
+    (∫ x in ⋃ k ∈ t, S k, ‖oscCenteredStep b x‖^2) ≤ C/(16*R^2) := by
+  let w (j : ZMod (d*d)) : ℝ :=
+    if R ≤ min ((j.val:ℝ)/d) ((d:ℝ) - j.val/d) then ‖b j‖^2 else 0
+  have sumBound : (∑ k ∈ t, ‖b (k : ZMod (d*d))‖^2) ≤ ∑ j, w j := by
+    calc
+      _ = ∑ k ∈ t, w (k : ZMod (d*d)) :=
+        Finset.sum_congr rfl fun k hk => by simp [w, hfar k hk]
+      _ = ∑ j ∈ t.image (fun k : ℤ => (k : ZMod (d*d))), w j := (Finset.sum_image hinj).symm
+      _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun j _ _ => by
+        dsimp [w]; split <;> positivity)
+  exact (osc_centered_partial_cells_mass_le hd b t S hm hc hp).trans
+    ((mul_le_mul_of_nonneg_left sumBound (by positivity : 0 ≤ 1/(d:ℝ))).trans
+      (osc_sampled_tail_mass_le hd b hR hC))
+
 end BLT
