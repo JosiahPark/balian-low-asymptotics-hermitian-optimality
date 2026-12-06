@@ -98,7 +98,8 @@ theorem osc_centered_physical_tail_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
       · exact Finset.subset_union_left
       · exact Finset.subset_union_right
     exact (setIntegral_mono_set hint.integrableOn
-      (Filter.Eventually.of_forall fun x => sq_nonneg _) (Filter.Eventually.of_forall fun _ => hUnion)).trans
+      (Filter.Eventually.of_forall fun x => sq_nonneg _)
+      (Filter.EventuallySubset.of_subset hUnion)).trans
       (osc_centered_tail_selection_le hd b t S (sub_pos.mpr hR) hC
         (fun _ _ => measurableSet_Ico.inter measurableSet_Ico)
         (fun _ _ => Set.inter_subset_left) (fun _ _ => Set.inter_subset_right)
@@ -115,7 +116,11 @@ theorem osc_centered_physical_tail_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
     (by
       intro x hx
       have hout : x ∉ Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2) := fun hp => hx.2 ⟨hx.1, hp⟩
-      simp [f, oscCenteredStep, hout])]
+      have hzero : oscCenteredStep b x = 0 := by
+        unfold oscCenteredStep
+        exact ite_eq_right hout
+      change ‖oscCenteredStep b x‖^2 = 0
+      simp [hzero])]
   rw [← integral_inter_add_sdiff (t := Set.Iio 0) measurableSet_Iio hint.integrableOn]
   calc
     _ ≤ _ := add_le_add hl hr
