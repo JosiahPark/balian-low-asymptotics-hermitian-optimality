@@ -1429,6 +1429,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   every `e : ZMod (d * d) → ℂ` (triangle inequality, `‖stdAddChar _‖ = 1`, Cauchy–Schwarz over the `d` distinct points `b d + r`),
   hence `‖(d : ℂ) * zak e q r‖ ≤ d * √d * sampledNorm d e` (`sampledNorm`, L3e6), the paper's `sup |Z_d e| ≤ d ‖e‖_d` in these
   normalizations. File `BLTAudit/ZakSupBound.lean`.
+  - Being written by the formalize task since 2026-12-06 18:14 UTC (hourly task)
 - [ ] L6c. The Zak transform of the corrected Gaussian (estimated difficulty: moderate): with L6a for `quasiU h = oscPhi + h² quasiPsi`
   (`PointwiseResidual`), `‖√d · zak (quasiV d) q r − 2^{−1/4} gaussZak (r.val / d) ((−q).val / d)‖ ≤ C h²` for all `q r` and `d ≥ 1`,
   from `∑' m |quasiPsi (x + m)| ≤ C` for `x ∈ [0, 1]` (`quasiPsi` is a polynomial times `oscPhi`; `PolyGaussBound`).
