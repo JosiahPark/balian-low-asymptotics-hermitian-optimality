@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-06 19:06 UTC at commit `93217f7a66a2`.
+Checked 2026-12-06 19:00 UTC at commit `3a524725a306`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 952 of 952
+- Theorems verified with standard axioms only: 955 of 955
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -426,8 +426,6 @@ Checked 2026-12-06 19:06 UTC at commit `93217f7a66a2`.
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_partial_cells_mass_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_tail_selection_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_cell_radius_le` | verified (standard axioms only) |
-| BLTAudit/OscillatorCompactnessL2.lean | `BLT.osc_centered_tail_cell_cover` | verified (standard axioms only) |
-| BLTAudit/OscillatorCompactnessL2.lean | `BLT.osc_centered_physical_tail_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | verified (standard axioms only) |
 | BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscQR_self` | verified (standard axioms only) |
 | BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscB0_self` | verified (standard axioms only) |
@@ -948,6 +946,11 @@ Checked 2026-12-06 19:06 UTC at commit `93217f7a66a2`.
 | BLTAudit/ZakSeams.lean | `BLT.mag_mul_zeta_q_succ` | verified (standard axioms only) |
 | BLTAudit/ZakSeams.lean | `BLT.norm_sq_zeta_r_edge` | verified (standard axioms only) |
 | BLTAudit/ZakSeams.lean | `BLT.norm_sq_zeta_q_edge` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.norm_zak_sq_le` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.norm_zak_le` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.sqrt_mul_sampledNorm` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.norm_zak_le_sampledNorm` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.norm_natCast_mul_zak_le` | verified (standard axioms only) |
 | BLTAudit/ZakTheta.lean | `BLT.ofReal_mul_exp_mul_exp_eq` | verified (standard axioms only) |
 | BLTAudit/ZakTheta.lean | `BLT.gaussZak_term_aux` | verified (standard axioms only) |
 | BLTAudit/ZakTheta.lean | `BLT.gaussZak_term_eq` | verified (standard axioms only) |

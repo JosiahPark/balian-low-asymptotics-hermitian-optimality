@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-06 19:06 UTC",
-  "commit": "93217f7a66a2f68daaaf0331337047e103bef6ae",
+  "checked_at": "2026-12-06 19:00 UTC",
+  "commit": "3a524725a3064adc5899a43c8ccb81f329fbad5e",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 952,
-  "verified": 952,
+  "theorems": 955,
+  "verified": 955,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4173,26 +4173,6 @@
     {
       "file": "BLTAudit/OscillatorCompactness.lean",
       "theorem": "BLT.osc_centered_cell_radius_le",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorCompactnessL2.lean",
-      "theorem": "BLT.osc_centered_tail_cell_cover",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorCompactnessL2.lean",
-      "theorem": "BLT.osc_centered_physical_tail_le",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -9390,6 +9370,56 @@
     {
       "file": "BLTAudit/ZakSeams.lean",
       "theorem": "BLT.norm_sq_zeta_q_edge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakSupBound.lean",
+      "theorem": "BLT.norm_zak_sq_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakSupBound.lean",
+      "theorem": "BLT.norm_zak_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakSupBound.lean",
+      "theorem": "BLT.sqrt_mul_sampledNorm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakSupBound.lean",
+      "theorem": "BLT.norm_zak_le_sampledNorm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/ZakSupBound.lean",
+      "theorem": "BLT.norm_natCast_mul_zak_le",
       "axioms": [
         "propext",
         "Classical.choice",
