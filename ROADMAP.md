@@ -1364,6 +1364,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `oscillator_residual` (L3e6) bounds the numerator, and `h ∑_j v_d (j)² ≥ c > 0` for `d ≥ D` comes from `v_d ≥ S_d φ − h² |S_d (qφ)|`
   with `sampled_norm_oscPhi_ge` (L4d2), or directly from the positivity `corrected_state_pos_inv` (L2a) and `oscPhi_le_periodize`
   (L4d2) on one block. File `BLTAudit/QuasimodeReal.lean`.
+  - Being written by the formalize task since 2026-12-06 13:12 UTC (hourly task)
 - [ ] L5b2. The approximation under the lower limits (estimated difficulty: moderate): from `OscLowerLimitsHyp` (L4h1), for odd `d ≥ D`,
   with `b₀` the eigenvector of `oscQR d` at `⟨d² − 1, _⟩` (`eigenvectorBasis`, as in L4e2) multiplied by the sign of `⟪b₀, w_d⟫`:
   `‖w_d − ± b₀‖ ≤ C h⁴`, by `eigvec_approx` (L5a) with `Λ = Λ_d`, `δ = 2π`; the gap `Λ_d + 2π ≤ μ_i` for `i ≠ ⟨d² − 1, _⟩` holds since
