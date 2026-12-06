@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-06 11:18 UTC at commit `1543ddcac3e9`.
+Checked 2026-12-06 11:28 UTC at commit `7ddfe8f13306`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 916 of 916
+- Theorems verified with standard axioms only: 924 of 924
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -429,6 +429,14 @@ Checked 2026-12-06 11:18 UTC at commit `1543ddcac3e9`.
 | BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | verified (standard axioms only) |
+| BLTAudit/OscillatorGapCond.lean | `BLT.oscLam0_upper` | verified (standard axioms only) |
+| BLTAudit/OscillatorGapCond.lean | `BLT.oscLam1_upper` | verified (standard axioms only) |
+| BLTAudit/OscillatorGapCond.lean | `BLT.mul_inv_sq_le_of_ceil` | verified (standard axioms only) |
+| BLTAudit/OscillatorGapCond.lean | `BLT.oscLam0_conv` | verified (standard axioms only) |
+| BLTAudit/OscillatorGapCond.lean | `BLT.oscLam1_conv` | verified (standard axioms only) |
+| BLTAudit/OscillatorGapCond.lean | `BLT.oscLam0_tendsto` | verified (standard axioms only) |
+| BLTAudit/OscillatorGapCond.lean | `BLT.oscLam1_tendsto` | verified (standard axioms only) |
+| BLTAudit/OscillatorGapCond.lean | `BLT.osc_gap_of_lower` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPhi` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPhiD` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.hasDerivAt_oscPsi` | verified (standard axioms only) |

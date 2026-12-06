@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-06 11:18 UTC",
-  "commit": "1543ddcac3e9795d33ce9627999f565dbfed2147",
+  "checked_at": "2026-12-06 11:28 UTC",
+  "commit": "7ddfe8f1330634fff54f85bf7a53f4c272858742",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 916,
-  "verified": 916,
+  "theorems": 924,
+  "verified": 924,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4203,6 +4203,86 @@
     {
       "file": "BLTAudit/OscillatorFactorization.lean",
       "theorem": "BLT.osc_continuum_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorGapCond.lean",
+      "theorem": "BLT.oscLam0_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorGapCond.lean",
+      "theorem": "BLT.oscLam1_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorGapCond.lean",
+      "theorem": "BLT.mul_inv_sq_le_of_ceil",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorGapCond.lean",
+      "theorem": "BLT.oscLam0_conv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorGapCond.lean",
+      "theorem": "BLT.oscLam1_conv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorGapCond.lean",
+      "theorem": "BLT.oscLam0_tendsto",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorGapCond.lean",
+      "theorem": "BLT.oscLam1_tendsto",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorGapCond.lean",
+      "theorem": "BLT.osc_gap_of_lower",
       "axioms": [
         "propext",
         "Classical.choice",
