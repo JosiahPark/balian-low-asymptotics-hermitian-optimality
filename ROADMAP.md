@@ -219,6 +219,7 @@ Near the zero, and integrals:
 - `ground_substitution_deriv`, `ground_substitution_energy`, `ground_substitution_mean`, `ground_substitution_converse` (the substitution `u = oscPhi · w` on the test class) [L4f2, `GroundSubstitution`].
 - `weighted_mean_minimizes_sq`, `sq_sub_le_interval_deriv_energy`, `gauss_poincare` (sharp Gaussian Poincaré inequality on the test class) [L4f3, `GaussPoincare`].
 - `osc_continuum_test_bounds` (the 2π form bound and the 6π bound under Gaussian orthogonality for real compactly supported C¹ functions) [L4f4, `OscillatorContinuumGap`].
+- `oscPhysicalInterp` (the cyclic affine interpolant at a real coordinate), `oscPhysicalStep`, `oscCenteredStep` (the step function, zero off `[−d/2, d/2)`), `osc_sampled_tail_mass_le`, `osc_node_norm_sq_le`, `osc_physical_interp_norm_le`, `osc_physical_unit_increment_le`, `osc_physical_equicontinuous`, `osc_compact_subseq_of_increment_bound` (Arzelà–Ascoli from a value bound and a squared-increment bound), `osc_physical_global_limit`, `osc_centered_step_local_limit` (one subsequence, uniform on every `[−m, m]`), `osc_centered_step_memLp`, `osc_physical_step_cells_mass`, `osc_centered_tail_selection_le`, `osc_centered_cell_radius_le` [L4g1, `OscillatorCompactness`].
 
 Angles and the lower bound:
 - `four_sin_half_sq`, `card_large_edges_mul_le_zakEnergy` [B4]; `edge_angle_sq_le`,
@@ -1295,12 +1296,12 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   docstring must record that the limits produced in L4g are not known to lie in this class: extending the bounds to `u ∈ L²` with
   `u′, x u ∈ L²` needs a density argument (or `H¹`) that this Mathlib lacks. File `BLTAudit/OscillatorContinuumGap.lean`.
   - Done at 5669456 in [run 368](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47177375497): `osc_continuum_test_bounds` proves both bounds on the real compactly supported C¹ class. The build and axiom audit passed (886/886). Extension to the limiting form domain remains open.
-- [ ] L4g. Compactness and lower semicontinuity (A2)–(A3) (estimated difficulty: very high; split when attempted): for real
+- [-] L4g. Compactness and lower semicontinuity (A2)–(A3) (estimated difficulty: very high; split when attempted): for real
   `‖·‖_d`-unit vectors `b_d` with `oscForm d (b_d) ≤ C`, the step functions `J_d b_d` (extended by zero off the circle) have a
   subsequence converging in `L² (ℝ)` to some `u`, with `q₀ (u) ≤ liminf oscForm d (b_d)`, and limits of inner products of two such
   families equal the `L²` inner products of their limits. Uses L4a and L4b. Mathlib has no Rellich–Kondrachov theorem: when this is
-  attempted, record what is missing. File `BLTAudit/OscillatorCompactness.lean`.
-  - Being written by the formalize task since 2026-12-03 19:24 UTC (Codex, verification/l4g)
+  attempted, record what is missing. File `BLTAudit/OscillatorCompactness.lean`. (split into L4g1, L4g2, L4g3)
+  - Split 2026-12-06 17:56 UTC (interactive session, at the author's request). What `BLTAudit/OscillatorCompactness.lean` proves so far (the runs listed below) is local: bounds, equicontinuity and one subsequence converging uniformly on bounded intervals. It is now L4g1 and is ticked; the two open parts of the statement are L4g2 (convergence in `L² (ℝ)`) and L4g3 (the form liminf and the inner products). Codex's claim of 2026-12-03 moved to L4g2. No Lean file was changed.
   - Verified partial result at e9fd2a7 ([run 374](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47187156612), 888/888): `osc_sampled_tail_mass_le` bounds the sampled tail by `C/(16 R²)` and `osc_interpolation_error_le` bounds the squared interpolation error by `C h²/3`. Extraction of a strongly convergent subsequence, identification of its weak derivative, the form liminf and convergence of inner products remain open.
   - [Run 384](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47194273514) verified 892/892 declarations at `cdb2c89`. For a shift of `k` cells, `osc_grid_translate_le` bounds the squared sampled L² change by `C (k/d)²`. For `k ≤ d²`, `osc_grid_point_shift_le` bounds the squared change at each node by `C k/d`, giving a uniform one-half Hölder estimate at grid nodes.
   - [Run 391](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47205695105) verified `osc_cell_increment_le` at `dbf2c61`. On each affine interpolation cell, the squared increment is at most `C (t-s)` for `0 ≤ t-s ≤ 1/d`.
@@ -1326,6 +1327,25 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   - [Run 520](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47558163907) verified `osc_centered_partial_cells_mass_le` at `d175238`. For finitely many distinct integer-indexed cells, the mass over the union of measurable pieces inside the centered period is bounded by the sum of the full sampled cell masses. The remaining tail estimate requires relating the covering indices to the discrete moment bound.
   - [Run 529](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47576292110) verified `osc_centered_tail_selection_le` at `e02af0d`. For measurable pieces of finitely many centered cells with distinct residues and sampled radii at least `R > 0`, their total squared mass is at most `C/(16 R²)` under a form bound `C`. Covering the entire physical tail, including the periodic seam, remains open.
   - [Run 534](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47577598193) verified `osc_centered_cell_radius_le` at `fadb705` (916/916). For every positive integer `d` and `−d/2 ≤ x < d/2`, the sampled circular radius of the cell containing `x` is at least `|x| − 1/d`, including at the periodic seam. Summing the full tail while accounting for repeated residues at the seam remains open.
+- [x] L4g1. Local compactness of the interpolants (estimated difficulty: high): for grid sizes `d_n → ∞` and vectors `b_n` with
+  `oscForm (d_n) (b_n) ≤ C` and sampled mass `h ∑_j ‖b_n j‖² ≤ 1`: the affine interpolants `oscPhysicalInterp` are bounded by
+  `√(2 (1 + C))` and equicontinuous on `ℝ` (squared increments `≤ 3 C |y − x|` for `|y − x| ≤ 1`), and along one subsequence they and
+  the centred step functions `oscCenteredStep` (zero off `[−d/2, d/2)`) converge to one function `u`, uniformly on every `[−m, m]`;
+  each centred step function is in `L² (ℝ)`, and the mass of measurable pieces of finitely many cells with distinct residues and
+  sampled radius `≥ R` is at most `C/(16 R²)`. File `BLTAudit/OscillatorCompactness.lean`.
+  - Done 2026-12-06 17:56 UTC (split from L4g; the file was written by Codex in runs 374–534, last at fadb705, and is verified on main): `osc_sampled_tail_mass_le`, `osc_interpolation_error_le`, `cyclic_shift_sq_le`, `osc_grid_translate_le`, `cyclic_point_shift_sq_le`, `osc_grid_point_shift_le`, `osc_cell_increment_le`, `osc_cross_cell_increment_le`, `osc_exists_small_node`, `osc_node_norm_sq_le`, `osc_cell_norm_le`, `osc_compact_subseq_of_increment_bound`, `osc_physical_interp_norm_le`, `osc_physical_same_cell_increment_le`, `osc_physical_cross_cell_increment_le`, `osc_physical_unit_increment_le`, `osc_physical_equicontinuous`, `osc_physical_interval_subseq`, `osc_physical_exhaustion_subseq`, `osc_physical_global_limit`, `osc_physical_step_error_sq_le`, `osc_centered_step_eventually_eq`, `osc_centered_step_local_limit`, `osc_centered_step_memLp`, `osc_physical_step_cell_mass`, `osc_physical_step_cells_mass`, `osc_centered_partial_cell_mass_le`, `osc_centered_partial_cells_mass_le`, `osc_centered_tail_selection_le`, `osc_centered_cell_radius_le`. The run notes under L4g say what each one states. Not proved here: convergence in `L² (ℝ)` (L4g2), the form liminf and the convergence of inner products (L4g3); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
+- [ ] L4g2. Convergence in `L² (ℝ)` (estimated difficulty: very high): under the hypotheses of L4g1, a tail bound uniform in `n`,
+  `∫_{|x| ≥ R} ‖oscCenteredStep (b_n) x‖² ≤ C′/(R − 1)²` for `R > 1` (cover the physical tail by cells with `osc_centered_cell_radius_le`
+  and bound their mass with `osc_centered_tail_selection_le`; at the periodic seam a residue can occur twice, which costs at most a
+  factor 2), hence `u ∈ L² (ℝ)` and the centred step functions converge to `u` in `L² (ℝ)` along the subsequence of
+  `osc_centered_step_local_limit` (uniform convergence on `[−m, m]` and the tail bound). Uses L4g1.
+  File `BLTAudit/OscillatorCompactnessL2.lean`.
+  - Being written by the formalize task since 2026-12-03 19:24 UTC (Codex, verification/l4g; the claim of L4g, moved here at the split)
+- [ ] L4g3. Lower semicontinuity and inner products (estimated difficulty: very high; split when attempted): for the limit `u` of
+  L4g2, `q₀ (u) ≤ liminf oscForm (d_n) (b_n)` (this needs a weak derivative of `u`: the difference quotients of the interpolants are
+  bounded in `L²`; Mathlib has no Rellich–Kondrachov theorem and no `H¹ (ℝ)`, so record what is missing), and for two such families
+  the sampled inner products converge to the `L²` inner product of their limits. Uses L4g2.
+  File `BLTAudit/OscillatorLowerSemicont.lean`.
 - [-] L4h. The gap (A4), the statement of L4 (estimated difficulty: moderate once L4a–L4g are done): `λ₀,d → 2π` and `λ₁,d → 6π`
   along odd `d` (L4e for the upper bounds; L4f and L4g, applied to the first two eigenvectors and their orthogonal limits, for the
   lower bounds), hence for large odd `d` every eigenvalue of `Q_d` other than the lowest is at least `Λ_d + δ` for a fixed `δ > 0`.
