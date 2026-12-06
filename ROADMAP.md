@@ -1349,8 +1349,33 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   (expand `w` in the basis; the components off `i₀` have square sum `s ≤ ε²/δ²`, and `(1 − ⟨b_{i₀}, w⟩)² ≤ s`). File
   `BLTAudit/EigvecApprox.lean`.
   - Done 2026-12-03 07:05 UTC at 09a5897: `inner_eigvec_eigvec`, `norm_sq_sub_smul_eq_sum`, `norm_sq_sub_eigvec_eq_sum`, `off_sq_sum_le`, `eigvec_approx` (verified 856/856, first build). Proved as stated, for any index `i₀` (not only the lowest), with no assumption on `μ_{i₀}`: the gap hypothesis is `Λ + δ ≤ μ_i` for `i ≠ i₀`. Route as in the item: `‖w‖² = c² + s`, `‖w − b_{i₀}‖² = (c − 1)² + s` and `δ² s ≤ ‖T w − Λ w‖²` (`off_sq_sum_le`), with `c = ⟨b_{i₀}, w⟩ ∈ [0, 1]`, so `‖w − b_{i₀}‖² ≤ 2 s ≤ 2 ε²/δ²`. The file imports `BLTAudit.MinMaxSecond` (L4c). Not proved here: anything about `Q_d` (L5b); nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L5b. The ground vector of `Q_d` (estimated difficulty: high): with L5a, L3 (`oscillator_residual`), the gap L4h and the
-  positive ground vector of D4c, `‖h_d − w_d‖_d ≤ C h⁴`, `w_d = v_d / ‖v_d‖_d`. File `BLTAudit/OscillatorEigenvector.lean`.
+- [-] L5b. The ground vector of `Q_d` (estimated difficulty: high): with L5a, L3 (`oscillator_residual`), the gap L4h and the
+  positive ground vector of D4c, `‖h_d − w_d‖_d ≤ C h⁴`, `w_d = v_d / ‖v_d‖_d`. File `BLTAudit/OscillatorEigenvector.lean`. (split into L5b1, L5b2, L5b3, L5b4)
+  - Split 2026-12-06 12:55 UTC (hourly task). L4g is claimed by an interactive session (Codex) and L4h2 waits for it, so this was the
+  first item open to the hourly task, but it joins four steps, too many for one file of about 150 lines: moving the residual of L3
+  (complex, `sampledNorm`) to the real operator `oscQR d` of L4e1 together with a lower bound for `‖v_d‖_d`; applying `eigvec_approx`
+  (L5a), whose gap must hold above `Λ_d = 2π − π² h²/2` and not only above `λ₀,d`; identifying Mathlib's lowest eigenvector, up to sign,
+  with the positive minimizer of D4c; and removing the lower limits, which so far enter only as `OscLowerLimitsHyp` (L4h1). Nothing was
+  attempted; `BLTAudit/OscillatorEigenvector.lean` is now the file of L5b3.
+- [ ] L5b1. The normalized quasimode in real form (estimated difficulty: moderate): `quasiVR d : EuclideanSpace ℝ (ZMod (d * d))`, the
+  real vector `j ↦ periodize d (quasiU (1/d)) j` of `quasiV` (L3e6), and `w_d = ‖quasiVR d‖⁻¹ • quasiVR d`: there are `C, D` with
+  `‖w_d‖ = 1` and `‖oscQR d w_d − Λ_d • w_d‖ ≤ C h⁴` for `d ≥ D`, `Λ_d = 2π − π² h²/2`. Route: `oscQ d (quasiV d)` is the complex vector
+  of `oscQR d (quasiVR d)` (`oscQR_apply`, L4e1), so `sampledNorm d r / sampledNorm d v = ‖r‖ / ‖v‖` (the factor `√h` cancels);
+  `oscillator_residual` (L3e6) bounds the numerator, and `h ∑_j v_d (j)² ≥ c > 0` for `d ≥ D` comes from `v_d ≥ S_d φ − h² |S_d (qφ)|`
+  with `sampled_norm_oscPhi_ge` (L4d2), or directly from the positivity `corrected_state_pos_inv` (L2a) and `oscPhi_le_periodize`
+  (L4d2) on one block. File `BLTAudit/QuasimodeReal.lean`.
+- [ ] L5b2. The approximation under the lower limits (estimated difficulty: moderate): from `OscLowerLimitsHyp` (L4h1), for odd `d ≥ D`,
+  with `b₀` the eigenvector of `oscQR d` at `⟨d² − 1, _⟩` (`eigenvectorBasis`, as in L4e2) multiplied by the sign of `⟪b₀, w_d⟫`:
+  `‖w_d − ± b₀‖ ≤ C h⁴`, by `eigvec_approx` (L5a) with `Λ = Λ_d`, `δ = 2π`; the gap `Λ_d + 2π ≤ μ_i` for `i ≠ ⟨d² − 1, _⟩` holds since
+  `Λ_d ≤ 2π`, `μ_i ≥ λ₁,d` (`second_le_eigenvalues`, L4c) and `λ₁,d ≥ 6π − π` (the hypothesis). The docstring must say that the lower
+  limits are assumed. File `BLTAudit/QuasimodeApprox.lean`.
+- [ ] L5b3. The statement of L5b under the lower limits (estimated difficulty: high): the lowest eigenvector `± b₀` of L5b2, with the
+  sign making `⟪± b₀, w_d⟫ ≥ 0`, is the positive minimizer `w` of `ground_state` (D4c) for `N = d²`: `⟪u, oscQR d u⟫ ≥ λ₀,d ‖u‖²`
+  (`lowest_mul_norm_sq_le`, L4c, with equality at `b₀`) makes `b₀` a minimizer of `quadR` on the unit sphere, so `b₀ = ± w`
+  (`isGround_unique`), and the sign is `+` because `w_d > 0` and `w > 0`; rescaled to `‖·‖_d`-unit vectors, `‖h_d − w_d‖_d ≤ C h⁴`
+  for large odd `d`, still under `OscLowerLimitsHyp`. File `BLTAudit/OscillatorEigenvector.lean`.
+- [ ] L5b4. L5b with no named hypothesis (estimated difficulty: low once L4h2 and L5b3 are done): L5b3 with `OscLowerLimitsHyp`
+  discharged by L4h2. File `BLTAudit/OscillatorEigenvectorUncond.lean`.
 - [ ] L6. The uniform Zak approximation [HA] (A8)–(A9) (estimated difficulty: very high): the exact
   identity `Z_d S_d f (m, n) = Z f (m/d, n/d)` (A8), the bound `sup |Z_d e| ≤ d ‖e‖_d` (Cauchy–Schwarz),
   and with L5 and the boundedness of `Z ψ` on the unit square, `ZakApproxHyp C` for some `C` in the
