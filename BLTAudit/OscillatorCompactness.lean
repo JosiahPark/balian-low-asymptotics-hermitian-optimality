@@ -703,4 +703,79 @@ theorem osc_centered_partial_cells_mass_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
   exact Finset.sum_le_sum fun k hk =>
     osc_centered_partial_cell_mass_le hd b k (hm k hk) (hc k hk) (hp k hk)
 
+/-- Integrated tail estimate for a selection of clipped cells whose residues
+are distinct and whose physical grid nodes all lie past the sampled cutoff. -/
+theorem osc_centered_tail_selection_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    (b : ZMod (d*d) → ℂ) (t : Finset ℤ) (S : ℤ → Set ℝ) {R C : ℝ}
+    (hR : 0 < R) (hC : oscForm d b ≤ C)
+    (hm : ∀ k ∈ t, MeasurableSet (S k))
+    (hc : ∀ k ∈ t, S k ⊆ Set.Ico ((k:ℝ)/d) (((k:ℝ)+1)/d))
+    (hp : ∀ k ∈ t, S k ⊆ Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2))
+    (hinj : Set.InjOn (fun k : ℤ => (k : ZMod (d*d))) (t : Set ℤ))
+    (hfar : ∀ k ∈ t, let j := (k : ZMod (d*d))
+      R ≤ min ((j.val:ℝ)/d) ((d:ℝ) - j.val/d)) :
+    (∫ x in ⋃ k ∈ t, S k, ‖oscCenteredStep b x‖^2) ≤ C/(16*R^2) := by
+  let w (j : ZMod (d*d)) : ℝ :=
+    if R ≤ min ((j.val:ℝ)/d) ((d:ℝ) - j.val/d) then ‖b j‖^2 else 0
+  have sumBound : (∑ k ∈ t, ‖b (k : ZMod (d*d))‖^2) ≤ ∑ j, w j := by
+    calc
+      _ = ∑ k ∈ t, w (k : ZMod (d*d)) :=
+        Finset.sum_congr rfl fun k hk => by
+          unfold w
+          rw [if_pos (hfar k hk)]
+      _ = ∑ j ∈ t.image (fun k : ℤ => (k : ZMod (d*d))), w j := (Finset.sum_image hinj).symm
+      _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun j _ _ => by
+        dsimp [w]; split <;> positivity)
+  exact (osc_centered_partial_cells_mass_le hd b t S hm hc hp).trans
+    ((mul_le_mul_of_nonneg_left sumBound (by positivity : 0 ≤ 1/(d:ℝ))).trans
+      (osc_sampled_tail_mass_le hd b hR hC))
+
+/-- On the centered period the sampled circular radius loses at most one
+mesh width relative to the physical radius, including the cell at the seam. -/
+theorem osc_centered_cell_radius_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
+    {x : ℝ} (hx : x ∈ Set.Ico (-(d:ℝ)/2) ((d:ℝ)/2)) :
+    let j : ZMod (d*d) := (⌊x*(d:ℝ)⌋ : ℤ)
+    |x| - 1/(d:ℝ) ≤ min ((j.val:ℝ)/d) ((d:ℝ) - j.val/d) := by
+  let k := ⌊x*(d:ℝ)⌋
+  let n : ℤ := (d*d : ℕ)
+  let j : ZMod (d*d) := k
+  change |x| - 1/(d:ℝ) ≤ min ((j.val:ℝ)/d) ((d:ℝ) - j.val/d)
+  have hp : (0:ℝ) < d := by exact_mod_cast hd
+  have hN : (0:ℤ) < n := by dsimp [n]; positivity
+  have hn : (n:ℝ) = (d:ℝ)*d := by simp [n]
+  have hf : (k:ℝ) ≤ x*d := Int.floor_le _
+  have hg : x*(d:ℝ) < k+1 := Int.lt_floor_add_one _
+  have hl := mul_le_mul_of_nonneg_right hx.1 hp.le
+  have hu := mul_lt_mul_of_pos_right hx.2 hp
+  have hklo : -n ≤ k := by
+    by_contra! h
+    have hi : k+1 ≤ -n := by omega
+    have hi' : (k:ℝ)+1 ≤ -(n:ℝ) := by exact_mod_cast hi
+    nlinarith [sq_nonneg (d:ℝ)]
+  have hkhi : k < n := by
+    apply (Int.cast_lt (R := ℝ)).mp
+    nlinarith [sq_pos_of_pos hp]
+  have hj : (j.val:ℤ) = k % n := ZMod.val_intCast k
+  have bound (v : ℝ) (hv : (j.val:ℝ) = v)
+      (h₁ : |x| * (d:ℝ)-1 ≤ v) (h₂ : |x| * (d:ℝ)-1 ≤ (d:ℝ)*d-v) :
+      |x| - 1/(d:ℝ) ≤ min ((j.val:ℝ)/d) ((d:ℝ) - j.val/d) := by
+    rw [hv, le_min_iff]
+    constructor <;> field_simp [hp.ne'] <;> linarith
+  by_cases hk : 0 ≤ k
+  · rw [Int.emod_eq_of_lt hk hkhi] at hj
+    have hx₀ : 0 ≤ x := by
+      by_contra! hxneg
+      have hk' : (0:ℝ) ≤ k := by exact_mod_cast hk
+      linarith [mul_neg_of_neg_of_pos hxneg hp]
+    apply bound k (by exact_mod_cast hj) <;> rw [abs_of_nonneg hx₀] <;> nlinarith
+  · have he : k % n = k+n := by
+      calc
+        k % n = (k+n) % n := by simp
+        _ = _ := Int.emod_eq_of_lt (by omega) (by omega)
+    rw [he] at hj
+    have hx₀ : x ≤ 0 := by
+      by_contra! hxpos
+      exact hk (Int.floor_nonneg.mpr (mul_nonneg hxpos.le hp.le))
+    apply bound ((k:ℝ)+n) (by exact_mod_cast hj) <;> rw [abs_of_nonpos hx₀] <;> nlinarith
+
 end BLT

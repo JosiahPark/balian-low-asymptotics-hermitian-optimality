@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-05 19:24 UTC",
-  "commit": "5e13ea40257cc90423a1eede99fdbbf8715c6902",
+  "checked_at": "2026-12-05 23:54 UTC",
+  "commit": "dac624075ed28d003614adf067a2fa0224539f77",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 914,
-  "verified": 914,
+  "theorems": 916,
+  "verified": 916,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4153,6 +4153,26 @@
     {
       "file": "BLTAudit/OscillatorCompactness.lean",
       "theorem": "BLT.osc_centered_partial_cells_mass_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_centered_tail_selection_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactness.lean",
+      "theorem": "BLT.osc_centered_cell_radius_le",
       "axioms": [
         "propext",
         "Classical.choice",
