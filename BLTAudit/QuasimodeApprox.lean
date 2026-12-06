@@ -105,7 +105,8 @@ theorem quasimode_approx (h : OscLowerLimitsHyp) :
         C * (1 / (d : ℝ)) ^ 4 := by
       rw [map_neg, smul_neg, neg_sub_neg, norm_sub_rev]
       exact hres
-    have key := eigvec_approx (oscQR_isSymmetric d) (finrank_oscR d) (oscI0 d) hδ hgap hw' hc' hres'
+    have key : ‖-quasiWR d - oscB0 d‖ ≤ 2 * (C * (1 / (d : ℝ)) ^ 4) / (2 * π) :=
+      eigvec_approx (oscQR_isSymmetric d) (finrank_oscR d) (oscI0 d) hδ hgap hw' hc' hres'
     have e : -quasiWR d - oscB0 d = -(quasiWR d + oscB0 d) := by abel
     rw [e, norm_neg] at key
     exact key
