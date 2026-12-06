@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-06 20:39 UTC",
-  "commit": "1e831c222291f957156c96e5e8e62cf6f851fc7a",
+  "checked_at": "2026-12-06 20:34 UTC",
+  "commit": "9bd6bf8ede270acadfbd12234e7e5243c6098dd0",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 974,
-  "verified": 974,
+  "theorems": 962,
+  "verified": 962,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4503,126 +4503,6 @@
     {
       "file": "BLTAudit/OscillatorGaussian.lean",
       "theorem": "BLT.const_mul_oscPsi_eigenfunction",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.sq_le_two_mul_sq_add_two_mul_sq",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.norm_sub_sq_le_two_mul",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.norm_sub_sq_le_through",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.integral_le_two_mul_add_two_mul",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.integral_le_tail_add_middle",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.aecover_Ioc_neg_nat",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.setIntegral_Ioc_neg_nat_const",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.setIntegral_Ioc_neg_nat_le",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.l2_limit_of_local_uniform_of_tight",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.osc_centered_step_norm_sq_le",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.osc_centered_step_tight",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/OscillatorL2Convergence.lean",
-      "theorem": "BLT.osc_centered_step_L2_limit",
       "axioms": [
         "propext",
         "Classical.choice",

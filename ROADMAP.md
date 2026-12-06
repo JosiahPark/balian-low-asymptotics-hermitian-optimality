@@ -16,7 +16,7 @@ Layout: `BLTAudit.lean` (root, imports Mathlib only), `BLTAudit/Basic.lean` (sha
 `transl`, `modul`, `dftU`, `diffOp`, `ip`, `energy`, `gStd`, `zak`, `gabor`, `IsTwisted`, `mag`, `aQ`,
 `aR`, `zakEnergy`, `gauss`, `gaussZak`), then one file per item, `BLTAudit/<Name>.lean`. Every file
 under `BLTAudit/` is built automatically. CI (`.github/workflows/lean.yml`) runs `lake build` with
-Lean 4.35.0 + Mathlib v4.35.0, then `axiom_audit.py`.
+Lean 4.36.0 + Mathlib v4.36.0 (since 2026-12-06; 4.35.0 before), then `axiom_audit.py`.
 
 Rules: no `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `native_decide`, `implemented_by`, `extern` or
 heartbeat options. Each file starts with a `/-! ... -/` docstring saying what it proves and what it does
