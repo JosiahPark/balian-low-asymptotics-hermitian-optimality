@@ -126,4 +126,34 @@ theorem osc_centered_physical_tail_le {d : ℕ} [NeZero (d*d)] (hd : 0 < d)
     _ ≤ _ := add_le_add hl hr
     _ = _ := by field_simp [ne_of_gt (sub_pos.mpr hR)] <;> ring
 
+/-- Two centered step functions with a common form bound have uniformly
+small squared difference on the tails, even when their grid sizes differ. -/
+theorem osc_centered_difference_tail_le {d e : ℕ} [NeZero (d*d)] [NeZero (e*e)]
+    (hd : 0 < d) (he : 0 < e) (b : ZMod (d*d) → ℂ) (c : ZMod (e*e) → ℂ)
+    {R C : ℝ} (hR : 1 < R) (hb : oscForm d b ≤ C) (hc : oscForm e c ≤ C) :
+    (∫ x in {x : ℝ | R ≤ |x|}, ‖oscCenteredStep b x - oscCenteredStep c x‖^2) ≤
+      C / (2*(R-1)^2) := by
+  let f := oscCenteredStep b
+  let g := oscCenteredStep c
+  let T := {x : ℝ | R ≤ |x|}
+  have hf : MemLp f 2 volume := osc_centered_step_memLp b
+  have hg : MemLp g 2 volume := osc_centered_step_memLp c
+  have hi := hf.integrable_norm_pow (p := 2) (by decide)
+  have hj := hg.integrable_norm_pow (p := 2) (by decide)
+  have hdiff : Integrable (fun x => ‖f x - g x‖^2) volume :=
+    (hf.sub hg).integrable_norm_pow (p := 2) (by decide)
+  calc
+    _ ≤ ∫ x in T, 2 * (‖f x‖^2 + ‖g x‖^2) := by
+      apply integral_mono hdiff.integrableOn ((hi.add hj).const_mul 2).integrableOn
+      intro x
+      have h := norm_sub_le (f x) (g x)
+      nlinarith [sq_nonneg (‖f x‖ - ‖g x‖),
+        mul_self_le_mul_self (norm_nonneg _) h]
+    _ = 2 * ((∫ x in T, ‖f x‖^2) + ∫ x in T, ‖g x‖^2) := by
+      rw [integral_const_mul, integral_add hi.integrableOn hj.integrableOn]
+    _ ≤ 2 * (C/(8*(R-1)^2) + C/(8*(R-1)^2)) :=
+      mul_le_mul_of_nonneg_left (add_le_add (osc_centered_physical_tail_le hd b hR hb)
+        (osc_centered_physical_tail_le he c hR hc)) (by norm_num)
+    _ = _ := by field_simp [ne_of_gt (sub_pos.mpr hR)] <;> ring
+
 end BLT
