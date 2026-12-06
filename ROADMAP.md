@@ -1402,6 +1402,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   reindex `m = b.val + k d` (`ZMod d × ℤ ≃ ℤ`; `stdAddChar (q * b) = e^{2πi q.val b.val / d}`). For `f = oscPhi` the series is
   `2^{−1/4} gaussZak (r.val / d) ((−q).val / d)` (substitute `m = −r'` in `gaussZak`; `gauss = 2^{1/4} oscPhi`). The docstring must
   record this coordinate and sign convention against the paper's `Z f (m/d, n/d)`. File `BLTAudit/SampledZak.lean`.
+  - Being written by the formalize task since 2026-12-06 17:13 UTC (hourly task)
 - [ ] L6b. The sup bound for the finite Zak transform (estimated difficulty: low): `‖zak e q r‖ ≤ Real.sqrt (∑ j, ‖e j‖ ^ 2)` for
   every `e : ZMod (d * d) → ℂ` (triangle inequality, `‖stdAddChar _‖ = 1`, Cauchy–Schwarz over the `d` distinct points `b d + r`),
   hence `‖(d : ℂ) * zak e q r‖ ≤ d * √d * sampledNorm d e` (`sampledNorm`, L3e6), the paper's `sup |Z_d e| ≤ d ‖e‖_d` in these
