@@ -203,6 +203,8 @@ Near the zero, and integrals:
 - `perVec` (`S_d f` as a real vector), `finrank_oscR`, `periodize_oscCombo`, `perVec_combo`, `inner_perVec`, `form_bound_inner`, `le_add_div_of_mul_le`,
   `lowest_upper_abstract`, `second_upper_abstract` (min–max arithmetic), `sampled_eq_inner`, `lowest_upper` (`λ₀,d ≤ 2π + C h²`), `second_upper`
   (`λ₁,d ≤ 6π + C h²`) [L4e2, `OscillatorUpper`].
+- `oscLam0`, `oscLam1` (`λ₀,d`, `λ₁,d` of `oscQR d`), `OscLowerLimitsHyp`, `neZero_odd_sq` (instance `NeZero ((2k+1)(2k+1))`), `oscLam0_upper`, `oscLam1_upper`,
+  `mul_inv_sq_le_of_ceil` (`C h² ≤ ε` for `d ≥ ⌈C/ε⌉₊ + 1`), `osc_gap_of_lower` (the gap under `OscLowerLimitsHyp`) [L4h1, `OscillatorGapCond`].
 - `oscContinuumForm`, `osc_continuum_factorization`, `osc_continuum_lower` (factorization and the `2π` lower bound for real compactly supported C¹ functions) [L4f1, `OscillatorFactorization`].
 - `ground_substitution_deriv`, `ground_substitution_energy`, `ground_substitution_mean`, `ground_substitution_converse` (the substitution `u = oscPhi · w` on the test class) [L4f2, `GroundSubstitution`].
 - `weighted_mean_minimizes_sq`, `sq_sub_le_interval_deriv_energy`, `gauss_poincare` (sharp Gaussian Poincaré inequality on the test class) [L4f3, `GaussPoincare`].
@@ -1322,13 +1324,13 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   the open compactness step L4g, which an interactive session (Codex) is writing, and the extension of L4f4 to the limit class. So the
   arithmetic of the gap, which needs neither, is separated from the lower limits. Nothing was attempted; `BLTAudit/OscillatorGap.lean` is
   now the file of L4h3.
-- [ ] L4h1. The gap from the lower limits as a named hypothesis (estimated difficulty: moderate): with `μ` the eigenvalues of `oscQR d`
+- [x] L4h1. The gap from the lower limits as a named hypothesis (estimated difficulty: moderate): with `μ` the eigenvalues of `oscQR d`
   (L4e1; Mathlib sorts them decreasingly, so `λ₀,d = μ ⟨d² − 1, _⟩`, `λ₁,d = μ ⟨d² − 2, _⟩`, as in L4e2) and a named hypothesis
   `OscLowerLimitsHyp`: for every `ε > 0`, for all large odd `d`, `λ₀,d ≥ 2π − ε` and `λ₁,d ≥ 6π − ε`. Prove from it and `lowest_upper`,
   `second_upper` (L4e2): `λ₀,d → 2π` and `λ₁,d → 6π` along odd `d`, and a fixed `δ > 0` (for example `δ = 2π`) and `D` with
   `λ₀,d + δ ≤ μ i` for every odd `d ≥ D` and every `i ≠ ⟨d² − 1, _⟩` (`μ` is antitone, so `μ i ≥ λ₁,d`), the gap hypothesis of
   `eigvec_approx` (L5a). The docstring must say that the lower limits are assumed, not proved. File `BLTAudit/OscillatorGapCond.lean`.
-  - Being written by the formalize task since 2026-12-06 11:17 UTC (hourly task)
+  - Done 2026-12-06 11:36 UTC at 7ddfe8f: `oscLam0_upper`, `oscLam1_upper`, `mul_inv_sq_le_of_ceil`, `oscLam0_conv`, `oscLam1_conv`, `oscLam0_tendsto`, `oscLam1_tendsto`, `osc_gap_of_lower` (verified 924/924, first build). Proved as stated from the named hypothesis `OscLowerLimitsHyp` (for every `ε > 0` there is `D` with `λ₀,d ≥ 2π − ε` and `λ₁,d ≥ 6π − ε` for odd `d ≥ D`), with `oscLam0 d = μ ⟨d² − 1, _⟩`, `oscLam1 d = μ ⟨d² − 2, _⟩`: `|λ₀,d − 2π|, |λ₁,d − 6π| ≤ ε` for large odd `d` (and as limits of `k ↦ λ_{2k+1}`), and the gap `λ₀,d + 2π ≤ μ i` for `i ≠ ⟨d² − 1, _⟩` and odd `d ≥ D`, the hypothesis of `eigvec_approx` with `δ = 2π`. The lower limits are assumed, not proved (L4h2). The file imports `BLTAudit.MinMaxSecond` (L4c), `BLTAudit.OscillatorReal` (L4e1) and `BLTAudit.OscillatorUpper` (L4e2). Nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L4h2. The lower limits (estimated difficulty: very high; waits for L4g — leave it while L4g is claimed or open): `OscLowerLimitsHyp`
   of L4h1, from L4g applied to the normalized first two eigenvectors (and their orthogonal limits) and from the bounds of L4f4 extended
   to the limit class of L4g (L4f4 records that this extension needs a density argument or `H¹`, missing from this Mathlib; record what
