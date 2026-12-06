@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-06 14:40 UTC at commit `74cd24c4abca`.
+Checked 2026-12-06 14:50 UTC at commit `457152b3a3b8`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 924 of 924
+- Theorems verified with standard axioms only: 929 of 929
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -590,6 +590,11 @@ Checked 2026-12-06 14:40 UTC at commit `74cd24c4abca`.
 | BLTAudit/QuasimodePositive.lean | `BLT.one_add_sq_mul_quasiQ_pos` | verified (standard axioms only) |
 | BLTAudit/QuasimodePositive.lean | `BLT.corrected_state_pos` | verified (standard axioms only) |
 | BLTAudit/QuasimodePositive.lean | `BLT.corrected_state_pos_inv` | verified (standard axioms only) |
+| BLTAudit/QuasimodeReal.lean | `BLT.quasiU_ge_half` | verified (standard axioms only) |
+| BLTAudit/QuasimodeReal.lean | `BLT.quasiU_le_periodize` | verified (standard axioms only) |
+| BLTAudit/QuasimodeReal.lean | `BLT.sampled_norm_quasiU_ge` | verified (standard axioms only) |
+| BLTAudit/QuasimodeReal.lean | `BLT.quasiV_residual_entry` | verified (standard axioms only) |
+| BLTAudit/QuasimodeReal.lean | `BLT.quasimode_real` | verified (standard axioms only) |
 | BLTAudit/RealQuadForm.lean | `BLT.energy_ofReal` | verified (standard axioms only) |
 | BLTAudit/RealQuadForm.lean | `BLT.gStd_ofReal` | verified (standard axioms only) |
 | BLTAudit/RealQuadForm.lean | `BLT.sum_quad` | verified (standard axioms only) |

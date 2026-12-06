@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-06 14:40 UTC",
-  "commit": "74cd24c4abcad1c5bef6dd033391302dd1b79ecc",
+  "checked_at": "2026-12-06 14:50 UTC",
+  "commit": "457152b3a3b8e983963fd07ad9457cc28bc7ce6e",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 924,
-  "verified": 924,
+  "theorems": 929,
+  "verified": 929,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -5813,6 +5813,56 @@
     {
       "file": "BLTAudit/QuasimodePositive.lean",
       "theorem": "BLT.corrected_state_pos_inv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeReal.lean",
+      "theorem": "BLT.quasiU_ge_half",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeReal.lean",
+      "theorem": "BLT.quasiU_le_periodize",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeReal.lean",
+      "theorem": "BLT.sampled_norm_quasiU_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeReal.lean",
+      "theorem": "BLT.quasiV_residual_entry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeReal.lean",
+      "theorem": "BLT.quasimode_real",
       "axioms": [
         "propext",
         "Classical.choice",
