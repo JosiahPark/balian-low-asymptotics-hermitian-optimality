@@ -1340,7 +1340,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   factor 2), hence `u ∈ L² (ℝ)` and the centred step functions converge to `u` in `L² (ℝ)` along the subsequence of
   `osc_centered_step_local_limit` (uniform convergence on `[−m, m]` and the tail bound). Uses L4g1.
   File `BLTAudit/OscillatorCompactnessL2.lean`.
-  - Being written by the formalize task since 2026-12-03 19:24 UTC (Codex, verification/l4g; the claim of L4g, moved here at the split)
+  - Being written by the formalize task since 2026-12-06 18:07 UTC (Codex, verification/l4g2-physical-tail).
 - [ ] L4g3. Lower semicontinuity and inner products (estimated difficulty: very high; split when attempted): for the limit `u` of
   L4g2, `q₀ (u) ≤ liminf oscForm (d_n) (b_n)` (this needs a weak derivative of `u`: the difference quotients of the interpolants are
   bounded in `L²`; Mathlib has no Rellich–Kondrachov theorem and no `H¹ (ℝ)`, so record what is missing), and for two such families
