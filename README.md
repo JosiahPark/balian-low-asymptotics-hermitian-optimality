@@ -2,7 +2,7 @@
 
 This repository holds the note
 [*Relative asymptotic optimality of finite Hermite Gabor windows*](relative_asymptotic_optimality.pdf)
-(J. Park, 25 September 2026) and a Lean 4 + Mathlib (v4.35.0) project, `BLTAudit`, that checks the parts of
+(J. Park, 25 September 2026) and a Lean 4 + Mathlib (v4.36.0) project, `BLTAudit`, that checks the parts of
 it that can be checked today.
 
 The [axiom audit for commit `a59c77f`](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47692150687) verified **962 of 962 theorems**.
