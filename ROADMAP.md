@@ -159,6 +159,8 @@ Near the zero, and integrals:
 - `periodize` (`S_d f (j) = ∑_k f (j.val / d + k d)` on `ZMod (d * d)`), `tailTerm`, `tailConst` (`∑_{k ∈ ℤ} e^{−|k|/4}`), `summable_exp_abs_int`,
   `abs_le_exp_neg_sq` (`|f y| ≤ A (1 + y⁴) e^{−πy²}` ⟹ `|f y| ≤ A e^{−y²}`), `sub_one_mul_le_abs` (`(|k| − 1) d ≤ |x + k d|` for `0 ≤ x < d`),
   `summable_shift_terms`, `tail_sum_le` (tail `≤ A e^{1/4} e^{−d²/16} tailConst`), `periodize_tail_le` [L3d, `PeriodizationTail`].
+- `zakSplit`, `zakSplit_injective`, `zakSplit_surjective`, `tsum_zakSplit` (`∑_b ∑'_k g (b.val + k d) = ∑'_m g m` for summable `g : ℤ → ℂ`), `sampledZakTerm`,
+  `summable_sampledZakTerm`, `zak_periodize` (`zak (S_d f) q r = (√d)⁻¹ ∑'_m f (r.val/d + m) e^{2πi m q/d}`), `gaussZak_eq_sampledZak`, `zak_periodize_oscPhi` [L6a, `SampledZak`].
 - `polyPhi` (`P(y) e^{−πy²}` for `P : Polynomial ℝ`), `phiStep` (`P′ − 2πXP`), `polyChain` (`phiStep^[k] P`), `hasDerivAt_polyPhi`,
   `hasDerivAt_polyChain` (`(polyPhi (polyChain P k))′ = polyPhi (polyChain P (k+1))`), `polyPhi_centred_difference` (L3b for `polyPhi P`),
   `polyPhi_chain_succ_eq` (identify a chain step by `HasDerivAt.unique`), `qPoly`, `eval_qPoly` (`quasiQ` as a polynomial), `polyPhi_chain_one_four`,
@@ -1396,13 +1398,13 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   an exact identity, an elementary bound, the Zak transform of the correction `h² ψ` and the assembly with L5b, too much for one file.
   The first three need nothing from L5. (L5 still reads `- [ ]` although it was split into L5a, L5b on 2026-12-03; left as it is.)
   Nothing was attempted; `BLTAudit/ZakApproxProof.lean` is now the file of L6d.
-- [ ] L6a. The sampled Zak identity (A8) (estimated difficulty: moderate): for `f : ℝ → ℝ` with `k ↦ f (x + k)` summable over `ℤ`
+- [x] L6a. The sampled Zak identity (A8) (estimated difficulty: moderate): for `f : ℝ → ℝ` with `k ↦ f (x + k)` summable over `ℤ`
   (Gaussian decay; reuse the summability lemmas of `PeriodizationTail`), `zak (fun j => (periodize d f j : ℂ)) q r =
   (√d)⁻¹ · ∑' m : ℤ, f (r.val / d + m) · e^{2πi m q.val / d}`: write `j = b d + r`, so `(j.val : ℝ) / d = r.val / d + b.val`, and
   reindex `m = b.val + k d` (`ZMod d × ℤ ≃ ℤ`; `stdAddChar (q * b) = e^{2πi q.val b.val / d}`). For `f = oscPhi` the series is
   `2^{−1/4} gaussZak (r.val / d) ((−q).val / d)` (substitute `m = −r'` in `gaussZak`; `gauss = 2^{1/4} oscPhi`). The docstring must
   record this coordinate and sign convention against the paper's `Z f (m/d, n/d)`. File `BLTAudit/SampledZak.lean`.
-  - Being written by the formalize task since 2026-12-06 17:13 UTC (hourly task)
+  - Done 2026-12-06 17:45 UTC at 1049122: `zakSplit_injective`, `zakSplit_surjective`, `tsum_zakSplit`, `summable_sampledZakTerm`, `zak_periodize_block`, `zak_periodize`, `gaussZak_eq_sampledZak`, `zak_periodize_oscPhi` (verified 950/950, second build: the first failed on the anonymous constructor of the pair in `zakSplit_surjective`). Proved as stated, with `sampledZakTerm d f x q m = f (x + m) e^{2πi m q / d}` and the summability hypothesis on `m ↦ f (r.val / d + m)` over `ℤ` (`zak_periodize`); `tsum_zakSplit` reindexes by the bijection `(b, k) ↦ b.val + k d`. For the Gaussian, `2^{1/4} √d · zak (S_d oscPhi) q r = gaussZak (r.val / d) ((−q).val / d)` (`zak_periodize_oscPhi`; summability from `summable_shift_of_gauss`). Convention: `zak` takes frequency `q` first and position `r` second, `gaussZak` position first with frequency `−q`, as in H10. The file imports `BLTAudit.PeriodizationTail` (L3d), `BLTAudit.FiniteZakModulation` (A3c), `BLTAudit.FiniteZakUnitary` (A3a), `BLTAudit.OscillatorGaussian` (D1) and `BLTAudit.OscillatorResidual` (L3e6). Not proved here: L6b–L6d; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L6b. The sup bound for the finite Zak transform (estimated difficulty: low): `‖zak e q r‖ ≤ Real.sqrt (∑ j, ‖e j‖ ^ 2)` for
   every `e : ZMod (d * d) → ℂ` (triangle inequality, `‖stdAddChar _‖ = 1`, Cauchy–Schwarz over the `d` distinct points `b d + r`),
   hence `‖(d : ℂ) * zak e q r‖ ≤ d * √d * sampledNorm d e` (`sampledNorm`, L3e6), the paper's `sup |Z_d e| ≤ d ‖e‖_d` in these
