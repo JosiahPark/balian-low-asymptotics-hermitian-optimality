@@ -1435,6 +1435,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   (`PointwiseResidual`), `‖√d · zak (quasiV d) q r − 2^{−1/4} gaussZak (r.val / d) ((−q).val / d)‖ ≤ C h²` for all `q r` and `d ≥ 1`,
   from `∑' m |quasiPsi (x + m)| ≤ C` for `x ∈ [0, 1]` (`quasiPsi` is a polynomial times `oscPhi`; `PolyGaussBound`).
   File `BLTAudit/QuasimodeZak.lean`.
+  - Being written by the formalize task since 2026-12-06 19:12 UTC (hourly task)
 - [ ] L6d. [HA] from the ground vector (estimated difficulty: high; split when attempted): `ZakApproxHyp C` (H10) for some `C`, from
   L5b4 (`groundC d` is a nonzero multiple of the ground vector `± b₀` of L5b), L6b applied to the difference of the normalized
   `groundC d` and `w_d`, and L6c, with `c_d` a nonzero multiple of `√d · ‖quasiVR d‖`; check that the powers of `d` give `C / d²`
