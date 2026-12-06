@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-06 18:26 UTC at commit `3317273961a4`.
+Checked 2026-12-06 18:38 UTC at commit `76ddfcbca7d0`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 950 of 950
+- Theorems verified with standard axioms only: 955 of 955
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -946,6 +946,11 @@ Checked 2026-12-06 18:26 UTC at commit `3317273961a4`.
 | BLTAudit/ZakSeams.lean | `BLT.mag_mul_zeta_q_succ` | verified (standard axioms only) |
 | BLTAudit/ZakSeams.lean | `BLT.norm_sq_zeta_r_edge` | verified (standard axioms only) |
 | BLTAudit/ZakSeams.lean | `BLT.norm_sq_zeta_q_edge` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.norm_zak_sq_le` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.norm_zak_le` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.sqrt_mul_sampledNorm` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.norm_zak_le_sampledNorm` | verified (standard axioms only) |
+| BLTAudit/ZakSupBound.lean | `BLT.norm_natCast_mul_zak_le` | verified (standard axioms only) |
 | BLTAudit/ZakTheta.lean | `BLT.ofReal_mul_exp_mul_exp_eq` | verified (standard axioms only) |
 | BLTAudit/ZakTheta.lean | `BLT.gaussZak_term_aux` | verified (standard axioms only) |
 | BLTAudit/ZakTheta.lean | `BLT.gaussZak_term_eq` | verified (standard axioms only) |
