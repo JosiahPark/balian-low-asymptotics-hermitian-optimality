@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-06 16:20 UTC",
-  "commit": "b8b8c9ce960a114160fe1f568e0876a1a2dddb16",
+  "checked_at": "2026-12-06 16:37 UTC",
+  "commit": "ae1272afd2603db882919a1ed75c289769e10efa",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 933,
-  "verified": 933,
+  "theorems": 942,
+  "verified": 942,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4183,6 +4183,96 @@
     {
       "file": "BLTAudit/OscillatorContinuumGap.lean",
       "theorem": "BLT.osc_continuum_test_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorEigenvector.lean",
+      "theorem": "BLT.inner_oscQR_self",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorEigenvector.lean",
+      "theorem": "BLT.inner_oscB0_self",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorEigenvector.lean",
+      "theorem": "BLT.inner_oscB0s_self",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorEigenvector.lean",
+      "theorem": "BLT.isGround_oscB0s",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorEigenvector.lean",
+      "theorem": "BLT.quasiVR_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorEigenvector.lean",
+      "theorem": "BLT.quasiWR_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorEigenvector.lean",
+      "theorem": "BLT.oscB0s_eq_ground",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorEigenvector.lean",
+      "theorem": "BLT.sampledNorm_sqrt_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorEigenvector.lean",
+      "theorem": "BLT.ground_approx",
       "axioms": [
         "propext",
         "Classical.choice",

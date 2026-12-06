@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-06 16:20 UTC at commit `b8b8c9ce960a`.
+Checked 2026-12-06 16:37 UTC at commit `ae1272afd260`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 933 of 933
+- Theorems verified with standard axioms only: 942 of 942
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -427,6 +427,15 @@ Checked 2026-12-06 16:20 UTC at commit `b8b8c9ce960a`.
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_tail_selection_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_cell_radius_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | verified (standard axioms only) |
+| BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscQR_self` | verified (standard axioms only) |
+| BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscB0_self` | verified (standard axioms only) |
+| BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscB0s_self` | verified (standard axioms only) |
+| BLTAudit/OscillatorEigenvector.lean | `BLT.isGround_oscB0s` | verified (standard axioms only) |
+| BLTAudit/OscillatorEigenvector.lean | `BLT.quasiVR_pos` | verified (standard axioms only) |
+| BLTAudit/OscillatorEigenvector.lean | `BLT.quasiWR_pos` | verified (standard axioms only) |
+| BLTAudit/OscillatorEigenvector.lean | `BLT.oscB0s_eq_ground` | verified (standard axioms only) |
+| BLTAudit/OscillatorEigenvector.lean | `BLT.sampledNorm_sqrt_mul` | verified (standard axioms only) |
+| BLTAudit/OscillatorEigenvector.lean | `BLT.ground_approx` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | verified (standard axioms only) |
 | BLTAudit/OscillatorGapCond.lean | `BLT.oscLam0_upper` | verified (standard axioms only) |
