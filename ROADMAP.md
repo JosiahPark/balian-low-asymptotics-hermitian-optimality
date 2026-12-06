@@ -1314,10 +1314,26 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   - [Run 520](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47558163907) verified `osc_centered_partial_cells_mass_le` at `d175238`. For finitely many distinct integer-indexed cells, the mass over the union of measurable pieces inside the centered period is bounded by the sum of the full sampled cell masses. The remaining tail estimate requires relating the covering indices to the discrete moment bound.
   - [Run 529](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47576292110) verified `osc_centered_tail_selection_le` at `e02af0d`. For measurable pieces of finitely many centered cells with distinct residues and sampled radii at least `R > 0`, their total squared mass is at most `C/(16 R²)` under a form bound `C`. Covering the entire physical tail, including the periodic seam, remains open.
   - [Run 534](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47577598193) verified `osc_centered_cell_radius_le` at `fadb705` (916/916). For every positive integer `d` and `−d/2 ≤ x < d/2`, the sampled circular radius of the cell containing `x` is at least `|x| − 1/d`, including at the periodic seam. Summing the full tail while accounting for repeated residues at the seam remains open.
-- [ ] L4h. The gap (A4), the statement of L4 (estimated difficulty: moderate once L4a–L4g are done): `λ₀,d → 2π` and `λ₁,d → 6π`
+- [-] L4h. The gap (A4), the statement of L4 (estimated difficulty: moderate once L4a–L4g are done): `λ₀,d → 2π` and `λ₁,d → 6π`
   along odd `d` (L4e for the upper bounds; L4f and L4g, applied to the first two eigenvectors and their orthogonal limits, for the
   lower bounds), hence for large odd `d` every eigenvalue of `Q_d` other than the lowest is at least `Λ_d + δ` for a fixed `δ > 0`.
-  File `BLTAudit/OscillatorGap.lean`.
+  File `BLTAudit/OscillatorGap.lean`. (split into L4h1, L4h2, L4h3)
+  - Split 2026-12-06 07:20 UTC (hourly task). The upper bounds are done (L4e: `lowest_upper`, `second_upper`), but the lower limits need
+  the open compactness step L4g, which an interactive session (Codex) is writing, and the extension of L4f4 to the limit class. So the
+  arithmetic of the gap, which needs neither, is separated from the lower limits. Nothing was attempted; `BLTAudit/OscillatorGap.lean` is
+  now the file of L4h3.
+- [ ] L4h1. The gap from the lower limits as a named hypothesis (estimated difficulty: moderate): with `μ` the eigenvalues of `oscQR d`
+  (L4e1; Mathlib sorts them decreasingly, so `λ₀,d = μ ⟨d² − 1, _⟩`, `λ₁,d = μ ⟨d² − 2, _⟩`, as in L4e2) and a named hypothesis
+  `OscLowerLimitsHyp`: for every `ε > 0`, for all large odd `d`, `λ₀,d ≥ 2π − ε` and `λ₁,d ≥ 6π − ε`. Prove from it and `lowest_upper`,
+  `second_upper` (L4e2): `λ₀,d → 2π` and `λ₁,d → 6π` along odd `d`, and a fixed `δ > 0` (for example `δ = 2π`) and `D` with
+  `λ₀,d + δ ≤ μ i` for every odd `d ≥ D` and every `i ≠ ⟨d² − 1, _⟩` (`μ` is antitone, so `μ i ≥ λ₁,d`), the gap hypothesis of
+  `eigvec_approx` (L5a). The docstring must say that the lower limits are assumed, not proved. File `BLTAudit/OscillatorGapCond.lean`.
+- [ ] L4h2. The lower limits (estimated difficulty: very high; waits for L4g — leave it while L4g is claimed or open): `OscLowerLimitsHyp`
+  of L4h1, from L4g applied to the normalized first two eigenvectors (and their orthogonal limits) and from the bounds of L4f4 extended
+  to the limit class of L4g (L4f4 records that this extension needs a density argument or `H¹`, missing from this Mathlib; record what
+  is still missing when attempted). File `BLTAudit/OscillatorLowerLimits.lean`.
+- [ ] L4h3. The statement of L4 (estimated difficulty: low once L4h1 and L4h2 are done): L4h1 with the hypothesis discharged by L4h2,
+  so the gap of L4 holds with no named hypothesis. File `BLTAudit/OscillatorGap.lean`.
 - [ ] L5. Quantitative eigenvector approximation (A7) (estimated difficulty: high): an abstract step for a
   real symmetric operator with a simple lowest eigenvalue, unit ground vector `h`, the rest of the
   spectrum at distance `≥ δ` from `Λ`, and a unit `w` with `‖(Q − Λ) w‖ ≤ ε` and `⟨w, h⟩ ≥ 0`:
