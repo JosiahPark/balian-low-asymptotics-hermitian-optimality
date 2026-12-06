@@ -73,7 +73,7 @@ theorem zakSplit_surjective : Function.Surjective (zakSplit d) := by
   have hn : (m % d).toNat < d := by
     have h2 : (((m % d).toNat : ℕ) : ℤ) < d := by rw [h1]; exact hlt
     exact_mod_cast h2
-  refine ⟨(((m % d).toNat : ℕ) : ZMod d), m / d, ?_⟩
+  refine ⟨((((m % d).toNat : ℕ) : ZMod d), m / d), ?_⟩
   simp only [zakSplit]
   rw [ZMod.val_cast_of_lt hn, h1]
   exact Int.emod_add_ediv_mul m d
