@@ -1328,6 +1328,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `second_upper` (L4e2): `λ₀,d → 2π` and `λ₁,d → 6π` along odd `d`, and a fixed `δ > 0` (for example `δ = 2π`) and `D` with
   `λ₀,d + δ ≤ μ i` for every odd `d ≥ D` and every `i ≠ ⟨d² − 1, _⟩` (`μ` is antitone, so `μ i ≥ λ₁,d`), the gap hypothesis of
   `eigvec_approx` (L5a). The docstring must say that the lower limits are assumed, not proved. File `BLTAudit/OscillatorGapCond.lean`.
+  - Being written by the formalize task since 2026-12-06 11:17 UTC (hourly task)
 - [ ] L4h2. The lower limits (estimated difficulty: very high; waits for L4g — leave it while L4g is claimed or open): `OscLowerLimitsHyp`
   of L4h1, from L4g applied to the normalized first two eigenvectors (and their orthogonal limits) and from the bounds of L4f4 extended
   to the limit class of L4g (L4f4 records that this extension needs a density argument or `H¹`, missing from this Mathlib; record what
