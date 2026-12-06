@@ -60,8 +60,8 @@ theorem zak_zakInv (G : ZMod d → ZMod d → ℂ) (q r : ZMod d) : zak (zakInv 
         ∑ b : ZMod d, ZMod.stdAddChar (b * q) * zakInv G (zakIndex d (b, r))
       = ((Real.sqrt (d : ℝ) : ℝ) : ℂ)⁻¹ * ∑ b : ZMod d, ((Real.sqrt (d : ℝ) : ℝ) : ℂ)⁻¹ *
           (ZMod.stdAddChar (-(b * -q)) * ∑ x : ZMod d, ZMod.stdAddChar (b * x) * G (-x) r) := by
-        congr 1
-        refine Finset.sum_congr rfl fun b _ => ?_
+        refine congrArg (fun s : ℂ => ((Real.sqrt (d : ℝ) : ℝ) : ℂ)⁻¹ * s)
+          (Finset.sum_congr rfl fun b _ => ?_)
         rw [zakInv_zakIndex, show -(b * -q) = b * q by ring]
         ring
     _ = ((Real.sqrt (d : ℝ) : ℝ) : ℂ)⁻¹ * (((Real.sqrt (d : ℝ) : ℝ) : ℂ)⁻¹ *
@@ -72,7 +72,7 @@ theorem zak_zakInv (G : ZMod d → ZMod d → ℂ) (q r : ZMod d) : zak (zakInv 
           ((d : ℂ) * G (-(-q)) r)) := by
         rw [hinv]
     _ = G q r := by
-        rw [neg_neg, ← mul_assoc, ← mul_assoc, dft_norm_sq (N := d), one_mul]
+        rw [neg_neg q, ← mul_assoc, ← mul_assoc, dft_norm_sq (N := d), one_mul]
 
 /-- **H1.** The phase map `ph w = w / |w|` (and `ph 0 = 0`). -/
 def ph (w : ℂ) : ℂ := w / ((‖w‖ : ℝ) : ℂ)
