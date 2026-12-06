@@ -1381,6 +1381,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   (`lowest_mul_norm_sq_le`, L4c, with equality at `b₀`) makes `b₀` a minimizer of `quadR` on the unit sphere, so `b₀ = ± w`
   (`isGround_unique`), and the sign is `+` because `w_d > 0` and `w > 0`; rescaled to `‖·‖_d`-unit vectors, `‖h_d − w_d‖_d ≤ C h⁴`
   for large odd `d`, still under `OscLowerLimitsHyp`. File `BLTAudit/OscillatorEigenvector.lean`.
+  - Being written by the formalize task since 2026-12-06 16:20 UTC (hourly task)
 - [ ] L5b4. L5b with no named hypothesis (estimated difficulty: low once L4h2 and L5b3 are done): L5b3 with `OscLowerLimitsHyp`
   discharged by L4h2. File `BLTAudit/OscillatorEigenvectorUncond.lean`.
 - [-] L6. The uniform Zak approximation [HA] (A8)–(A9) (estimated difficulty: very high): the exact
