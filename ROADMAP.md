@@ -205,6 +205,9 @@ Near the zero, and integrals:
   (`λ₁,d ≤ 6π + C h²`) [L4e2, `OscillatorUpper`].
 - `quasiVR`, `quasiWR` (the quasimode `w_d` as a real unit vector), `quasiU_ge_half` (`oscPhi/2 ≤ quasiU h` for `0 ≤ h ≤ 1`), `quasiU_le_periodize`,
   `sampled_norm_quasiU_ge`, `quasiV_residual_entry` (the complex residual of L3e6 is real), `quasimode_real` (`‖oscQR d w_d − Λ_d w_d‖ ≤ C h⁴`) [L5b1, `QuasimodeReal`].
+- `oscI0` (the index `⟨d² − 1, _⟩` of the lowest eigenvalue of `oscQR d`), `oscB0` (Mathlib's unit eigenvector there), `oscB0s` (`± oscB0`, with
+  `⟪± b₀, w_d⟫ ≥ 0`), `norm_oscB0`, `norm_oscB0s`, `inner_oscB0s_nonneg`; `quasimode_approx` (`‖w_d − ± b₀‖ ≤ C h⁴` for large odd `d`, from
+  `OscLowerLimitsHyp`) [L5b2, `QuasimodeApprox`].
 - `oscLam0`, `oscLam1` (`λ₀,d`, `λ₁,d` of `oscQR d`), `OscLowerLimitsHyp`, `neZero_odd_sq` (instance `NeZero ((2k+1)(2k+1))`), `oscLam0_upper`, `oscLam1_upper`,
   `mul_inv_sq_le_of_ceil` (`C h² ≤ ε` for `d ≥ ⌈C/ε⌉₊ + 1`), `osc_gap_of_lower` (the gap under `OscLowerLimitsHyp`) [L4h1, `OscillatorGapCond`].
 - `oscContinuumForm`, `osc_continuum_factorization`, `osc_continuum_lower` (factorization and the `2π` lower bound for real compactly supported C¹ functions) [L4f1, `OscillatorFactorization`].
@@ -1367,12 +1370,12 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   with `sampled_norm_oscPhi_ge` (L4d2), or directly from the positivity `corrected_state_pos_inv` (L2a) and `oscPhi_le_periodize`
   (L4d2) on one block. File `BLTAudit/QuasimodeReal.lean`.
   - Done 2026-12-06 14:50 UTC at 457152b: `quasiU_ge_half`, `quasiU_le_periodize`, `sampled_norm_quasiU_ge`, `quasiV_residual_entry`, `quasimode_real` (verified 929/929, first build). Proved as stated with `D = 1` (every `d ≥ 1`) and `C = C₀ / (e^{−π}/2)`, `C₀` of `oscillator_residual`: `quasiVR d = perVec d (quasiU (1/d))`, `quasiWR d = ‖quasiVR d‖⁻¹ • quasiVR d` (needs `[NeZero (d * d)]`). The lower bound `h ‖quasiVR d‖² ≥ (e^{−π}/2)²` comes from `quasiU ≥ oscPhi/2` (`quasiQ_ge`, `π ≤ 4`) on the `d` nodes in `[0, 1]` (`block_sum_sq_ge`), not from `sampled_norm_oscPhi_ge`. The file imports `BLTAudit.QuasimodePositive`, `BLTAudit.SampledNormLower`, `BLTAudit.OscillatorResidual`, `BLTAudit.OscillatorReal` and `BLTAudit.OscillatorUpper`. Not proved here: L5b2–L5b4; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L5b2. The approximation under the lower limits (estimated difficulty: moderate): from `OscLowerLimitsHyp` (L4h1), for odd `d ≥ D`,
+- [x] L5b2. The approximation under the lower limits (estimated difficulty: moderate): from `OscLowerLimitsHyp` (L4h1), for odd `d ≥ D`,
   with `b₀` the eigenvector of `oscQR d` at `⟨d² − 1, _⟩` (`eigenvectorBasis`, as in L4e2) multiplied by the sign of `⟪b₀, w_d⟫`:
   `‖w_d − ± b₀‖ ≤ C h⁴`, by `eigvec_approx` (L5a) with `Λ = Λ_d`, `δ = 2π`; the gap `Λ_d + 2π ≤ μ_i` for `i ≠ ⟨d² − 1, _⟩` holds since
   `Λ_d ≤ 2π`, `μ_i ≥ λ₁,d` (`second_le_eigenvalues`, L4c) and `λ₁,d ≥ 6π − π` (the hypothesis). The docstring must say that the lower
   limits are assumed. File `BLTAudit/QuasimodeApprox.lean`.
-  - Being written by the formalize task since 2026-12-06 15:16 UTC (hourly task)
+  - Done 2026-12-06 15:35 UTC at cbb8118: `norm_oscB0`, `norm_oscB0s`, `inner_oscB0s_nonneg`, `quasimode_approx` (verified 933/933, second build: the first failed on one `rw` in the negative-sign case, fixed by stating the type of the intermediate bound). Proved as stated from the named hypothesis `OscLowerLimitsHyp`, with `oscI0 d = ⟨d² − 1, _⟩`, `oscB0 d` the eigenvector of `oscQR d` there and `oscB0s d = ± oscB0 d` (the sign making `⟪± b₀, w_d⟫ ≥ 0`): there are `C ≥ 0` and `D` with `‖quasiWR d − oscB0s d‖ ≤ C h⁴` for odd `d ≥ D`; `C = C₁/π` with `C₁` of `quasimode_real`, `D = max D₁ 2` with `D₁` of the hypothesis at `ε = π`. When `⟪b₀, w_d⟫ < 0`, `eigvec_approx` is applied to `−w_d`. The lower limits are assumed, not proved (L4h2). The file imports `BLTAudit.MinMaxSecond` (L4c), `BLTAudit.EigvecApprox` (L5a), `BLTAudit.OscillatorGapCond` (L4h1) and `BLTAudit.QuasimodeReal` (L5b1). Not proved here: L5b3–L5b4; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
 - [ ] L5b3. The statement of L5b under the lower limits (estimated difficulty: high): the lowest eigenvector `± b₀` of L5b2, with the
   sign making `⟪± b₀, w_d⟫ ≥ 0`, is the positive minimizer `w` of `ground_state` (D4c) for `N = d²`: `⟪u, oscQR d u⟫ ≥ λ₀,d ‖u‖²`
   (`lowest_mul_norm_sq_le`, L4c, with equality at `b₀`) makes `b₀` a minimizer of `quadR` on the unit sphere, so `b₀ = ± w`
