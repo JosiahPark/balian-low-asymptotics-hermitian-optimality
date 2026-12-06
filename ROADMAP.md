@@ -1377,10 +1377,33 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   for large odd `d`, still under `OscLowerLimitsHyp`. File `BLTAudit/OscillatorEigenvector.lean`.
 - [ ] L5b4. L5b with no named hypothesis (estimated difficulty: low once L4h2 and L5b3 are done): L5b3 with `OscLowerLimitsHyp`
   discharged by L4h2. File `BLTAudit/OscillatorEigenvectorUncond.lean`.
-- [ ] L6. The uniform Zak approximation [HA] (A8)–(A9) (estimated difficulty: very high): the exact
+- [-] L6. The uniform Zak approximation [HA] (A8)–(A9) (estimated difficulty: very high): the exact
   identity `Z_d S_d f (m, n) = Z f (m/d, n/d)` (A8), the bound `sup |Z_d e| ≤ d ‖e‖_d` (Cauchy–Schwarz),
   and with L5 and the boundedness of `Z ψ` on the unit square, `ZakApproxHyp C` for some `C` in the
-  coordinates of H10 (`d · zak g_d q r` against `F (r/d, (−q)/d)`). File `BLTAudit/ZakApproxProof.lean`.
+  coordinates of H10 (`d · zak g_d q r` against `F (r/d, (−q)/d)`). File `BLTAudit/ZakApproxProof.lean`. (split into L6a, L6b, L6c, L6d)
+  - Split 2026-12-06 14:45 UTC (hourly task). L4g is claimed by an interactive session (Codex), with L4h2–L4h3 waiting for it, and
+  L5b1 is claimed by the formalize task (since 13:12 UTC), with L5b2–L5b4 built on its `w_d`; L6 was the first item left, but it joins
+  an exact identity, an elementary bound, the Zak transform of the correction `h² ψ` and the assembly with L5b, too much for one file.
+  The first three need nothing from L5. (L5 still reads `- [ ]` although it was split into L5a, L5b on 2026-12-03; left as it is.)
+  Nothing was attempted; `BLTAudit/ZakApproxProof.lean` is now the file of L6d.
+- [ ] L6a. The sampled Zak identity (A8) (estimated difficulty: moderate): for `f : ℝ → ℝ` with `k ↦ f (x + k)` summable over `ℤ`
+  (Gaussian decay; reuse the summability lemmas of `PeriodizationTail`), `zak (fun j => (periodize d f j : ℂ)) q r =
+  (√d)⁻¹ · ∑' m : ℤ, f (r.val / d + m) · e^{2πi m q.val / d}`: write `j = b d + r`, so `(j.val : ℝ) / d = r.val / d + b.val`, and
+  reindex `m = b.val + k d` (`ZMod d × ℤ ≃ ℤ`; `stdAddChar (q * b) = e^{2πi q.val b.val / d}`). For `f = oscPhi` the series is
+  `2^{−1/4} gaussZak (r.val / d) ((−q).val / d)` (substitute `m = −r'` in `gaussZak`; `gauss = 2^{1/4} oscPhi`). The docstring must
+  record this coordinate and sign convention against the paper's `Z f (m/d, n/d)`. File `BLTAudit/SampledZak.lean`.
+- [ ] L6b. The sup bound for the finite Zak transform (estimated difficulty: low): `‖zak e q r‖ ≤ Real.sqrt (∑ j, ‖e j‖ ^ 2)` for
+  every `e : ZMod (d * d) → ℂ` (triangle inequality, `‖stdAddChar _‖ = 1`, Cauchy–Schwarz over the `d` distinct points `b d + r`),
+  hence `‖(d : ℂ) * zak e q r‖ ≤ d * √d * sampledNorm d e` (`sampledNorm`, L3e6), the paper's `sup |Z_d e| ≤ d ‖e‖_d` in these
+  normalizations. File `BLTAudit/ZakSupBound.lean`.
+- [ ] L6c. The Zak transform of the corrected Gaussian (estimated difficulty: moderate): with L6a for `quasiU h = oscPhi + h² quasiPsi`
+  (`PointwiseResidual`), `‖√d · zak (quasiV d) q r − 2^{−1/4} gaussZak (r.val / d) ((−q).val / d)‖ ≤ C h²` for all `q r` and `d ≥ 1`,
+  from `∑' m |quasiPsi (x + m)| ≤ C` for `x ∈ [0, 1]` (`quasiPsi` is a polynomial times `oscPhi`; `PolyGaussBound`).
+  File `BLTAudit/QuasimodeZak.lean`.
+- [ ] L6d. [HA] from the ground vector (estimated difficulty: high; split when attempted): `ZakApproxHyp C` (H10) for some `C`, from
+  L5b4 (`groundC d` is a nonzero multiple of the ground vector `± b₀` of L5b), L6b applied to the difference of the normalized
+  `groundC d` and `w_d`, and L6c, with `c_d` a nonzero multiple of `√d · ‖quasiVR d‖`; check that the powers of `d` give `C / d²`
+  (L6c contributes `C h²`, L6b turns `C h⁴` into `C d^{3/2} h⁴`). File `BLTAudit/ZakApproxProof.lean`.
 - [ ] L7. Discharge the finite-Hermite hypotheses (estimated difficulty: low): [HA] unconditionally (L6),
   hence [HN] (H10), [HWpt] (L1, with K3 or under [HZ]) and [HW] (H17), and `HermiteHyp` (H3) from [HV₂]
   alone. File `BLTAudit/DischargeHA.lean`.
