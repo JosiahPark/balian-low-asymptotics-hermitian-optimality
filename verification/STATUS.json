@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-06 19:23 UTC",
-  "commit": "891871adca9a77556ef6b93043282d17841fcb91",
+  "checked_at": "2026-12-06 19:39 UTC",
+  "commit": "a59c77fb90d45eddbb799af27e9351753076da1f",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 955,
-  "verified": 955,
+  "theorems": 962,
+  "verified": 962,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4181,6 +4181,26 @@
       "status": "verified (standard axioms only)"
     },
     {
+      "file": "BLTAudit/OscillatorCompactnessL2.lean",
+      "theorem": "BLT.osc_centered_tail_cell_cover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorCompactnessL2.lean",
+      "theorem": "BLT.osc_centered_physical_tail_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
       "file": "BLTAudit/OscillatorContinuumGap.lean",
       "theorem": "BLT.osc_continuum_test_bounds",
       "axioms": [
@@ -5993,6 +6013,56 @@
     {
       "file": "BLTAudit/QuasimodeReal.lean",
       "theorem": "BLT.quasimode_real",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeZak.lean",
+      "theorem": "BLT.norm_sampledZakTerm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeZak.lean",
+      "theorem": "BLT.sampledZakTerm_quasiU",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeZak.lean",
+      "theorem": "BLT.sampleWeight_le_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeZak.lean",
+      "theorem": "BLT.quasiPsi_shift_tsum_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuasimodeZak.lean",
+      "theorem": "BLT.quasiV_zak_approx",
       "axioms": [
         "propext",
         "Classical.choice",

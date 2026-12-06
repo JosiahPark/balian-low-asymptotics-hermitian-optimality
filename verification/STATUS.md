@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-06 19:23 UTC at commit `891871adca9a`.
+Checked 2026-12-06 19:39 UTC at commit `a59c77fb90d4`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 955 of 955
+- Theorems verified with standard axioms only: 962 of 962
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -426,6 +426,8 @@ Checked 2026-12-06 19:23 UTC at commit `891871adca9a`.
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_partial_cells_mass_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_tail_selection_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorCompactness.lean | `BLT.osc_centered_cell_radius_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactnessL2.lean | `BLT.osc_centered_tail_cell_cover` | verified (standard axioms only) |
+| BLTAudit/OscillatorCompactnessL2.lean | `BLT.osc_centered_physical_tail_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | verified (standard axioms only) |
 | BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscQR_self` | verified (standard axioms only) |
 | BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscB0_self` | verified (standard axioms only) |
@@ -608,6 +610,11 @@ Checked 2026-12-06 19:23 UTC at commit `891871adca9a`.
 | BLTAudit/QuasimodeReal.lean | `BLT.sampled_norm_quasiU_ge` | verified (standard axioms only) |
 | BLTAudit/QuasimodeReal.lean | `BLT.quasiV_residual_entry` | verified (standard axioms only) |
 | BLTAudit/QuasimodeReal.lean | `BLT.quasimode_real` | verified (standard axioms only) |
+| BLTAudit/QuasimodeZak.lean | `BLT.norm_sampledZakTerm` | verified (standard axioms only) |
+| BLTAudit/QuasimodeZak.lean | `BLT.sampledZakTerm_quasiU` | verified (standard axioms only) |
+| BLTAudit/QuasimodeZak.lean | `BLT.sampleWeight_le_two` | verified (standard axioms only) |
+| BLTAudit/QuasimodeZak.lean | `BLT.quasiPsi_shift_tsum_le` | verified (standard axioms only) |
+| BLTAudit/QuasimodeZak.lean | `BLT.quasiV_zak_approx` | verified (standard axioms only) |
 | BLTAudit/RealQuadForm.lean | `BLT.energy_ofReal` | verified (standard axioms only) |
 | BLTAudit/RealQuadForm.lean | `BLT.gStd_ofReal` | verified (standard axioms only) |
 | BLTAudit/RealQuadForm.lean | `BLT.sum_quad` | verified (standard axioms only) |
