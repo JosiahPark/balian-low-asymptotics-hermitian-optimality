@@ -1345,7 +1345,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   is still missing when attempted). File `BLTAudit/OscillatorLowerLimits.lean`.
 - [ ] L4h3. The statement of L4 (estimated difficulty: low once L4h1 and L4h2 are done): L4h1 with the hypothesis discharged by L4h2,
   so the gap of L4 holds with no named hypothesis. File `BLTAudit/OscillatorGap.lean`.
-- [ ] L5. Quantitative eigenvector approximation (A7) (estimated difficulty: high): an abstract step for a
+- [-] L5. Quantitative eigenvector approximation (A7) (estimated difficulty: high): an abstract step for a
   real symmetric operator with a simple lowest eigenvalue, unit ground vector `h`, the rest of the
   spectrum at distance `≥ δ` from `Λ`, and a unit `w` with `‖(Q − Λ) w‖ ≤ ε` and `⟨w, h⟩ ≥ 0`:
   `‖w − h‖ ≤ C ε / δ`; then with L3, L4 and the positive ground vector of D4c,
