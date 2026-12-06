@@ -1372,6 +1372,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `‖w_d − ± b₀‖ ≤ C h⁴`, by `eigvec_approx` (L5a) with `Λ = Λ_d`, `δ = 2π`; the gap `Λ_d + 2π ≤ μ_i` for `i ≠ ⟨d² − 1, _⟩` holds since
   `Λ_d ≤ 2π`, `μ_i ≥ λ₁,d` (`second_le_eigenvalues`, L4c) and `λ₁,d ≥ 6π − π` (the hypothesis). The docstring must say that the lower
   limits are assumed. File `BLTAudit/QuasimodeApprox.lean`.
+  - Being written by the formalize task since 2026-12-06 15:16 UTC (hourly task)
 - [ ] L5b3. The statement of L5b under the lower limits (estimated difficulty: high): the lowest eigenvector `± b₀` of L5b2, with the
   sign making `⟪± b₀, w_d⟫ ≥ 0`, is the positive minimizer `w` of `ground_state` (D4c) for `N = d²`: `⟪u, oscQR d u⟫ ≥ λ₀,d ‖u‖²`
   (`lowest_mul_norm_sq_le`, L4c, with equality at `b₀`) makes `b₀` a minimizer of `quadR` on the unit sphere, so `b₀ = ± w`
