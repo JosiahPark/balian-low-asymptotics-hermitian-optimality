@@ -1341,7 +1341,8 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   factor 2), hence `u ∈ L² (ℝ)` and the centred step functions converge to `u` in `L² (ℝ)` along the subsequence of
   `osc_centered_step_local_limit` (uniform convergence on `[−m, m]` and the tail bound). Uses L4g1.
   File `BLTAudit/OscillatorCompactnessL2.lean`.
-  - Being written by the formalize task since 2026-12-03 19:24 UTC (Codex, verification/l4g; the claim of L4g, moved here at the split)
+  - Being written by the formalize task since 2026-12-06 18:07 UTC (Codex, verification/l4g2-physical-tail).
+  - [Run 576](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47686559195) verified `osc_centered_tail_cell_cover` and `osc_centered_physical_tail_le` at `004b0ed` (952/952; second build: run 571 failed on two proof steps, which an interactive Claude session fixed at the author's request without changing a statement). For every positive grid size `d`, form bound `C` and `R > 1`, the squared mass of the centered step function on `{|x| ≥ R}` is at most `C/(8 (R − 1)²)`. The far cells are split at zero into two finite sets with distinct residues in each, so a residue that occurs twice at the periodic seam is counted once per side. `u ∈ L² (ℝ)` and convergence in `L² (ℝ)` along the subsequence remain open.
 - [ ] L4g3. Lower semicontinuity and inner products (estimated difficulty: very high; split when attempted): for the limit `u` of
   L4g2, `q₀ (u) ≤ liminf oscForm (d_n) (b_n)` (this needs a weak derivative of `u`: the difference quotients of the interpolants are
   bounded in `L²`; Mathlib has no Rellich–Kondrachov theorem and no `H¹ (ℝ)`, so record what is missing), and for two such families
