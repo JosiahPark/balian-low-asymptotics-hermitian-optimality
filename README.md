@@ -5,7 +5,7 @@ This repository holds the note
 (J. Park, 25 September 2026) and a Lean 4 + Mathlib (v4.36.0) project, `BLTAudit`, that checks the parts of
 it that can be checked today.
 
-The [axiom audit for commit `04626b1`](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47753260024) verified **1163 of 1163 theorems**.
+The [axiom audit for commit `c5008be`](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47891095081) verified **1163 of 1163 theorems**.
 
 [![Roadmap: the status of every work item, and which results of the note are proved in Lean](docs/roadmap.svg)](ROADMAP.md)
 
