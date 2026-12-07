@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-06 20:34 UTC at commit `9bd6bf8ede27`.
+Checked 2026-12-07 00:59 UTC at commit `0847547750d2`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 962 of 962
+- Theorems verified with standard axioms only: 974 of 974
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -459,6 +459,18 @@ Checked 2026-12-06 20:34 UTC at commit `9bd6bf8ede27`.
 | BLTAudit/OscillatorGaussian.lean | `BLT.gauss_eq_mul_oscPhi` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPhi_eigenfunction` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPsi_eigenfunction` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.sq_le_two_mul_sq_add_two_mul_sq` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.norm_sub_sq_le_two_mul` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.norm_sub_sq_le_through` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.integral_le_two_mul_add_two_mul` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.integral_le_tail_add_middle` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.aecover_Ioc_neg_nat` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.setIntegral_Ioc_neg_nat_const` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.setIntegral_Ioc_neg_nat_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.l2_limit_of_local_uniform_of_tight` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.osc_centered_step_norm_sq_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.osc_centered_step_tight` | verified (standard axioms only) |
+| BLTAudit/OscillatorL2Convergence.lean | `BLT.osc_centered_step_L2_limit` | verified (standard axioms only) |
 | BLTAudit/OscillatorOperator.lean | `BLT.cos_two_pi_val_div_sq` | verified (standard axioms only) |
 | BLTAudit/OscillatorOperator.lean | `BLT.oscQ_apply` | verified (standard axioms only) |
 | BLTAudit/OscillatorOperator.lean | `BLT.ip_oscQ` | verified (standard axioms only) |
