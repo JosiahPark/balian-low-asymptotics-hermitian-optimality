@@ -61,6 +61,7 @@ def radLogSqProfile (a b ρ : ℝ) : ℝ := if a < ρ ∧ ρ < b then (ρ ^ 2)�
 theorem radLog_fin_two (j : Fin 2) : j = 0 ∨ j = 1 := by
   first
     | (revert j; decide)
+    | (fin_cases j <;> decide)
     | (fin_cases j <;> simp)
 
 theorem radLog_vec_zero (x y : ℝ) : (![x, y] : Fin 2 → ℝ) 0 = x := rfl
@@ -78,10 +79,10 @@ theorem radLog_latticePt_im (d : ℝ) (m₁ m₂ : ℤ) : (latticePt d m₁ m₂
 theorem radLog_latticePt_zero (d : ℝ) : latticePt d 0 0 = 0 := by
   apply Complex.ext
   · first
-      | rw [radLog_latticePt_re, Int.cast_zero, mul_zero, Complex.zero_re]
+      | (rw [radLog_latticePt_re, Int.cast_zero, mul_zero, Complex.zero_re]; done)
       | simp [latticePt]
   · first
-      | rw [radLog_latticePt_im, Int.cast_zero, mul_zero, Complex.zero_im]
+      | (rw [radLog_latticePt_im, Int.cast_zero, mul_zero, Complex.zero_im]; done)
       | simp [latticePt]
 
 /-- A coordinate vector against a unit direction. -/
@@ -103,23 +104,23 @@ theorem radLog_unitDir_normSq (j : Fin 2) :
     ring
 
 /-- `x + d = x + d · 1` in the first coordinate. -/
-theorem radLog_mk_add_re (d x y : ℝ) : (⟨x + d, y⟩ : ℂ) = ⟨x, y⟩ + latticePt d 1 0 := by
+theorem radLog_mk_add_re (d x y : ℝ) : (⟨x + d, y⟩ : ℂ) = (⟨x, y⟩ : ℂ) + latticePt d 1 0 := by
   apply Complex.ext
   · first
-      | (rw [Complex.add_re, radLog_latticePt_re, Int.cast_one, mul_one])
+      | (rw [Complex.add_re, radLog_latticePt_re, Int.cast_one, mul_one]; done)
       | simp [latticePt]
   · first
-      | (rw [Complex.add_im, radLog_latticePt_im, Int.cast_zero, mul_zero, add_zero])
+      | (rw [Complex.add_im, radLog_latticePt_im, Int.cast_zero, mul_zero, add_zero]; done)
       | simp [latticePt]
 
 /-- `y + d = y + d · 1` in the second coordinate. -/
-theorem radLog_mk_add_im (d x y : ℝ) : (⟨x, y + d⟩ : ℂ) = ⟨x, y⟩ + latticePt d 0 1 := by
+theorem radLog_mk_add_im (d x y : ℝ) : (⟨x, y + d⟩ : ℂ) = (⟨x, y⟩ : ℂ) + latticePt d 0 1 := by
   apply Complex.ext
   · first
-      | (rw [Complex.add_re, radLog_latticePt_re, Int.cast_zero, mul_zero, add_zero])
+      | (rw [Complex.add_re, radLog_latticePt_re, Int.cast_zero, mul_zero, add_zero]; done)
       | simp [latticePt]
   · first
-      | (rw [Complex.add_im, radLog_latticePt_im, Int.cast_one, mul_one])
+      | (rw [Complex.add_im, radLog_latticePt_im, Int.cast_one, mul_one]; done)
       | simp [latticePt]
 
 /-! ### The clamped logarithm -/
@@ -127,7 +128,6 @@ theorem radLog_mk_add_im (d x y : ℝ) : (⟨x, y + d⟩ : ℂ) = ⟨x, y⟩ + l
 theorem radLog_clampLog_of_le {a b ρ : ℝ} (hab : a ≤ b) (h : ρ ≤ a) :
     clampLog a b ρ = Real.log (b / a) := by
   have hm : max a (min ρ b) = a := max_eq_left (le_trans (min_le_left ρ b) h)
-  have hab' : a ≤ b := hab
   unfold clampLog
   rw [hm]
 
@@ -174,8 +174,10 @@ theorem radLog_clampLog_eq_log_normSq {a b : ℝ} (ha : 0 < a) {w : ℂ} (h1 : a
   ring
 
 theorem radLog_continuous_clampLog {a : ℝ} (ha : 0 < a) (b : ℝ) : Continuous (clampLog a b) := by
-  have hm : Continuous (fun ρ : ℝ => max a (min ρ b)) :=
-    continuous_const.max (continuous_id'.min continuous_const)
+  have hm : Continuous (fun ρ : ℝ => max a (min ρ b)) := by
+    first
+      | exact continuous_const.max (continuous_id'.min continuous_const)
+      | fun_prop
   have hpos : ∀ ρ : ℝ, 0 < max a (min ρ b) := fun ρ => lt_of_lt_of_le ha (le_max_left _ _)
   by_cases hb : b = 0
   · have he : clampLog a b = fun _ => Real.log 0 := by
@@ -228,6 +230,7 @@ theorem radLog_continuous_torusDist_line {d : ℝ} (hd : 0 < d) (c z u : ℂ) :
     Continuous (fun t : ℝ => torusDist d (z + (t : ℂ) * u) c) :=
   (radLog_continuous_torusDist hd c).comp (radLog_continuous_line z u)
 
+/-- `radLog` is continuous (for `0 < a`). -/
 theorem continuous_radLog {d : ℝ} (hd : 0 < d) {a b : ℝ} (ha : 0 < a) (c : ℂ) : Continuous (radLog d a b c) := by
   show Continuous (fun z : ℂ => clampLog a b (torusDist d z c))
   exact (radLog_continuous_clampLog ha b).comp (radLog_continuous_torusDist hd c)
@@ -255,11 +258,13 @@ theorem radLog_measurable_sper (d : ℝ) : Measurable (sper d) := by
 
 /-! ### Values, periodicity, bounds (interface) -/
 
+/-- `radLog` is periodic under the lattice `dℤ + dℤ i`. -/
 theorem radLog_add_latticePt {d : ℝ} (hd : 0 < d) (a b : ℝ) (c z : ℂ) (m₁ m₂ : ℤ) :
     radLog d a b c (z + latticePt d m₁ m₂) = radLog d a b c z := by
   unfold radLog
   rw [torusDist_add_latticePt_left hd]
 
+/-- `radLogGrad` is periodic under the lattice `dℤ + dℤ i`. -/
 theorem radLogGrad_add_latticePt {d : ℝ} (hd : 0 < d) (a b : ℝ) (c : ℂ) (j : Fin 2) (z : ℂ) (m₁ m₂ : ℤ) :
     radLogGrad d a b c j (z + latticePt d m₁ m₂) = radLogGrad d a b c j z := by
   have hre : (z + latticePt d m₁ m₂).re - c.re = (z.re - c.re) + d * m₁ := by
@@ -272,17 +277,21 @@ theorem radLogGrad_add_latticePt {d : ℝ} (hd : 0 < d) (a b : ℝ) (c : ℂ) (j
   rw [torusDist_add_latticePt_left hd, hre, him, sper_add_mul hd (z.re - c.re) m₁,
     sper_add_mul hd (z.im - c.im) m₂]
 
+/-- `radLog = log (b / a)` on the inner disc. -/
 theorem radLog_of_le {d a b : ℝ} {c z : ℂ} (hab : a ≤ b) (h : torusDist d z c ≤ a) :
     radLog d a b c z = Real.log (b / a) :=
   radLog_clampLog_of_le hab h
 
+/-- `radLog = 0` outside the outer disc. -/
 theorem radLog_of_ge {d a b : ℝ} {c z : ℂ} (ha : 0 < a) (hab : a ≤ b) (h : b ≤ torusDist d z c) :
     radLog d a b c z = 0 :=
   radLog_clampLog_of_ge ha hab h
 
+/-- `0 ≤ radLog`. -/
 theorem radLog_nonneg {d a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (c z : ℂ) : 0 ≤ radLog d a b c z :=
   radLog_clampLog_nonneg ha hab (torusDist d z c)
 
+/-- `radLog ≤ log (b / a)`. -/
 theorem radLog_le {d a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (c z : ℂ) : radLog d a b c z ≤ Real.log (b / a) :=
   radLog_clampLog_le ha hab (torusDist d z c)
 
@@ -302,6 +311,7 @@ theorem radLogGrad_of_not_mem {d a b : ℝ} {c z : ℂ} (j : Fin 2)
     | exact ite_eq_right h
     | (unfold radLogGrad; exact ite_eq_right h)
 
+/-- `radLogGrad` is measurable. -/
 theorem measurable_radLogGrad {d : ℝ} (hd : 0 < d) (a b : ℝ) (c : ℂ) (j : Fin 2) :
     Measurable (radLogGrad d a b c j) := by
   have hT : Measurable (fun z : ℂ => torusDist d z c) :=
@@ -347,6 +357,7 @@ theorem radLog_abs_div_sq_le {v T a : ℝ} (ha : 0 < a) (hT : a < T) (hv : |v| �
     _ = 1 / T := by rw [pow_two, ← div_div, div_self hT0.ne']
     _ ≤ 1 / a := one_div_le_one_div_of_le ha hT.le
 
+/-- `|radLogGrad| ≤ 1 / a`. -/
 theorem abs_radLogGrad_le {d a b : ℝ} (ha : 0 < a) (c : ℂ) (j : Fin 2) (z : ℂ) : |radLogGrad d a b c j z| ≤ 1 / a := by
   by_cases h : a < torusDist d z c ∧ torusDist d z c < b
   · rw [radLogGrad_of_mem j h]
@@ -414,10 +425,13 @@ theorem radLog_countable_exceptional (d a b : ℝ) (c z : ℂ) (j : Fin 2) :
   rw [hq] at hn
   rw [Set.mem_iUnion]
   refine ⟨(m₁, m₂), ?_⟩
-  rw [Set.mem_union, Set.mem_setOf_eq, Set.mem_setOf_eq]
   rcases hs' with h | h
-  · exact Or.inl (hn.trans h)
-  · exact Or.inr (hn.trans h)
+  · first
+      | exact Or.inl (hn.trans h)
+      | (rw [Set.mem_union, Set.mem_setOf_eq, Set.mem_setOf_eq]; exact Or.inl (hn.trans h))
+  · first
+      | exact Or.inr (hn.trans h)
+      | (rw [Set.mem_union, Set.mem_setOf_eq, Set.mem_setOf_eq]; exact Or.inr (hn.trans h))
 
 /-- The derivative of `t ↦ ‖p + t u‖²` (written with real and imaginary parts). -/
 theorem radLog_hasDerivAt_normSq (p u : ℂ) (s : ℝ) :
@@ -429,11 +443,17 @@ theorem radLog_hasDerivAt_normSq (p u : ℂ) (s : ℝ) :
   have him : ∀ t : ℝ, (p + (t : ℂ) * u).im = p.im + t * u.im := fun t => by
     rw [Complex.add_im, Complex.im_ofReal_mul]
   have h1 : HasDerivAt (fun t : ℝ => p.re + t * u.re) u.re s := by
-    have h := ((hasDerivAt_id' s).mul_const u.re).const_add p.re
-    exact h.congr_deriv (one_mul u.re)
+    first
+      | exact (((hasDerivAt_id' s).mul_const u.re).const_add p.re).congr_deriv (one_mul u.re)
+      | exact (hasDerivAt_mul_const u.re).const_add p.re
+      | exact ((hasDerivAt_const s p.re).fun_add ((hasDerivAt_id' s).mul_const u.re)).congr_deriv
+          (by ring)
   have h2 : HasDerivAt (fun t : ℝ => p.im + t * u.im) u.im s := by
-    have h := ((hasDerivAt_id' s).mul_const u.im).const_add p.im
-    exact h.congr_deriv (one_mul u.im)
+    first
+      | exact (((hasDerivAt_id' s).mul_const u.im).const_add p.im).congr_deriv (one_mul u.im)
+      | exact (hasDerivAt_mul_const u.im).const_add p.im
+      | exact ((hasDerivAt_const s p.im).fun_add ((hasDerivAt_id' s).mul_const u.im)).congr_deriv
+          (by ring)
   have h3 : HasDerivAt (fun t : ℝ => (p.re + t * u.re) * (p.re + t * u.re) +
       (p.im + t * u.im) * (p.im + t * u.im))
       (2 * ((p.re + s * u.re) * u.re + (p.im + s * u.im) * u.im)) s := by
@@ -483,8 +503,8 @@ theorem radLog_hasDerivAt_inner {d : ℝ} (hd : 0 < d) {a b : ℝ} (hab : a ≤ 
     fun h' => absurd h'.1 (not_lt.mpr h.le)
   rw [radLogGrad_of_not_mem j hng]
   have hcont := radLog_continuous_torusDist_line hd c z (unitDir j)
-  have hev : ∀ᶠ t in nhds s, torusDist d (z + (t : ℂ) * unitDir j) c ∈ Set.Iio a :=
-    hcont.continuousAt.eventually_mem (isOpen_Iio.mem_nhds h)
+  have hev : ∀ᶠ (t : ℝ) in nhds s, torusDist d (z + (t : ℂ) * unitDir j) c ∈ Set.Iio a :=
+    hcont.continuousAt.eventually_mem (isOpen_Iio.mem_nhds (Set.mem_Iio.mpr h))
   have hpt : ∀ t : ℝ, torusDist d (z + (t : ℂ) * unitDir j) c ∈ Set.Iio a →
       radLog d a b c (z + (t : ℂ) * unitDir j) = Real.log (b / a) :=
     fun t ht => radLog_of_le hab (Set.mem_Iio.mp ht).le
@@ -503,8 +523,8 @@ theorem radLog_hasDerivAt_outer {d : ℝ} (hd : 0 < d) {a b : ℝ} (ha : 0 < a) 
     fun h' => absurd h'.2 (not_lt.mpr h.le)
   rw [radLogGrad_of_not_mem j hng]
   have hcont := radLog_continuous_torusDist_line hd c z (unitDir j)
-  have hev : ∀ᶠ t in nhds s, torusDist d (z + (t : ℂ) * unitDir j) c ∈ Set.Ioi b :=
-    hcont.continuousAt.eventually_mem (isOpen_Ioi.mem_nhds h)
+  have hev : ∀ᶠ (t : ℝ) in nhds s, torusDist d (z + (t : ℂ) * unitDir j) c ∈ Set.Ioi b :=
+    hcont.continuousAt.eventually_mem (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr h))
   have hpt : ∀ t : ℝ, torusDist d (z + (t : ℂ) * unitDir j) c ∈ Set.Ioi b →
       radLog d a b c (z + (t : ℂ) * unitDir j) = 0 :=
     fun t ht => radLog_of_ge ha hab (Set.mem_Ioi.mp ht).le
@@ -521,15 +541,15 @@ theorem radLog_hasDerivAt_annulus_aux {d : ℝ} (hd : 0 < d) {a b : ℝ} (ha : 0
           (p + (s : ℂ) * unitDir j).im * (unitDir j).im) / ‖p + (s : ℂ) * unitDir j‖ ^ 2)) s := by
   have hφ : Continuous (fun t : ℝ => ‖p + (t : ℂ) * unitDir j‖) :=
     continuous_norm.comp (radLog_continuous_line p (unitDir j))
-  have hev : ∀ᶠ t in nhds s, ‖p + (t : ℂ) * unitDir j‖ ∈ Set.Ioo a b :=
-    hφ.continuousAt.eventually_mem (isOpen_Ioo.mem_nhds ⟨h1, h2⟩)
+  have hev : ∀ᶠ (t : ℝ) in nhds s, ‖p + (t : ℂ) * unitDir j‖ ∈ Set.Ioo a b :=
+    hφ.continuousAt.eventually_mem (isOpen_Ioo.mem_nhds (Set.mem_Ioo.mpr ⟨h1, h2⟩))
   have hpt : ∀ t : ℝ, ‖p + (t : ℂ) * unitDir j‖ ∈ Set.Ioo a b →
       radLog d a b c (z + (t : ℂ) * unitDir j) =
         Real.log b - Real.log ((p + (t : ℂ) * unitDir j).re * (p + (t : ℂ) * unitDir j).re +
           (p + (t : ℂ) * unitDir j).im * (p + (t : ℂ) * unitDir j).im) / 2 := by
     intro t ht
-    have ht1 : a < ‖p + (t : ℂ) * unitDir j‖ := ht.1
-    have ht2 : ‖p + (t : ℂ) * unitDir j‖ < b := ht.2
+    have ht1 : a < ‖p + (t : ℂ) * unitDir j‖ := (Set.mem_Ioo.mp ht).1
+    have ht2 : ‖p + (t : ℂ) * unitDir j‖ < b := (Set.mem_Ioo.mp ht).2
     have heq : z + (t : ℂ) * unitDir j - c - latticePt d m₁ m₂ = p + (t : ℂ) * unitDir j := by
       rw [hp]
       ring
@@ -625,7 +645,7 @@ theorem radLog_intervalIntegrable_grad {d : ℝ} (hd : 0 < d) {a b : ℝ} (ha : 
   have hm : Measurable (fun s : ℝ => radLogGrad d a b c j (z + (s : ℂ) * unitDir j)) :=
     (measurable_radLogGrad hd a b c j).comp (radLog_continuous_line z (unitDir j)).measurable
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one]
-  exact MeasureTheory.IntegrableOn.of_bound MeasureTheory.measure_Ioc_lt_top
+  exact MeasureTheory.IntegrableOn.of_bound measure_Ioc_lt_top
     hm.aestronglyMeasurable (1 / a)
     (Filter.Eventually.of_forall (fun s => by
       rw [Real.norm_eq_abs]
@@ -705,7 +725,7 @@ theorem radLog_integrableOn_box (F : ℂ → ℝ) (hFm : Measurable F) (M : ℝ)
       | fun_prop
   have hfin : MeasureTheory.volume (Set.Ico x₀ x₁ ×ˢ Set.Ico y₀ y₁) < ⊤ := by
     rw [MeasureTheory.Measure.volume_eq_prod, MeasureTheory.Measure.prod_prod]
-    exact ENNReal.mul_lt_top MeasureTheory.measure_Ico_lt_top MeasureTheory.measure_Ico_lt_top
+    exact ENNReal.mul_lt_top measure_Ico_lt_top measure_Ico_lt_top
   exact MeasureTheory.IntegrableOn.of_bound hfin hgm.aestronglyMeasurable M
     (Filter.Eventually.of_forall (fun p => by
       rw [Real.norm_eq_abs]
@@ -959,8 +979,9 @@ theorem radLog_abs_sqProfile_le {a : ℝ} (ha : 0 < a) (b ρ : ℝ) :
     exact (inv_pos.mpr (pow_pos ha 2)).le
 
 theorem radLog_sqProfile_of_ge (a : ℝ) {b ρ : ℝ} (h : b ≤ ρ) : radLogSqProfile a b ρ = 0 := by
+  have hng : ¬ (a < ρ ∧ ρ < b) := fun h' => absurd h'.2 (not_lt.mpr h)
   unfold radLogSqProfile
-  exact ite_eq_right (fun h' => absurd h'.2 (not_lt.mpr h))
+  exact ite_eq_right hng
 
 /-- Pointwise `|∇ radLog|² = radLogSqProfile (torusDist)`. -/
 theorem radLog_grad_sq_eq {d a b : ℝ} (ha : 0 < a) (c z : ℂ) :
@@ -980,7 +1001,7 @@ theorem radLog_grad_sq_eq {d a b : ℝ} (ha : 0 < a) (c z : ℂ) :
     have hQ : 0 < torusDist d z c ^ 2 := pow_pos (lt_trans ha h.1) 2
     rw [e0, e1, e2, div_pow, div_pow, neg_sq, neg_sq, ← add_div, ← hT]
     first
-      | rw [pow_two (torusDist d z c ^ 2), ← div_div, div_self hQ.ne', one_div]
+      | (rw [pow_two (torusDist d z c ^ 2), ← div_div, div_self hQ.ne', one_div]; done)
       | (field_simp; ring)
       | field_simp
   · rw [radLogGrad_of_not_mem 0 h, radLogGrad_of_not_mem 1 h]
@@ -1065,7 +1086,7 @@ theorem radLog_radial_clampLog_le {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
   have hmono : ∫ ρ in (0 : ℝ)..b, ρ * clampLog a b ρ ≤ ∫ ρ in (0 : ℝ)..b, ρ * Real.log (b / a) :=
     intervalIntegral.integral_mono_on hb.le (hcont.intervalIntegrable 0 b)
       (hcont'.intervalIntegrable 0 b)
-      (fun ρ hρ => mul_le_mul_of_nonneg_left (radLog_clampLog_le ha hab ρ) hρ.1)
+      (fun ρ hρ => mul_le_mul_of_nonneg_left (radLog_clampLog_le ha hab ρ) (Set.mem_Icc.mp hρ).1)
   have e5 : ∫ ρ in (0 : ℝ)..b, ρ * Real.log (b / a) = b ^ 2 / 2 * Real.log (b / a) := by
     rw [intervalIntegral.integral_mul_const, integral_id]
     ring
