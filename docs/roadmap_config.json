@@ -385,6 +385,14 @@
    "note": "The optimal discrete limit constant. Along odd d, a_d / log d → 2π holds with no named hypothesis: milestone_odd_of_zak (K4) applied to zakLowerBound (M10, 2026-12-07); item N1 states it as one theorem (milestone_odd_uncond). Over all d only liminf a_d / log d ≥ 2π follows (N2, aMin_div_log_lower_uncond), since no upper bound for even d is proved. How the hypotheses went: F3 derived the limit from the two-sided bound of Theorem 1.1, taken as a hypothesis; H3 derived it along odd d from [HZ], [HV] and [HL] (milestone_odd); J4 derived [HV] from [HZ]; K3 proved [HZ]; M10 proved [HL] (through [HLζ] and H4)."
   },
   {
+   "id": "LIMo",
+   "name": "Limit, odd d",
+   "sub": "a_d / log d → 2π along odd d",
+   "items": ["H3", "J4", "K3", "K4", "M10", "N1"],
+   "need": ["N1"],
+   "note": "The optimal discrete limit constant along odd d with no named hypothesis: aSeq (2k+1) / log (2k+1) → 2π (milestone_odd_uncond, N1), which is milestone_odd_of_zak (K4) applied to zakLowerBound (M10). The Limit constant box stays in progress because the limit over all d needs an upper bound for even d; over all d only liminf a_d / log d ≥ 2π is proved (aMin_div_log_lower_uncond, N2)."
+  },
+  {
    "id": "T41",
    "name": "Theorem 4.1",
    "sub": "[HL] lower bound (L19), any phase array",
