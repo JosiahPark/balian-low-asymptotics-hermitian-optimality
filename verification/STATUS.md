@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-07 01:26 UTC at commit `830b2366cd2f`.
+Checked 2026-12-07 01:46 UTC at commit `5c57cbb9b3f6`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 974 of 974
+- Theorems verified with standard axioms only: 979 of 979
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -459,6 +459,11 @@ Checked 2026-12-07 01:26 UTC at commit `830b2366cd2f`.
 | BLTAudit/OscillatorGaussian.lean | `BLT.gauss_eq_mul_oscPhi` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPhi_eigenfunction` | verified (standard axioms only) |
 | BLTAudit/OscillatorGaussian.lean | `BLT.const_mul_oscPsi_eigenfunction` | verified (standard axioms only) |
+| BLTAudit/OscillatorInnerLimit.lean | `BLT.integrable_conj_mul_of_memLp` | verified (standard axioms only) |
+| BLTAudit/OscillatorInnerLimit.lean | `BLT.integrable_norm_mul_of_memLp` | verified (standard axioms only) |
+| BLTAudit/OscillatorInnerLimit.lean | `BLT.integral_norm_mul_le_sqrt` | verified (standard axioms only) |
+| BLTAudit/OscillatorInnerLimit.lean | `BLT.tendsto_integral_conj_mul_of_L2` | verified (standard axioms only) |
+| BLTAudit/OscillatorInnerLimit.lean | `BLT.osc_centered_step_inner_limit` | verified (standard axioms only) |
 | BLTAudit/OscillatorL2Convergence.lean | `BLT.sq_le_two_mul_sq_add_two_mul_sq` | verified (standard axioms only) |
 | BLTAudit/OscillatorL2Convergence.lean | `BLT.norm_sub_sq_le_two_mul` | verified (standard axioms only) |
 | BLTAudit/OscillatorL2Convergence.lean | `BLT.norm_sub_sq_le_through` | verified (standard axioms only) |

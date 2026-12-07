@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-07 01:26 UTC",
-  "commit": "830b2366cd2fe6e37b3778c111f2178c0a3d049b",
+  "checked_at": "2026-12-07 01:46 UTC",
+  "commit": "5c57cbb9b3f635bfa8175c8fb2b69faa3a6e4d1e",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 974,
-  "verified": 974,
+  "theorems": 979,
+  "verified": 979,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -4503,6 +4503,56 @@
     {
       "file": "BLTAudit/OscillatorGaussian.lean",
       "theorem": "BLT.const_mul_oscPsi_eigenfunction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorInnerLimit.lean",
+      "theorem": "BLT.integrable_conj_mul_of_memLp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorInnerLimit.lean",
+      "theorem": "BLT.integrable_norm_mul_of_memLp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorInnerLimit.lean",
+      "theorem": "BLT.integral_norm_mul_le_sqrt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorInnerLimit.lean",
+      "theorem": "BLT.tendsto_integral_conj_mul_of_L2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorInnerLimit.lean",
+      "theorem": "BLT.osc_centered_step_inner_limit",
       "axioms": [
         "propext",
         "Classical.choice",
