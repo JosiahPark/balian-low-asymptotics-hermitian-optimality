@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-07 02:53 UTC at commit `ab540e1900f6`.
+Checked 2026-12-07 02:59 UTC at commit `8f2af233dda7`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 1090 of 1090
+- Theorems verified with standard axioms only: 1147 of 1147
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -454,6 +454,11 @@ Checked 2026-12-07 02:53 UTC at commit `ab540e1900f6`.
 | BLTAudit/OscillatorEigenvector.lean | `BLT.ground_approx` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_factorization` | verified (standard axioms only) |
 | BLTAudit/OscillatorFactorization.lean | `BLT.osc_continuum_lower` | verified (standard axioms only) |
+| BLTAudit/OscillatorGap.lean | `BLT.osc_lam0_conv` | verified (standard axioms only) |
+| BLTAudit/OscillatorGap.lean | `BLT.osc_lam1_conv` | verified (standard axioms only) |
+| BLTAudit/OscillatorGap.lean | `BLT.osc_lam0_tendsto` | verified (standard axioms only) |
+| BLTAudit/OscillatorGap.lean | `BLT.osc_lam1_tendsto` | verified (standard axioms only) |
+| BLTAudit/OscillatorGap.lean | `BLT.osc_gap` | verified (standard axioms only) |
 | BLTAudit/OscillatorGapCond.lean | `BLT.oscLam0_upper` | verified (standard axioms only) |
 | BLTAudit/OscillatorGapCond.lean | `BLT.oscLam1_upper` | verified (standard axioms only) |
 | BLTAudit/OscillatorGapCond.lean | `BLT.mul_inv_sq_le_of_ceil` | verified (standard axioms only) |
@@ -499,6 +504,7 @@ Checked 2026-12-07 02:53 UTC at commit `ab540e1900f6`.
 | BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_integral_comb` | verified (standard axioms only) |
 | BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_lam1` | verified (standard axioms only) |
 | BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.osc_lower_limits_of_transfer` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerLimits.lean | `BLT.osc_lower_limits` | verified (standard axioms only) |
 | BLTAudit/OscillatorOperator.lean | `BLT.cos_two_pi_val_div_sq` | verified (standard axioms only) |
 | BLTAudit/OscillatorOperator.lean | `BLT.oscQ_apply` | verified (standard axioms only) |
 | BLTAudit/OscillatorOperator.lean | `BLT.ip_oscQ` | verified (standard axioms only) |
@@ -533,6 +539,57 @@ Checked 2026-12-07 02:53 UTC at commit `ab540e1900f6`.
 | BLTAudit/OscillatorTail.lean | `BLT.node_potential_ge` | verified (standard axioms only) |
 | BLTAudit/OscillatorTail.lean | `BLT.kinetic_le_oscForm` | verified (standard axioms only) |
 | BLTAudit/OscillatorTail.lean | `BLT.moment_le_oscForm` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutR_nonneg` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutR_le_one` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutR_eq_one` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutR_eq_zero` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutR_lipschitz` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutR_ne` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_norm_ofReal` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_formR_eq_inner` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_mass_eq_norm` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_formR_eq` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_kin_nonneg` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_pot_nonneg` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_mom_nonneg` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_mass_nonneg` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_formR_nonneg` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_mom_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_transferMap_apply` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutSeq_support` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutSeq_succ` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutSeq_sq_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_two_abs_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_sq_add_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_kin_core` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_abs_succ_sub` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cut_step_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cut_step_ne` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cut_step_sq` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_kin_step` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_kinW_nonneg` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_inv_mul_sq` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_d_mul_four_div` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_kinetic_sum` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_sine_poly` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_sine_lower` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_weight_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_potF_nonneg` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_pot_step` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_potential_sum` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_mass_step` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_sum_cw_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_mass_sum` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_div_eq_sq_mul` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_kinetic_one` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_hasCompactSupport_sq` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_oscContinuumForm_split` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_coef_le` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_upper` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_lower` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_cutM_lt` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscT_err_bounds` | verified (standard axioms only) |
+| BLTAudit/OscillatorTransfer.lean | `BLT.oscTransferHyp` | verified (standard axioms only) |
 | BLTAudit/OscillatorUpper.lean | `BLT.perVec_apply` | verified (standard axioms only) |
 | BLTAudit/OscillatorUpper.lean | `BLT.finrank_oscR` | verified (standard axioms only) |
 | BLTAudit/OscillatorUpper.lean | `BLT.periodize_oscCombo` | verified (standard axioms only) |
