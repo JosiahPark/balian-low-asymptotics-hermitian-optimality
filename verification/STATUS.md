@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-07 23:02 UTC at commit `ade91b815492`.
+Checked 2026-12-07 23:12 UTC at commit `a182dd8c38c1`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 1478 of 1478
+- Theorems verified with standard axioms only: 1484 of 1484
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -162,6 +162,9 @@ Checked 2026-12-07 23:02 UTC at commit `ade91b815492`.
 | BLTAudit/DefectCount.lean | `BLT.four_mul_le_pi_sq_mul_log_cube` | verified (standard axioms only) |
 | BLTAudit/DefectCount.lean | `BLT.defect_count` | verified (standard axioms only) |
 | BLTAudit/DefectCount.lean | `BLT.four_mul_card_large_edges_le` | verified (standard axioms only) |
+| BLTAudit/DimensionCoverage.lean | `BLT.exists_admissible` | verified (standard axioms only) |
+| BLTAudit/DimensionCoverage.lean | `BLT.aMin_lower_uncond` | verified (standard axioms only) |
+| BLTAudit/DimensionCoverage.lean | `BLT.aMin_div_log_lower_uncond` | verified (standard axioms only) |
 | BLTAudit/DischargeHA.lean | `BLT.nonvanish_uncond` | verified (standard axioms only) |
 | BLTAudit/DischargeHA.lean | `BLT.pointwisePhaseHyp_uncond` | verified (standard axioms only) |
 | BLTAudit/DischargeHA.lean | `BLT.phase_l2_uncond` | verified (standard axioms only) |
@@ -604,6 +607,9 @@ Checked 2026-12-07 23:02 UTC at commit `ade91b815492`.
 | BLTAudit/MainOdd.lean | `BLT.milestone_odd_bounds` | verified (standard axioms only) |
 | BLTAudit/MainOdd.lean | `BLT.milestone_odd` | verified (standard axioms only) |
 | BLTAudit/MainOdd.lean | `BLT.main_odd_conditional` | verified (standard axioms only) |
+| BLTAudit/MainUnconditional.lean | `BLT.main_odd_uncond` | verified (standard axioms only) |
+| BLTAudit/MainUnconditional.lean | `BLT.milestone_odd_uncond` | verified (standard axioms only) |
+| BLTAudit/MainUnconditional.lean | `BLT.milestone_odd_bounds_uncond` | verified (standard axioms only) |
 | BLTAudit/MinMaxSecond.lean | `BLT.inner_eigvec_apply` | verified (standard axioms only) |
 | BLTAudit/MinMaxSecond.lean | `BLT.inner_self_apply_eq_sum` | verified (standard axioms only) |
 | BLTAudit/MinMaxSecond.lean | `BLT.norm_sq_eq_sum` | verified (standard axioms only) |
