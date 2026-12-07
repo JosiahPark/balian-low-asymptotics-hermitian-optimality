@@ -1475,6 +1475,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
 - [ ] L7. Discharge the finite-Hermite hypotheses (estimated difficulty: low): [HA] unconditionally (L6),
   hence [HN] (H10), [HWpt] (L1, with K3 or under [HZ]) and [HW] (H17), and `HermiteHyp` (H3) from [HV₂]
   alone. File `BLTAudit/DischargeHA.lean`.
+  - Being written by the formalize task since 2026-12-07 04:43 UTC (interactive Claude session, at the author's request)
 
 ## M. Removing [HLζ]: the vortex lower bound (§4.1–§4.3)
 
