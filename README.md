@@ -27,11 +27,13 @@ limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains
   with no named hypothesis: `lowerBound_uncond : LowerBoundHyp` ([HL]) and `zakLowerBound : ZakLowerBoundHyp`
   ([HLζ], the same bound for twisted unit arrays), proved in section M of the roadmap (2026-12-07) by ball growth
   and duality against an explicit test function.
-- **Not yet stated as one theorem: Theorem 1.1.** Both halves are now proved with no named hypothesis: the upper
-  bound along odd `d` (`|d² E(f_d) − 2π log d| ≤ C`, `hermiteHyp_uncond`; `a_d ≤ 2π log d + C`,
-  `aMin_le_odd_uncond`) and the lower bound for every large `d` (`lowerBound_uncond`). Applying
-  `main_odd_of_zakLower` to `zakLowerBound` gives Theorem 1.1 along odd `d` for the window `f_d`; recording that
-  as a theorem without hypotheses is item N1, and the all-`d` lower bound on its own is N2. Even `d` is not treated.
+- **Verified: Theorem 1.1 along odd `d`**, with no named hypothesis (`main_odd_uncond`, roadmap item N1). For the
+  finite-Hermite window `f_d` and all large odd `d`: `f_d` is admissible, `|d² E(f_d) − 2π log d| ≤ C`,
+  `2π log d − 7π log log d − C' ≤ a_d ≤ 2π log d + C`, `d² E(f_d) − a_d ≤ 7π log log d + C' + C`, and
+  `a_d / log d → 2π`, `d² E(f_d) / a_d → 1` along odd `d`.
+- **Not verified: the upper bound for even `d`.** For every large `d`, odd or even, only the lower bound is proved
+  (`aMin_lower_uncond`, item N2), which gives `liminf a_d / log d ≥ 2π` over all `d`. The limit of `a_d / log d`
+  over all `d` is not claimed.
 - A numerical check of the paper's conventions (the Zak energy identity `d² E(f) = A_d(ζ)` with both
   seams, total plaquette charge one, the Gaussian Zak zero) passed for `d ≤ 7` on 2026-11-19. It is a
   sanity check of the definitions in `BLTAudit/Basic.lean`, not a proof.
@@ -41,7 +43,7 @@ limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains
 [`ROADMAP.md`](ROADMAP.md) is the ordered work list: finite Gabor and Zak analysis (A), discrete phase
 topology (B), the Zak transform of the Gaussian (C), the finite oscillator (D), tools for the vortex
 lower bound (E), the assembly of Theorem 1.1 from named hypotheses (F), and the work that removes those
-hypotheses (G–N). Still open: the final assembly (N) and the compactness
+hypotheses (G–N). Still open: the upper bound for even `d`, which is not planned, and the compactness
 statements L4g3b–L4g3c, which the gap (A4) no longer uses.
 
 [`docs/roadmap.svg`](docs/roadmap.svg), shown above, is the static picture of the roadmap.
