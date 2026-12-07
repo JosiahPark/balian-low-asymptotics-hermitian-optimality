@@ -183,8 +183,8 @@ theorem hasDerivAt_splineSum (d : ℝ) (M : ℕ) (c : ℤ → ℝ) (x : ℝ) :
     have hin : HasDerivAt (fun y : ℝ => d * y - (m : ℝ)) d x := h1.sub_const (m : ℝ)
     have hq : HasDerivAt quadSpline (hatFn (d * x - m) - hatFn (d * x - m - 1)) (d * x - m) :=
       hasDerivAt_quadSpline (d * x - m)
-    have hcomp : HasDerivAt (fun y : ℝ => quadSpline (d * y - m))
-        ((hatFn (d * x - m) - hatFn (d * x - m - 1)) * d) x := hq.comp x hin
+    have hcomp : HasDerivAt (quadSpline ∘ fun y : ℝ => d * y - (m : ℝ))
+        ((hatFn (d * x - m) - hatFn (d * x - m - 1)) * d) x := HasDerivAt.comp x hq hin
     exact hcomp.const_mul (c m)
   show HasDerivAt (fun y : ℝ => ∑ m ∈ Finset.Icc (-(M : ℤ)) M, c m * quadSpline (d * y - m)) _ x
   exact HasDerivAt.fun_sum h
