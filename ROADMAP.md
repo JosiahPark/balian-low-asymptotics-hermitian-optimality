@@ -1520,7 +1520,8 @@ swept annuli, growth integral, global errors), which are recorded in the git his
 keep their statements.
 
 Done 2026-12-07 19:01 UTC (run 631, verified 1478/1478): all ten items are proved, so [HLζ] and [HL] are theorems
-(`zakLowerBound`, `lowerBound_uncond`, M10) and Theorem 4.1 holds with no named hypothesis.
+(`zakLowerBound`, `lowerBound_uncond`, M10) and Theorem 4.1 holds with no named hypothesis. The proofs are on the
+branch `verification/m-duality` and reach main with PR #22.
 
 - [x] M1. The bad plaquettes (estimated difficulty: moderate): `IsBadPlaq d ζ η q r` (one of the four edges of the
   plaquette with lower-left corner `(q, r)` has `|a| ≥ η`), `badPlaquettes d ζ η` (those of the `d × d` square),
