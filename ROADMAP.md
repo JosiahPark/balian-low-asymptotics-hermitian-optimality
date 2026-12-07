@@ -1491,43 +1491,67 @@ branch). Central target, (L17)–(L18): `2π log T ≤ (1 + C / log d) A_d + K` 
 `T = d / (S₀ √(log d))` and `S₀ = O((log d)³)`; the final arithmetic that turns this into the
 `7π log log d` correction is already proved (`lower_bound_arithmetic`, E5). Notation of §4.1:
 `η = 1 / log d`, `R_d = d / √(log d)`, a unit-modulus twisted array `ζ` with `A_d = zakEnergy d ζ ≤ C₀ log d`.
-None of these items is proved yet.
 
-- [ ] M1. The bad plaquettes and their initial balls (estimated difficulty: moderate): `badPlaquettes d ζ η`,
-  the plaquettes of the `d × d` square with an edge number of modulus `≥ η` (with `largeEdgesR`,
-  `largeEdgesQ` of B4), `#bad ≤ 2 #{large edges}` with the incidence map made concrete (the hypothesis on
-  `inc` of `defect_count`, G2), neutrality of the other plaquettes (`plaquetteCharge_eq_zero_of_small`,
-  B4), and the radius-`10` balls around the centres of the bad plaquettes on the flat torus.
-  File `BLTAudit/BadPlaquettes.lean`.
-- [ ] M2. The sum of the initial radii (L14) (estimated difficulty: moderate): `S₀ = 10 #bad ≤ C₂ (log d)³`
-  when `zakEnergy d ζ ≤ C₀ log d` (`four_mul_card_large_edges_le` of G2, M1). File `BLTAudit/InitialRadii.lean`.
-- [ ] M3. Compatible local phase interpolations (L6)–(L10) (estimated difficulty: high): on a union of good
-  squares in a lifted disk of radius `≤ R_d + O(1)`, the local gauge `ζ′ = e^{2πi q r₀ / d²} ζ`, the
-  principal lifts `b_e = a_e − A′_e` (`gauge_link_le` of I5), consistent vertex lifts on each good square,
-  bilinear interpolants that agree on common edges (`bilinInterp` of E3), and the pointwise bound (L9)
-  against the common weight `W` of (L8). File `BLTAudit/LocalInterpolation.lean`.
-- [ ] M4. The cellular degree lemma (L12) (estimated difficulty: very high; split when attempted): for a
-  circle with a defect-free collar of width `> 2`, the degree of the interpolated map on it equals the sum
-  of the plaquette charges inside (`stokes_cells_gauge` of J5, `plaquetteCharge` of B3, M3).
-  File `BLTAudit/DegreeLemma.lean`.
-- [ ] M5. The ball-growth process with mergers (§4.3) (estimated difficulty: very high; split when
-  attempted): the finite sequence of collision-free intervals, homothetic growth `r_i (t) = t r_i (t₀) / t₀`,
-  merges to radius `r₁ + r₂` (`ball_merge` of E4), the radius sum `t S₀`, the margin invariant
-  `r − |x − c| ≥ 10` for the assigned bad-square centres, and the stop at `T_d = R_d / S₀`.
-  File `BLTAudit/BallGrowth.lean`.
-- [ ] M6. Charge conservation during growth (estimated difficulty: high): the balls partition the bad
-  plaquettes at every time, so their integer charges `Q_i` satisfy `∑ Q_i = 1` (`total_charge_one` of B3)
-  and `∑ Q_i² ≥ 1` (`one_le_sum_sq_of_sum_eq_one` of I5). File `BLTAudit/BallCharges.lean`.
-- [ ] M7. Disjointness and energy accounting of the swept annuli (estimated difficulty: very high): annuli
-  swept in different collision-free intervals are disjoint up to null sets (the union of the balls only
-  grows), and none meets a bad square. File `BLTAudit/SweptAnnuli.lean`.
-- [ ] M8. The annular bounds integrated over the growth parameter (L13), (L16) (estimated difficulty: high):
-  each swept annulus carries `≥ 2π Q_i² log (s / r)` (`annulus_energy` of E2, M4), and the sum over the
-  collision-free intervals is `≥ 2π ∫₁^{T} ∑ Q_i² dt / t ≥ 2π log T` (M6). File `BLTAudit/GrowthIntegral.lean`.
-- [ ] M9. The interpolation and gauge errors globally (L9)–(L11) (estimated difficulty: high): the
-  integrated common weight over the good squares is at most `(1 + C η²) A_d` (`sum_edge_angle_sq_le` of
-  G1), the gauge term is `O(1)` (`gauge_error_le` of I5), hence (L17) `2π log T_d ≤ (1 + C η) A_d + O(1)`
-  (M7, M8). File `BLTAudit/GlobalErrors.lean`.
+Re-routed 2026-12-07 17:20 UTC (interactive Claude session, at the author's request: "go ahead" on section M).
+The ball growth of §4.3 is kept, but the energy of the swept annuli is bounded by duality instead of by the
+interpolation and degree machinery of §4.2 (bilinear interpolation, `S¹`-valued maps, the cellular degree lemma,
+polar integrals of an unknown phase), none of which is needed. The growth gives an explicit test function on the
+flat torus, `ψ = ∑_{epochs k} ∑_{balls S} Q_S · radLog_{k,S}`, where `radLog_{k,S} (z) = log (b / clamp |z − c| a b)`
+is the radial clamped logarithm on the annulus swept by `S` in epoch `k` (`a = ρ t_k`, `b = ρ t_{k+1}`). With the
+plaquette averages `Ψ_p = ∫_p ψ` and the edge differences `X` of `Ψ`:
+discrete Stokes with the exact identity (L3) gives `∑_e a_e X_e = ∑_p Ψ_p (2π n_p − 2π/d²)`;
+`∑_p Ψ_p n_p = L := ∑_k log (t_{k+1}/t_k) ∑_S Q_S² ≥ log T` (charge one, `∑ Q_S² ≥ 1`) and `|∑_p Ψ_p| ≤ π R_d² L`;
+`X` vanishes on large edges (ψ is constant on the balls around bad plaquettes), so
+`A_d ≥ (1 − η²/12) (2 ∑ a X − ∑ X²)`; and `∑ X² ≤ ∫ |∇ψ|² = 2π L` exactly (Jensen on plaquettes, the fundamental
+theorem of calculus on unit segments, disjoint swept annuli, `∫_{a < |w| < b} |w|⁻² = 2π log (b/a)`). Hence
+`2π log T ≤ (1 + C / log d) A_d`, the hypothesis of E5, with the same `T` and `S₀`, so the same `7π log log d`.
+The items below replace the earlier M3–M9 (local interpolation, degree lemma, ball growth, charge conservation,
+swept annuli, growth integral, global errors), which are recorded in the git history of this file; M1, M2 and M10
+keep their statements. None of these items is proved yet.
+
+- [ ] M1. The bad plaquettes (estimated difficulty: moderate): `IsBadPlaq d ζ η q r` (one of the four edges of the
+  plaquette with lower-left corner `(q, r)` has `|a| ≥ η`), `badPlaquettes d ζ η` (those of the `d × d` square),
+  both plaquettes of a large edge are bad, periodicity, `#bad ≤ 2 #{large edges}` (with `largeEdgesR`, `largeEdgesQ`
+  of B4), neutrality of the other plaquettes (`plaquetteCharge_eq_zero_of_small`, B4), and a bad plaquette exists
+  (`total_charge_one`, B3). File `BLTAudit/BadPlaquettes.lean`.
+  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+- [ ] M2. The sum of the initial radii (L14) (estimated difficulty: moderate): `S₀ = 10 #bad ≤ 5π² C₀ (log d)³`
+  when `zakEnergy d ζ ≤ C₀ log d`, at `η = 1 / log d` (`defect_count`, `four_mul_card_large_edges_le` of G2, M1).
+  File `BLTAudit/InitialRadii.lean`.
+  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+- [ ] M3. Balls on the flat torus (estimated difficulty: moderate): the Euclidean torus distance `torusDist d` on `ℂ`
+  (`sper d x = x − d round (x/d)`), its metric properties and local Euclidean form below `d/2`, lattice translates,
+  the torus merge centre (`mergeCenter` of E4 on the nearest translate) with both old balls inside the merged one, and
+  plaquette centres and squares. File `BLTAudit/TorusBalls.lean`.
+  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+- [ ] M4. The ball-growth epochs (§4.3) (estimated difficulty: very high): `GrowthEpochs d R T B`: times
+  `1 = t_0 ≤ … ≤ t_K = T`, and in each epoch a partition of the bad set into blocks with centres and rates `ρ`, the
+  balls of radius `ρ t` pairwise disjoint up to `t_{k+1}`, the margin `|x − c| + 10 ≤ ρ t_k` for every bad centre,
+  nesting into the next epoch, radii `≤ R`; existence for `T = R / (10 #bad)` when `10 #bad ≤ R < d/4` (radius-10
+  balls merged until disjoint, homothetic growth to the first contact, merges to radius `r₁ + r₂`, induction on the
+  number of balls); and the disjointness of all swept annuli. File `BLTAudit/BallGrowth.lean`.
+  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+- [ ] M5. The radial clamped logarithm (estimated difficulty: high): `radLog d a b c` on the torus and its partial
+  derivatives `radLogGrad` (zero off the annulus `a < |z − c| < b`), periodicity, bounds, the fundamental theorem of
+  calculus along unit coordinate segments (off a countable set), `∫_{period} |∇ radLog|² = 2π log (b/a)` and
+  `∫_{period} radLog ≤ π b² log (b/a)` (polar coordinates). File `BLTAudit/RadialLog.lean`.
+  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+- [ ] M6. The test function of the growth (estimated difficulty: high): `growthPsi`, `growthL`, plaquette averages;
+  ψ is constant on the squares of bad plaquettes and equal for bad plaquettes less than `20` apart, so its edge
+  differences vanish on large edges; `∑_p Ψ_p n_p = L`, `|∑_p Ψ_p| ≤ π R² L`, `L ≥ log T` (M4, M5, M1).
+  File `BLTAudit/GrowthTestFunction.lean`.
+  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+- [ ] M7. The Dirichlet bound (estimated difficulty: high): `∑ X² ≤ 2π L` for the edge differences of the plaquette
+  averages of `growthPsi` (Cauchy–Schwarz on plaquettes, M5 on unit segments, the swept annuli of M4 disjoint, the
+  shifted plaquettes tile a period, M5 per term). File `BLTAudit/GrowthDirichlet.lean`.
+  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+- [ ] M8. Discrete duality (estimated difficulty: moderate): summation by parts on the torus with (L3),
+  `∑ (a^q X^q + a^r X^r) = ∑_p Ψ_p (2π n_p − 2π/d²)` for a periodic plaquette function `Ψ` (B3), and
+  `A_d ≥ (1 − η²/12) ∑ (2 a X − X²)` for a dual field vanishing on the large edges (B4).
+  File `BLTAudit/DiscreteDuality.lean`.
+  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+- [ ] M9. (L17) by duality (estimated difficulty: moderate): `2π log T_d ≤ (1 + C / log d) A_d` with
+  `T_d = R_d / S₀`, `R_d = d / √(log d)`, `S₀ = 10 #bad` (M1, M2, M4, M6, M7, M8). File `BLTAudit/DualLowerBound.lean`.
 - [ ] M10. Discharge [HLζ] (estimated difficulty: moderate): `ZakLowerBoundHyp` (H4) from M2, M9 and
   `lower_bound_arithmetic` (E5) with `T = d / (S₀ √(log d))`; hence `LowerBoundHyp` (`lowerBound_of_zak`,
   H4). File `BLTAudit/DischargeHL.lean`.
