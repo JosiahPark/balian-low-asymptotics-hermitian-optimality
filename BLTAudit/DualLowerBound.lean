@@ -301,7 +301,10 @@ theorem two_pi_log_T_le_dual {d : ℕ} {ζ : ℤ × ℤ → ℂ} (h : IsTwisted 
     rw [← hsplit]
     exact hdual
   have hSa_eq : Sa = 2 * π * L - 2 * π / (d : ℝ) ^ 2 * ∑ q ∈ range d, ∑ r ∈ range d, Ψ q r := by
-    rw [hSa, hstokes, ← hpair, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    -- `set Sa` has already folded the left side of `hstokes` into `Sa`
+    have hst : Sa = ∑ q ∈ range d, ∑ r ∈ range d,
+        Ψ q r * (2 * π * (plaquetteCharge d ζ q r : ℝ) - 2 * π / (d : ℝ) ^ 2) := hstokes
+    rw [hst, ← hpair, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl (fun q _ => ?_)
     rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl (fun r _ => ?_)
