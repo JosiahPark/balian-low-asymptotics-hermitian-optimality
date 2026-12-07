@@ -1584,11 +1584,11 @@ Added 2026-12-01 at the author's request (3–5 more lemmas). The statement must
 along odd `d` (the candidate `f_d` and the upper bound) and what holds for all large `d` (the lower bound
 of Theorem 4.1).
 
-- [x] N1.  Theorem 1.1 along odd `d` with no named hypothesis (estimated difficulty: low once J4, K4, L7 and
+- [x] N1. Theorem 1.1 along odd `d` with no named hypothesis (estimated difficulty: low once J4, K4, L7 and
   M10 are done): the conclusion of `main_odd_reduced` (H14) and of `milestone_odd` (H3), including
   `aSeq (2k + 1) / log (2k + 1) → 2π`, from K3, J4, L6, L1 and M10. File `BLTAudit/MainUnconditional.lean`.
   - Done 2026-12-07 22:34 UTC at d9413e0 ([run 633](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47933849849), verified 1484/1484, first build; interactive Claude session, at the author's request): `main_odd_uncond`: Theorem 1.1 along odd `d` with no named hypothesis. For the finite-Hermite window `f_d` and all large odd `d`: `f_d` is admissible and `|d² E(f_d) − 2π log d| ≤ C`; `2π log d − 7π log log d − C' ≤ a_d ≤ 2π log d + C`; `a_d ≤ d² E(f_d) ≤ a_d + 7π log log d + C' + C`; and `a_d / log d → 2π`, `d² E(f_d) / a_d → 1` along odd `d`. Obtained from `main_odd_of_zakLower` (L7) applied to `zakLowerBound` (M10), with the constants merged into one `C`. Also `milestone_odd_uncond` (H3 with no hypothesis) and `milestone_odd_bounds_uncond`.
-- [x] N2.  Dimension coverage (estimated difficulty: low): the lower bound
+- [x] N2. Dimension coverage (estimated difficulty: low): the lower bound
   `2π log d − 7π log log d − C ≤ a_d` for every large `d` (from M10 through `lowerBound_of_zak`, H4),
   stated separately from the odd-`d` upper bound and limit of N1; record in the docstring that the limit of
   `a_d / log d` over all `d` is not claimed unless an upper bound for even `d` is proved.
