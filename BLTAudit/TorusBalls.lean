@@ -368,7 +368,7 @@ theorem torus_toNat_emod_cast {d : ℕ} (hd : 0 < d) (q : ℤ) :
   have hd' : (d : ℤ) ≠ 0 := by exact_mod_cast hd.ne'
   have h1 : (((q % (d : ℤ)).toNat : ℕ) : ℤ) = q % (d : ℤ) :=
     Int.toNat_of_nonneg (Int.emod_nonneg q hd')
-  have h2 : q % (d : ℤ) + (d : ℤ) * (q / (d : ℤ)) = q := Int.emod_add_ediv q d
+  have h2 : q % (d : ℤ) + (d : ℤ) * (q / (d : ℤ)) = q := Int.emod_add_mul_ediv q d
   have h3 : (((q % (d : ℤ)).toNat : ℕ) : ℝ) = ((((q % (d : ℤ)).toNat : ℕ) : ℤ) : ℝ) :=
     (Int.cast_natCast _).symm
   have h4 : ((q % (d : ℤ) : ℤ) : ℝ) + (d : ℝ) * ((q / (d : ℤ) : ℤ) : ℝ) = (q : ℝ) := by
