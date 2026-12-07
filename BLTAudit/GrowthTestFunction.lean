@@ -194,7 +194,7 @@ theorem testFn_periodBox_subset {D : ℝ} : periodBox D ⊆ Metric.closedBall (0
 theorem testFn_sum_plaqAvg_eq_integral (d : ℕ) {ψ : ℂ → ℝ} (hψ : IntegrableOn ψ (periodBox (d : ℝ))) :
     ∑ q ∈ range d, ∑ r ∈ range d, plaqAvg ψ q r = ∫ z in periodBox (d : ℝ), ψ z := by
   have hdisj : Set.Pairwise (↑(range d ×ˢ range d) : Set (ℕ × ℕ))
-      (Disjoint on fun x : ℕ × ℕ => plaqSquare (x.1 : ℤ) (x.2 : ℤ)) :=
+      (Function.onFun Disjoint fun x : ℕ × ℕ => plaqSquare (x.1 : ℤ) (x.2 : ℤ)) :=
     fun x _ y _ hxy => testFn_plaqSquare_disjoint hxy
   have hint : ∀ x ∈ range d ×ˢ range d, IntegrableOn ψ (plaqSquare (x.1 : ℤ) (x.2 : ℤ)) :=
     fun x hx => hψ.mono_set (testFn_plaqSquare_subset_periodBox hx)
