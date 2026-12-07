@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-07 17:50 UTC at commit `1c65a2735476`.
+Checked 2026-12-07 17:57 UTC at commit `cb48c09dc4a8`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 1235 of 1235
+- Theorems verified with standard axioms only: 1291 of 1291
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -42,6 +42,62 @@ Checked 2026-12-07 17:50 UTC at commit `1c65a2735476`.
 | BLTAudit/BadPlaquettes.lean | `BLT.badPlaq_subset_union` | verified (standard axioms only) |
 | BLTAudit/BadPlaquettes.lean | `BLT.card_badPlaquettes_le` | verified (standard axioms only) |
 | BLTAudit/BadPlaquettes.lean | `BLT.badPlaquettes_nonempty` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.GrowthEpochs.one_le_t` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.GrowthEpochs.growth_nest_iter` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.GrowthEpochs.growth_annuli_lt` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.GrowthEpochs.annuli_disjoint` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_scaled_le` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_scaled_eq` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_margin_transfer` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_contained_refl` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_contained_trans` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMergeP_mem_iff` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMergeP_union_mem` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMergeP_mem_of_mem` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMergeC_union` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMergeC_of_ne` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMergeR_union` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMergeR_of_ne` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_mem_erase_erase` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_ne_union` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_card_lt` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_nonempty` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_disj` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_cover` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_pos` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_contain_left` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_contain_right` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_margin` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_sum` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_sum_le` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_inv` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthMerge_contained` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_mergeAll` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthTStar_mem` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthTStar_le_T` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthTStar_le_contact` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthTStar_ge` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthTStar_cases` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthTStar_exists` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_epoch_wdisj` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_epoch_margin` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_epoch_rad` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_scale_inv` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthShift_zero` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growthShift_succ` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_cons_t_mono` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_cons_part_nonempty` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_cons_part_disj` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_cons_part_cover` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_cons_ρ_pos` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_cons_disj` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_cons_margin` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_cons_nest` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_cons_rad` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_epochs_from` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_init_cover` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.growth_init_inv` | verified (standard axioms only) |
+| BLTAudit/BallGrowth.lean | `BLT.exists_growthEpochs` | verified (standard axioms only) |
 | BLTAudit/BallMerge.lean | `BLT.norm_mergeCenter_sub_left` | verified (standard axioms only) |
 | BLTAudit/BallMerge.lean | `BLT.norm_mergeCenter_sub_right` | verified (standard axioms only) |
 | BLTAudit/BallMerge.lean | `BLT.norm_sub_le_of_left` | verified (standard axioms only) |

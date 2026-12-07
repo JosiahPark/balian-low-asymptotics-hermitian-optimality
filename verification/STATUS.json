@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-07 17:50 UTC",
-  "commit": "1c65a2735476e93515aaa6574415d0e6095fd934",
+  "checked_at": "2026-12-07 17:57 UTC",
+  "commit": "cb48c09dc4a8181026e980c01384218b8dd2cf47",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 1235,
-  "verified": 1235,
+  "theorems": 1291,
+  "verified": 1291,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -331,6 +331,558 @@
     {
       "file": "BLTAudit/BadPlaquettes.lean",
       "theorem": "BLT.badPlaquettes_nonempty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.GrowthEpochs.one_le_t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.GrowthEpochs.growth_nest_iter",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.GrowthEpochs.growth_annuli_lt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.GrowthEpochs.annuli_disjoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_scaled_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_scaled_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_margin_transfer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_contained_refl",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_contained_trans",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMergeP_mem_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMergeP_union_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMergeP_mem_of_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMergeC_union",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMergeC_of_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMergeR_union",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMergeR_of_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_mem_erase_erase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_ne_union",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_card_lt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_nonempty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_disj",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_cover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_contain_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_contain_right",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_margin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_sum_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_inv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthMerge_contained",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_mergeAll",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthTStar_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthTStar_le_T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthTStar_le_contact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthTStar_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthTStar_cases",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthTStar_exists",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_epoch_wdisj",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_epoch_margin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_epoch_rad",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_scale_inv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthShift_zero",
+      "axioms": [],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growthShift_succ",
+      "axioms": [],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_cons_t_mono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_cons_part_nonempty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_cons_part_disj",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_cons_part_cover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_cons_\u03c1_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_cons_disj",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_cons_margin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_cons_nest",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_cons_rad",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_epochs_from",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_init_cover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.growth_init_inv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/BallGrowth.lean",
+      "theorem": "BLT.exists_growthEpochs",
       "axioms": [
         "propext",
         "Classical.choice",
