@@ -268,7 +268,7 @@ theorem dirichlet_sum_setIntegral_plaqSquare (d : ℕ) {f : ℂ → ℝ}
     ∑ q ∈ Finset.range d, ∑ r ∈ Finset.range d, ∫ z in plaqSquare (q : ℤ) (r : ℤ), f z =
       ∫ z in periodBox (d : ℝ), f z := by
   have hdisj : Set.Pairwise (↑(Finset.range d ×ˢ Finset.range d) : Set (ℕ × ℕ))
-      (Disjoint on fun p : ℕ × ℕ => plaqSquare (p.1 : ℤ) (p.2 : ℤ)) := by
+      (Function.onFun Disjoint fun p : ℕ × ℕ => plaqSquare (p.1 : ℤ) (p.2 : ℤ)) := by
     intro p _ p' _ hne
     refine Set.disjoint_left.mpr fun z hz hz' => hne ?_
     obtain ⟨a1, a2, a3, a4⟩ := dirichlet_mem_plaqSquare.mp hz
