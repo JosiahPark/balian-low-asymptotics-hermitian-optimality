@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-07 01:59 UTC",
-  "commit": "3048459c3aed8ca995c99514e0f5200218d60735",
+  "checked_at": "2026-12-07 02:27 UTC",
+  "commit": "778af3c4d104557d33ec0987d4a8821c23e8b56d",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 979,
-  "verified": 979,
+  "theorems": 1057,
+  "verified": 1057,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -463,6 +463,146 @@
     {
       "file": "BLTAudit/CellularStokes.lean",
       "theorem": "BLT.stokes_cells_zak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.window_eq_of_intCast_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.intCast_injOn_Icc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.sum_Icc_intCast_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.window_injOn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.window_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.sum_eq_sum_centredWindow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.two_mul_abs_le_of_mem_centredWindow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.window_natCast_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.window_val_eq_of_dvd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.window_val_of_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.window_val_of_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.radius_intCast",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.window_val_real_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/CenteredWindow.lean",
+      "theorem": "BLT.sin_sq_intCast",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -4681,6 +4821,96 @@
       "status": "verified (standard axioms only)"
     },
     {
+      "file": "BLTAudit/OscillatorLowerFromTransfer.lean",
+      "theorem": "BLT.oscLowerT_arith",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerFromTransfer.lean",
+      "theorem": "BLT.oscLowerT_scaled",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerFromTransfer.lean",
+      "theorem": "BLT.oscLowerT_integrable_mul_oscPhi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerFromTransfer.lean",
+      "theorem": "BLT.oscLowerT_orth_coeffs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerFromTransfer.lean",
+      "theorem": "BLT.oscLowerT_lam0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerFromTransfer.lean",
+      "theorem": "BLT.oscLowerT_apply_comb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerFromTransfer.lean",
+      "theorem": "BLT.oscLowerT_integral_comb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerFromTransfer.lean",
+      "theorem": "BLT.oscLowerT_lam1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerFromTransfer.lean",
+      "theorem": "BLT.osc_lower_limits_of_transfer",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
       "file": "BLTAudit/OscillatorOperator.lean",
       "theorem": "BLT.cos_two_pi_val_div_sq",
       "axioms": [
@@ -6033,6 +6263,556 @@
     {
       "file": "BLTAudit/PolyGaussChain.lean",
       "theorem": "BLT.polyPhi_chain_qPoly_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.continuous_hatFn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_of_nonpos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_of_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hasCompactSupport_hatFn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFnCdf_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFnCdf_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFnCdf_of_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFnCdf_of_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFnCdf_of_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_eq_cdf_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_intervalIntegral_eq_prim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_intervalIntegral_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_integral_poly",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatPrim_of_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatPrim_of_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatPrim_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatPrim_neg_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatPrim_of_ge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatPrim_of_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatPrim_le_half",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.neg_half_le_hatPrim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatPrim_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_eq_prim_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hasDerivAt_quadSpline",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.deriv_quadSpline",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.contDiff_quadSpline",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.continuous_quadSpline",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hasCompactSupport_quadSpline",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_eq_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_eq_mid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_eq_right",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_intervalIntegral_eq_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.hatFn_integral_neg_one_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.integral_hatFn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_intervalIntegral_eq_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_integral_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_integral_mid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_integral_right",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.integral_quadSpline",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.integral_hatFn_affine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.integral_quadSpline_affine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_telescope",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.quadSpline_sum_Icc_telescope",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.sum_hatFn_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.sum_quadSpline_eq_prim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.sum_quadSpline_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/QuadSpline.lean",
+      "theorem": "BLT.sum_quadSpline_eq_one",
       "axioms": [
         "propext",
         "Classical.choice",

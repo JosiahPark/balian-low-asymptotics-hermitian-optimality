@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-07 01:59 UTC at commit `3048459c3aed`.
+Checked 2026-12-07 02:27 UTC at commit `778af3c4d104`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 979 of 979
+- Theorems verified with standard axioms only: 1057 of 1057
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -55,6 +55,20 @@ Checked 2026-12-07 01:59 UTC at commit `3048459c3aed`.
 | BLTAudit/CellularStokes.lean | `BLT.stokes_cells` | verified (standard axioms only) |
 | BLTAudit/CellularStokes.lean | `BLT.stokes_cells_gauge` | verified (standard axioms only) |
 | BLTAudit/CellularStokes.lean | `BLT.stokes_cells_zak` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.window_eq_of_intCast_eq` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.intCast_injOn_Icc` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.sum_Icc_intCast_le` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.window_injOn` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.window_card` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.sum_eq_sum_centredWindow` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.two_mul_abs_le_of_mem_centredWindow` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.window_natCast_pos` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.window_val_eq_of_dvd` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.window_val_of_nonneg` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.window_val_of_neg` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.radius_intCast` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.window_val_real_eq` | verified (standard axioms only) |
+| BLTAudit/CenteredWindow.lean | `BLT.sin_sq_intCast` | verified (standard axioms only) |
 | BLTAudit/CentredDifference.lean | `BLT.abs_le_of_hasDerivAt_pow_bound` | verified (standard axioms only) |
 | BLTAudit/CentredDifference.lean | `BLT.centred_difference_of_hasDerivAt` | verified (standard axioms only) |
 | BLTAudit/CentredDifference.lean | `BLT.centred_difference` | verified (standard axioms only) |
@@ -476,6 +490,15 @@ Checked 2026-12-07 01:59 UTC at commit `3048459c3aed`.
 | BLTAudit/OscillatorL2Convergence.lean | `BLT.osc_centered_step_norm_sq_le` | verified (standard axioms only) |
 | BLTAudit/OscillatorL2Convergence.lean | `BLT.osc_centered_step_tight` | verified (standard axioms only) |
 | BLTAudit/OscillatorL2Convergence.lean | `BLT.osc_centered_step_L2_limit` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_arith` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_scaled` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_integrable_mul_oscPhi` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_orth_coeffs` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_lam0` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_apply_comb` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_integral_comb` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_lam1` | verified (standard axioms only) |
+| BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.osc_lower_limits_of_transfer` | verified (standard axioms only) |
 | BLTAudit/OscillatorOperator.lean | `BLT.cos_two_pi_val_div_sq` | verified (standard axioms only) |
 | BLTAudit/OscillatorOperator.lean | `BLT.oscQ_apply` | verified (standard axioms only) |
 | BLTAudit/OscillatorOperator.lean | `BLT.ip_oscQ` | verified (standard axioms only) |
@@ -612,6 +635,61 @@ Checked 2026-12-07 01:59 UTC at commit `3048459c3aed`.
 | BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_qPoly` | verified (standard axioms only) |
 | BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_qPoly_one` | verified (standard axioms only) |
 | BLTAudit/PolyGaussChain.lean | `BLT.polyPhi_chain_qPoly_two` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.continuous_hatFn` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_nonneg` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_le_one` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_eq_zero` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_ne_zero` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_of_nonpos` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_of_nonneg` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hasCompactSupport_hatFn` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFnCdf_nonneg` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFnCdf_le_one` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFnCdf_of_le` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFnCdf_of_mem` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFnCdf_of_nonneg` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_eq_cdf_sub` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_intervalIntegral_eq_prim` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_intervalIntegral_eq_zero` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_integral_poly` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatPrim_of_neg` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatPrim_of_pos` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatPrim_one` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatPrim_neg_one` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatPrim_of_ge` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatPrim_of_le` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatPrim_le_half` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.neg_half_le_hatPrim` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatPrim_hasDerivAt` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_eq_prim_sub` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hasDerivAt_quadSpline` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.deriv_quadSpline` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.contDiff_quadSpline` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.continuous_quadSpline` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_nonneg` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_le_one` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_eq_zero` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_ne_zero` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hasCompactSupport_quadSpline` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_eq_left` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_eq_mid` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_eq_right` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_intervalIntegral_eq_integral` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.hatFn_integral_neg_one_one` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.integral_hatFn` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_intervalIntegral_eq_integral` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_integral_left` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_integral_mid` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_integral_right` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.integral_quadSpline` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.integral_hatFn_affine` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.integral_quadSpline_affine` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_telescope` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.quadSpline_sum_Icc_telescope` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.sum_hatFn_le_one` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.sum_quadSpline_eq_prim` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.sum_quadSpline_le_one` | verified (standard axioms only) |
+| BLTAudit/QuadSpline.lean | `BLT.sum_quadSpline_eq_one` | verified (standard axioms only) |
 | BLTAudit/QuasimodeApprox.lean | `BLT.norm_oscB0` | verified (standard axioms only) |
 | BLTAudit/QuasimodeApprox.lean | `BLT.norm_oscB0s` | verified (standard axioms only) |
 | BLTAudit/QuasimodeApprox.lean | `BLT.inner_oscB0s_nonneg` | verified (standard axioms only) |
