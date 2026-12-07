@@ -23,9 +23,11 @@ limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains
 
 - **Checked by CI:** every theorem under `BLTAudit/` compiles with only Lean's three standard axioms.
   [`verification/STATUS.md`](verification/STATUS.md) lists them and is rewritten after every build.
-- **Not verified: Theorem 1.1 and Theorem 4.1.** The trial-energy asymptotic (U4)/(U14) and the vortex
-  lower bound (L19) are not attempted. The roadmap's last section proves the main statement only from
-  those two bounds, taken as named hypotheses `[HU]` and `[HL]`.
+- **Not verified: Theorem 1.1 and Theorem 4.1.** The upper-bound half is now proved along odd `d` with no
+  named hypothesis. The finite-Hermite window satisfies `|d² E(f_d) − 2π log d| ≤ C` for large odd `d`
+  (`hermiteHyp_uncond`), and `a_d ≤ 2π log d + C` for large odd `d` (`aMin_le_odd_uncond`). What remains is the
+  vortex lower bound (L19) of §4 (section M of the roadmap). From it, taken as the named hypothesis `[HLζ]`,
+  `main_odd_of_zakLower` proves Theorem 1.1 along odd `d` for the window `f_d`. Even `d` is not treated.
 - A numerical check of the paper's conventions (the Zak energy identity `d² E(f) = A_d(ζ)` with both
   seams, total plaquette charge one, the Gaussian Zak zero) passed for `d ≤ 7` on 2026-11-19. It is a
   sanity check of the definitions in `BLTAudit/Basic.lean`, not a proof.
@@ -34,7 +36,9 @@ limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains
 
 [`ROADMAP.md`](ROADMAP.md) is the ordered work list: finite Gabor and Zak analysis (A), discrete phase
 topology (B), the Zak transform of the Gaussian (C), the finite oscillator (D), tools for the vortex
-lower bound (E), and the assembly of Theorem 1.1 from named hypotheses (F).
+lower bound (E), the assembly of Theorem 1.1 from named hypotheses (F), and the work that removes those
+hypotheses (G–N). Still open: the vortex lower bound (M), the final assembly (N), and the compactness
+statements L4g3b–L4g3c, which the gap (A4) no longer uses.
 
 [`docs/roadmap.svg`](docs/roadmap.svg), shown above, is the static picture of the roadmap.
 [`docs/roadmap.html`](docs/roadmap.html) draws it as an interactive map, in the style of the
