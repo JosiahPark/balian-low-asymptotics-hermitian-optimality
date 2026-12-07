@@ -1507,54 +1507,60 @@ theorem of calculus on unit segments, disjoint swept annuli, `∫_{a < |w| < b} 
 `2π log T ≤ (1 + C / log d) A_d`, the hypothesis of E5, with the same `T` and `S₀`, so the same `7π log log d`.
 The items below replace the earlier M3–M9 (local interpolation, degree lemma, ball growth, charge conservation,
 swept annuli, growth integral, global errors), which are recorded in the git history of this file; M1, M2 and M10
-keep their statements. None of these items is proved yet.
+keep their statements.
+
+Status 2026-12-07 18:21 UTC: all ten files are written. M1–M6 and M8 compile with 0 errors on the branch
+`verification/m-duality` (standard axioms only); M7, M9 and M10 are drafted and go through CI next. No item is
+ticked until the branch is merged into main.
 
 - [ ] M1. The bad plaquettes (estimated difficulty: moderate): `IsBadPlaq d ζ η q r` (one of the four edges of the
   plaquette with lower-left corner `(q, r)` has `|a| ≥ η`), `badPlaquettes d ζ η` (those of the `d × d` square),
   both plaquettes of a large edge are bad, periodicity, `#bad ≤ 2 #{large edges}` (with `largeEdgesR`, `largeEdgesQ`
   of B4), neutrality of the other plaquettes (`plaquetteCharge_eq_zero_of_small`, B4), and a bad plaquette exists
   (`total_charge_one`, B3). File `BLTAudit/BadPlaquettes.lean`.
-  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); compiles with 0 errors on branch `verification/m-duality` ([run 622](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47882235435)), not yet on main. Main results `card_badPlaquettes_le`, `badPlaquettes_nonempty`, `plaquetteCharge_eq_zero_of_not_bad`, `isBadPlaq_of_large_aQ`/`_aR`.
 - [ ] M2. The sum of the initial radii (L14) (estimated difficulty: moderate): `S₀ = 10 #bad ≤ 5π² C₀ (log d)³`
   when `zakEnergy d ζ ≤ C₀ log d`, at `η = 1 / log d` (`defect_count`, `four_mul_card_large_edges_le` of G2, M1).
   File `BLTAudit/InitialRadii.lean`.
-  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); compiles with 0 errors on branch `verification/m-duality` ([run 622](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47882235435)), not yet on main. Main result `ten_mul_card_bad_le`.
 - [ ] M3. Balls on the flat torus (estimated difficulty: moderate): the Euclidean torus distance `torusDist d` on `ℂ`
   (`sper d x = x − d round (x/d)`), its metric properties and local Euclidean form below `d/2`, lattice translates,
   the torus merge centre (`mergeCenter` of E4 on the nearest translate) with both old balls inside the merged one, and
   plaquette centres and squares. File `BLTAudit/TorusBalls.lean`.
-  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); compiles with 0 errors on branch `verification/m-duality` ([run 622](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47882235435), after renaming `Int.emod_add_ediv` to `Int.emod_add_mul_ediv`), not yet on main. Main results `torusDist_triangle`, `torusDist_eq_norm_of_lt`, `torusDist_torusMerge_left`/`_right`, `plaqCenter_emod`.
 - [ ] M4. The ball-growth epochs (§4.3) (estimated difficulty: very high): `GrowthEpochs d R T B`: times
   `1 = t_0 ≤ … ≤ t_K = T`, and in each epoch a partition of the bad set into blocks with centres and rates `ρ`, the
   balls of radius `ρ t` pairwise disjoint up to `t_{k+1}`, the margin `|x − c| + 10 ≤ ρ t_k` for every bad centre,
   nesting into the next epoch, radii `≤ R`; existence for `T = R / (10 #bad)` when `10 #bad ≤ R < d/4` (radius-10
   balls merged until disjoint, homothetic growth to the first contact, merges to radius `r₁ + r₂`, induction on the
   number of balls); and the disjointness of all swept annuli. File `BLTAudit/BallGrowth.lean`.
-  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); compiled with 0 errors on its first build on branch `verification/m-duality` ([run 623](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47883620255)), not yet on main. Main results `exists_growthEpochs`, `GrowthEpochs.annuli_disjoint`, `GrowthEpochs.one_le_t`.
 - [ ] M5. The radial clamped logarithm (estimated difficulty: high): `radLog d a b c` on the torus and its partial
   derivatives `radLogGrad` (zero off the annulus `a < |z − c| < b`), periodicity, bounds, the fundamental theorem of
   calculus along unit coordinate segments (off a countable set), `∫_{period} |∇ radLog|² = 2π log (b/a)` and
   `∫_{period} radLog ≤ π b² log (b/a)` (polar coordinates). File `BLTAudit/RadialLog.lean`.
-  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); compiles with 0 errors on branch `verification/m-duality` ([run 625](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47886744745), after 9 first-build errors were fixed), not yet on main. Main results `radLog_add_unitDir_sub`, `integral_radLogGrad_sq`, `integral_radLog_le`.
 - [ ] M6. The test function of the growth (estimated difficulty: high): `growthPsi`, `growthL`, plaquette averages;
   ψ is constant on the squares of bad plaquettes and equal for bad plaquettes less than `20` apart, so its edge
   differences vanish on large edges; `∑_p Ψ_p n_p = L`, `|∑_p Ψ_p| ≤ π R² L`, `L ≥ log T` (M4, M5, M1).
   File `BLTAudit/GrowthTestFunction.lean`.
-  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); compiles with 0 errors on branch `verification/m-duality` ([run 626](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47888149667), after one first-build error was fixed), not yet on main. Main results `plaqAvg_growthPsi_eq_of_close`, `sum_plaqAvg_mul_charge`, `abs_sum_plaqAvg_le`, `log_le_growthL`; no hypotheses beyond the specification were needed.
 - [ ] M7. The Dirichlet bound (estimated difficulty: high): `∑ X² ≤ 2π L` for the edge differences of the plaquette
   averages of `growthPsi` (Cauchy–Schwarz on plaquettes, M5 on unit segments, the swept annuli of M4 disjoint, the
   shifted plaquettes tile a period, M5 per term). File `BLTAudit/GrowthDirichlet.lean`.
-  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); draft of `sum_sq_plaqAvg_diff_le` complete (955 lines), not yet compiled: it is the next file to go through CI.
 - [ ] M8. Discrete duality (estimated difficulty: moderate): summation by parts on the torus with (L3),
   `∑ (a^q X^q + a^r X^r) = ∑_p Ψ_p (2π n_p − 2π/d²)` for a periodic plaquette function `Ψ` (B3), and
   `A_d ≥ (1 − η²/12) ∑ (2 a X − X²)` for a dual field vanishing on the large edges (B4).
   File `BLTAudit/DiscreteDuality.lean`.
-  - Being written by the formalize task since 2026-12-07 17:20 UTC (interactive Claude session, at the author's request)
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); compiles with 0 errors on branch `verification/m-duality` ([run 622](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47882235435)), not yet on main. Main results `sum_edge_mul_dual_eq`, `zakEnergy_ge_dual`.
 - [ ] M9. (L17) by duality (estimated difficulty: moderate): `2π log T_d ≤ (1 + C / log d) A_d` with
   `T_d = R_d / S₀`, `R_d = d / √(log d)`, `S₀ = 10 #bad` (M1, M2, M4, M6, M7, M8). File `BLTAudit/DualLowerBound.lean`.
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); draft of `two_pi_log_T_le_dual` complete, not yet compiled (it waits for M7).
 - [ ] M10. Discharge [HLζ] (estimated difficulty: moderate): `ZakLowerBoundHyp` (H4) from M2, M9 and
   `lower_bound_arithmetic` (E5) with `T = d / (S₀ √(log d))`; hence `LowerBoundHyp` (`lowerBound_of_zak`,
   H4). File `BLTAudit/DischargeHL.lean`.
+  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); draft of `zakLowerBound : ZakLowerBoundHyp` and `lowerBound_uncond : LowerBoundHyp` complete, not yet compiled (it waits for M7 and M9).
 
 ## N. Assembly without named hypotheses
 
