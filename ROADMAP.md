@@ -1477,6 +1477,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   L5b4 (`groundC d` is a nonzero multiple of the ground vector `± b₀` of L5b), L6b applied to the difference of the normalized
   `groundC d` and `w_d`, and L6c, with `c_d` a nonzero multiple of `√d · ‖quasiVR d‖`; check that the powers of `d` give `C / d²`
   (L6c contributes `C h²`, L6b turns `C h⁴` into `C d^{3/2} h⁴`). File `BLTAudit/ZakApproxProof.lean`.
+  - Being written by the formalize task since 2026-12-07 04:00 UTC (interactive Claude session, at the author's request)
 - [ ] L7. Discharge the finite-Hermite hypotheses (estimated difficulty: low): [HA] unconditionally (L6),
   hence [HN] (H10), [HWpt] (L1, with K3 or under [HZ]) and [HW] (H17), and `HermiteHyp` (H3) from [HV₂]
   alone. File `BLTAudit/DischargeHA.lean`.
