@@ -97,7 +97,7 @@ structure GaussianTrialHyp (C : ℝ) : Prop where
 structure LowerBoundHyp : Prop where
   /-- [HL] Theorem 4.1: for every `K` there are `C` and `D` such that, for `d ≥ D`, every admissible
   `f` with `scaledEnergy f ≤ K log d` has `2π log d − 7π log log d − C ≤ scaledEnergy f`.
-  Not proved in this project. -/
+  Proved with no hypothesis as `lowerBound_uncond` (`BLTAudit/DischargeHL.lean`, roadmap item M10). -/
   HL : ∀ K : ℝ, ∃ C : ℝ, ∃ D : ℕ, ∀ (d : ℕ) [NeZero d], D ≤ d →
     ∀ f : ZMod (d * d) → ℂ, Admissible f → scaledEnergy f ≤ K * Real.log d →
       2 * π * Real.log d - 7 * π * Real.log (Real.log d) - C ≤ scaledEnergy f

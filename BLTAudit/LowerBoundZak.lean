@@ -127,7 +127,7 @@ theorem scaledEnergy_eq_zakEnergy (f : ZMod (d * d) → ℂ) :
 structure ZakLowerBoundHyp : Prop where
   /-- [HLζ] For every `K` there are `C` and `D` such that, for `d ≥ D`, every twisted unit array `ζ`
   with `zakEnergy d ζ ≤ K log d` has `2π log d − 7π log log d − C ≤ zakEnergy d ζ`.
-  Not proved in this project. -/
+  Proved with no hypothesis as `zakLowerBound` (`BLTAudit/DischargeHL.lean`, roadmap item M10). -/
   HLζ : ∀ K : ℝ, ∃ C : ℝ, ∃ D : ℕ, ∀ d : ℕ, D ≤ d → ∀ ζ : ℤ × ℤ → ℂ, IsTwisted d ζ →
     zakEnergy d ζ ≤ K * Real.log d →
       2 * π * Real.log d - 7 * π * Real.log (Real.log d) - C ≤ zakEnergy d ζ
