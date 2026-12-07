@@ -8,8 +8,7 @@ Theorem 1.1 says that the minimal rescaled critical Gabor energy satisfies
 
 Status 2026-12-07: Theorem 4.1, the lower bound `2π log d − 7π log log d − C ≤ a_d` for every large `d`, is
 proved with no named hypothesis (`lowerBound_uncond` and `zakLowerBound`, section M). With it every
-hypothesis of Theorem 1.1 along odd `d` is proved; section N states the result as one theorem (N1 and N2 are written
-and verified, in PR #23). The upper
+hypothesis of Theorem 1.1 along odd `d` is proved, and N1 states the result as one theorem (`main_odd_uncond`). The upper
 bound for even `d` is not treated, so the limit `a_d / log d → 2π` is claimed along odd `d` only.
 
 The hourly formalize task takes the FIRST unchecked item (`- [ ]`) that is not claimed (see below),
@@ -1585,16 +1584,16 @@ Added 2026-12-01 at the author's request (3–5 more lemmas). The statement must
 along odd `d` (the candidate `f_d` and the upper bound) and what holds for all large `d` (the lower bound
 of Theorem 4.1).
 
-- [ ] N1. Theorem 1.1 along odd `d` with no named hypothesis (estimated difficulty: low once J4, K4, L7 and
+- [x] N1. Theorem 1.1 along odd `d` with no named hypothesis (estimated difficulty: low once J4, K4, L7 and
   M10 are done): the conclusion of `main_odd_reduced` (H14) and of `milestone_odd` (H3), including
   `aSeq (2k + 1) / log (2k + 1) → 2π`, from K3, J4, L6, L1 and M10. File `BLTAudit/MainUnconditional.lean`.
-  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); `main_odd_uncond` (Theorem 1.1 along odd `d` with no named hypothesis), `milestone_odd_uncond` and `milestone_odd_bounds_uncond` compile with 0 errors on the branch `verification/n-assembly` ([run 633](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47933849849), verified 1484/1484, first build). In PR #23, not yet on main.
-- [ ] N2. Dimension coverage (estimated difficulty: low): the lower bound
+  - Done 2026-12-07 22:34 UTC at d9413e0 ([run 633](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47933849849), verified 1484/1484, first build; interactive Claude session, at the author's request): `main_odd_uncond`: Theorem 1.1 along odd `d` with no named hypothesis. For the finite-Hermite window `f_d` and all large odd `d`: `f_d` is admissible and `|d² E(f_d) − 2π log d| ≤ C`; `2π log d − 7π log log d − C' ≤ a_d ≤ 2π log d + C`; `a_d ≤ d² E(f_d) ≤ a_d + 7π log log d + C' + C`; and `a_d / log d → 2π`, `d² E(f_d) / a_d → 1` along odd `d`. Obtained from `main_odd_of_zakLower` (L7) applied to `zakLowerBound` (M10), with the constants merged into one `C`. Also `milestone_odd_uncond` (H3 with no hypothesis) and `milestone_odd_bounds_uncond`.
+- [x] N2. Dimension coverage (estimated difficulty: low): the lower bound
   `2π log d − 7π log log d − C ≤ a_d` for every large `d` (from M10 through `lowerBound_of_zak`, H4),
   stated separately from the odd-`d` upper bound and limit of N1; record in the docstring that the limit of
   `a_d / log d` over all `d` is not claimed unless an upper bound for even `d` is proved.
   File `BLTAudit/DimensionCoverage.lean`.
-  - Written by the formalize task on 2026-12-07 (interactive Claude session, at the author's request); `aMin_lower_uncond` (the lower bound for every large `d`), `aMin_div_log_lower_uncond` (`liminf a_d / log d ≥ 2π` over all `d`) and `exists_admissible` compile with 0 errors on the branch `verification/n-assembly` ([run 633](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47933849849), verified 1484/1484, first build). In PR #23, not yet on main.
+  - Done 2026-12-07 22:34 UTC at d9413e0 ([run 633](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47933849849), verified 1484/1484, first build; interactive Claude session, at the author's request): `aMin_lower_uncond`: `2π log d − 7π log log d − C ≤ a_d` for every large `d`, odd or even, from `lowerBound_uncond`; `exists_admissible` (an admissible window for every `d`, `zakInv` of the constant array `1`, so `a_d` is an infimum over a nonempty set); and `aMin_div_log_lower_uncond` (`2π − ε ≤ a_d / log d` for large `d`, i.e. `liminf a_d / log d ≥ 2π` over all `d`). The file docstring records that no limit of `a_d / log d` over all `d` is claimed, since no upper bound for even `d` is proved.
 
 ## Not attempted here
 

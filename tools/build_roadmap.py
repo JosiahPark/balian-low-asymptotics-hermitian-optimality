@@ -237,7 +237,8 @@ def render_svg(bands, items, results, cfg, st):
     # results of the paper
     text(PAD, y + 12, "lbl", f"PAPER RESULTS · {proved} OF {len(results)} PROVED IN LEAN")
     y += 22
-    per, rh = 5, 82
+    # five per row; above ten results, two balanced rows (e.g. 6 + 5) instead of a short third row
+    per, rh = (5 if len(results) <= 10 else -(-len(results) // 2)), 82
     rw = (inner - (per - 1) * GAP) / per
     for i, r in enumerate(results):
         x, yy = PAD + (i % per) * (rw + GAP), y + (i // per) * (rh + GAP)
