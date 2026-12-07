@@ -6,6 +6,11 @@ Theorem 1.1 says that the minimal rescaled critical Gabor energy satisfies
 `lim a_d / log d = 2π`, and the finite-Hermite window `f_d` attains it to relative order
 `O(log log d / log d)` along odd `d`.
 
+Status 2026-12-07: Theorem 4.1, the lower bound `2π log d − 7π log log d − C ≤ a_d` for every large `d`, is
+proved with no named hypothesis (`lowerBound_uncond` and `zakLowerBound`, section M). With it every
+hypothesis of Theorem 1.1 along odd `d` is proved; section N states the result as one theorem. The upper
+bound for even `d` is not treated, so the limit `a_d / log d → 2π` is claimed along odd `d` only.
+
 The hourly formalize task takes the FIRST unchecked item (`- [ ]`) that is not claimed (see below),
 writes it in the file the item names, and ticks it (`- [x]`) only after CI shows it compiled. `- [-]` marks an item that is skipped.
 [docs/roadmap.html](docs/roadmap.html) is an interactive map of this file; CI redraws its snapshot after
@@ -626,6 +631,8 @@ add [HA] (uniform Zak approximation, H10, which with [HZ] gives [HN]) and [HE]. 
 `|F(x,y)| ≥ c · dist((x,y), z₀)` on the square (H7) and `|F| ≥ c/(2d)` on the odd grid (H9) are proved.
 After H11–H14: `main_odd_reduced` derives Theorem 1.1 along odd `d` for `f_d` from [HZ], [HA], [HV₂]
 (two-sided (3.3) for the explicit Gaussian phase array), [HW] (an `ℓ²` bound on `W − u₀ U`) and [HLζ].
+After K3–K4, L6–L7 and M10 (2026-12-07) every input of this ledger is proved: [HZ] `gaussZeroUnique`,
+[HV₂] `vortex2_uncond`, [HA] `zak_approx`, [HW] `transferHyp_uncond` and [HLζ] `zakLowerBound`.
 
 - [x] H1. Inverse Zak transform and windows with a prescribed Zak array: `zakEquiv`, `zakInv`,
   `zak_zakInv` (`Z (Z⁻¹ G) = G`), `ph`, `norm_ph`, `zakInv_admissible` (a unit-modulus array `u` gives
@@ -1591,5 +1598,5 @@ of Theorem 4.1).
 - Uniqueness and simplicity of the Gaussian Zak zero in the unit square (Jacobi triple product, Appendix A.3), unless Mathlib already has the triple product. Now planned as section K.
 - Spectral convergence `λ₀,d → 2π`, `λ₁,d → 6π` (A4), the fourth-order approximate ground vector (A5)–(A7), and the uniform Zak approximation (A9). Now planned as section L.
 - The trial-energy asymptotic (U4) and its transfer to the finite-Hermite phase (U12)–(U14): hypothesis `[HU]`.
-- The cellular degree lemma on the twisted torus (L12) and the ball-growth argument (L14)–(L16) as a whole, hence Theorem 4.1: hypothesis `[HL]`. Now planned as section M.
-- Theorem 1.1 without hypotheses. Now planned as section N.
+- The cellular degree lemma on the twisted torus (L12). Theorem 4.1 itself is proved (section M, 2026-12-07) by ball growth and duality against an explicit test function, a route that does not use (L12).
+- Theorem 1.1 without hypotheses. Now planned as section N; along odd `d` all its hypotheses are proved (2026-12-07).

@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-07 22:35 UTC",
-  "commit": "d9413e0d2b85f561dc93eb0f81caf4fe39473adf",
+  "checked_at": "2026-12-07 22:41 UTC",
+  "commit": "3e2447c2891a61ab00f5203e44dc12c598af5a05",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 1484,
-  "verified": 1484,
+  "theorems": 1478,
+  "verified": 1478,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -1523,36 +1523,6 @@
     {
       "file": "BLTAudit/DefectCount.lean",
       "theorem": "BLT.four_mul_card_large_edges_le",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/DimensionCoverage.lean",
-      "theorem": "BLT.exists_admissible",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/DimensionCoverage.lean",
-      "theorem": "BLT.aMin_lower_uncond",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/DimensionCoverage.lean",
-      "theorem": "BLT.aMin_div_log_lower_uncond",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -5971,36 +5941,6 @@
     {
       "file": "BLTAudit/MainOdd.lean",
       "theorem": "BLT.main_odd_conditional",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/MainUnconditional.lean",
-      "theorem": "BLT.main_odd_uncond",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/MainUnconditional.lean",
-      "theorem": "BLT.milestone_odd_uncond",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "status": "verified (standard axioms only)"
-    },
-    {
-      "file": "BLTAudit/MainUnconditional.lean",
-      "theorem": "BLT.milestone_odd_bounds_uncond",
       "axioms": [
         "propext",
         "Classical.choice",
