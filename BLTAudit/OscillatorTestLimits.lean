@@ -124,7 +124,7 @@ theorem osc_stepAmp_L2_limit {ψ : ℝ → ℂ} (hψ : Continuous ψ) (hψs : Ha
       atTop (𝓝 0) := by
   obtain ⟨R, hR0, hRs⟩ := testLim_exists_abs_gt hψs
   have hI : Integrable (fun x => ‖ψ x‖ ^ 2) volume :=
-    (hψ.norm.pow 2).integrable_of_hasCompactSupport
+    Continuous.integrable_of_hasCompactSupport (f := fun x => ‖ψ x‖ ^ 2) (by fun_prop)
       (hψs.comp_left (g := fun z : ℂ => ‖z‖ ^ 2) (by simp))
   have hev : ∀ᶠ n in atTop, max 1 (π * (R + 1)) ≤ (d n : ℝ) :=
     (tendsto_natCast_atTop_atTop.comp hd).eventually (eventually_ge_atTop _)
