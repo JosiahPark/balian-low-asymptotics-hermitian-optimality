@@ -1,7 +1,7 @@
 {
  "title": "Sharp finite Balian\u2013Low roadmap",
  "footnote": [
-  "Theorem 1.1 and Theorem 4.1 are proved in Lean with no named hypothesis (sections M\u2013O); f_d is treated along odd d, as in the paper."
+  "Theorem 1.1, Proposition 3.1 and Theorem 4.1 are proved in Lean with no named hypothesis; f_d is treated along odd d, as in the paper."
  ],
  "bandRef": {
   "A": "\u00a71\u2013\u00a72",
@@ -1007,7 +1007,7 @@
   {
    "id": "P31",
    "name": "Proposition 3.1",
-   "sub": "[HU] trial energy (U4), transfer (U14)",
+   "sub": "(U4) E_h(U) = 2\u03c0 log(1/h) + O(1); (U14)",
    "items": [
     "C2",
     "C4",
@@ -1045,9 +1045,18 @@
     "J3",
     "J4",
     "L1",
-    "K4"
+    "K4",
+    "H10",
+    "K3",
+    "L6d",
+    "L7",
+    "N1"
    ],
-   "note": "Hypothesis [HU]. The vortex Riemann sum (U4) is proved along odd d (J4 under [HZ]; [HZ] is proved in K3, and vortex2_uncond of K4 states (U4) with no hypothesis), and the bound (U13) on W \u2212 U is not proved. Compiled so far: the Gaussian Zak facts of section C; the cell step of (U10) and the abstract transfer estimate (U14) (G4, G5); for odd d, [HV] as a bound on an explicit phase array (H5), |F| \u2265 c|z \u2212 z\u2080| near the zero and, under [HZ], on the square and the grid (H6, H7, H9), the phase and energy comparisons behind (U12)\u2013(U14) (H11\u2013H14), the phase near the zero (U6) (H15), and the shell count of the lattice sum with its sums over the dyadic shells (H16a, H16b), the annulus integral of (U10) (H16c), the null overlaps of the grid squares and their cover of the annulus up to strips at the two circles (H16da, H16db), the singular Riemann sum (U10) with an explicit constant (H16dc), (U8) and (U9) for the model phase at one site (H16dd), the sums of h\u00b3/r\u00b3 and h\u00b2/r over the dyadic shells (H16de), the unmagnetized model sum over the annulus with an explicit constant (H16df), the same lattice sum with the magnetic factor and the gauge of the extension, vortex_grid_sum, the statement of H16 (H16dg), the core sites \u03c1 \u2264 4h at a cost of at most 648 for any unit-modulus array (I1), the Gaussian phase as the model phase times a Lipschitz unimodular factor and, with it, the annulus sum (U7)\u2013(U10) for the Gaussian phase array itself (I2, I3), the sites outside the disk \u03c1 \u2265 R away from the seams, under [HZ], at a cost of at most a constant depending on R (I4), the same for the sites on the q-seam and on the r-seam, through the quasi-periodicity of (U1) (J1, J2), the Zak energy as a sum over the sites with a cover of the sites by these sets and the corner site at a cost of at most 8 (J3), [HW] from a pointwise phase bound [HWpt] with the 1/r profile (H17), and [HWpt] from [HA] and [HZ] (L1), and their assembly into (U4), the two-sided (3.3) for the Gaussian phase array, that is [HV\u2082] under [HZ], with [HV] and GaussianTrialHyp from [HZ] alone (J4). [HZ] is proved (K3) and discharged (K4). Open: [HA] (section L)."
+   "note": "Proposition 3.1 (\u00a73.2): for odd d and h = 1/d, the Gaussian phase array U on the d \u00d7 d grid satisfies E_h(U) = 2\u03c0 log(1/h) + O(1) (U4), with constants independent of d. Proved with no named hypothesis: vortex2_uncond (K4), |zakEnergy d (zakExt d (gaussPhase d)) \u2212 2\u03c0 log d| \u2264 C\u2081 for every large odd d. The steps of the proof and where they are compiled: the gluing (U1) (C2); the simple conformal zero (U2) and |F| \u2265 c|z \u2212 z\u2080| (C3, C4, C5, H6, H7), the uniqueness of the zero (H8, K1\u2013K3) and the odd grid missing it (H9); the phase near the zero (U5)\u2013(U6) (H15, I2); the edge comparison (U7) on 4h \u2264 r < R with the magnetic factor (H16dg, I3); the core sites r < 4h at a cost of at most 648 (I1); the sites outside B_R and on the two seams, through (U1) (I4, J1, J2); Taylor along an edge (U8) and |\u2207V|\u00b2 = 1/r\u00b2 (U9) (H16dd), with the dyadic shell sums (H16a, H16b, H16de) and the unmagnetized model sum (H16df); the singular Riemann sum (U10) (G4, H16c, H16da, H16db, H16dc); the cover of the sites and the assembly into the two-sided (U4) (J3, J4, K4). \u00a73.3, the transfer to the finite-Hermite phase W: the uniform Zak approximation (U11) = [HA] (L6a\u2013L6d, discharged in L7) and the nonvanishing of Z g_d (H10); the phase bound (U12) |W \u2212 U| \u2264 Ch\u00b2/r = [HWpt] (H11, L1); the dyadic count (U13) (H17); the energy comparison (U14) (G5, H12, H13, H14). Together, |d\u00b2 E(f_d) \u2212 2\u03c0 log d| \u2264 C for every large odd d (main_odd_uncond, N1). The paper states (U4) for odd d only; for even d the Gaussian array vanishes at one grid site, and O3 bounds the energy of the array with that entry replaced by 1 from above.",
+   "need": [
+    "K4",
+    "N1"
+   ]
   },
   {
    "id": "ZAK",

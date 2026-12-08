@@ -29,6 +29,11 @@ statements about the finite-Hermite window along odd `d`.
   with no named hypothesis: `lowerBound_uncond : LowerBoundHyp` ([HL]) and `zakLowerBound : ZakLowerBoundHyp`
   ([HLζ], the same bound for twisted unit arrays), proved in section M of the roadmap (2026-12-07) by ball growth
   and duality against an explicit test function.
+- **Verified: Proposition 3.1**, the Gaussian trial energy (U4) of §3.2: for every large odd `d`, the Gaussian phase
+  array `U` has `|E_h(U) − 2π log d| ≤ C` (`vortex2_uncond`, item K4; the steps (U5)–(U10) are sections H–J, the
+  zero (U2) sections C and K). With the transfer of §3.3, (U11) the uniform Zak approximation (L6), (U12)–(U13)
+  the phase bound and its dyadic count (L1, H17) and (U14) the energy comparison (H12–H14), the finite-Hermite
+  window has `|d² E(f_d) − 2π log d| ≤ C` (item N1).
 - **Verified: Theorem 1.1.** For every large `d`, odd or even, `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C`,
   and `a_d / log d → 2π` over all `d` (`main_uncond`, item O4, 2026-12-08). The lower bound is Theorem 4.1. For
   odd `d` the upper bound comes from the Gaussian trial window; for even `d` the grid meets the zero of the Gaussian
