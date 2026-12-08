@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-08 02:31 UTC",
-  "commit": "1af59c2ff0e6cf21ecc79e79fda19c5c5b5242b5",
+  "checked_at": "2026-12-08 02:48 UTC",
+  "commit": "a2ccba7205396548c6043fa1e9090afda689e52a",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 1484,
-  "verified": 1484,
+  "theorems": 1493,
+  "verified": 1493,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -7381,6 +7381,96 @@
     {
       "file": "BLTAudit/OscillatorResidual.lean",
       "theorem": "BLT.oscillator_residual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_cell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_cell_intervalIntegrable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_sum_zmod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_integral_period",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.osc_centered_step_conj_mul_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.osc_integral_indicator_centered",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.osc_centered_step_inner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.osc_sampled_inner_limit",
       "axioms": [
         "propext",
         "Classical.choice",

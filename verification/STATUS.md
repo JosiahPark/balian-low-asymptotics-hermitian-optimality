@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-08 02:31 UTC at commit `1af59c2ff0e6`.
+Checked 2026-12-08 02:48 UTC at commit `a2ccba720539`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 1484 of 1484
+- Theorems verified with standard axioms only: 1493 of 1493
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -748,6 +748,15 @@ Checked 2026-12-08 02:31 UTC at commit `1af59c2ff0e6`.
 | BLTAudit/OscillatorResidual.lean | `BLT.perOp_quasiU` | verified (standard axioms only) |
 | BLTAudit/OscillatorResidual.lean | `BLT.residual_entry` | verified (standard axioms only) |
 | BLTAudit/OscillatorResidual.lean | `BLT.oscillator_residual` | verified (standard axioms only) |
+| BLTAudit/OscillatorStepInner.lean | `BLT.stepInner_periodic` | verified (standard axioms only) |
+| BLTAudit/OscillatorStepInner.lean | `BLT.stepInner_cell` | verified (standard axioms only) |
+| BLTAudit/OscillatorStepInner.lean | `BLT.stepInner_cell_intervalIntegrable` | verified (standard axioms only) |
+| BLTAudit/OscillatorStepInner.lean | `BLT.stepInner_sum_zmod` | verified (standard axioms only) |
+| BLTAudit/OscillatorStepInner.lean | `BLT.stepInner_integral_period` | verified (standard axioms only) |
+| BLTAudit/OscillatorStepInner.lean | `BLT.osc_centered_step_conj_mul_eq` | verified (standard axioms only) |
+| BLTAudit/OscillatorStepInner.lean | `BLT.osc_integral_indicator_centered` | verified (standard axioms only) |
+| BLTAudit/OscillatorStepInner.lean | `BLT.osc_centered_step_inner` | verified (standard axioms only) |
+| BLTAudit/OscillatorStepInner.lean | `BLT.osc_sampled_inner_limit` | verified (standard axioms only) |
 | BLTAudit/OscillatorTail.lean | `BLT.potential_ge_sq` | verified (standard axioms only) |
 | BLTAudit/OscillatorTail.lean | `BLT.oscForm_eq_re_ip` | verified (standard axioms only) |
 | BLTAudit/OscillatorTail.lean | `BLT.node_potential_ge` | verified (standard axioms only) |
