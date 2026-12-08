@@ -239,6 +239,14 @@ Angles and the lower bound:
 - `cellInd` (`χ_D`), `sum_mul_cellInd_comp`, `stokes_cells` (discrete Stokes for any finite set of plaquettes),
   `stokes_cells_gauge`, `stokes_cells_zak` [J5, `CellularStokes`].
 
+Step functions and test limits (L4g3):
+- `stepInner_integral_period` (the integral over a centred period of the step function `x ↦ G (⌊x d⌋)` of any
+  `G : ZMod (d * d) → E` is `(1/d) ∑_j G j`) [L4g3b, `OscillatorStepInner`].
+- `testLim_diffQuot_uniform` (difference quotients of a `C¹` function with compact support converge uniformly),
+  `testLim_abs_sin_sub_self_le` (`|sin θ − θ| ≤ |θ|³` for `|θ| ≤ 1`) [L4g3c2, `OscillatorTestLimits`].
+- `dualForm_neg_re_mul_le`, `dualForm_re_conj_mul_le` (`−2 Re (z w) − ‖w‖² ≤ ‖z‖²`, `2 Re (conj z · w) − ‖w‖² ≤ ‖z‖²`)
+  [L4g3c1, `OscillatorDualForm`].
+
 Torus balls, growth and duality (section M):
 - `torusDist` (Euclidean distance on `ℂ / (dℤ + dℤi)`), `torusDist_triangle`, `torusDist_eq_norm_of_lt` (equal to
   `‖z − w − λ‖` below `d/2`), `torusDist_torusMerge_left`/`_right` (merging two balls on the torus) [M3, `TorusBalls`].
@@ -1376,34 +1384,34 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   (Cauchy–Schwarz, `integral_mul_norm_le_Lp_mul_Lq`); applied to the centred step functions of two families that converge along a
   common subsequence (the common subsequence is a hypothesis). Uses L4g2. File `BLTAudit/OscillatorInnerLimit.lean`.
   - Done 2026-12-07 01:47 UTC at 5c57cbb (interactive session, at the author's request): `integrable_conj_mul_of_memLp`, `integrable_norm_mul_of_memLp`, `integral_norm_mul_le_sqrt`, `tendsto_integral_conj_mul_of_L2`, `osc_centered_step_inner_limit` (verified 979/979, first build). Proved as stated: for `f_n, g_n, u, v ∈ L²(ℝ)` with `∫ ‖f_n − u‖² → 0` and `∫ ‖g_n − v‖² → 0`, `∫ conj (f_n) g_n → ∫ conj (u) v`, with the explicit error `√(∫ ‖f_n − u‖²) √(2 ∫ ‖g_n − v‖² + 2 ∫ ‖v‖²) + √(∫ ‖u‖²) √(∫ ‖g_n − v‖²)` (Cauchy–Schwarz from `integral_mul_norm_le_Lp_mul_Lq`); `osc_centered_step_inner_limit` applies it to `oscCenteredStep`. The common subsequence of two families is a hypothesis. The file imports `BLTAudit.OscillatorL2Convergence` (L4g2). Not proved here: L4g3b, L4g3c; nothing toward [HA], [HU], [HL], Theorem 4.1 or Theorem 1.1.
-- [ ] L4g3b. Sampled and integral inner products (estimated difficulty: moderate): for `d ≥ 1` and `b c : ZMod (d * d) → ℂ`,
+- [x] L4g3b. Sampled and integral inner products (estimated difficulty: moderate): for `d ≥ 1` and `b c : ZMod (d * d) → ℂ`,
   `∫ conj (oscCenteredStep b x) · oscCenteredStep c x = (1/d) ∑_j conj (b j) · c j` (the cells of `[−d/2, d/2)`; for odd `d` the two cells
   cut at `±d/2` have the same residue and together have length `1/d`); with L4g3a, the sampled inner products of two families converge to
   `∫ conj (u) v`. Uses L4g1 and L4g3a. File `BLTAudit/OscillatorStepInner.lean`.
-  - Being written by the formalize task since 2026-12-08 01:20 UTC (interactive Claude session, at the author's request)
+  - Done 2026-12-08 03:20 UTC at 18f167a ([run 647](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47977004585), verified 1517/1517; interactive Claude session, at the author's request, taking over the claim of 01:20 UTC, which had pushed nothing): `stepInner_integral_period` (the cell count: for any `G : ZMod (d * d) → E`, `∫_{−d/2}^{d/2} G (⌊x d⌋) = (1/d) ∑_j G j`, since the step function is `d`-periodic and `[0, d)` is `d²` cells of length `1/d`; this also covers the two half cells at `±d/2` for odd `d`), `osc_centered_step_inner` (`∫ conj (oscCenteredStep b x) · oscCenteredStep c x = (1/d) ∑_j conj (b j) · c j`), `osc_sampled_inner_limit` (with L4g3a, the sampled inner products of two families converge to `∫ conj (u) v`). First build (run 643).
 - [-] L4g3c. The form liminf (estimated difficulty: very high; split when attempted): for the limit `u` of
   L4g2, `q₀ (u) ≤ liminf oscForm (d_n) (b_n)` (this needs a weak derivative of `u`: the difference quotients of the interpolants are
   bounded in `L²`; Mathlib has no Rellich–Kondrachov theorem and no `H¹ (ℝ)`, so record what is missing). Uses L4g2.
   File `BLTAudit/OscillatorLowerSemicont.lean`. (split into L4g3c1, L4g3c2, L4g3c3)
   - Split 2026-12-08 01:20 UTC (interactive Claude session, at the author's request). The liminf is taken in dual form, which needs no weak derivative. For test functions `φ` (`C¹`, compact support) and `ψ` (continuous, compact support) put `Λ (u; φ, ψ) = −2 Re ∫ conj (u) φ′ − ∫ ‖φ‖² + 2 Re ∫ conj (u) · 2π x ψ − ∫ ‖ψ‖²`. Since `‖a‖² ≥ 2 Re (conj (a) w) − ‖w‖²` pointwise, `Λ (u; φ, ψ) ≤ q₀ (u) = ∫ ‖u′‖² + 4π² x² ‖u‖²` when `u` has a weak derivative in `L²`, and the supremum of `Λ` over `φ, ψ` is `q₀ (u)`. L4g3c1–L4g3c3 are to prove `Λ (u; φ, ψ) ≤ liminf oscForm (d_n) (b_n)` for every `φ, ψ`. Not an item, and not proved: that this supremum equals `q₀ (u)` on the form domain and is `+∞` off it. That needs `H¹ (ℝ)` (weak derivatives, density of test functions), which this Mathlib lacks. Nothing was attempted yet; `BLTAudit/OscillatorLowerSemicont.lean` is now the file of L4g3c3.
-- [ ] L4g3c1. The form as an integral, and its dual bound at fixed `d` (estimated difficulty: high): with the periodic step function
+- [x] L4g3c1. The form as an integral, and its dual bound at fixed `d` (estimated difficulty: high): with the periodic step function
   `S = oscPhysicalStep b`, `h = 1/d` and the step amplitude `s_d (x) = 2 d sin (π ⌊x d⌋ / d²)` (`oscStepAmp`, of L4g3c2),
   `oscForm d b = ∫_{[−d/2, d/2)} (d² ‖S (x) − S (x + h)‖² + s_d (x)² ‖S (x)‖²)` (the cell count of L4g3b); hence, for continuous `φ, ψ`
   that vanish off `[−M, M]` with `M + 1 < d/2`,
   `−2 Re ∫ conj (oscCenteredStep b) · d (φ (x) − φ (x − h)) − ∫ ‖φ‖² + 2 Re ∫ conj (oscCenteredStep b) · s_d ψ − ∫ ‖ψ‖² ≤ oscForm d b`
   (the pointwise inequality above and the translation invariance of the integral). Uses L4g3b and L4g3c2.
   File `BLTAudit/OscillatorDualForm.lean`.
-  - Being written by the formalize task since 2026-12-08 01:20 UTC (interactive Claude session, at the author's request)
-- [ ] L4g3c2. The limits on the test side (estimated difficulty: moderate): for `d_n → ∞`, `∫ ‖d_n (φ (x) − φ (x − 1/d_n)) − φ′ (x)‖² → 0`
+  - Done 2026-12-08 03:20 UTC at 18f167a ([run 647](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47977004585), verified 1517/1517; interactive Claude session, at the author's request, taking over the claim of 01:20 UTC, which had pushed nothing): `oscForm_eq_integral` (`oscForm d b = ∫_{[−d/2, d/2]} (d² ‖S (x) − S (x + 1/d)‖² + s_d (x)² ‖S (x)‖²)`, from the cell count of L4g3b and `dualForm_sin_sq_floor`: `sin² (π k / d²)` depends only on `k mod d²`) and `osc_dual_bound` (the dual bound as stated, for continuous `φ, ψ` vanishing off `[−M, M]` with `M + 1 < d/2`: the translation `x ↦ x + 1/d` moves the difference onto the step function, and `dualForm_neg_re_mul_le`, `dualForm_re_conj_mul_le` give the pointwise bound by the form integrand on `[−M, M]`, where the centred and periodic steps agree).
+- [x] L4g3c2. The limits on the test side (estimated difficulty: moderate): for `d_n → ∞`, `∫ ‖d_n (φ (x) − φ (x − 1/d_n)) − φ′ (x)‖² → 0`
   for `φ` of class `C¹` with compact support, and `∫ ‖s_{d_n} (x) ψ (x) − 2π x ψ (x)‖² → 0` for continuous `ψ` with compact support
   (uniform convergence on a common bounded support). File `BLTAudit/OscillatorTestLimits.lean`.
-  - Being written by the formalize task since 2026-12-08 01:20 UTC (interactive Claude session, at the author's request)
-- [ ] L4g3c3. The form liminf in dual form (estimated difficulty: moderate once L4g3c1 and L4g3c2 are done): for `d_n → ∞` and
+  - Done 2026-12-08 03:20 UTC at 18f167a ([run 647](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47977004585), verified 1517/1517; interactive Claude session, at the author's request, taking over the claim of 01:20 UTC, which had pushed nothing): `oscStepAmp` (`s_d (x) = 2 d sin (π ⌊x d⌋ / d²)`), `abs_oscStepAmp_sub_le` (`|s_d (x) − 2π x| ≤ (2π + 2π³ (R + 1)³)/d` on `|x| ≤ R` when `π (R + 1) ≤ d`, from `|sin θ − θ| ≤ |θ|³`), `osc_stepAmp_L2_limit`, `testLim_diffQuot_uniform` (the difference quotients of a `C¹` function with compact support converge to `φ′` uniformly, by the mean value inequality and the uniform continuity of `φ′`) and `osc_diffQuot_L2_limit`. One fix after the first build (run 644).
+- [x] L4g3c3. The form liminf in dual form (estimated difficulty: moderate once L4g3c1 and L4g3c2 are done): for `d_n → ∞` and
   `oscCenteredStep (b_n) → u` in `L² (ℝ)`, `Λ (u; φ, ψ) ≤ liminf oscForm (d_n) (b_n)` for every `φ` of class `C¹` and continuous `ψ`, both
   with compact support (`Λ` as in the split note of L4g3c); for the families of L4g2, along its subsequence. The statement with
   `q₀ (u)` in place of the supremum of `Λ` is not proved (it needs `H¹ (ℝ)`). Uses L4g2, L4g3a, L4g3c1, L4g3c2.
   File `BLTAudit/OscillatorLowerSemicont.lean`.
-  - Being written by the formalize task since 2026-12-08 01:20 UTC (interactive Claude session, at the author's request)
+  - Done 2026-12-08 03:20 UTC at 18f167a ([run 647](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47977004585), verified 1517/1517; interactive Claude session, at the author's request, taking over the claim of 01:20 UTC, which had pushed nothing): `oscDualFunctional` (`Λ (u; φ, ψ)`), `osc_dualApprox_tendsto` (the left side of L4g3c1 converges to `Λ (u; φ, ψ)`, by L4g3a and L4g3c2), `osc_dual_liminf` (for every `ε > 0`, `Λ (u; φ, ψ) − ε ≤ oscForm (d_n) (b_n)` for all large `n`), `osc_dual_le_liminf` (`Λ (u; φ, ψ) ≤ liminf oscForm (d_n) (b_n)` when the forms are bounded), `osc_dual_le_bound` and `osc_L2_limit_dual_bound` (for the families of L4g2, along its subsequence: `Λ (u; φ, ψ) ≤ C` for all test functions). Not proved, as the item says: the statement with `q₀ (u)` in place of the supremum of `Λ`, which needs `H¹ (ℝ)`.
 - [-] L4h. The gap (A4), the statement of L4 (estimated difficulty: moderate once L4a–L4g are done): `λ₀,d → 2π` and `λ₁,d → 6π`
   along odd `d` (L4e for the upper bounds; L4f and L4g, applied to the first two eigenvectors and their orthogonal limits, for the
   lower bounds), hence for large odd `d` every eigenvalue of `Q_d` other than the lowest is at least `Λ_d + δ` for a fixed `δ > 0`.

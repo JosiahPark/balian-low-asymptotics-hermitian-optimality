@@ -37,6 +37,19 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lake exe cache get
 
+      # Reuse the compiled BLTAudit modules of the newest earlier run that passed. Lake checks each module
+      # against the hashes of its source and of everything it imports, so only changed files and the files
+      # that import them are compiled again; the audit still runs `#print axioms` on every theorem. The key
+      # changes with the toolchain or Mathlib, so a version bump starts from a clean build. actions/cache
+      # saves at the end of a passing run only.
+      - name: Restore compiled BLTAudit modules
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: bltaudit-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            bltaudit-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
       # Build ourselves so the compiler output is saved for the status report.
       - name: Build
         shell: bash

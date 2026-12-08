@@ -39,8 +39,10 @@ limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains
 [`ROADMAP.md`](ROADMAP.md) is the ordered work list: finite Gabor and Zak analysis (A), discrete phase
 topology (B), the Zak transform of the Gaussian (C), the finite oscillator (D), tools for the vortex
 lower bound (E), the assembly of Theorem 1.1 from named hypotheses (F), and the work that removes those
-hypotheses (G–N). Still open: the upper bound for even `d`, which is not planned, and the compactness
-statements L4g3b–L4g3c, which the gap (A4) no longer uses.
+hypotheses (G–N). Still open: the upper bound for even `d`, which is not planned. The compactness
+statements L4g3b–L4g3c, which the gap (A4) no longer uses, are proved (2026-12-08) with the form liminf in
+dual form; identifying that dual supremum with the continuum form `q₀ (u)` would need `H¹ (ℝ)`, which this
+Mathlib does not have.
 
 [`docs/roadmap.svg`](docs/roadmap.svg), shown above, is the static picture of the roadmap.
 [`docs/roadmap.html`](docs/roadmap.html) draws it as an interactive map, in the style of the
