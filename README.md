@@ -27,10 +27,6 @@ limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains
   with no named hypothesis: `lowerBound_uncond : LowerBoundHyp` ([HL]) and `zakLowerBound : ZakLowerBoundHyp`
   ([HLζ], the same bound for twisted unit arrays), proved in section M of the roadmap (2026-12-07) by ball growth
   and duality against an explicit test function.
-- **Verified: Theorem 1.1 along odd `d`**, with no named hypothesis (`main_odd_uncond`, roadmap item N1). For the
-  finite-Hermite window `f_d` and all large odd `d`: `f_d` is admissible, `|d² E(f_d) − 2π log d| ≤ C`,
-  `2π log d − 7π log log d − C' ≤ a_d ≤ 2π log d + C`, `d² E(f_d) − a_d ≤ 7π log log d + C' + C`, and
-  `a_d / log d → 2π`, `d² E(f_d) / a_d → 1` along odd `d`.
 - **Not verified: the upper bound for even `d`.** For every large `d`, odd or even, only the lower bound is proved
   (`aMin_lower_uncond`, item N2), which gives `liminf a_d / log d ≥ 2π` over all `d`. The limit of `a_d / log d`
   over all `d` is not claimed.
