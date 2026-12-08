@@ -1,9 +1,9 @@
 # Lean verification status: PASS
 
-Checked 2026-12-08 07:13 UTC at commit `0f8f7699b6ba`.
+Checked 2026-12-08 15:14 UTC at commit `ed8acaad7ff7`.
 
 - Build: ok
-- Theorems verified with standard axioms only: 1517 of 1517
+- Theorems verified with standard axioms only: 1542 of 1542
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Theorems
@@ -255,6 +255,9 @@ Checked 2026-12-08 07:13 UTC at commit `0f8f7699b6ba`.
 | BLTAudit/EnergyZakCoordinates.lean | `BLT.sum_norm_sq_diffOp_eq_zak` | verified (standard axioms only) |
 | BLTAudit/EnergyZakCoordinates.lean | `BLT.sum_norm_sq_diffOp_dftU_eq_zak` | verified (standard axioms only) |
 | BLTAudit/EnergyZakCoordinates.lean | `BLT.energy_eq_sum_zak` | verified (standard axioms only) |
+| BLTAudit/EvenUpperBound.lean | `BLT.zakEnergy_gaussPhaseP_le` | verified (standard axioms only) |
+| BLTAudit/EvenUpperBound.lean | `BLT.aMin_le_uncond` | verified (standard axioms only) |
+| BLTAudit/EvenUpperBound.lean | `BLT.aMin_le_even_uncond` | verified (standard axioms only) |
 | BLTAudit/FiniteZakModulation.lean | `BLT.stdAddChar_natCast` | verified (standard axioms only) |
 | BLTAudit/FiniteZakModulation.lean | `BLT.zak_modul` | verified (standard axioms only) |
 | BLTAudit/FiniteZakTranslation.lean | `BLT.zak_transl_of_lt` | verified (standard axioms only) |
@@ -367,6 +370,18 @@ Checked 2026-12-08 07:13 UTC at commit `0f8f7699b6ba`.
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.ph_zakA0` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussKappa_eq_neg_I` | verified (standard axioms only) |
 | BLTAudit/GaussPhaseNearZero.lean | `BLT.gaussPhase_near_zero_neg_I` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.ph_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.patchZero_of_ne` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.patchZero_ne_iff` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.norm_patchZero` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.norm_gaussPhase_of_ne` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.norm_gaussPhaseP` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.gaussCandP_admissible` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.gaussCandP_scaledEnergy_eq` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.gaussPhase_eq_zero_iff` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.natCast_eq_of_div_eq` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.card_diffSites_gauss_le_one` | verified (standard axioms only) |
+| BLTAudit/GaussPhasePatched.lean | `BLT.gaussPhaseP_eq_of_odd` | verified (standard axioms only) |
 | BLTAudit/GaussPoincare.lean | `BLT.weighted_mean_minimizes_sq` | verified (standard axioms only) |
 | BLTAudit/GaussPoincare.lean | `BLT.sq_sub_le_interval_deriv_energy` | verified (standard axioms only) |
 | BLTAudit/GaussPoincare.lean | `BLT.gauss_poincare` | verified (standard axioms only) |
@@ -598,6 +613,9 @@ Checked 2026-12-08 07:13 UTC at commit `0f8f7699b6ba`.
 | BLTAudit/LowerBoundZak.lean | `BLT.zakExt_of_lt` | verified (standard axioms only) |
 | BLTAudit/LowerBoundZak.lean | `BLT.scaledEnergy_eq_zakEnergy` | verified (standard axioms only) |
 | BLTAudit/LowerBoundZak.lean | `BLT.lowerBound_of_zak` | verified (standard axioms only) |
+| BLTAudit/MainAllD.lean | `BLT.aMin_two_sided_uncond` | verified (standard axioms only) |
+| BLTAudit/MainAllD.lean | `BLT.aSeq_div_log_tendsto` | verified (standard axioms only) |
+| BLTAudit/MainAllD.lean | `BLT.main_uncond` | verified (standard axioms only) |
 | BLTAudit/MainConditional.lean | `BLT.aSeq_eq` | verified (standard axioms only) |
 | BLTAudit/MainConditional.lean | `BLT.ASeq_eq` | verified (standard axioms only) |
 | BLTAudit/MainConditional.lean | `BLT.main_bounds` | verified (standard axioms only) |
@@ -1164,6 +1182,13 @@ Checked 2026-12-08 07:13 UTC at commit `0f8f7699b6ba`.
 | BLTAudit/SingularRiemannSum.lean | `BLT.annulus_log_bounds` | verified (standard axioms only) |
 | BLTAudit/SingularRiemannSum.lean | `BLT.sum_setIntegral_annulusSites_bounds` | verified (standard axioms only) |
 | BLTAudit/SingularRiemannSum.lean | `BLT.sum_annulusSites_inv_sq` | verified (standard axioms only) |
+| BLTAudit/SitePerturbation.lean | `BLT.mem_diffSites` | verified (standard axioms only) |
+| BLTAudit/SitePerturbation.lean | `BLT.card_touchedSites_le` | verified (standard axioms only) |
+| BLTAudit/SitePerturbation.lean | `BLT.intCast_val_zmod` | verified (standard axioms only) |
+| BLTAudit/SitePerturbation.lean | `BLT.zakExt_eq_of_eq` | verified (standard axioms only) |
+| BLTAudit/SitePerturbation.lean | `BLT.siteTerms_eq_of_not_mem` | verified (standard axioms only) |
+| BLTAudit/SitePerturbation.lean | `BLT.siteTerms_le_eight_of_unit` | verified (standard axioms only) |
+| BLTAudit/SitePerturbation.lean | `BLT.sum_siteTerms_le_of_diff` | verified (standard axioms only) |
 | BLTAudit/SplineTransfer.lean | `BLT.splineSum_weighted_expand` | verified (standard axioms only) |
 | BLTAudit/SplineTransfer.lean | `BLT.splineSum_weighted_sq_le` | verified (standard axioms only) |
 | BLTAudit/SplineTransfer.lean | `BLT.splineSum_sum_shift` | verified (standard axioms only) |
