@@ -2,8 +2,9 @@
 
 This repository holds the note
 [*Relative asymptotic optimality of finite Hermite Gabor windows*](relative_asymptotic_optimality.pdf)
-(J. Park, 25 September 2026) and a Lean 4 + Mathlib (v4.36.0) project, `BLTAudit`, that checks the parts of
-it that can be checked today.
+(J. Park, 25 September 2026) and a Lean 4 + Mathlib (v4.36.0) project, `BLTAudit`, that proves the note's
+Theorem 1.1 for odd `d` and its Theorem 4.1 (the lower bound, for every large `d`), with no named hypothesis.
+The upper bound for even `d` is not treated.
 
 The [axiom audit for commit `0f8f769`](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48008465894) verified **1517 of 1517 theorems**.
 
