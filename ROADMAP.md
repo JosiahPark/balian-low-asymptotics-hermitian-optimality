@@ -1380,10 +1380,30 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   `∫ conj (oscCenteredStep b x) · oscCenteredStep c x = (1/d) ∑_j conj (b j) · c j` (the cells of `[−d/2, d/2)`; for odd `d` the two cells
   cut at `±d/2` have the same residue and together have length `1/d`); with L4g3a, the sampled inner products of two families converge to
   `∫ conj (u) v`. Uses L4g1 and L4g3a. File `BLTAudit/OscillatorStepInner.lean`.
-- [ ] L4g3c. The form liminf (estimated difficulty: very high; split when attempted): for the limit `u` of
+  - Being written by the formalize task since 2026-12-08 01:20 UTC (interactive Claude session, at the author's request)
+- [-] L4g3c. The form liminf (estimated difficulty: very high; split when attempted): for the limit `u` of
   L4g2, `q₀ (u) ≤ liminf oscForm (d_n) (b_n)` (this needs a weak derivative of `u`: the difference quotients of the interpolants are
   bounded in `L²`; Mathlib has no Rellich–Kondrachov theorem and no `H¹ (ℝ)`, so record what is missing). Uses L4g2.
+  File `BLTAudit/OscillatorLowerSemicont.lean`. (split into L4g3c1, L4g3c2, L4g3c3)
+  - Split 2026-12-08 01:20 UTC (interactive Claude session, at the author's request). The liminf is taken in dual form, which needs no weak derivative. For test functions `φ` (`C¹`, compact support) and `ψ` (continuous, compact support) put `Λ (u; φ, ψ) = −2 Re ∫ conj (u) φ′ − ∫ ‖φ‖² + 2 Re ∫ conj (u) · 2π x ψ − ∫ ‖ψ‖²`. Since `‖a‖² ≥ 2 Re (conj (a) w) − ‖w‖²` pointwise, `Λ (u; φ, ψ) ≤ q₀ (u) = ∫ ‖u′‖² + 4π² x² ‖u‖²` when `u` has a weak derivative in `L²`, and the supremum of `Λ` over `φ, ψ` is `q₀ (u)`. L4g3c1–L4g3c3 are to prove `Λ (u; φ, ψ) ≤ liminf oscForm (d_n) (b_n)` for every `φ, ψ`. Not an item, and not proved: that this supremum equals `q₀ (u)` on the form domain and is `+∞` off it. That needs `H¹ (ℝ)` (weak derivatives, density of test functions), which this Mathlib lacks. Nothing was attempted yet; `BLTAudit/OscillatorLowerSemicont.lean` is now the file of L4g3c3.
+- [ ] L4g3c1. The form as an integral, and its dual bound at fixed `d` (estimated difficulty: high): with the periodic step function
+  `S = oscPhysicalStep b`, `h = 1/d` and the step amplitude `s_d (x) = 2 d sin (π ⌊x d⌋ / d²)` (`oscStepAmp`, of L4g3c2),
+  `oscForm d b = ∫_{[−d/2, d/2)} (d² ‖S (x) − S (x + h)‖² + s_d (x)² ‖S (x)‖²)` (the cell count of L4g3b); hence, for continuous `φ, ψ`
+  that vanish off `[−M, M]` with `M + 1 < d/2`,
+  `−2 Re ∫ conj (oscCenteredStep b) · d (φ (x) − φ (x − h)) − ∫ ‖φ‖² + 2 Re ∫ conj (oscCenteredStep b) · s_d ψ − ∫ ‖ψ‖² ≤ oscForm d b`
+  (the pointwise inequality above and the translation invariance of the integral). Uses L4g3b and L4g3c2.
+  File `BLTAudit/OscillatorDualForm.lean`.
+  - Being written by the formalize task since 2026-12-08 01:20 UTC (interactive Claude session, at the author's request)
+- [ ] L4g3c2. The limits on the test side (estimated difficulty: moderate): for `d_n → ∞`, `∫ ‖d_n (φ (x) − φ (x − 1/d_n)) − φ′ (x)‖² → 0`
+  for `φ` of class `C¹` with compact support, and `∫ ‖s_{d_n} (x) ψ (x) − 2π x ψ (x)‖² → 0` for continuous `ψ` with compact support
+  (uniform convergence on a common bounded support). File `BLTAudit/OscillatorTestLimits.lean`.
+  - Being written by the formalize task since 2026-12-08 01:20 UTC (interactive Claude session, at the author's request)
+- [ ] L4g3c3. The form liminf in dual form (estimated difficulty: moderate once L4g3c1 and L4g3c2 are done): for `d_n → ∞` and
+  `oscCenteredStep (b_n) → u` in `L² (ℝ)`, `Λ (u; φ, ψ) ≤ liminf oscForm (d_n) (b_n)` for every `φ` of class `C¹` and continuous `ψ`, both
+  with compact support (`Λ` as in the split note of L4g3c); for the families of L4g2, along its subsequence. The statement with
+  `q₀ (u)` in place of the supremum of `Λ` is not proved (it needs `H¹ (ℝ)`). Uses L4g2, L4g3a, L4g3c1, L4g3c2.
   File `BLTAudit/OscillatorLowerSemicont.lean`.
+  - Being written by the formalize task since 2026-12-08 01:20 UTC (interactive Claude session, at the author's request)
 - [-] L4h. The gap (A4), the statement of L4 (estimated difficulty: moderate once L4a–L4g are done): `λ₀,d → 2π` and `λ₁,d → 6π`
   along odd `d` (L4e for the upper bounds; L4f and L4g, applied to the first two eigenvectors and their orthogonal limits, for the
   lower bounds), hence for large odd `d` every eigenvalue of `Q_d` other than the lowest is at least `Λ_d + δ` for a fixed `δ > 0`.
