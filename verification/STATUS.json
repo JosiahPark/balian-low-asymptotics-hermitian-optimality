@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-08 03:27 UTC",
-  "commit": "c9c03a6611c8decd8cf64f09e9ad74a464521609",
+  "checked_at": "2026-12-08 04:16 UTC",
+  "commit": "8557c5e967e5b551240438e10f408ce961e99678",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 1484,
-  "verified": 1484,
+  "theorems": 1517,
+  "verified": 1517,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -6459,6 +6459,76 @@
       "status": "verified (standard axioms only)"
     },
     {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_sin_sq_floor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.oscForm_eq_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_neg_re_mul_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_re_conj_mul_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_hasCompactSupport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_integrable_norm_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.osc_dual_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
       "file": "BLTAudit/OscillatorEigenvector.lean",
       "theorem": "BLT.inner_oscQR_self",
       "axioms": [
@@ -7099,6 +7169,96 @@
       "status": "verified (standard axioms only)"
     },
     {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_stepAmp_mul_memLp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.lowerSemicont_one_div_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_diffQuot_memLp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_xmul_memLp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_dualApprox_tendsto",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_dual_liminf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_dual_le_liminf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_dual_le_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_L2_limit_dual_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
       "file": "BLTAudit/OscillatorOperator.lean",
       "theorem": "BLT.cos_two_pi_val_div_sq",
       "axioms": [
@@ -7389,6 +7549,96 @@
       "status": "verified (standard axioms only)"
     },
     {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_cell",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_cell_intervalIntegrable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_sum_zmod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.stepInner_integral_period",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.osc_centered_step_conj_mul_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.osc_integral_indicator_centered",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.osc_centered_step_inner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorStepInner.lean",
+      "theorem": "BLT.osc_sampled_inner_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
       "file": "BLTAudit/OscillatorTail.lean",
       "theorem": "BLT.potential_ge_sq",
       "axioms": [
@@ -7431,6 +7681,86 @@
     {
       "file": "BLTAudit/OscillatorTail.lean",
       "theorem": "BLT.moment_le_oscForm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTestLimits.lean",
+      "theorem": "BLT.measurable_oscStepAmp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTestLimits.lean",
+      "theorem": "BLT.abs_oscStepAmp_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTestLimits.lean",
+      "theorem": "BLT.testLim_abs_sin_sub_self_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTestLimits.lean",
+      "theorem": "BLT.abs_oscStepAmp_sub_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTestLimits.lean",
+      "theorem": "BLT.testLim_exists_abs_gt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTestLimits.lean",
+      "theorem": "BLT.osc_stepAmp_L2_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTestLimits.lean",
+      "theorem": "BLT.testLim_diffQuot_uniform",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/OscillatorTestLimits.lean",
+      "theorem": "BLT.osc_diffQuot_L2_limit",
       "axioms": [
         "propext",
         "Classical.choice",
