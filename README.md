@@ -5,7 +5,7 @@ This repository holds the note
 (J. Park, 25 September 2026) and a Lean 4 + Mathlib (v4.36.0) project, `BLTAudit`, that proves the note's
 Theorem 1.1 and its Theorem 4.1 (the lower bound), with no named hypothesis.
 
-The [axiom audit for commit `ed8acaa`](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48090709160) verified **1542 of 1542 theorems**.
+The [axiom audit for commit `d0ba27d`](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48111926795) verified **1549 of 1549 theorems**.
 
 [![Roadmap: the status of every work item, and which results of the note are proved in Lean](docs/roadmap.svg)](ROADMAP.md)
 
@@ -33,7 +33,8 @@ statements about the finite-Hermite window along odd `d`.
   array `U` has `|E_h(U) − 2π log d| ≤ C` (`vortex2_uncond`, item K4; the steps (U5)–(U10) are sections H–J, the
   zero (U2) sections C and K). With the transfer of §3.3, (U11) the uniform Zak approximation (L6), (U12)–(U13)
   the phase bound and its dyadic count (L1, H17) and (U14) the energy comparison (H12–H14), the finite-Hermite
-  window has `|d² E(f_d) − 2π log d| ≤ C` (item N1).
+  window has `|d² E(f_d) − 2π log d| ≤ C` (item N1). The note states (U4) for odd `d` only; with the Gaussian zero
+  replaced by `1`, the same two-sided bound holds for every large `d`, odd or even (item O5).
 - **Verified: Theorem 1.1.** For every large `d`, odd or even, `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C`,
   and `a_d / log d → 2π` over all `d` (`main_uncond`, item O4, 2026-12-08). The lower bound is Theorem 4.1. For
   odd `d` the upper bound comes from the Gaussian trial window; for even `d` the grid meets the zero of the Gaussian
@@ -54,6 +55,9 @@ for even `d` (O), which gives Theorem 1.1 for every large `d` (O4). The compactn
 statements L4g3b–L4g3c, which the gap (A4) no longer uses, are proved (2026-12-08) with the form liminf in
 dual form; identifying that dual supremum with the continuum form `q₀ (u)` would need `H¹ (ℝ)`, which this
 Mathlib does not have.
+
+Seventeen ticked items (18 files) are not needed by the final proof: `MainAllD.lean` and `GaussVortexAllD.lean` do not
+import their files. [`ROADMAP.md`](ROADMAP.md) marks each of them and lists them under "Items the final proof does not use".
 
 [`docs/roadmap.svg`](docs/roadmap.svg), shown above, is the static picture of the roadmap.
 [`docs/roadmap.html`](docs/roadmap.html) draws it as an interactive map, in the style of the

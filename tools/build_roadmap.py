@@ -64,7 +64,7 @@ def parse_roadmap(text):
             continue
         it = ITEM.match(raw)
         if it:
-            text_, idm = it.group(2), re.match(r"^([A-Z]\d+[a-z]*)\.\s+(.*)$", it.group(2))
+            text_, idm = it.group(2), re.match(r"^([A-Z]\d+(?:[a-z]+\d*)*)\.\s+(.*)$", it.group(2))
             if idm:
                 id_, text_ = idm.group(1), idm.group(2)
             else:
