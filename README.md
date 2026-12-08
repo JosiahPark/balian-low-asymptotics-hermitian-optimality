@@ -27,12 +27,13 @@ limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains
   with no named hypothesis: `lowerBound_uncond : LowerBoundHyp` ([HL]) and `zakLowerBound : ZakLowerBoundHyp`
   ([HLζ], the same bound for twisted unit arrays), proved in section M of the roadmap (2026-12-07) by ball growth
   and duality against an explicit test function.
-- **Not verified: the upper bound for even `d`.** For every large `d`, odd or even, only the lower bound is proved
-  (`aMin_lower_uncond`, item N2), which gives `liminf a_d / log d ≥ 2π` over all `d`. The limit of `a_d / log d`
-  over all `d` is not claimed. The odd-`d` version of Theorem 1.1 is left out of the claimed results (kept only
-  as roadmap item N1). A numerical check (2026-12-08) of the Gaussian phase array on even grids shows exactly
-  one zero; patching it keeps the energy excess `O(1)`, so an upper bound of the same shape is expected but
-  not formalized.
+- **Verified: Theorem 1.1 along odd `d`.** For every large odd `d`, the finite-Hermite window `f_d` is admissible
+  and satisfies `|d² E(f_d) − 2π log d| ≤ C`, the two-sided bound
+  `2π log d − 7π log log d − C' ≤ a_d ≤ 2π log d + C`, and the limits `a_d / log d → 2π` and
+  `d² E(f_d) / a_d → 1` along odd `d` (`main_odd_uncond`, item N1). The lower bound of Theorem 4.1 holds for
+  every large `d` (odd or even). The upper bound for even `d` remains open (not planned). A numerical check
+  (2026-12-08) of the Gaussian phase array on even grids shows exactly one zero; patching it keeps the energy
+  excess `O(1)`, so an upper bound of the same shape is expected but not formalized.
 - A numerical check of the paper's conventions (the Zak energy identity `d² E(f) = A_d(ζ)` with both
   seams, total plaquette charge one, the Gaussian Zak zero) passed for `d ≤ 7` on 2026-11-19. It is a
   sanity check of the definitions in `BLTAudit/Basic.lean`, not a proof.
