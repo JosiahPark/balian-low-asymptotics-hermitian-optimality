@@ -7,9 +7,9 @@ Theorem 1.1 says that the minimal rescaled critical Gabor energy satisfies
 `O(log log d / log d)` along odd `d`.
 
 Status 2026-12-07: Theorem 4.1, the lower bound `2π log d − 7π log log d − C ≤ a_d` for every large `d`, is
-proved with no named hypothesis (`lowerBound_uncond` and `zakLowerBound`, section M). With it every
-hypothesis of Theorem 1.1 along odd `d` is proved, and N1 states the result as one theorem (`main_odd_uncond`). The upper
-bound for even `d` is not treated, so the limit `a_d / log d → 2π` is claimed along odd `d` only.
+proved with no named hypothesis (`lowerBound_uncond` and `zakLowerBound`, section M). The upper bound for even
+`d` is not treated. The new odd-`d` version of Theorem 1.1 (`main_odd_of_zakLower`) is left out of the claimed
+results; only Theorem 4.1 is claimed as proved.
 
 The hourly formalize task takes the FIRST unchecked item (`- [ ]`) that is not claimed (see below),
 writes it in the file the item names, and ticks it (`- [x]`) only after CI shows it compiled. `- [-]` marks an item that is skipped.
@@ -1520,6 +1520,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   hence [HN] (H10), [HWpt] (L1, with K3 or under [HZ]) and [HW] (H17), and `HermiteHyp` (H3) from [HV₂]
   alone. File `BLTAudit/DischargeHA.lean`.
   - Done 2026-12-07 04:55 UTC at 40d8e09 ([run 617](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47751410885), verified 1163/1163, first build; interactive Claude session, at the author's request): `nonvanish_uncond` ([HN]), `pointwisePhaseHyp_uncond` ([HWpt]), `phase_l2_uncond` ([HW], `∑_{q,r} ‖ph (zak g_d q r) − u₀ · gaussPhase d q r‖² ≤ C log d / d²`), `transferHyp_uncond` (`TransferHyp C₁ C`), `hermiteHyp_uncond` (`HermiteHyp C`: [HN] and [HE], `|d² E(f_d) − 2π log d| ≤ C` for large odd `d`), all with no named hypothesis, and `main_odd_of_zakLower`: the conclusion of `main_odd_of_approx_uncond` (K4) from [HLζ] (`ZakLowerBoundHyp`) alone. Each is the earlier conditional theorem applied to `zak_approx` (L6d), with [HZ] and [HV₂] already removed by K4 (`gaussZeroUnique`, `vortex2_uncond`); [HV₂] is now a theorem, so `HermiteHyp` does not need it as a hypothesis either. The file imports `BLTAudit.ZakApproxProof` (L6d) and `BLTAudit.DischargeHZ` (K4). Not proved here: [HLζ] or [HL] (section M), so neither Theorem 1.1 nor Theorem 4.1; nothing toward [HU], [HL], Theorem 4.1 or Theorem 1.1 beyond the reduction to [HLζ].
+  - Left out (2026-12-07, at the author's request): the new odd-`d` Theorem 1.1 via `main_odd_of_zakLower` is not claimed as a result of the formalization.
 
 ## M. Removing [HLζ]: the vortex lower bound (§4.1–§4.3)
 
@@ -1604,13 +1605,9 @@ Added 2026-12-01 at the author's request (3–5 more lemmas). The statement must
 along odd `d` (the candidate `f_d` and the upper bound) and what holds for all large `d` (the lower bound
 of Theorem 4.1).
 
-- [x] N1. Theorem 1.1 along odd `d` with no named hypothesis (estimated difficulty: low once J4, K4, L7 and
-  M10 are done): the conclusion of `main_odd_reduced` (H14) and of `milestone_odd` (H3), including
-  `aSeq (2k + 1) / log (2k + 1) → 2π`, from K3, J4, L6, L1 and M10. File `BLTAudit/MainUnconditional.lean`.
-  - Done 2026-12-07 22:34 UTC at d9413e0 ([run 633](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47933849849), verified 1484/1484, first build; interactive Claude session, at the author's request): `main_odd_uncond`: Theorem 1.1 along odd `d` with no named hypothesis. For the finite-Hermite window `f_d` and all large odd `d`: `f_d` is admissible and `|d² E(f_d) − 2π log d| ≤ C`; `2π log d − 7π log log d − C' ≤ a_d ≤ 2π log d + C`; `a_d ≤ d² E(f_d) ≤ a_d + 7π log log d + C' + C`; and `a_d / log d → 2π`, `d² E(f_d) / a_d → 1` along odd `d`. Obtained from `main_odd_of_zakLower` (L7) applied to `zakLowerBound` (M10), with the constants merged into one `C`. Also `milestone_odd_uncond` (H3 with no hypothesis) and `milestone_odd_bounds_uncond`.
 - [x] N2. Dimension coverage (estimated difficulty: low): the lower bound
   `2π log d − 7π log log d − C ≤ a_d` for every large `d` (from M10 through `lowerBound_of_zak`, H4),
-  stated separately from the odd-`d` upper bound and limit of N1; record in the docstring that the limit of
+  stated separately from the odd-`d` upper bound and limit; record in the docstring that the limit of
   `a_d / log d` over all `d` is not claimed unless an upper bound for even `d` is proved.
   File `BLTAudit/DimensionCoverage.lean`.
   - Done 2026-12-07 22:34 UTC at d9413e0 ([run 633](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47933849849), verified 1484/1484, first build; interactive Claude session, at the author's request): `aMin_lower_uncond`: `2π log d − 7π log log d − C ≤ a_d` for every large `d`, odd or even, from `lowerBound_uncond`; `exists_admissible` (an admissible window for every `d`, `zakInv` of the constant array `1`, so `a_d` is an infimum over a nonempty set); and `aMin_div_log_lower_uncond` (`2π − ε ≤ a_d / log d` for large `d`, i.e. `liminf a_d / log d ≥ 2π` over all `d`). The file docstring records that no limit of `a_d / log d` over all `d` is claimed, since no upper bound for even `d` is proved.
@@ -1621,4 +1618,4 @@ of Theorem 4.1).
 - Spectral convergence `λ₀,d → 2π`, `λ₁,d → 6π` (A4), the fourth-order approximate ground vector (A5)–(A7), and the uniform Zak approximation (A9). Now planned as section L.
 - The trial-energy asymptotic (U4) and its transfer to the finite-Hermite phase (U12)–(U14): hypothesis `[HU]`.
 - The cellular degree lemma on the twisted torus (L12). Theorem 4.1 itself is proved (section M, 2026-12-07) by ball growth and duality against an explicit test function, a route that does not use (L12).
-- Theorem 1.1 without hypotheses. Now planned as section N; along odd `d` all its hypotheses are proved (2026-12-07).
+- Theorem 1.1 without hypotheses. Section N records the lower bound for every large `d` (N2); the upper bound for even `d` is not treated.
