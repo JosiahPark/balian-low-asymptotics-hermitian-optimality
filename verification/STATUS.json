@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-08 03:03 UTC",
-  "commit": "1eb51e0f54055377b237eda561d2a3ac8de5f267",
+  "checked_at": "2026-12-08 03:11 UTC",
+  "commit": "9f19902eca15f4bec959545d6161a4471e745696",
   "all_verified": false,
   "build_ok": false,
   "lean_exit_code": 1,
-  "theorems": 1508,
+  "theorems": 1517,
   "verified": 0,
   "problems": [
     "BLT.inv_continuousOn_of_pos",
@@ -723,6 +723,15 @@
     "BLT.oscLowerT_lam1",
     "BLT.osc_lower_limits_of_transfer",
     "BLT.osc_lower_limits",
+    "BLT.osc_stepAmp_mul_memLp",
+    "BLT.lowerSemicont_one_div_le_one",
+    "BLT.osc_diffQuot_memLp",
+    "BLT.osc_xmul_memLp",
+    "BLT.osc_dualApprox_tendsto",
+    "BLT.osc_dual_liminf",
+    "BLT.osc_dual_le_liminf",
+    "BLT.osc_dual_le_bound",
+    "BLT.osc_L2_limit_dual_bound",
     "BLT.cos_two_pi_val_div_sq",
     "BLT.oscQ_apply",
     "BLT.ip_oscQ",
@@ -5822,6 +5831,60 @@
     {
       "file": "BLTAudit/OscillatorLowerLimits.lean",
       "theorem": "BLT.osc_lower_limits",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_stepAmp_mul_memLp",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.lowerSemicont_one_div_le_one",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_diffQuot_memLp",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_xmul_memLp",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_dualApprox_tendsto",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_dual_liminf",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_dual_le_liminf",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_dual_le_bound",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorLowerSemicont.lean",
+      "theorem": "BLT.osc_L2_limit_dual_bound",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

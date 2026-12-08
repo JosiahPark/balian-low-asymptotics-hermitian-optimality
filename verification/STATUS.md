@@ -1,9 +1,9 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-08 03:03 UTC at commit `1eb51e0f5405`.
+Checked 2026-12-08 03:11 UTC at commit `9f19902eca15`.
 
 - Build: FAILED
-- Theorems verified with standard axioms only: 0 of 1508
+- Theorems verified with standard axioms only: 0 of 1517
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Problems
@@ -724,6 +724,15 @@ Checked 2026-12-08 03:03 UTC at commit `1eb51e0f5405`.
 - `BLT.oscLowerT_lam1`
 - `BLT.osc_lower_limits_of_transfer`
 - `BLT.osc_lower_limits`
+- `BLT.osc_stepAmp_mul_memLp`
+- `BLT.lowerSemicont_one_div_le_one`
+- `BLT.osc_diffQuot_memLp`
+- `BLT.osc_xmul_memLp`
+- `BLT.osc_dualApprox_tendsto`
+- `BLT.osc_dual_liminf`
+- `BLT.osc_dual_le_liminf`
+- `BLT.osc_dual_le_bound`
+- `BLT.osc_L2_limit_dual_bound`
 - `BLT.cos_two_pi_val_div_sq`
 - `BLT.oscQ_apply`
 - `BLT.ip_oscQ`
@@ -1520,27 +1529,7 @@ Checked 2026-12-08 03:03 UTC at commit `1eb51e0f5405`.
 ## Build errors
 
 ```
-error: BLTAudit/OscillatorDualForm.lean:48:4: No goals to be solved
-error: BLTAudit/OscillatorDualForm.lean:143:91: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
-  hψL2
-has type
-  WithTop.LT (eLpNorm ψ 2 volume) ⊤
-which is not a one-constructor inductive type.
-error: BLTAudit/OscillatorDualForm.lean:220:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  ∫ (a : ℝ),
-    (((fun x => -2 * (A x * φ x).re) - fun x => ‖φ x‖ ^ 2) + fun x =>
-          2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re)
-        a -
-      ‖ψ a‖ ^ 2
-in the target expression
-  ∫ (x : ℝ),
-      -2 * (A x * φ x).re - ‖φ x‖ ^ 2 + 2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re -
-        ‖ψ x‖ ^ 2 =
-    -2 * (∫ (x : ℝ), A x * φ x).re -
-      ∫ (x : ℝ),
-        ‖φ x‖ ^ 2 + 2 * (∫ (x : ℝ), (starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re -
-          ∫ (x : ℝ), ‖ψ x‖ ^ 2
-
+error: BLTAudit/OscillatorDualForm.lean:228:28: unsolved goals
 d : ℕ
 inst✝ : NeZero (d * d)
 hd : 0 < d
@@ -1586,22 +1575,22 @@ hre2 :
   ∫ (x : ℝ), ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re =
     (∫ (x : ℝ), (starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re
 i1 : Integrable (fun x => -2 * (A x * φ x).re) volume
-i2 : Integrable ((fun x => -2 * (A x * φ x).re) - fun x => ‖φ x‖ ^ 2) volume
+i2 : Integrable (fun x => -2 * (A x * φ x).re - ‖φ x‖ ^ 2) volume
 i3 : Integrable (fun x => 2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re) volume
 i4 :
   Integrable
-    (((fun x => -2 * (A x * φ x).re) - fun x => ‖φ x‖ ^ 2) + fun x =>
-      2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re)
+    (fun x =>
+      -2 * (A x * φ x).re - ‖φ x‖ ^ 2 + 2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re)
     volume
 i5 :
   Integrable
-    ((((fun x => -2 * (A x * φ x).re) - fun x => ‖φ x‖ ^ 2) + fun x =>
-        2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re) -
-      fun x => ‖ψ x‖ ^ 2)
-    volume
-⊢ ∫ (x : ℝ),
+    (fun x =>
       -2 * (A x * φ x).re - ‖φ x‖ ^ 2 + 2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re -
-        ‖ψ x‖ ^ 2 =
+        ‖ψ x‖ ^ 2)
+    volume
+⊢ (-2 * (∫ (x : ℝ), A x * φ x).re - ∫ (a : ℝ), ‖φ a‖ ^ 2) +
+        2 * (∫ (x : ℝ), (starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re -
+      ∫ (a : ℝ), ‖ψ a‖ ^ 2 =
     -2 * (∫ (x : ℝ), A x * φ x).re -
       ∫ (x : ℝ),
         ‖φ x‖ ^ 2 + 2 * (∫ (x : ℝ), (starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re -
@@ -2330,6 +2319,15 @@ error: build failed
 | BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.oscLowerT_lam1` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorLowerFromTransfer.lean | `BLT.osc_lower_limits_of_transfer` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorLowerLimits.lean | `BLT.osc_lower_limits` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorLowerSemicont.lean | `BLT.osc_stepAmp_mul_memLp` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorLowerSemicont.lean | `BLT.lowerSemicont_one_div_le_one` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorLowerSemicont.lean | `BLT.osc_diffQuot_memLp` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorLowerSemicont.lean | `BLT.osc_xmul_memLp` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorLowerSemicont.lean | `BLT.osc_dualApprox_tendsto` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorLowerSemicont.lean | `BLT.osc_dual_liminf` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorLowerSemicont.lean | `BLT.osc_dual_le_liminf` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorLowerSemicont.lean | `BLT.osc_dual_le_bound` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorLowerSemicont.lean | `BLT.osc_L2_limit_dual_bound` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorOperator.lean | `BLT.cos_two_pi_val_div_sq` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorOperator.lean | `BLT.oscQ_apply` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorOperator.lean | `BLT.ip_oscQ` | NOT CHECKED (name not found by Lean) |
