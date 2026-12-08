@@ -1033,29 +1033,28 @@
 <circle class="g" cx="225.6" cy="3077" r="5"/><path class="ck" d="M222.79999999999998 3077.2 l2 2 l3.8 -4.4"/>
 <text x="235.6" y="3080.5" class="ct">DONE</text>
 <rect class="band" x="20" y="3110" width="920" height="88" rx="6"/>
-<text x="30" y="3129" class="lbl">O. EVEN-D UPPER BOUND (SAMPLE / EXPERIMENTAL) · 0 OF 4 DONE</text>
-<text x="930" y="3129" class="ref" text-anchor="end">even d upper</text>
-<rect class="box next" x="30.0" y="3140" width="173.6" height="46" rx="4"/>
+<text x="30" y="3129" class="lbl">O. THE UPPER BOUND FOR EVEN D · 0 OF 4 DONE</text>
+<text x="930" y="3129" class="ref" text-anchor="end">§5 · even d</text>
+<rect class="box" x="30.0" y="3140" width="173.6" height="46" rx="4"/>
 <text x="38.0" y="3158" class="id">O1</text>
-<text x="61.4" y="3158" class="nm">even-grid zero</text>
-<circle class="ic ss" cx="44.0" cy="3173" r="4.2"/>
-<text x="54.0" y="3176.5" class="ct">OPEN</text>
-<text x="195.6" y="3176.5" class="ct nx" text-anchor="end">NEXT</text>
+<text x="61.4" y="3158" class="nm">site perturbation</text>
+<circle class="ic as" cx="44.0" cy="3173" r="4.2"/><path class="a" d="M44.0 3168.8 a4.2 4.2 0 0 0 0 8.4 z"/>
+<text x="54.0" y="3176.5" class="ct">WRITTEN</text>
 <rect class="box" x="211.6" y="3140" width="173.6" height="46" rx="4"/>
 <text x="219.6" y="3158" class="id">O2</text>
-<text x="243.0" y="3158" class="nm">patched phase</text>
-<circle class="ic ss" cx="225.6" cy="3173" r="4.2"/>
-<text x="235.6" y="3176.5" class="ct">OPEN</text>
+<text x="243.0" y="3158" class="nm">patched Gauss phase</text>
+<circle class="ic as" cx="225.6" cy="3173" r="4.2"/><path class="a" d="M225.6 3168.8 a4.2 4.2 0 0 0 0 8.4 z"/>
+<text x="235.6" y="3176.5" class="ct">WRITTEN</text>
 <rect class="box" x="393.2" y="3140" width="173.6" height="46" rx="4"/>
 <text x="401.2" y="3158" class="id">O3</text>
-<text x="424.6" y="3158" class="nm">even vortex</text>
-<circle class="ic ss" cx="407.2" cy="3173" r="4.2"/>
-<text x="417.2" y="3176.5" class="ct">OPEN</text>
+<text x="424.6" y="3158" class="nm">upper bound, all d</text>
+<circle class="ic as" cx="407.2" cy="3173" r="4.2"/><path class="a" d="M407.2 3168.8 a4.2 4.2 0 0 0 0 8.4 z"/>
+<text x="417.2" y="3176.5" class="ct">WRITTEN</text>
 <rect class="box" x="574.8" y="3140" width="173.6" height="46" rx="4"/>
 <text x="582.8" y="3158" class="id">O4</text>
-<text x="606.2" y="3158" class="nm">even transfer</text>
-<circle class="ic ss" cx="588.8" cy="3173" r="4.2"/>
-<text x="598.8" y="3176.5" class="ct">OPEN</text>
+<text x="606.2" y="3158" class="nm">Theorem 1.1, all d</text>
+<circle class="ic as" cx="588.8" cy="3173" r="4.2"/><path class="a" d="M588.8 3168.8 a4.2 4.2 0 0 0 0 8.4 z"/>
+<text x="598.8" y="3176.5" class="ct">WRITTEN</text>
 <text x="20" y="3220" class="sm">Theorem 4.1 is proved in Lean with no named hypothesis (section M). Theorem 1.1 along odd d is now established with no named hypothesis (main_odd_uncond, N1). The upper bound for even d is not treated.</text>
 <text x="20" y="3236" class="sm">Statements of the items: ROADMAP.md. Every theorem with its axioms: verification/STATUS.md.</text>
 </svg>

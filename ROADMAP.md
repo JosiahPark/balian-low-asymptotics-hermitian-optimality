@@ -1640,15 +1640,40 @@ of Theorem 4.1).
 - The cellular degree lemma on the twisted torus (L12). Theorem 4.1 itself is proved (section M, 2026-12-07) by ball growth and duality against an explicit test function, a route that does not use (L12).
 - Theorem 1.1 without hypotheses for even `d`. Section N records Theorem 1.1 along odd `d` (N1, now claimed as proved) and the lower bound for every large `d` (N2); the upper bound for even `d` is not treated.
 
-## O. Even-d upper bound (sample / experimental)
+## O. The upper bound for even `d`
 
-The Gaussian phase array has exactly one zero on even grids (the grid point nearest `z₀`). Patching that site to a unit-modulus value changes the energy by `O(1)` (numerical excess ≈ 1.53). The items below formalize the patch and the resulting two-sided bound for even `d`. They are not yet claimed as paper results.
+Rewritten 2026-12-08 at the author's request (interactive session), replacing four sample items. The
+Gaussian phase array has one zero on even grids (the grid point `z₀`), so the Gaussian trial window is not
+admissible there. Replacing that entry by `1` gives a unit-modulus array for every `d`. A changed site
+enters the edge terms of at most three sites, each at most `8`. The annulus, outer and seam sums of I3,
+I4, J1 and J2 already hold for every `d` (only the core and the corner used the unit modulus, that is,
+oddness). So J4's cover gives `a_d ≤ 2π log d + C` for every large `d`. The finite-Hermite window `f_d`
+is not needed for this: the paper claims `f_d` only along odd `d` (N1), and the earlier sample item that
+transferred the bound to `f_d` on even grids is dropped.
 
-- [ ] O1. Even-grid zero (estimated difficulty: low): locate the unique grid site that hits `1/2` when `d` is even (`evenZeroSite = (d/2, d/2)`), prove it is the only site with `gaussZak = 0`, and record that all other sites are nonzero under `GaussZeroUnique`.
-  File `BLTAudit/EvenGridZero.lean`.
-- [ ] O2. Patched Gaussian phase (estimated difficulty: low): define `gaussPhaseEven` that sets the zero site to `1` and is unimodular everywhere; prove `‖gaussPhaseEven p‖ = 1` for all sites.
-  File `BLTAudit/GaussPhaseEven.lean`.
-- [ ] O3. Even vortex energy (estimated difficulty: moderate): two-sided bound `|zakEnergy d (zakExt d (gaussPhaseEven d)) − 2π log d| ≤ C` for large even `d`, by the odd-d vortex assembly plus an `O(1)` perturbation from the single-site patch.
-  File `BLTAudit/EvenVortex.lean`.
-- [ ] O4. Transfer to Hermite candidate (estimated difficulty: high): lift the patched phase bound to the finite-Hermite window on even `d` (oscillator/Zak transfer), yielding the upper bound `a_d ≤ 2π log d + C` for large even `d`.
-  File `BLTAudit/EvenTransfer.lean`.
+- [ ] O1. Site perturbation (estimated difficulty: low): for arrays `u`, `v` on the `d × d` grid with `v`
+  of unit modulus and any finite set `S` of sites,
+  `∑_{p ∈ S} siteTerms d (zakExt d v) p ≤ ∑_{p ∈ S} siteTerms d (zakExt d u) p + 24 · #{p : v p ≠ u p}`
+  (a site `p` whose edge terms read only sites where `u = v` has the same terms, by `zakExt`; any other
+  site, at most three per changed site, costs at most `8`, by `site_terms_le_eight` of I1).
+  File `BLTAudit/SitePerturbation.lean`.
+  - Being written by the formalize task since 2026-12-08 15:03 UTC (interactive Claude session, at the author's request)
+- [ ] O2. Patched Gaussian phase (estimated difficulty: low): `patchZero u` (each zero entry replaced by
+  `1`), `gaussPhaseP d = patchZero (gaussPhase d)` and `gaussCandP d = Z⁻¹ (d⁻¹ gaussPhaseP d)`. For every
+  `d`: `gaussPhaseP d` has unit modulus, `gaussCandP d` is admissible (`zakInv_admissible`, H1) with
+  `scaledEnergy (gaussCandP d) = zakEnergy d (zakExt d (gaussPhaseP d))` (`scaledEnergy_zakInv`, H5), and
+  the patch changes at most one site (`gaussZak_eq_zero_iff_half`, K3); for odd `d` it changes none
+  (`gaussPhaseP d = gaussPhase d`). File `BLTAudit/GaussPhasePatched.lean`.
+  - Being written by the formalize task since 2026-12-08 15:03 UTC (interactive Claude session, at the author's request)
+- [ ] O3. Upper bound for every large `d` (estimated difficulty: moderate): there are `C` and `D` with
+  `zakEnergy d (zakExt d (gaussPhaseP d)) ≤ 2π log d + C` for every `d ≥ D`, by `zakEnergy_le_cover` (J3),
+  `core_sites_sum_le` (I1) and `sum_cornerSites_siteTerms_le` (J3) for the patched array, and the bounds of
+  `gauss_annulus_sum` (I3), `gauss_outer_sum_le` (I4), `gauss_qseam_sum_le` (J1) and `gauss_rseam_sum_le`
+  (J2) for `gaussPhase d`, moved to the patched array by O1; hence `aMin d ≤ 2π log d + C` for every large
+  `d`, in particular for even `d`. File `BLTAudit/EvenUpperBound.lean`.
+  - Being written by the formalize task since 2026-12-08 15:03 UTC (interactive Claude session, at the author's request)
+- [ ] O4. Theorem 1.1 for every large `d` (estimated difficulty: low): the two-sided bound
+  `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C` for every large `d` (O3 with `aMin_lower_uncond`,
+  N2), the limit `aSeq d / log d → 2π` over all `d` (`tendsto_div_log_of_bounds`, F2), and, with N1, the
+  statements about `f_d` along odd `d`. File `BLTAudit/MainAllD.lean`.
+  - Being written by the formalize task since 2026-12-08 15:03 UTC (interactive Claude session, at the author's request)
