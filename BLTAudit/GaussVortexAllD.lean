@@ -133,7 +133,7 @@ theorem zakEnergy_gaussPhaseP_ge :
     mul_le_mul_of_nonneg_left (neg_abs_le _) h2π
   have hneg : 2 * Real.pi * (-|Real.log (R₀ / 4)|) = -(2 * Real.pi * |Real.log (R₀ / 4)|) := by
     ring
-  have hCA := neg_abs_le CA
+  have hCA := le_abs_self CA
   linarith
 
 /-- **O5.** Proposition 3.1 for every large `d`, odd or even: with the zero of the Gaussian phase
