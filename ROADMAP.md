@@ -1639,3 +1639,16 @@ of Theorem 4.1).
 - The trial-energy asymptotic (U4) and its transfer to the finite-Hermite phase (U12)–(U14): hypothesis `[HU]`.
 - The cellular degree lemma on the twisted torus (L12). Theorem 4.1 itself is proved (section M, 2026-12-07) by ball growth and duality against an explicit test function, a route that does not use (L12).
 - Theorem 1.1 without hypotheses for even `d`. Section N records Theorem 1.1 along odd `d` (N1, now claimed as proved) and the lower bound for every large `d` (N2); the upper bound for even `d` is not treated.
+
+## O. Even-d upper bound (sample / experimental)
+
+The Gaussian phase array has exactly one zero on even grids (the grid point nearest `z₀`). Patching that site to a unit-modulus value changes the energy by `O(1)` (numerical excess ≈ 1.53). The items below formalize the patch and the resulting two-sided bound for even `d`. They are not yet claimed as paper results.
+
+- [ ] O1. Even-grid zero (estimated difficulty: low): locate the unique grid site that hits `1/2` when `d` is even (`evenZeroSite = (d/2, d/2)`), prove it is the only site with `gaussZak = 0`, and record that all other sites are nonzero under `GaussZeroUnique`.
+  File `BLTAudit/EvenGridZero.lean`.
+- [ ] O2. Patched Gaussian phase (estimated difficulty: low): define `gaussPhaseEven` that sets the zero site to `1` and is unimodular everywhere; prove `‖gaussPhaseEven p‖ = 1` for all sites.
+  File `BLTAudit/GaussPhaseEven.lean`.
+- [ ] O3. Even vortex energy (estimated difficulty: moderate): two-sided bound `|zakEnergy d (zakExt d (gaussPhaseEven d)) − 2π log d| ≤ C` for large even `d`, by the odd-d vortex assembly plus an `O(1)` perturbation from the single-site patch.
+  File `BLTAudit/EvenVortex.lean`.
+- [ ] O4. Transfer to Hermite candidate (estimated difficulty: high): lift the patched phase bound to the finite-Hermite window on even `d` (oscillator/Zak transfer), yielding the upper bound `a_d ≤ 2π log d + C` for large even `d`.
+  File `BLTAudit/EvenTransfer.lean`.

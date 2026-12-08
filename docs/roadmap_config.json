@@ -17,7 +17,8 @@
   "K": "A.3",
   "L": "A.1\u2013A.2 \u00b7 \u00a73.2",
   "M": "\u00a74.1\u20134.3",
-  "N": "\u00a75"
+  "N": "\u00a75",
+  "O": "even d upper"
  },
  "short": {
   "A1": "unitary DFT",
@@ -200,7 +201,11 @@
   "M9": "(L17) by duality",
   "M10": "discharge [HL\u03b6]",
   "N1": "unconditional, odd d",
-  "N2": "odd d vs all d"
+  "N2": "odd d vs all d",
+  "O1": "even-grid zero",
+  "O2": "patched phase",
+  "O3": "even vortex",
+  "O4": "even transfer"
  },
  "deps": {
   "A4": [
@@ -881,6 +886,20 @@
   "N2": [
    "N1",
    "H4"
+  ],
+  "O1": [
+   "K3"
+  ],
+  "O2": [
+   "O1"
+  ],
+  "O3": [
+   "O2",
+   "J4"
+  ],
+  "O4": [
+   "O3",
+   "L7"
   ]
  },
  "files": {
