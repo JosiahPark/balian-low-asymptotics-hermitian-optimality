@@ -369,15 +369,6 @@
    "note": "2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C, and A_d(f_d)/a_d → 1 along odd d. Every named hypothesis is now proved: [HZ] (gaussZeroUnique, K3), [HV₂] (vortex2_uncond, J4, K4), [HA] (zak_approx, L6), [HW] (transferHyp_uncond, L7) and [HLζ] (zakLowerBound, M10, 2026-12-07). So main_odd_of_zakLower zakLowerBound gives Theorem 1.1 along odd d for the actual candidate f_d with no named hypothesis; item N1 states it as one theorem (main_odd_uncond) and N2 states the lower bound for every large d (aMin_lower_uncond). For even d only the lower bound (Theorem 4.1) is proved. How the hypotheses went: F4 assumed [HU] and [HL]; section H reduced them to [HZ], [HA], [HV₂], [HW] and [HLζ] (main_odd_reduced, H14); H17 and L1 replaced [HW] by consequences of [HZ] and [HA]; J4 derived [HV₂] from [HZ]; K3 proved [HZ]; L6 and L7 proved [HA] and [HW]; M10 proved [HLζ]."
   },
   {
-   "id": "T11o",
-   "name": "Theorem 1.1, odd d",
-   "sub": "along odd d, no named hypothesis",
-   "main": true,
-   "items": ["H3", "H14", "J4", "K3", "K4", "L1", "L6", "L7", "M10", "N1"],
-   "need": ["N1"],
-   "note": "Theorem 1.1 along odd d with no named hypothesis: main_odd_uncond (N1). For the finite-Hermite window f_d and all large odd d: f_d is admissible and |d² E(f_d) − 2π log d| ≤ C; 2π log d − 7π log log d − C' ≤ a_d ≤ 2π log d + C; d² E(f_d) − a_d ≤ 7π log log d + C' + C; and a_d / log d → 2π, d² E(f_d) / a_d → 1 along odd d (milestone_odd_uncond). It is main_odd_of_zakLower (L7) applied to zakLowerBound (M10). The Theorem 1.1 box stays in progress because the paper's upper bound a_d ≤ 2π log d + C is not proved for even d; for every large d only the lower bound is proved (N2)."
-  },
-  {
    "id": "LIM",
    "name": "Limit constant",
    "sub": "lim a_d / log d = 2π",
