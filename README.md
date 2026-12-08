@@ -29,7 +29,7 @@ limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains
   and duality against an explicit test function.
 - **Not verified: the upper bound for even `d`.** For every large `d`, odd or even, only the lower bound is proved
   (`aMin_lower_uncond`, item N2), which gives `liminf a_d / log d ≥ 2π` over all `d`. The limit of `a_d / log d`
-  over all `d` is not claimed.
+  over all `d` is not claimed. The new odd-`d` version of Theorem 1.1 is left out of the claimed results.
 - A numerical check of the paper's conventions (the Zak energy identity `d² E(f) = A_d(ζ)` with both
   seams, total plaquette charge one, the Gaussian Zak zero) passed for `d ≤ 7` on 2026-11-19. It is a
   sanity check of the definitions in `BLTAudit/Basic.lean`, not a proof.
