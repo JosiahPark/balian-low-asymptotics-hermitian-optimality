@@ -1,6 +1,6 @@
 {
  "title": "Sharp finite Balian–Low roadmap",
- "footnote": ["Theorem 4.1 is proved in Lean with no named hypothesis (section M), and Theorem 1.1 along odd d (N1, main_odd_uncond). The upper bound a_d ≤ 2π log d + C for even d is not treated, so Theorem 1.1 for all d stays in progress."],
+ "footnote": ["Theorem 4.1 is proved in Lean with no named hypothesis (section M). The upper bound a_d ≤ 2π log d + C for even d is not treated, so Theorem 1.1 stays in progress."],
  "bandRef": {
   "A": "§1–§2",
   "B": "§4.1",
