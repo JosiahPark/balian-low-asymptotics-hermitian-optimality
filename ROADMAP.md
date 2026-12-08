@@ -8,7 +8,8 @@ Theorem 1.1 says that the minimal rescaled critical Gabor energy satisfies
 
 Status 2026-12-07: Theorem 4.1, the lower bound `2π log d − 7π log log d − C ≤ a_d` for every large `d`, is
 proved with no named hypothesis (`lowerBound_uncond` and `zakLowerBound`, section M). The upper bound for even
-`d` is not treated, so the limit `a_d / log d → 2π` is claimed along odd `d` only.
+`d` is not treated. The new odd-`d` version of Theorem 1.1 (`main_odd_of_zakLower`) is left out of the claimed
+results; only Theorem 4.1 is claimed as proved.
 
 The hourly formalize task takes the FIRST unchecked item (`- [ ]`) that is not claimed (see below),
 writes it in the file the item names, and ticks it (`- [x]`) only after CI shows it compiled. `- [-]` marks an item that is skipped.
@@ -1519,6 +1520,7 @@ sampled norm `‖b‖_d² = h ∑_j |b_j|²`, `Q_d` the operator of A.1 with for
   hence [HN] (H10), [HWpt] (L1, with K3 or under [HZ]) and [HW] (H17), and `HermiteHyp` (H3) from [HV₂]
   alone. File `BLTAudit/DischargeHA.lean`.
   - Done 2026-12-07 04:55 UTC at 40d8e09 ([run 617](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47751410885), verified 1163/1163, first build; interactive Claude session, at the author's request): `nonvanish_uncond` ([HN]), `pointwisePhaseHyp_uncond` ([HWpt]), `phase_l2_uncond` ([HW], `∑_{q,r} ‖ph (zak g_d q r) − u₀ · gaussPhase d q r‖² ≤ C log d / d²`), `transferHyp_uncond` (`TransferHyp C₁ C`), `hermiteHyp_uncond` (`HermiteHyp C`: [HN] and [HE], `|d² E(f_d) − 2π log d| ≤ C` for large odd `d`), all with no named hypothesis, and `main_odd_of_zakLower`: the conclusion of `main_odd_of_approx_uncond` (K4) from [HLζ] (`ZakLowerBoundHyp`) alone. Each is the earlier conditional theorem applied to `zak_approx` (L6d), with [HZ] and [HV₂] already removed by K4 (`gaussZeroUnique`, `vortex2_uncond`); [HV₂] is now a theorem, so `HermiteHyp` does not need it as a hypothesis either. The file imports `BLTAudit.ZakApproxProof` (L6d) and `BLTAudit.DischargeHZ` (K4). Not proved here: [HLζ] or [HL] (section M), so neither Theorem 1.1 nor Theorem 4.1; nothing toward [HU], [HL], Theorem 4.1 or Theorem 1.1 beyond the reduction to [HLζ].
+  - Left out (2026-12-07, at the author's request): the new odd-`d` Theorem 1.1 via `main_odd_of_zakLower` is not claimed as a result of the formalization.
 
 ## M. Removing [HLζ]: the vortex lower bound (§4.1–§4.3)
 
