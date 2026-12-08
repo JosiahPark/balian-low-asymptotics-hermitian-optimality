@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-08 02:54 UTC",
-  "commit": "450d661c955f17fa3d6e89f529eb501aff266361",
+  "checked_at": "2026-12-08 03:03 UTC",
+  "commit": "1eb51e0f54055377b237eda561d2a3ac8de5f267",
   "all_verified": false,
   "build_ok": false,
   "lean_exit_code": 1,
-  "theorems": 1501,
+  "theorems": 1508,
   "verified": 0,
   "problems": [
     "BLT.inv_continuousOn_of_pos",
@@ -652,6 +652,13 @@
     "BLT.osc_centered_tail_cell_cover",
     "BLT.osc_centered_physical_tail_le",
     "BLT.osc_continuum_test_bounds",
+    "BLT.dualForm_sin_sq_floor",
+    "BLT.oscForm_eq_integral",
+    "BLT.dualForm_neg_re_mul_le",
+    "BLT.dualForm_re_conj_mul_le",
+    "BLT.dualForm_hasCompactSupport",
+    "BLT.dualForm_integrable_norm_sq",
+    "BLT.osc_dual_bound",
     "BLT.inner_oscQR_self",
     "BLT.inner_oscB0_self",
     "BLT.inner_oscB0s_self",
@@ -5389,6 +5396,48 @@
     {
       "file": "BLTAudit/OscillatorContinuumGap.lean",
       "theorem": "BLT.osc_continuum_test_bounds",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_sin_sq_floor",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.oscForm_eq_integral",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_neg_re_mul_le",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_re_conj_mul_le",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_hasCompactSupport",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.dualForm_integrable_norm_sq",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "BLTAudit/OscillatorDualForm.lean",
+      "theorem": "BLT.osc_dual_bound",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

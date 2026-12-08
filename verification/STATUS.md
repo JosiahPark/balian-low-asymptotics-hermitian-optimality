@@ -1,9 +1,9 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-08 02:54 UTC at commit `450d661c955f`.
+Checked 2026-12-08 03:03 UTC at commit `1eb51e0f5405`.
 
 - Build: FAILED
-- Theorems verified with standard axioms only: 0 of 1501
+- Theorems verified with standard axioms only: 0 of 1508
 - Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
 
 ## Problems
@@ -653,6 +653,13 @@ Checked 2026-12-08 02:54 UTC at commit `450d661c955f`.
 - `BLT.osc_centered_tail_cell_cover`
 - `BLT.osc_centered_physical_tail_le`
 - `BLT.osc_continuum_test_bounds`
+- `BLT.dualForm_sin_sq_floor`
+- `BLT.oscForm_eq_integral`
+- `BLT.dualForm_neg_re_mul_le`
+- `BLT.dualForm_re_conj_mul_le`
+- `BLT.dualForm_hasCompactSupport`
+- `BLT.dualForm_integrable_norm_sq`
+- `BLT.osc_dual_bound`
 - `BLT.inner_oscQR_self`
 - `BLT.inner_oscB0_self`
 - `BLT.inner_oscB0s_self`
@@ -1513,17 +1520,94 @@ Checked 2026-12-08 02:54 UTC at commit `450d661c955f`.
 ## Build errors
 
 ```
-error: BLTAudit/OscillatorTestLimits.lean:128:6: Application type mismatch: The argument
-  HasCompactSupport.comp_left hψs ?m.168
+error: BLTAudit/OscillatorDualForm.lean:48:4: No goals to be solved
+error: BLTAudit/OscillatorDualForm.lean:143:91: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  hψL2
 has type
-  HasCompactSupport ((fun z => ‖z‖ ^ 2) ∘ ψ)
-but is expected to have type
-  HasCompactSupport ((fun x => ‖ψ x‖) ^ 2)
-in the application
-  Continuous.integrable_of_hasCompactSupport (Continuous.pow (Continuous.norm hψ) 2)
-    (HasCompactSupport.comp_left hψs ?m.168)
+  WithTop.LT (eLpNorm ψ 2 volume) ⊤
+which is not a one-constructor inductive type.
+error: BLTAudit/OscillatorDualForm.lean:220:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ),
+    (((fun x => -2 * (A x * φ x).re) - fun x => ‖φ x‖ ^ 2) + fun x =>
+          2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re)
+        a -
+      ‖ψ a‖ ^ 2
+in the target expression
+  ∫ (x : ℝ),
+      -2 * (A x * φ x).re - ‖φ x‖ ^ 2 + 2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re -
+        ‖ψ x‖ ^ 2 =
+    -2 * (∫ (x : ℝ), A x * φ x).re -
+      ∫ (x : ℝ),
+        ‖φ x‖ ^ 2 + 2 * (∫ (x : ℝ), (starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re -
+          ∫ (x : ℝ), ‖ψ x‖ ^ 2
+
+d : ℕ
+inst✝ : NeZero (d * d)
+hd : 0 < d
+b : ZMod (d * d) → ℂ
+φ ψ : ℝ → ℂ
+hφ : Continuous φ
+hψ : Continuous ψ
+M : ℝ
+hφM : ∀ (x : ℝ), M < |x| → φ x = 0
+hψM : ∀ (x : ℝ), M < |x| → ψ x = 0
+hMd : M + 1 < ↑d / 2
+hp : 0 < ↑d
+hd1 : 1 ≤ ↑d
+h : ℝ := 1 / ↑d
+hh : h = 1 / ↑d
+hh0 : 0 < h
+hh1 : h ≤ 1
+hφs : HasCompactSupport φ
+hψs : HasCompactSupport ψ
+hφhM : ∀ (x : ℝ), M + 1 < |x| → φ (x - h) = 0
+hφh : Continuous fun x => φ (x - h)
+hφhs : HasCompactSupport fun x => φ (x - h)
+hCL2 : MemLp (oscCenteredStep b) 2 volume
+hφL2 : MemLp φ 2 volume
+hφhL2 : MemLp (fun x => φ (x - h)) 2 volume
+hψL2 : MemLp ψ 2 volume
+hChL2 : MemLp (fun x => oscCenteredStep b (x + h)) 2 volume
+hsψL2 : MemLp (fun x => ↑(oscStepAmp d x) * ψ x) 2 volume
+hφ2 : Integrable (fun x => ‖φ x‖ ^ 2) volume
+hψ2 : Integrable (fun x => ‖ψ x‖ ^ 2) volume
+A : ℝ → ℂ := fun x => ↑d * ((starRingEnd ℂ) (oscCenteredStep b x) - (starRingEnd ℂ) (oscCenteredStep b (x + h)))
+hA : A = fun x => ↑d * ((starRingEnd ℂ) (oscCenteredStep b x) - (starRingEnd ℂ) (oscCenteredStep b (x + h)))
+hF1 : Integrable (fun x => (starRingEnd ℂ) (oscCenteredStep b x) * (↑d * φ x)) volume
+hF2 : Integrable (fun x => (starRingEnd ℂ) (oscCenteredStep b x) * (↑d * φ (x - h))) volume
+hF2' : Integrable (fun x => (starRingEnd ℂ) (oscCenteredStep b (x + h)) * (↑d * φ x)) volume
+htrans : ∫ (x : ℝ), (starRingEnd ℂ) (oscCenteredStep b x) * (↑d * (φ x - φ (x - h))) = ∫ (x : ℝ), A x * φ x
+hAφ : Integrable (fun x => A x * φ x) volume
+hCsψ : Integrable (fun x => (starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)) volume
+ire1 : Integrable (fun x => (A x * φ x).re) volume
+ire2 : Integrable (fun x => ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re) volume
+hre1 : ∫ (x : ℝ), (A x * φ x).re = (∫ (x : ℝ), A x * φ x).re
+hre2 :
+  ∫ (x : ℝ), ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re =
+    (∫ (x : ℝ), (starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re
+i1 : Integrable (fun x => -2 * (A x * φ x).re) volume
+i2 : Integrable ((fun x => -2 * (A x * φ x).re) - fun x => ‖φ x‖ ^ 2) volume
+i3 : Integrable (fun x => 2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re) volume
+i4 :
+  Integrable
+    (((fun x => -2 * (A x * φ x).re) - fun x => ‖φ x‖ ^ 2) + fun x =>
+      2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re)
+    volume
+i5 :
+  Integrable
+    ((((fun x => -2 * (A x * φ x).re) - fun x => ‖φ x‖ ^ 2) + fun x =>
+        2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re) -
+      fun x => ‖ψ x‖ ^ 2)
+    volume
+⊢ ∫ (x : ℝ),
+      -2 * (A x * φ x).re - ‖φ x‖ ^ 2 + 2 * ((starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re -
+        ‖ψ x‖ ^ 2 =
+    -2 * (∫ (x : ℝ), A x * φ x).re -
+      ∫ (x : ℝ),
+        ‖φ x‖ ^ 2 + 2 * (∫ (x : ℝ), (starRingEnd ℂ) (oscCenteredStep b x) * (↑(oscStepAmp d x) * ψ x)).re -
+          ∫ (x : ℝ), ‖ψ x‖ ^ 2
 error: build failed
-/home/runner/work/balian-low-asymptotics-hermitian-optimality/balian-low-asymptotics-hermitian-optimality/AxiomAudit.lean:1:0: error: object file '/home/runner/work/balian-low-asymptotics-hermitian-optimality/balian-low-asymptotics-hermitian-optimality/.lake/build/lib/lean/BLTAudit/OscillatorTestLimits.olean' of module BLTAudit.OscillatorTestLimits does not exist
+/home/runner/work/balian-low-asymptotics-hermitian-optimality/balian-low-asymptotics-hermitian-optimality/AxiomAudit.lean:1:0: error: object file '/home/runner/work/balian-low-asymptotics-hermitian-optimality/balian-low-asymptotics-hermitian-optimality/.lake/build/lib/lean/BLTAudit/OscillatorDualForm.olean' of module BLTAudit.OscillatorDualForm does not exist
 ```
 
 ## Theorems
@@ -2175,6 +2259,13 @@ error: build failed
 | BLTAudit/OscillatorCompactnessL2.lean | `BLT.osc_centered_tail_cell_cover` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorCompactnessL2.lean | `BLT.osc_centered_physical_tail_le` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorContinuumGap.lean | `BLT.osc_continuum_test_bounds` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorDualForm.lean | `BLT.dualForm_sin_sq_floor` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorDualForm.lean | `BLT.oscForm_eq_integral` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorDualForm.lean | `BLT.dualForm_neg_re_mul_le` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorDualForm.lean | `BLT.dualForm_re_conj_mul_le` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorDualForm.lean | `BLT.dualForm_hasCompactSupport` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorDualForm.lean | `BLT.dualForm_integrable_norm_sq` | NOT CHECKED (name not found by Lean) |
+| BLTAudit/OscillatorDualForm.lean | `BLT.osc_dual_bound` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscQR_self` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscB0_self` | NOT CHECKED (name not found by Lean) |
 | BLTAudit/OscillatorEigenvector.lean | `BLT.inner_oscB0s_self` | NOT CHECKED (name not found by Lean) |
