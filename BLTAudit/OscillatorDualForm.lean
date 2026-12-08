@@ -112,9 +112,9 @@ theorem osc_dual_bound {d : ℕ} [NeZero (d * d)] (hd : 0 < d) (b : ZMod (d * d)
     {φ ψ : ℝ → ℂ} (hφ : Continuous φ) (hψ : Continuous ψ) {M : ℝ}
     (hφM : ∀ x, M < |x| → φ x = 0) (hψM : ∀ x, M < |x| → ψ x = 0) (hMd : M + 1 < (d : ℝ) / 2) :
     -2 * (∫ x, starRingEnd ℂ (oscCenteredStep b x) * ((d : ℂ) * (φ x - φ (x - 1 / d)))).re
-      - ∫ x, ‖φ x‖ ^ 2
+      - (∫ x, ‖φ x‖ ^ 2)
       + 2 * (∫ x, starRingEnd ℂ (oscCenteredStep b x) * ((oscStepAmp d x : ℂ) * ψ x)).re
-      - ∫ x, ‖ψ x‖ ^ 2 ≤ oscForm d b := by
+      - (∫ x, ‖ψ x‖ ^ 2) ≤ oscForm d b := by
   have hp : (0 : ℝ) < d := Nat.cast_pos.mpr hd
   have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd
   set h : ℝ := 1 / (d : ℝ) with hh
@@ -223,9 +223,9 @@ theorem osc_dual_bound {d : ℕ} [NeZero (d * d)] (hd : 0 < d) (b : ZMod (d * d)
   -- the left side as one integral
   have hPeq : ∫ x, (-2 * (A x * φ x).re - ‖φ x‖ ^ 2 +
       2 * (starRingEnd ℂ (oscCenteredStep b x) * ((oscStepAmp d x : ℂ) * ψ x)).re - ‖ψ x‖ ^ 2) =
-      -2 * (∫ x, A x * φ x).re - ∫ x, ‖φ x‖ ^ 2 +
+      -2 * (∫ x, A x * φ x).re - (∫ x, ‖φ x‖ ^ 2) +
         2 * (∫ x, starRingEnd ℂ (oscCenteredStep b x) * ((oscStepAmp d x : ℂ) * ψ x)).re -
-          ∫ x, ‖ψ x‖ ^ 2 := by
+          (∫ x, ‖ψ x‖ ^ 2) := by
     rw [integral_sub i4 hψ2, integral_add i2 i3, integral_sub i1 hφ2, integral_const_mul,
       integral_const_mul, hre1, hre2]
   -- the right side: the form integrand on the centred period

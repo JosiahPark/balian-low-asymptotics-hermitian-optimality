@@ -25,15 +25,15 @@ namespace BLT
 /-- The dual functional
 `Λ (u; φ, ψ) = −2 Re ∫ conj (u) φ′ − ∫ ‖φ‖² + 2 Re ∫ conj (u) · 2π x ψ − ∫ ‖ψ‖²`. -/
 noncomputable def oscDualFunctional (u φ ψ : ℝ → ℂ) : ℝ :=
-  -2 * (∫ x, starRingEnd ℂ (u x) * deriv φ x).re - ∫ x, ‖φ x‖ ^ 2 +
-    2 * (∫ x, starRingEnd ℂ (u x) * (((2 * π * x : ℝ) : ℂ) * ψ x)).re - ∫ x, ‖ψ x‖ ^ 2
+  -2 * (∫ x, starRingEnd ℂ (u x) * deriv φ x).re - (∫ x, ‖φ x‖ ^ 2) +
+    2 * (∫ x, starRingEnd ℂ (u x) * (((2 * π * x : ℝ) : ℂ) * ψ x)).re - (∫ x, ‖ψ x‖ ^ 2)
 
 /-- The left side of the dual bound of L4g3c1 at fixed `d`. -/
 noncomputable def oscDualApprox (d : ℕ) (b : ZMod (d * d) → ℂ) (φ ψ : ℝ → ℂ) : ℝ :=
   -2 * (∫ x, starRingEnd ℂ (oscCenteredStep b x) * ((d : ℂ) * (φ x - φ (x - 1 / d)))).re
-    - ∫ x, ‖φ x‖ ^ 2
+    - (∫ x, ‖φ x‖ ^ 2)
     + 2 * (∫ x, starRingEnd ℂ (oscCenteredStep b x) * ((oscStepAmp d x : ℂ) * ψ x)).re
-    - ∫ x, ‖ψ x‖ ^ 2
+    - (∫ x, ‖ψ x‖ ^ 2)
 
 /-- `s_d ψ ∈ L²` for `ψ ∈ L²`. -/
 theorem osc_stepAmp_mul_memLp (d : ℕ) {ψ : ℝ → ℂ} (hψ : MemLp ψ 2 volume) :
