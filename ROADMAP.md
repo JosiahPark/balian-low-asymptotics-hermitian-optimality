@@ -1682,3 +1682,9 @@ transferred the bound to `f_d` on even grids is dropped.
   N2), the limit `aSeq d / log d → 2π` over all `d` (`tendsto_div_log_of_bounds`, F2), and, with N1, the
   statements about `f_d` along odd `d`. File `BLTAudit/MainAllD.lean`.
   - Done 2026-12-08 15:15 UTC at ed8acaa ([run 668](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48090709160), verified 1542/1542; first build, on a branch in run 667; interactive Claude session, at the author's request): `aMin_two_sided_uncond`, `aSeq_div_log_tendsto`, `main_uncond`. Theorem 1.1 with no named hypothesis, as the paper states it: `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C` for every large `d`; `aSeq d / log d → 2π` over all `d`; and, along odd `d` (from `main_odd_uncond`, N1), `f_d` admissible with `a_d ≤ d² E(f_d) ≤ a_d + 7π log log d + C` and `d² E(f_d) / a_d → 1`. The docstring of N2's file (`DimensionCoverage`), written before section O, still says the limit over all `d` is not claimed; `aSeq_div_log_tendsto` now claims it.
+- [ ] O5. Proposition 3.1 for every large `d` (estimated difficulty: low; not in the paper, which states (U4) for odd
+  `d` only): `|zakEnergy d (zakExt d (gaussPhaseP d)) − 2π log d| ≤ C` for every large `d`, odd or even. The upper half is
+  O3; the lower half is the annulus sum of I3 (which holds for every `d`), moved to the patched array by the step of O1
+  for a new array of modulus at most `1`, and bounded by the whole energy (`sum_siteTerms_le_zakEnergy`, J3).
+  File `BLTAudit/GaussVortexAllD.lean`.
+  - Being written by the formalize task since 2026-12-08 15:36 UTC (interactive Claude session, at the author's request)

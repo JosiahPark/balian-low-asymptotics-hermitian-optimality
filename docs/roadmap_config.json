@@ -205,7 +205,8 @@
   "O1": "site perturbation",
   "O2": "patched Gauss phase",
   "O3": "upper bound, all d",
-  "O4": "Theorem 1.1, all d"
+  "O4": "Theorem 1.1, all d",
+  "O5": "Prop 3.1, all d"
  },
  "deps": {
   "A4": [
@@ -909,6 +910,13 @@
    "N1",
    "N2",
    "F2"
+  ],
+  "O5": [
+   "O1",
+   "O2",
+   "O3",
+   "I3",
+   "J3"
   ]
  },
  "files": {
