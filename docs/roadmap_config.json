@@ -917,7 +917,7 @@
  "results": [
   {
    "id": "T11",
-   "name": "Theorem 1.1",
+   "name": "Theorem 1.1 (odd d)",
    "sub": "a_d ~ 2\u03c0 log d; f_d relatively optimal",
    "main": true,
    "items": [
@@ -932,7 +932,11 @@
     "K4",
     "L1",
     "L7",
+    "N1",
     "N2"
+   ],
+   "need": [
+    "N1"
    ],
    "note": "2\u03c0 log d \u2212 7\u03c0 log log d \u2212 C \u2264 a_d \u2264 2\u03c0 log d + C, and A_d(f_d)/a_d \u2192 1 along odd d. Proved along odd d with no named hypothesis (main_odd_uncond, N1, 2026-12-08). The lower bound of Theorem 4.1 holds for every large d. The upper bound for even d is not treated."
   },
