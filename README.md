@@ -3,10 +3,9 @@
 This repository holds the note
 [*Relative asymptotic optimality of finite Hermite Gabor windows*](relative_asymptotic_optimality.pdf)
 (J. Park, 25 September 2026) and a Lean 4 + Mathlib (v4.36.0) project, `BLTAudit`, that proves the note's
-Theorem 1.1 for odd `d` and its Theorem 4.1 (the lower bound, for every large `d`), with no named hypothesis.
-The upper bound for even `d` is not treated.
+Theorem 1.1 and its Theorem 4.1 (the lower bound), with no named hypothesis.
 
-The [axiom audit for commit `0f8f769`](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48008465894) verified **1517 of 1517 theorems**.
+The [axiom audit for commit `ed8acaa`](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48090709160) verified **1542 of 1542 theorems**.
 
 [![Roadmap: the status of every work item, and which results of the note are proved in Lean](docs/roadmap.svg)](ROADMAP.md)
 
@@ -18,9 +17,9 @@ changes; click it for the statements of the items ([`ROADMAP.md`](ROADMAP.md)).
 The note's Theorem 1.1: for the critical orthonormal Gabor problem on `ℂ^{d²}`, the minimal rescaled
 difference energy satisfies `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C`. So the optimal discrete
 limit constant is `lim a_d / log d = 2π`, and the finite-Hermite window attains it to relative order
-`O(log log d / log d)` along odd `d`. **In Lean, Theorem 1.1 is proved for odd `d`** with no named hypothesis
-(`main_odd_uncond`, item N1); its lower bound holds for every large `d`, and the upper bound for even `d` is not
-treated, so the limit over all `d` is not claimed.
+`O(log log d / log d)` along odd `d`. **In Lean, Theorem 1.1 is proved** with no named hypothesis
+(`main_uncond`, item O4): the two-sided bound for every large `d`, odd or even, the limit over all `d`, and the
+statements about the finite-Hermite window along odd `d`.
 
 ## What is and is not verified
 
@@ -30,13 +29,12 @@ treated, so the limit over all `d` is not claimed.
   with no named hypothesis: `lowerBound_uncond : LowerBoundHyp` ([HL]) and `zakLowerBound : ZakLowerBoundHyp`
   ([HLζ], the same bound for twisted unit arrays), proved in section M of the roadmap (2026-12-07) by ball growth
   and duality against an explicit test function.
-- **Verified: Theorem 1.1 along odd `d`.** For every large odd `d`, the finite-Hermite window `f_d` is admissible
-  and satisfies `|d² E(f_d) − 2π log d| ≤ C`, the two-sided bound
-  `2π log d − 7π log log d − C' ≤ a_d ≤ 2π log d + C`, and the limits `a_d / log d → 2π` and
-  `d² E(f_d) / a_d → 1` along odd `d` (`main_odd_uncond`, item N1). The lower bound of Theorem 4.1 holds for
-  every large `d` (odd or even). The upper bound for even `d` remains open (not planned). A numerical check
-  (2026-12-08) of the Gaussian phase array on even grids shows exactly one zero; patching it keeps the energy
-  excess `O(1)`, so an upper bound of the same shape is expected but not formalized.
+- **Verified: Theorem 1.1.** For every large `d`, odd or even, `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C`,
+  and `a_d / log d → 2π` over all `d` (`main_uncond`, item O4, 2026-12-08). The lower bound is Theorem 4.1. For
+  odd `d` the upper bound comes from the Gaussian trial window; for even `d` the grid meets the zero of the Gaussian
+  Zak transform, and replacing the array's zero entry (there is at most one) by `1` gives an admissible window whose
+  energy is at most `2π log d + C` (section O). Along odd `d`, as in the note, the finite-Hermite window `f_d` is admissible with
+  `|d² E(f_d) − 2π log d| ≤ C` and `d² E(f_d) / a_d → 1` (`main_odd_uncond`, item N1).
 - A numerical check of the paper's conventions (the Zak energy identity `d² E(f) = A_d(ζ)` with both
   seams, total plaquette charge one, the Gaussian Zak zero) passed for `d ≤ 7` on 2026-11-19. It is a
   sanity check of the definitions in `BLTAudit/Basic.lean`, not a proof.
@@ -46,8 +44,8 @@ treated, so the limit over all `d` is not claimed.
 [`ROADMAP.md`](ROADMAP.md) is the ordered work list: finite Gabor and Zak analysis (A), discrete phase
 topology (B), the Zak transform of the Gaussian (C), the finite oscillator (D), tools for the vortex
 lower bound (E), the assembly of Theorem 1.1 from named hypotheses (F), and the work that removes those
-hypotheses (G–N), ending with Theorem 1.1 for odd `d` with no named hypothesis (N1). Still open: the upper
-bound for even `d`, which is not planned. The compactness
+hypotheses (G–N), ending with Theorem 1.1 along odd `d` with no named hypothesis (N1), and the upper bound
+for even `d` (O), which gives Theorem 1.1 for every large `d` (O4). The compactness
 statements L4g3b–L4g3c, which the gap (A4) no longer uses, are proved (2026-12-08) with the form liminf in
 dual form; identifying that dual supremum with the continuum form `q₀ (u)` would need `H¹ (ℝ)`, which this
 Mathlib does not have.

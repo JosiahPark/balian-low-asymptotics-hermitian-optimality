@@ -8,15 +8,16 @@ Theorem 1.1 says that the minimal rescaled critical Gabor energy satisfies
 
 Status 2026-12-08: Theorem 4.1, the lower bound `2π log d − 7π log log d − C ≤ a_d` for every large `d`, is
 proved with no named hypothesis (`lowerBound_uncond` and `zakLowerBound`, section M). Theorem 1.1 along odd `d`
-is now established with no named hypothesis (`main_odd_uncond`, N1): for large odd `d` the finite-Hermite window
-attains the optimal constant to relative order `O(log log d / log d)`. The upper bound for even `d` is not treated
-(not planned). A numerical check (2026-12-08) of the Gaussian phase array on even grids shows exactly one zero
-(the grid point nearest `z₀`); patching that site to a unit-modulus value keeps the energy excess `O(1)`
-(approaching ≈ 1.53), so an upper bound of the same shape is expected, but is left out of the formalization.
+is established with no named hypothesis (`main_odd_uncond`, N1): for large odd `d` the finite-Hermite window
+attains the optimal constant to relative order `O(log log d / log d)`. The upper bound for even `d` is proved too
+(section O, 2026-12-08): the Gaussian phase array with its one zero on even grids replaced by `1` gives an admissible
+window with energy at most `2π log d + C` for every large `d`. So Theorem 1.1 is proved as the paper states it
+(`main_uncond`, O4): `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C` for every large `d`, `a_d / log d → 2π`
+over all `d`, and the relative optimality of `f_d` along odd `d`.
 
-**Note on odd and even cases.** The two-sided bound and the limit `a_d / log d → 2π` are proved only along odd `d`
-(the finite-Hermite window and the upper bound). The lower bound of Theorem 4.1 holds for every large `d`. No limit
-of `a_d / log d` over all `d` is claimed; that would require an upper bound for even `d`.
+**Note on odd and even cases.** The two-sided bound and the limit `a_d / log d → 2π` hold for every large `d`
+(O4): the lower bound from Theorem 4.1, the upper bound from the patched Gaussian window (O3). The statements
+about the finite-Hermite window `f_d` are along odd `d` only (N1), as in the paper.
 
 The hourly formalize task takes the FIRST unchecked item (`- [ ]`) that is not claimed (see below),
 writes it in the file the item names, and ticks it (`- [x]`) only after CI shows it compiled. `- [-]` marks an item that is skipped.
@@ -114,6 +115,10 @@ Phases and edge terms:
 - `norm_zakExt_gaussPhase` (`‖zakExt d (gaussPhase d) p‖ = 1` for odd `d` under [HZ]), `zakEnergy_gauss_two_sided_of_parts` (the
   two-sided bound on `zakEnergy d (zakExt d (gaussPhase d))` for one `d` from the annulus, outer and seam partial sums) [J4,
   `GaussVortexTwoSided`].
+- `zakExt_eq_of_eq` (the continuation reads the array at one site), `siteTerms_eq_of_not_mem`, `siteTerms_le_eight_of_unit`,
+  `diffSites`, `touchedSites`, `sum_siteTerms_le_of_diff` (changing `k` sites of an array to a unit-modulus one raises any
+  site sum by at most `24 k`), `intCast_val_zmod` (`((x.val : ℤ) : ZMod d) = x`) [O1, `SitePerturbation`]; `ph_eq_zero_iff`,
+  `patchZero`, `norm_patchZero` (zero entries replaced by `1`), `natCast_eq_of_div_eq` [O2, `GaussPhasePatched`].
 
 Near the zero, and integrals:
 - `gaussZak_eq_gauss_mul_thetaI` [H6, `GaussLinearNearZero`]; `gaussZak_ge_linear` (under [HZ]),
@@ -1638,7 +1643,7 @@ of Theorem 4.1).
 - Spectral convergence `λ₀,d → 2π`, `λ₁,d → 6π` (A4), the fourth-order approximate ground vector (A5)–(A7), and the uniform Zak approximation (A9). Now planned as section L.
 - The trial-energy asymptotic (U4) and its transfer to the finite-Hermite phase (U12)–(U14): hypothesis `[HU]`.
 - The cellular degree lemma on the twisted torus (L12). Theorem 4.1 itself is proved (section M, 2026-12-07) by ball growth and duality against an explicit test function, a route that does not use (L12).
-- Theorem 1.1 without hypotheses for even `d`. Section N records Theorem 1.1 along odd `d` (N1, now claimed as proved) and the lower bound for every large `d` (N2); the upper bound for even `d` is not treated.
+- Theorem 1.1 without hypotheses for even `d`. Now done in section O (2026-12-08): the upper bound for every large `d` from the patched Gaussian window (O3), and Theorem 1.1 for every large `d` (O4), with the statements about `f_d` along odd `d` (N1).
 
 ## O. The upper bound for even `d`
 
@@ -1651,29 +1656,29 @@ oddness). So J4's cover gives `a_d ≤ 2π log d + C` for every large `d`. The f
 is not needed for this: the paper claims `f_d` only along odd `d` (N1), and the earlier sample item that
 transferred the bound to `f_d` on even grids is dropped.
 
-- [ ] O1. Site perturbation (estimated difficulty: low): for arrays `u`, `v` on the `d × d` grid with `v`
+- [x] O1. Site perturbation (estimated difficulty: low): for arrays `u`, `v` on the `d × d` grid with `v`
   of unit modulus and any finite set `S` of sites,
   `∑_{p ∈ S} siteTerms d (zakExt d v) p ≤ ∑_{p ∈ S} siteTerms d (zakExt d u) p + 24 · #{p : v p ≠ u p}`
   (a site `p` whose edge terms read only sites where `u = v` has the same terms, by `zakExt`; any other
   site, at most three per changed site, costs at most `8`, by `site_terms_le_eight` of I1).
   File `BLTAudit/SitePerturbation.lean`.
-  - Being written by the formalize task since 2026-12-08 15:03 UTC (interactive Claude session, at the author's request)
-- [ ] O2. Patched Gaussian phase (estimated difficulty: low): `patchZero u` (each zero entry replaced by
+  - Done 2026-12-08 15:15 UTC at ed8acaa ([run 668](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48090709160), verified 1542/1542; first build, on a branch in run 667; interactive Claude session, at the author's request): `diffSites`, `mem_diffSites`, `touchedSites`, `card_touchedSites_le`, `intCast_val_zmod`, `zakExt_eq_of_eq`, `siteTerms_eq_of_not_mem`, `siteTerms_le_eight_of_unit`, `sum_siteTerms_le_of_diff`. Proved as stated, with `#{p : v p ≠ u p}` the card of `diffSites u v`. A site outside `touchedSites u v` (the changed sites and their two backward neighbours) reads `v` only where it equals `u`, so its terms agree (`zakExt_eq_of_eq`: the twist factor of H4 does not depend on the array); a touched site costs at most `8` for the new array and at least `0` for the old one. Nothing is assumed of `u`.
+- [x] O2. Patched Gaussian phase (estimated difficulty: low): `patchZero u` (each zero entry replaced by
   `1`), `gaussPhaseP d = patchZero (gaussPhase d)` and `gaussCandP d = Z⁻¹ (d⁻¹ gaussPhaseP d)`. For every
   `d`: `gaussPhaseP d` has unit modulus, `gaussCandP d` is admissible (`zakInv_admissible`, H1) with
   `scaledEnergy (gaussCandP d) = zakEnergy d (zakExt d (gaussPhaseP d))` (`scaledEnergy_zakInv`, H5), and
   the patch changes at most one site (`gaussZak_eq_zero_iff_half`, K3); for odd `d` it changes none
   (`gaussPhaseP d = gaussPhase d`). File `BLTAudit/GaussPhasePatched.lean`.
-  - Being written by the formalize task since 2026-12-08 15:03 UTC (interactive Claude session, at the author's request)
-- [ ] O3. Upper bound for every large `d` (estimated difficulty: moderate): there are `C` and `D` with
+  - Done 2026-12-08 15:15 UTC at ed8acaa ([run 668](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48090709160), verified 1542/1542; first build, on a branch in run 667; interactive Claude session, at the author's request): `ph_eq_zero_iff`, `patchZero`, `patchZero_of_ne`, `patchZero_ne_iff`, `norm_patchZero`, `gaussPhaseP`, `gaussCandP`, `norm_gaussPhase_of_ne`, `norm_gaussPhaseP`, `gaussCandP_admissible`, `gaussCandP_scaledEnergy_eq`, `gaussPhase_eq_zero_iff`, `natCast_eq_of_div_eq`, `card_diffSites_gauss_le_one`, `gaussPhaseP_eq_of_odd`. Proved as stated, for every `d ≥ 1`. The location of the zero for even `d` (`q = r = d/2`) is not needed and not proved: `card_diffSites_gauss_le_one` shows that at most one site changes, since `gaussPhase_eq_zero_iff` pins `r.val` and `(−q).val` to `d/2`.
+- [x] O3. Upper bound for every large `d` (estimated difficulty: moderate): there are `C` and `D` with
   `zakEnergy d (zakExt d (gaussPhaseP d)) ≤ 2π log d + C` for every `d ≥ D`, by `zakEnergy_le_cover` (J3),
   `core_sites_sum_le` (I1) and `sum_cornerSites_siteTerms_le` (J3) for the patched array, and the bounds of
   `gauss_annulus_sum` (I3), `gauss_outer_sum_le` (I4), `gauss_qseam_sum_le` (J1) and `gauss_rseam_sum_le`
   (J2) for `gaussPhase d`, moved to the patched array by O1; hence `aMin d ≤ 2π log d + C` for every large
   `d`, in particular for even `d`. File `BLTAudit/EvenUpperBound.lean`.
-  - Being written by the formalize task since 2026-12-08 15:03 UTC (interactive Claude session, at the author's request)
-- [ ] O4. Theorem 1.1 for every large `d` (estimated difficulty: low): the two-sided bound
+  - Done 2026-12-08 15:15 UTC at ed8acaa ([run 668](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48090709160), verified 1542/1542; first build, on a branch in run 667; interactive Claude session, at the author's request): `zakEnergy_gaussPhaseP_le`, `aMin_le_uncond` (every large `d`), `aMin_le_even_uncond` (even `d`, the item as stated). Proved as stated, with `C = 2π |log (R₀ / 4)| + |C_A| + |C_O| + |C_Q| + |C_R| + 752` (`752 = 648 + 8 + 4 · 24`): the proof of `vortex2_of_zeroUnique` (J4), upper half, with each of the four partial sums of I3, I4, J1, J2 moved to the patched array by `sum_siteTerms_le_of_diff` at a cost of at most `24`. For odd `d` the patched window is the Gaussian trial window (`gaussPhaseP_eq_of_odd`), so `aMin_le_uncond` contains `aMin_le_odd_uncond` (K4).
+- [x] O4. Theorem 1.1 for every large `d` (estimated difficulty: low): the two-sided bound
   `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C` for every large `d` (O3 with `aMin_lower_uncond`,
   N2), the limit `aSeq d / log d → 2π` over all `d` (`tendsto_div_log_of_bounds`, F2), and, with N1, the
   statements about `f_d` along odd `d`. File `BLTAudit/MainAllD.lean`.
-  - Being written by the formalize task since 2026-12-08 15:03 UTC (interactive Claude session, at the author's request)
+  - Done 2026-12-08 15:15 UTC at ed8acaa ([run 668](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/48090709160), verified 1542/1542; first build, on a branch in run 667; interactive Claude session, at the author's request): `aMin_two_sided_uncond`, `aSeq_div_log_tendsto`, `main_uncond`. Theorem 1.1 with no named hypothesis, as the paper states it: `2π log d − 7π log log d − C ≤ a_d ≤ 2π log d + C` for every large `d`; `aSeq d / log d → 2π` over all `d`; and, along odd `d` (from `main_odd_uncond`, N1), `f_d` admissible with `a_d ≤ d² E(f_d) ≤ a_d + 7π log log d + C` and `d² E(f_d) / a_d → 1`. The docstring of N2's file (`DimensionCoverage`), written before section O, still says the limit over all `d` is not claimed; `aSeq_div_log_tendsto` now claims it.

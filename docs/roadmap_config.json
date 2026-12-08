@@ -1,7 +1,7 @@
 {
  "title": "Sharp finite Balian\u2013Low roadmap",
  "footnote": [
-  "Theorem 4.1 is proved in Lean with no named hypothesis (section M). Theorem 1.1 along odd d is now established with no named hypothesis (main_odd_uncond, N1). The upper bound for even d is not treated."
+  "Theorem 1.1 and Theorem 4.1 are proved in Lean with no named hypothesis (sections M\u2013O); f_d is treated along odd d, as in the paper."
  ],
  "bandRef": {
   "A": "\u00a71\u2013\u00a72",
@@ -926,7 +926,7 @@
  "results": [
   {
    "id": "T11",
-   "name": "Theorem 1.1 (odd d)",
+   "name": "Theorem 1.1",
    "sub": "a_d ~ 2\u03c0 log d; f_d relatively optimal",
    "main": true,
    "items": [
@@ -942,12 +942,15 @@
     "L1",
     "L7",
     "N1",
-    "N2"
+    "N2",
+    "O3",
+    "O4"
    ],
    "need": [
-    "N1"
+    "N1",
+    "O4"
    ],
-   "note": "2\u03c0 log d \u2212 7\u03c0 log log d \u2212 C \u2264 a_d \u2264 2\u03c0 log d + C, and A_d(f_d)/a_d \u2192 1 along odd d. Proved along odd d with no named hypothesis (main_odd_uncond, N1, 2026-12-08). The lower bound of Theorem 4.1 holds for every large d. The upper bound for even d is not treated."
+   "note": "2\u03c0 log d \u2212 7\u03c0 log log d \u2212 C \u2264 a_d \u2264 2\u03c0 log d + C for every large d, and A_d(f_d)/a_d \u2192 1 along odd d. Proved with no named hypothesis (main_uncond, O4, 2026-12-08): the lower bound is Theorem 4.1 (N2); the upper bound is the patched Gaussian window for every large d (O3); the statements about f_d are along odd d (main_odd_uncond, N1), as in the paper."
   },
   {
    "id": "LIM",
@@ -957,9 +960,15 @@
     "F3",
     "H3",
     "J4",
-    "K4"
+    "K4",
+    "N2",
+    "O3",
+    "O4"
    ],
-   "note": "The optimal discrete limit constant. Only liminf a_d / log d \u2265 2\u03c0 over all d is proved (N2, aMin_div_log_lower_uncond), since no upper bound for even d is proved. How the hypotheses went: F3 derived the limit from the two-sided bound of Theorem 1.1, taken as a hypothesis; H3 derived it along odd d from [HZ], [HV] and [HL] (milestone_odd); J4 derived [HV] from [HZ]; K3 proved [HZ]; M10 proved [HL] (through [HL\u03b6] and H4)."
+   "note": "The optimal discrete limit constant: a_d / log d \u2192 2\u03c0 over all d, proved with no named hypothesis (aSeq_div_log_tendsto, O4, 2026-12-08) from the two-sided bound for every large d. How the hypotheses went: F3 derived the limit from the two-sided bound of Theorem 1.1, taken as a hypothesis; H3 derived it along odd d from [HZ], [HV] and [HL] (milestone_odd); J4 derived [HV] from [HZ]; K3 proved [HZ]; M10 proved [HL] (through [HL\u03b6] and H4); O3 proved the upper bound for even d.",
+   "need": [
+    "O4"
+   ]
   },
   {
    "id": "T41",
