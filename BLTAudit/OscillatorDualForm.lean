@@ -44,8 +44,9 @@ theorem dualForm_sin_sq_floor {d : ℕ} [NeZero (d * d)] (hd : 0 < d) (k : ℤ) 
       π * (((k : ZMod (d * d)).val : ℕ) : ℝ) / (d : ℝ) ^ 2 +
         ((k / ((d * d : ℕ) : ℤ) : ℤ) : ℝ) * π := by
     rw [hsplit]
-    field_simp [hpos.ne']
-    ring
+    first
+      | (field_simp [hpos.ne']; ring)
+      | field_simp [hpos.ne']
   rw [harg, Real.sin_add_int_mul_pi, mul_pow]
   have hsq : ((-1 : ℝ) ^ (k / ((d * d : ℕ) : ℤ))) ^ 2 = 1 := by
     rw [← sq_abs, abs_neg_one_zpow, one_pow]
@@ -140,7 +141,8 @@ theorem osc_dual_bound {d : ℕ} [NeZero (d * d)] (hd : 0 < d) (b : ZMod (d * d)
     hCL2.comp_measurePreserving (measurePreserving_add_right volume h)
   have hsψL2 : MemLp (fun x => (oscStepAmp d x : ℂ) * ψ x) 2 volume := by
     refine (hψL2.norm.const_mul (2 * d)).mono'
-      ((Complex.measurable_ofReal.comp (measurable_oscStepAmp d)).aestronglyMeasurable.mul hψL2.1)
+      ((Complex.measurable_ofReal.comp (measurable_oscStepAmp d)).aestronglyMeasurable.mul
+        hψL2.aestronglyMeasurable)
       (Eventually.of_forall fun x => ?_)
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_right (abs_oscStepAmp_le d x) (norm_nonneg _)
@@ -206,11 +208,18 @@ theorem osc_dual_bound {d : ℕ} [NeZero (d * d)] (hd : 0 < d) (b : ZMod (d * d)
     first
       | exact integral_re hCsψ
       | simpa using integral_re hCsψ
-  have i1 := ire1.const_mul (-2)
-  have i2 := i1.sub hφ2
-  have i3 := ire2.const_mul 2
-  have i4 := i2.add i3
-  have i5 := i4.sub hψ2
+  have i1 : Integrable (fun x => -2 * (A x * φ x).re) volume := ire1.const_mul (-2)
+  have i2 : Integrable (fun x => -2 * (A x * φ x).re - ‖φ x‖ ^ 2) volume := i1.sub hφ2
+  have i3 : Integrable (fun x => 2 *
+      (starRingEnd ℂ (oscCenteredStep b x) * ((oscStepAmp d x : ℂ) * ψ x)).re) volume :=
+    ire2.const_mul 2
+  have i4 : Integrable (fun x => -2 * (A x * φ x).re - ‖φ x‖ ^ 2 +
+      2 * (starRingEnd ℂ (oscCenteredStep b x) * ((oscStepAmp d x : ℂ) * ψ x)).re) volume :=
+    i2.add i3
+  have i5 : Integrable (fun x => -2 * (A x * φ x).re - ‖φ x‖ ^ 2 +
+      2 * (starRingEnd ℂ (oscCenteredStep b x) * ((oscStepAmp d x : ℂ) * ψ x)).re -
+        ‖ψ x‖ ^ 2) volume :=
+    i4.sub hψ2
   -- the left side as one integral
   have hPeq : ∫ x, (-2 * (A x * φ x).re - ‖φ x‖ ^ 2 +
       2 * (starRingEnd ℂ (oscCenteredStep b x) * ((oscStepAmp d x : ℂ) * ψ x)).re - ‖ψ x‖ ^ 2) =
