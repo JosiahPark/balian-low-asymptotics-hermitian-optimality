@@ -14,6 +14,10 @@ attains the optimal constant to relative order `O(log log d / log d)`. The upper
 (the grid point nearest `z₀`); patching that site to a unit-modulus value keeps the energy excess `O(1)`
 (approaching ≈ 1.53), so an upper bound of the same shape is expected, but is left out of the formalization.
 
+**Note on odd and even cases.** The two-sided bound and the limit `a_d / log d → 2π` are proved only along odd `d`
+(the finite-Hermite window and the upper bound). The lower bound of Theorem 4.1 holds for every large `d`. No limit
+of `a_d / log d` over all `d` is claimed; that would require an upper bound for even `d`.
+
 The hourly formalize task takes the FIRST unchecked item (`- [ ]`) that is not claimed (see below),
 writes it in the file the item names, and ticks it (`- [x]`) only after CI shows it compiled. `- [-]` marks an item that is skipped.
 [docs/roadmap.html](docs/roadmap.html) is an interactive map of this file; CI redraws its snapshot after
