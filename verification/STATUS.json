@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-08 07:13 UTC",
-  "commit": "0f8f7699b6baacfad8613336c1810089960f8bb2",
+  "checked_at": "2026-12-08 15:11 UTC",
+  "commit": "145ef9c55a3d2137d5231626c385c6c55dcd4ee2",
   "all_verified": true,
   "build_ok": true,
   "lean_exit_code": 0,
-  "theorems": 1517,
-  "verified": 1517,
+  "theorems": 1542,
+  "verified": 1542,
   "problems": [],
   "skipped_private": [
     "BLT.poincare_sq_support",
@@ -2459,6 +2459,36 @@
       "status": "verified (standard axioms only)"
     },
     {
+      "file": "BLTAudit/EvenUpperBound.lean",
+      "theorem": "BLT.zakEnergy_gaussPhaseP_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/EvenUpperBound.lean",
+      "theorem": "BLT.aMin_le_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/EvenUpperBound.lean",
+      "theorem": "BLT.aMin_le_even_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
       "file": "BLTAudit/FiniteZakModulation.lean",
       "theorem": "BLT.stdAddChar_natCast",
       "axioms": [
@@ -3571,6 +3601,126 @@
     {
       "file": "BLTAudit/GaussPhaseNearZero.lean",
       "theorem": "BLT.gaussPhase_near_zero_neg_I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.ph_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.patchZero_of_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.patchZero_ne_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.norm_patchZero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.norm_gaussPhase_of_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.norm_gaussPhaseP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.gaussCandP_admissible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.gaussCandP_scaledEnergy_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.gaussPhase_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.natCast_eq_of_div_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.card_diffSites_gauss_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/GaussPhasePatched.lean",
+      "theorem": "BLT.gaussPhaseP_eq_of_odd",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -5881,6 +6031,36 @@
     {
       "file": "BLTAudit/LowerBoundZak.lean",
       "theorem": "BLT.lowerBound_of_zak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MainAllD.lean",
+      "theorem": "BLT.aMin_two_sided_uncond",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MainAllD.lean",
+      "theorem": "BLT.aSeq_div_log_tendsto",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/MainAllD.lean",
+      "theorem": "BLT.main_uncond",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -11539,6 +11719,75 @@
     {
       "file": "BLTAudit/SingularRiemannSum.lean",
       "theorem": "BLT.sum_annulusSites_inv_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SitePerturbation.lean",
+      "theorem": "BLT.mem_diffSites",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SitePerturbation.lean",
+      "theorem": "BLT.card_touchedSites_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SitePerturbation.lean",
+      "theorem": "BLT.intCast_val_zmod",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SitePerturbation.lean",
+      "theorem": "BLT.zakExt_eq_of_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SitePerturbation.lean",
+      "theorem": "BLT.siteTerms_eq_of_not_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SitePerturbation.lean",
+      "theorem": "BLT.siteTerms_le_eight_of_unit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "BLTAudit/SitePerturbation.lean",
+      "theorem": "BLT.sum_siteTerms_le_of_diff",
       "axioms": [
         "propext",
         "Classical.choice",
