@@ -197,6 +197,7 @@
   "M8": "discrete duality",
   "M9": "(L17) by duality",
   "M10": "discharge [HLζ]",
+  "N1": "unconditional, odd d",
   "N2": "odd d vs all d"
  },
  "deps": {
@@ -355,7 +356,8 @@
   "M8": ["B3", "B4"],
   "M9": ["M1", "M2", "M4", "M6", "M7", "M8"],
   "M10": ["M2", "M9", "E5", "H4"],
-  "N2": ["M10", "H4"]
+  "N1": ["J4", "K3", "L6", "L1", "L7", "M10", "H14"],
+  "N2": ["N1", "H4"]
  },
  "files": {
   "G5": ["BLTAudit/TransferEstimate.lean"],

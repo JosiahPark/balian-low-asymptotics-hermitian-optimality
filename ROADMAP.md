@@ -9,7 +9,7 @@ Theorem 1.1 says that the minimal rescaled critical Gabor energy satisfies
 Status 2026-12-07: Theorem 4.1, the lower bound `2π log d − 7π log log d − C ≤ a_d` for every large `d`, is
 proved with no named hypothesis (`lowerBound_uncond` and `zakLowerBound`, section M). The upper bound for even
 `d` is not treated. The new odd-`d` version of Theorem 1.1 (`main_odd_of_zakLower`) is left out of the claimed
-results; only Theorem 4.1 is claimed as proved.
+results (N1 keeps it as a roadmap item, `main_odd_uncond`, not as a paper result); only Theorem 4.1 is claimed as proved.
 
 The hourly formalize task takes the FIRST unchecked item (`- [ ]`) that is not claimed (see below),
 writes it in the file the item names, and ticks it (`- [x]`) only after CI shows it compiled. `- [-]` marks an item that is skipped.
@@ -1605,9 +1605,14 @@ Added 2026-12-01 at the author's request (3–5 more lemmas). The statement must
 along odd `d` (the candidate `f_d` and the upper bound) and what holds for all large `d` (the lower bound
 of Theorem 4.1).
 
+- [x] N1. Theorem 1.1 along odd `d` with no named hypothesis (estimated difficulty: low once J4, K4, L7 and
+  M10 are done): the conclusion of `main_odd_reduced` (H14) and of `milestone_odd` (H3), including
+  `aSeq (2k + 1) / log (2k + 1) → 2π`, from K3, J4, L6, L1 and M10. File `BLTAudit/MainUnconditional.lean`.
+  - Done 2026-12-07 22:34 UTC at d9413e0 ([run 633](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47933849849), verified 1484/1484, first build; interactive Claude session, at the author's request): `main_odd_uncond`: Theorem 1.1 along odd `d` with no named hypothesis. For the finite-Hermite window `f_d` and all large odd `d`: `f_d` is admissible and `|d² E(f_d) − 2π log d| ≤ C`; `2π log d − 7π log log d − C' ≤ a_d ≤ 2π log d + C`; `a_d ≤ d² E(f_d) ≤ a_d + 7π log log d + C' + C`; and `a_d / log d → 2π`, `d² E(f_d) / a_d → 1` along odd `d`. Obtained from `main_odd_of_zakLower` (L7) applied to `zakLowerBound` (M10), with the constants merged into one `C`. Also `milestone_odd_uncond` (H3 with no hypothesis) and `milestone_odd_bounds_uncond`.
+  - Not counted among the paper results (2026-12-08, at the author's request): the map shows no result box for Theorem 1.1 along odd `d`, and no result lists N1.
 - [x] N2. Dimension coverage (estimated difficulty: low): the lower bound
   `2π log d − 7π log log d − C ≤ a_d` for every large `d` (from M10 through `lowerBound_of_zak`, H4),
-  stated separately from the odd-`d` upper bound and limit; record in the docstring that the limit of
+  stated separately from the odd-`d` upper bound and limit of N1; record in the docstring that the limit of
   `a_d / log d` over all `d` is not claimed unless an upper bound for even `d` is proved.
   File `BLTAudit/DimensionCoverage.lean`.
   - Done 2026-12-07 22:34 UTC at d9413e0 ([run 633](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality/actions/runs/47933849849), verified 1484/1484, first build; interactive Claude session, at the author's request): `aMin_lower_uncond`: `2π log d − 7π log log d − C ≤ a_d` for every large `d`, odd or even, from `lowerBound_uncond`; `exists_admissible` (an admissible window for every `d`, `zakInv` of the constant array `1`, so `a_d` is an infimum over a nonempty set); and `aMin_div_log_lower_uncond` (`2π − ε ≤ a_d / log d` for large `d`, i.e. `liminf a_d / log d ≥ 2π` over all `d`). The file docstring records that no limit of `a_d / log d` over all `d` is claimed, since no upper bound for even `d` is proved.
@@ -1618,4 +1623,4 @@ of Theorem 4.1).
 - Spectral convergence `λ₀,d → 2π`, `λ₁,d → 6π` (A4), the fourth-order approximate ground vector (A5)–(A7), and the uniform Zak approximation (A9). Now planned as section L.
 - The trial-energy asymptotic (U4) and its transfer to the finite-Hermite phase (U12)–(U14): hypothesis `[HU]`.
 - The cellular degree lemma on the twisted torus (L12). Theorem 4.1 itself is proved (section M, 2026-12-07) by ball growth and duality against an explicit test function, a route that does not use (L12).
-- Theorem 1.1 without hypotheses. Section N records the lower bound for every large `d` (N2); the upper bound for even `d` is not treated.
+- Theorem 1.1 without hypotheses. Section N records Theorem 1.1 along odd `d` (N1, not counted among the paper results) and the lower bound for every large `d` (N2); the upper bound for even `d` is not treated.
