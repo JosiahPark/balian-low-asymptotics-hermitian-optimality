@@ -6,10 +6,13 @@ Theorem 1.1 says that the minimal rescaled critical Gabor energy satisfies
 `lim a_d / log d = 2π`, and the finite-Hermite window `f_d` attains it to relative order
 `O(log log d / log d)` along odd `d`.
 
-Status 2026-12-07: Theorem 4.1, the lower bound `2π log d − 7π log log d − C ≤ a_d` for every large `d`, is
+Status 2026-12-08: Theorem 4.1, the lower bound `2π log d − 7π log log d − C ≤ a_d` for every large `d`, is
 proved with no named hypothesis (`lowerBound_uncond` and `zakLowerBound`, section M). The upper bound for even
-`d` is not treated. The new odd-`d` version of Theorem 1.1 (`main_odd_of_zakLower`) is left out of the claimed
-results (N1 keeps it as a roadmap item, `main_odd_uncond`, not as a paper result); only Theorem 4.1 is claimed as proved.
+`d` is not treated (not planned). A numerical check (2026-12-08) of the Gaussian phase array on even grids shows
+exactly one zero (the grid point nearest `z₀`); patching that site to a unit-modulus value keeps the energy
+excess `O(1)` (approaching ≈ 1.53), so an upper bound of the same shape is expected, but is left out of the
+formalization. The odd-`d` version of Theorem 1.1 (`main_odd_uncond`, N1) is kept as a roadmap item but not
+counted as a paper result; only Theorem 4.1 is claimed as proved.
 
 The hourly formalize task takes the FIRST unchecked item (`- [ ]`) that is not claimed (see below),
 writes it in the file the item names, and ticks it (`- [x]`) only after CI shows it compiled. `- [-]` marks an item that is skipped.
