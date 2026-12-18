@@ -4,7 +4,12 @@ Checked 2026-12-08 16:57 UTC at commit `d0ba27d052d0`.
 
 - Build: ok
 - Theorems verified with standard axioms only: 1549 of 1549
-- Nothing here proves Theorem 1.1 or Theorem 4.1 of the paper.
+- The unconditional Lean proofs of Theorem 1.1 and Theorem 4.1 are included in this audit:
+  `BLT.main_uncond` (in `BLTAudit/MainAllD.lean`) and `BLT.lowerBound_uncond`
+  (in `BLTAudit/DischargeHL.lean`) are verified with standard axioms only.
+- This status report records the Lean build and axiom audit at the commit above; it
+  does not by itself assess whether the formal statements faithfully encode every
+  mathematical hypothesis or conclusion in the paper.
 
 ## Theorems
 
